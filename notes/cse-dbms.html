@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database Management Systems · BHTPA AP Prep</title>
+<meta name="description" content="DBMS concepts, three-schema architecture, ER model, keys, relational algebra, functional dependencies and normalisation (1NF–5NF, solved), transactions &amp; ACID, concurrency control, recovery, indexing, data warehousing and NoSQL.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout has-toc">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="../index.html">This week</a>
+<a class="nav-link" href="../exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="../day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="../day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="../day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="../day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="../day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="../day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="../day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="../final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="../exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="../viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library" open><summary>Full library (optional)</summary>
+<a class="nav-link" href="../library.html">Library home</a>
+<a class="nav-link" href="../circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="../practice.html">Topic practice</a>
+<a class="nav-link" href="../pyq.html">Previous year questions</a>
+<a class="nav-link" href="../mock.html">MCQ mock tests</a>
+<a class="nav-link" href="../written.html">Written practice</a>
+<a class="nav-link" href="../review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="../notes.html">All notes</a>
+<a class="nav-link" href="../revision.html">Quick revision of all notes</a>
+<details class="nav-sub" open><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="../notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="../notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="../notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="../notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="../notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="../notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="../notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="../notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="../notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link active" href="../notes/cse-dbms.html" aria-current="page">Database Management Systems</a>
+<a class="nav-link" href="../notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="../notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="../notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="../notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="../notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="../notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="../notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="../notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="../notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="../notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="../notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="../notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="../notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="../notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="../notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="../notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="../notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="../notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="../notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="../notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="../notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="../notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="../notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="../notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="../notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="../exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="../syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="../study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="../resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+
+<article class="note" data-note="cse-dbms">
+  <header class="page-head">
+    <div class="crumbs"><a href="../notes.html">Notes</a><span>/</span><span class="badge s-cse">CSE &amp; Technical</span></div>
+    <h1>Database Management Systems</h1>
+    <p class="lede">DBMS concepts, three-schema architecture, ER model, keys, relational algebra, functional dependencies and normalisation (1NF–5NF, solved), transactions &amp; ACID, concurrency control, recovery, indexing, data warehousing and NoSQL.</p>
+    <div class="note-actions">
+      <span class="muted">≈ 16 min read</span>
+      <button class="btn done-toggle" type="button" data-note="cse-dbms" aria-pressed="false">Mark as studied</button>
+      <a class="btn btn-primary" href="../practice.html?topic=cse:dbms">Practice 82 MCQs</a>
+    </div>
+  </header>
+  <div class="prose">
+<h2 id="database-basics">Database basics</h2>
+<p>A <strong>database</strong> is an organised collection of related data. A <strong>DBMS</strong> is the software that defines, stores, retrieves and manages it — e.g. MySQL, PostgreSQL, Oracle, Microsoft SQL Server, SQLite, MongoDB.</p>
+<h3 id="why-a-dbms-instead-of-plain-files">Why a DBMS instead of plain files?</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problem with file systems</th>
+<th>How a DBMS solves it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data redundancy &amp; inconsistency</td>
+<td>Central control, normalised design</td>
+</tr>
+<tr>
+<td>Difficult ad-hoc access</td>
+<td>Query languages (SQL)</td>
+</tr>
+<tr>
+<td>Integrity constraints buried in program code</td>
+<td>Declarative constraints (PK, FK, CHECK)</td>
+</tr>
+<tr>
+<td>Atomicity problems on crashes</td>
+<td>Transactions with rollback/recovery</td>
+</tr>
+<tr>
+<td>Concurrent-access anomalies</td>
+<td>Concurrency control (locking, MVCC)</td>
+</tr>
+<tr>
+<td>Weak security</td>
+<td>Users, roles, <code>GRANT</code>/<code>REVOKE</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="people-and-languages">People and languages</h3>
+<ul>
+<li><strong>DBA (Database Administrator)</strong> — controls the schema, security, backup and recovery, and performance tuning.</li>
+<li>Users: application programmers, sophisticated users (write queries), naive/end users (use forms/apps).</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Purpose</th>
+<th>Commands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DDL</strong> (Data Definition)</td>
+<td>Define structure</td>
+<td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code>, <code>RENAME</code></td>
+</tr>
+<tr>
+<td><strong>DML</strong> (Data Manipulation)</td>
+<td>Work with data</td>
+<td><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td>
+</tr>
+<tr>
+<td><strong>DCL</strong> (Data Control)</td>
+<td>Permissions</td>
+<td><code>GRANT</code>, <code>REVOKE</code></td>
+</tr>
+<tr>
+<td><strong>TCL</strong> (Transaction Control)</td>
+<td>Transactions</td>
+<td><code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>DML can be <strong>procedural</strong> (specify <em>how</em> — relational algebra) or <strong>declarative/non-procedural</strong> (specify <em>what</em> — SQL, relational calculus).</p>
+<h2 id="architecture-and-data-models">Architecture and data models</h2>
+<h3 id="three-schema-ansisparc-architecture">Three-schema (ANSI/SPARC) architecture</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Also called</th>
+<th>Describes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>External</td>
+<td>View level</td>
+<td>What each user/application sees</td>
+</tr>
+<tr>
+<td>Conceptual</td>
+<td>Logical level</td>
+<td>The whole database: entities, relationships, constraints</td>
+</tr>
+<tr>
+<td>Internal</td>
+<td>Physical level</td>
+<td>How data is stored: files, indexes, blocks</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Physical data independence</strong> — change the internal schema without changing the conceptual schema (easier to achieve).</li>
+<li><strong>Logical data independence</strong> — change the conceptual schema without changing external schemas/applications (harder).</li>
+<li><strong>Schema</strong> = the design (changes rarely); <strong>instance</strong> = the data at a moment (changes constantly).</li>
+<li><strong>Data dictionary / system catalogue</strong> stores metadata (data about data).</li>
+<li>Application architecture: <strong>1-tier</strong> (DB and app on one machine), <strong>2-tier</strong> (client ↔ DB server), <strong>3-tier</strong> (client ↔ application server ↔ DB server — typical web apps).</li>
+</ul>
+<h3 id="data-models">Data models</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Structure</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hierarchical</td>
+<td>Tree (parent–child, 1:N)</td>
+<td>IBM IMS</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Graph (records &amp; sets, M:N)</td>
+<td>CODASYL/IDMS</td>
+</tr>
+<tr>
+<td><strong>Relational</strong></td>
+<td>Tables (relations)</td>
+<td>Oracle, MySQL, PostgreSQL — proposed by <strong>E. F. Codd (IBM), 1970</strong></td>
+</tr>
+<tr>
+<td>Entity–Relationship</td>
+<td>Conceptual diagrams</td>
+<td><strong>Peter Chen, 1976</strong></td>
+</tr>
+<tr>
+<td>Object-oriented / object-relational</td>
+<td>Objects, inheritance</td>
+<td>db4o / PostgreSQL</td>
+</tr>
+<tr>
+<td>NoSQL</td>
+<td>Documents, key-value, columns, graphs</td>
+<td>MongoDB, Redis, Cassandra, Neo4j</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="entityrelationship-er-model">Entity–Relationship (ER) model</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Meaning</th>
+<th>Chen notation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entity</td>
+<td>Real-world object (Student)</td>
+<td>Rectangle</td>
+</tr>
+<tr>
+<td>Weak entity</td>
+<td>Cannot be identified by its own attributes; depends on an owner</td>
+<td><strong>Double rectangle</strong></td>
+</tr>
+<tr>
+<td>Attribute</td>
+<td>Property</td>
+<td>Ellipse</td>
+</tr>
+<tr>
+<td>Key attribute</td>
+<td>Uniquely identifies</td>
+<td>Ellipse with <strong>underlined</strong> name</td>
+</tr>
+<tr>
+<td>Multivalued attribute</td>
+<td>Many values (phone numbers)</td>
+<td><strong>Double ellipse</strong></td>
+</tr>
+<tr>
+<td>Derived attribute</td>
+<td>Computed (age from DOB)</td>
+<td><strong>Dashed ellipse</strong></td>
+</tr>
+<tr>
+<td>Composite attribute</td>
+<td>Has parts (name → first, last)</td>
+<td>Ellipse with sub-ellipses</td>
+</tr>
+<tr>
+<td>Relationship</td>
+<td>Association</td>
+<td>Diamond</td>
+</tr>
+<tr>
+<td>Identifying relationship</td>
+<td>Links weak entity to owner</td>
+<td><strong>Double diamond</strong></td>
+</tr>
+<tr>
+<td>Total participation</td>
+<td>Every entity must participate</td>
+<td><strong>Double line</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Degree</strong> of a relationship: unary (recursive), binary, ternary.</li>
+<li><strong>Cardinality ratios</strong>: 1:1, 1:N, M:N.</li>
+<li>A weak entity has a <strong>partial key (discriminator)</strong>, shown with a dashed underline.</li>
+<li><strong>Extended ER:</strong> <em>specialisation</em> (top-down: Employee → Engineer, Manager), <em>generalisation</em> (bottom-up), <em>aggregation</em> (treat a relationship as an entity), <em>inheritance</em>.</li>
+</ul>
+<p><strong>ER → tables (mapping rules):</strong></p>
+<ol>
+<li>Each strong entity → a table; its key → primary key.</li>
+<li>Weak entity → a table whose key = owner's PK + partial key.</li>
+<li><strong>1:N</strong> relationship → put the PK of the &quot;1&quot; side as a <strong>foreign key in the &quot;N&quot; side</strong>.</li>
+<li><strong>M:N</strong> relationship → a <strong>separate table</strong> containing both PKs (composite key) plus relationship attributes.</li>
+<li>Multivalued attribute → a separate table (entity key + value).</li>
+</ol>
+<h2 id="the-relational-model">The relational model</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relation</td>
+<td>Table</td>
+</tr>
+<tr>
+<td>Tuple</td>
+<td>Row</td>
+</tr>
+<tr>
+<td>Attribute</td>
+<td>Column</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td>Set of allowed values of an attribute</td>
+</tr>
+<tr>
+<td><strong>Degree</strong></td>
+<td>Number of <strong>attributes (columns)</strong></td>
+</tr>
+<tr>
+<td><strong>Cardinality</strong></td>
+<td>Number of <strong>tuples (rows)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="integrity-constraints">Integrity constraints</h3>
+<ul>
+<li><strong>Domain constraint</strong> — values come from the attribute's domain.</li>
+<li><strong>Entity integrity</strong> — primary-key attributes can never be NULL.</li>
+<li><strong>Referential integrity</strong> — a foreign-key value must match an existing primary-key value in the referenced table (or be NULL). Actions: <code>ON DELETE CASCADE / SET NULL / RESTRICT</code>.</li>
+<li>Key, <code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code> and <code>DEFAULT</code> constraints.</li>
+</ul>
+<h3 id="keys-always-asked">Keys — always asked</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Super key</strong></td>
+<td>Any set of attributes that uniquely identifies a tuple</td>
+</tr>
+<tr>
+<td><strong>Candidate key</strong></td>
+<td>A <strong>minimal</strong> super key (no proper subset is a super key)</td>
+</tr>
+<tr>
+<td><strong>Primary key</strong></td>
+<td>The candidate key chosen by the designer; unique &amp; not NULL; one per table</td>
+</tr>
+<tr>
+<td><strong>Alternate key</strong></td>
+<td>Candidate keys not chosen as primary</td>
+</tr>
+<tr>
+<td><strong>Composite key</strong></td>
+<td>A key with two or more attributes</td>
+</tr>
+<tr>
+<td><strong>Foreign key</strong></td>
+<td>Attribute(s) referring to the primary key of another (or the same) table</td>
+</tr>
+<tr>
+<td>Unique key</td>
+<td>Must be unique but may allow a NULL (DBMS-dependent)</td>
+</tr>
+<tr>
+<td>Surrogate key</td>
+<td>System-generated identifier (auto-increment ID)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-exam"><div class="callout-title">Counting super keys</div>
+<p>For R(A, B, C, D):</p>
+<ul>
+<li>If the only candidate key is <strong>A</strong> → every superset of {A} is a super key → 2³ = <strong>8</strong> super keys.</li>
+<li>If candidate keys are <strong>A</strong> and <strong>B</strong> → 2³ + 2³ − 2² = <strong>12</strong> (inclusion–exclusion).</li>
+</ul>
+</div>
+<p><strong>Codd's rules</strong> — 13 rules (numbered 0 to 12) that define a fully relational DBMS, e.g. rule 1 <em>information rule</em> (all data in tables), rule 2 <em>guaranteed access</em>, rule 3 <em>systematic treatment of NULLs</em>.</p>
+<h2 id="relational-algebra">Relational algebra</h2>
+<p>A <strong>procedural</strong> query language; operations take relations and return a relation.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Symbol</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Selection</td>
+<td>σ</td>
+<td>Chooses <strong>rows</strong> satisfying a condition</td>
+</tr>
+<tr>
+<td>Projection</td>
+<td>π</td>
+<td>Chooses <strong>columns</strong> (removes duplicates)</td>
+</tr>
+<tr>
+<td>Union</td>
+<td>∪</td>
+<td>Rows in either (relations must be <strong>union-compatible</strong>)</td>
+</tr>
+<tr>
+<td>Set difference</td>
+<td>−</td>
+<td>Rows in the first but not the second</td>
+</tr>
+<tr>
+<td>Cartesian product</td>
+<td>×</td>
+<td>All combinations: rows = |R| × |S|, degree = deg R + deg S</td>
+</tr>
+<tr>
+<td>Rename</td>
+<td>ρ</td>
+<td>Renames relation/attributes</td>
+</tr>
+<tr>
+<td>Intersection</td>
+<td>∩</td>
+<td>Rows in both (derived: R − (R − S))</td>
+</tr>
+<tr>
+<td>Join</td>
+<td>⋈</td>
+<td>Product followed by selection (theta-join, equi-join, <strong>natural join</strong> on common attributes)</td>
+</tr>
+<tr>
+<td>Division</td>
+<td>÷</td>
+<td>&quot;for all&quot; queries — e.g. students who took <em>all</em> courses</td>
+</tr>
+<tr>
+<td>Outer joins</td>
+<td>⟕ ⟖ ⟗</td>
+<td>Keep unmatched rows with NULLs (left / right / full)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <strong>basic (fundamental) operators</strong> are σ, π, ∪, −, × and ρ; the others can be derived from them.</p>
+<p>Examples on <code>Employee(eid, name, dept, salary)</code>:</p>
+<ul>
+<li>Names of employees in the ICT department: <code>π name (σ dept='ICT' (Employee))</code></li>
+<li>Employees earning more than 50,000: <code>σ salary&gt;50000 (Employee)</code></li>
+</ul>
+<p><strong>Relational calculus</strong> (tuple RC and domain RC) is <strong>non-procedural</strong> and has the same expressive power as relational algebra (<em>relational completeness</em>).</p>
+<h2 id="functional-dependencies-and-normalisation">Functional dependencies and normalisation</h2>
+<p>A <strong>functional dependency</strong> X → Y means: two tuples that agree on X must agree on Y (X <em>determines</em> Y).</p>
+<ul>
+<li><strong>Trivial FD</strong>: Y ⊆ X (e.g. AB → A).</li>
+<li><strong>Armstrong's axioms:</strong> <em>reflexivity</em> (Y ⊆ X ⇒ X → Y), <em>augmentation</em> (X → Y ⇒ XZ → YZ), <em>transitivity</em> (X → Y, Y → Z ⇒ X → Z). Derived rules: union, decomposition, pseudo-transitivity. The axioms are <strong>sound and complete</strong>.</li>
+</ul>
+<h3 id="attribute-closure-and-candidate-keys-solved">Attribute closure and candidate keys — solved</h3>
+<p>R(A, B, C, D, E) with F = { A → B, B → C, CD → E }.</p>
+<ul>
+<li>A⁺ = {A, B, C} — not a key.</li>
+<li>(AD)⁺ = {A, D} → add B (A → B) → add C (B → C) → add E (CD → E) = {A, B, C, D, E} — all attributes, so <strong>AD is a super key</strong>, and neither A⁺ nor D⁺ covers everything, so <strong>AD is a candidate key</strong>.</li>
+<li>Shortcut: attributes that never appear on the right-hand side (here A and D) <strong>must</strong> be in every candidate key.</li>
+</ul>
+<h3 id="why-normalise-anomalies">Why normalise? Anomalies</h3>
+<p>In an un-normalised table <code>StudentCourse(Roll, Name, CourseID, CourseName, Instructor, Grade)</code>:</p>
+<ul>
+<li><strong>Insertion anomaly</strong> — can't add a new course until some student takes it.</li>
+<li><strong>Deletion anomaly</strong> — deleting the last student of a course loses the course details.</li>
+<li><strong>Update anomaly</strong> — changing an instructor's name needs many rows updated (risk of inconsistency).</li>
+</ul>
+<h3 id="normal-forms">Normal forms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Normal form</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1NF</strong></td>
+<td>All attribute values are <strong>atomic</strong>; no repeating groups/multivalued fields</td>
+</tr>
+<tr>
+<td><strong>2NF</strong></td>
+<td>1NF + <strong>no partial dependency</strong> — no non-prime attribute depends on <em>part</em> of a candidate key (only matters for composite keys)</td>
+</tr>
+<tr>
+<td><strong>3NF</strong></td>
+<td>2NF + <strong>no transitive dependency</strong> — for every FD X → A, either X is a super key or A is a prime attribute</td>
+</tr>
+<tr>
+<td><strong>BCNF</strong></td>
+<td>For <strong>every</strong> non-trivial FD X → Y, <strong>X is a super key</strong> (stricter than 3NF)</td>
+</tr>
+<tr>
+<td><strong>4NF</strong></td>
+<td>BCNF + no non-trivial <strong>multivalued dependency</strong> (X →→ Y)</td>
+</tr>
+<tr>
+<td><strong>5NF (PJNF)</strong></td>
+<td>No non-trivial <strong>join dependency</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Prime attribute</em> = part of some candidate key. Every BCNF relation is in 3NF, but not every 3NF relation is in BCNF.</p>
+<p><strong>Solved decomposition</strong> of <code>StudentCourse(Roll, Name, CourseID, CourseName, Instructor, Grade)</code> with FDs: Roll → Name; CourseID → CourseName, Instructor; {Roll, CourseID} → Grade.</p>
+<ul>
+<li>Candidate key: {Roll, CourseID}. Name and CourseName depend on part of the key → <strong>partial dependencies → not 2NF</strong>.</li>
+<li>Decompose: <code>Student(Roll, Name)</code>, <code>Course(CourseID, CourseName, Instructor)</code>, <code>Result(Roll, CourseID, Grade)</code> — all in <strong>BCNF</strong>.</li>
+<li>If instead Instructor → Office were stored inside Course, that would be a <strong>transitive</strong> dependency (CourseID → Instructor → Office) → move it to <code>Instructor(Instructor, Office)</code> for 3NF.</li>
+</ul>
+<h3 id="properties-of-a-good-decomposition">Properties of a good decomposition</h3>
+<ul>
+<li><strong>Lossless (non-additive) join</strong> — joining the pieces gives back exactly the original. A binary decomposition R → R1, R2 is lossless if the <strong>common attributes form a key of R1 or R2</strong>.</li>
+<li><strong>Dependency preservation</strong> — every FD can be checked within a single table.</li>
+<li>Decomposition into <strong>3NF</strong> can always achieve <strong>both</strong>; <strong>BCNF</strong> decomposition is always lossless but <strong>may not preserve dependencies</strong>.</li>
+<li><strong>Denormalisation</strong> deliberately adds redundancy to speed up reads (common in data warehouses).</li>
+</ul>
+<h2 id="transactions-and-acid">Transactions and ACID</h2>
+<p>A <strong>transaction</strong> is a logical unit of work (e.g. transfer Tk 500 from account A to B = read A, A − 500, write A, read B, B + 500, write B).</p>
+<p><strong>Transaction states:</strong> active → partially committed → committed; or active → failed → aborted (rolled back).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Meaning</th>
+<th>Ensured by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong>tomicity</td>
+<td>All operations happen or none do</td>
+<td>Recovery manager (undo log)</td>
+</tr>
+<tr>
+<td><strong>C</strong>onsistency</td>
+<td>Takes the DB from one valid state to another</td>
+<td>Constraints + correct programs</td>
+</tr>
+<tr>
+<td><strong>I</strong>solation</td>
+<td>Concurrent transactions don't see each other's intermediate states</td>
+<td>Concurrency control</td>
+</tr>
+<tr>
+<td><strong>D</strong>urability</td>
+<td>Once committed, changes survive crashes</td>
+<td>Recovery manager (redo log, WAL)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="schedules-and-serialisability">Schedules and serialisability</h3>
+<ul>
+<li><strong>Serial schedule</strong>: transactions run one after another (always correct).</li>
+<li><strong>Serialisable schedule</strong>: a concurrent schedule equivalent to <em>some</em> serial schedule.</li>
+<li>Two operations <strong>conflict</strong> if they belong to different transactions, access the same item, and <strong>at least one is a write</strong> (R-W, W-R, W-W).</li>
+<li><strong>Conflict serialisable</strong> ⇔ the <strong>precedence graph</strong> has <strong>no cycle</strong>. Every conflict-serialisable schedule is view-serialisable (not vice versa).</li>
+<li><strong>Recoverable</strong> schedule: a transaction commits only after every transaction it read from has committed. <strong>Cascadeless</strong>: read only committed data. <strong>Strict</strong>: neither read nor overwrite uncommitted data.</li>
+</ul>
+<h3 id="concurrency-problems-and-isolation-levels">Concurrency problems and isolation levels</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lost update (W-W)</td>
+<td>Two transactions overwrite each other's update</td>
+</tr>
+<tr>
+<td><strong>Dirty read</strong> (W-R)</td>
+<td>Reading data written by an uncommitted transaction</td>
+</tr>
+<tr>
+<td>Non-repeatable read (R-W)</td>
+<td>Reading the same row twice gives different values</td>
+</tr>
+<tr>
+<td>Phantom read</td>
+<td>Re-running a query returns new/missing rows</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>SQL isolation level</th>
+<th>Dirty read</th>
+<th>Non-repeatable read</th>
+<th>Phantom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read Uncommitted</td>
+<td>possible</td>
+<td>possible</td>
+<td>possible</td>
+</tr>
+<tr>
+<td>Read Committed</td>
+<td>prevented</td>
+<td>possible</td>
+<td>possible</td>
+</tr>
+<tr>
+<td>Repeatable Read</td>
+<td>prevented</td>
+<td>prevented</td>
+<td>possible</td>
+</tr>
+<tr>
+<td><strong>Serializable</strong></td>
+<td>prevented</td>
+<td>prevented</td>
+<td>prevented</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="concurrency-control">Concurrency control</h2>
+<p><strong>Lock compatibility:</strong> shared (S, read) locks are compatible with each other; an exclusive (X, write) lock is compatible with nothing.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>S</th>
+<th>X</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S</strong></td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td><strong>X</strong></td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Two-phase locking (2PL):</strong> a <em>growing</em> phase (acquire locks, release none) followed by a <em>shrinking</em> phase (release, acquire none). It <strong>guarantees conflict serialisability</strong> but <strong>not freedom from deadlock</strong>.</li>
+<li><strong>Strict 2PL</strong>: hold all exclusive locks until commit/abort → avoids cascading rollbacks. <strong>Rigorous 2PL</strong>: hold <em>all</em> locks until commit.</li>
+<li><strong>Timestamp ordering</strong>: older transactions get priority; conflicting late operations are rolled back (Thomas' write rule ignores obsolete writes).</li>
+<li><strong>Optimistic (validation-based)</strong> control: read → validate → write; good when conflicts are rare.</li>
+<li><strong>MVCC (multiversion)</strong>: readers see a snapshot and don't block writers — PostgreSQL, Oracle, MySQL InnoDB.</li>
+</ul>
+<p><strong>Deadlock prevention with timestamps:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scheme</th>
+<th>If the older transaction requests a lock held by a younger one</th>
+<th>If the younger requests a lock held by an older one</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Wait-die</strong> (non-pre-emptive)</td>
+<td>Older <strong>waits</strong></td>
+<td>Younger <strong>dies</strong> (rolled back)</td>
+</tr>
+<tr>
+<td><strong>Wound-wait</strong> (pre-emptive)</td>
+<td>Older <strong>wounds</strong> (aborts) the younger</td>
+<td>Younger <strong>waits</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="recovery">Recovery</h2>
+<ul>
+<li>Failures: transaction failure (logical error), <strong>system crash</strong> (memory lost, disk intact), <strong>media failure</strong> (disk lost → restore from backup).</li>
+<li><strong>Log-based recovery</strong> with <strong>write-ahead logging (WAL)</strong>: the log record must reach stable storage <strong>before</strong> the data page is written.</li>
+<li><strong>Undo</strong> uncommitted transactions; <strong>redo</strong> committed ones. <em>Deferred update</em> needs only redo; <em>immediate update</em> needs undo and redo.</li>
+<li><strong>Checkpoints</strong> limit how much of the log must be scanned after a crash. Other techniques: <strong>shadow paging</strong>, <strong>ARIES</strong> (used by IBM DB2/SQL Server).</li>
+</ul>
+<h2 id="indexing-and-storage">Indexing and storage</h2>
+<ul>
+<li><strong>Primary/clustered index</strong> — on the ordering key; data rows are physically sorted by it; <strong>only one per table</strong>.</li>
+<li><strong>Secondary/non-clustered index</strong> — on another field; many allowed.</li>
+<li><strong>Dense index</strong> has an entry for every record; <strong>sparse index</strong> has entries for some records (one per block).</li>
+<li><strong>B-tree vs B+ tree</strong>: in a <strong>B+ tree all data pointers are in the leaves</strong>, and the leaves are linked — excellent for <strong>range queries</strong>. This is why almost every RDBMS index is a B+ tree. Search, insert and delete are <strong>O(log n)</strong>.</li>
+<li><strong>Hash index</strong> — very fast for equality (<code>=</code>) searches, useless for ranges.</li>
+</ul>
+<div class="callout callout-exam"><div class="callout-title">B+ tree order — solved</div>
+<p>Block size 1024 bytes, key 9 bytes, block pointer 6 bytes. An internal node with order <em>p</em> holds <em>p</em> pointers and <em>p − 1</em> keys:
+6p + 9(p − 1) ≤ 1024 → 15p ≤ 1033 → <strong>p = 68</strong>.</p>
+</div>
+<h2 id="distributed-databases-warehousing-and-nosql">Distributed databases, warehousing and NoSQL</h2>
+<ul>
+<li><strong>Distributed DB</strong>: data fragmented (<em>horizontal</em> = subsets of rows, <em>vertical</em> = subsets of columns) and/or replicated across sites; atomic commit with the <strong>two-phase commit (2PC)</strong> protocol.</li>
+<li><strong>OLTP vs OLAP</strong>: OLTP = many short transactions (banking, ticketing), normalised; OLAP = complex analytical queries on historical data, often denormalised.</li>
+<li><strong>Data warehouse</strong>: subject-oriented, integrated, time-variant, non-volatile store for analysis (Inmon's definition). Loaded by <strong>ETL</strong> (Extract, Transform, Load). A <strong>data mart</strong> is a department-level subset. Schemas: <strong>star</strong> (one fact table + dimension tables) and <strong>snowflake</strong> (normalised dimensions).</li>
+<li><strong>Data mining</strong> finds patterns (association rules, classification, clustering) in large data.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>NoSQL type</th>
+<th>Stores</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key–value</td>
+<td>Key → value</td>
+<td>Redis, Amazon DynamoDB</td>
+</tr>
+<tr>
+<td>Document</td>
+<td>JSON/BSON documents</td>
+<td><strong>MongoDB</strong>, CouchDB</td>
+</tr>
+<tr>
+<td>Column-family</td>
+<td>Wide columns</td>
+<td>Cassandra, HBase</td>
+</tr>
+<tr>
+<td>Graph</td>
+<td>Nodes &amp; edges</td>
+<td>Neo4j</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>CAP theorem</strong> (Brewer): a distributed system can't simultaneously guarantee <strong>C</strong>onsistency, <strong>A</strong>vailability and <strong>P</strong>artition tolerance. During a network partition it must choose between C and A.</li>
+<li>NoSQL systems often follow <strong>BASE</strong> (Basically Available, Soft state, Eventual consistency) instead of strict ACID.</li>
+</ul>
+<p><strong>Handy facts:</strong> SQL was developed at <strong>IBM</strong> in the 1970s as SEQUEL (Chamberlin &amp; Boyce). <strong>Oracle</strong> released the first commercial SQL RDBMS (1979). <strong>SQLite</strong> is a serverless, embedded database (used in Android, browsers). <strong>MySQL</strong> is open source (owned by Oracle; MariaDB is its fork). <strong>PostgreSQL</strong> is an advanced open-source object-relational DBMS.</p>
+<h2 id="quick-revision">Quick revision</h2>
+<ul>
+<li>DBMS advantages: less redundancy, integrity, atomicity, concurrency, security.</li>
+<li>DDL: CREATE/ALTER/DROP/TRUNCATE; DML: SELECT/INSERT/UPDATE/DELETE; DCL: GRANT/REVOKE; TCL: COMMIT/ROLLBACK/SAVEPOINT.</li>
+<li>Three levels: external, conceptual, internal. Physical independence is easier than logical independence.</li>
+<li>Relational model: E. F. Codd (1970). ER model: Peter Chen (1976).</li>
+<li>Degree = number of columns; cardinality = number of rows.</li>
+<li>Weak entity = double rectangle; multivalued = double ellipse; derived = dashed ellipse; total participation = double line.</li>
+<li>M:N relationship → separate table; 1:N → FK on the N side.</li>
+<li>Candidate key = minimal super key; primary key can't be NULL (entity integrity); FK enforces referential integrity.</li>
+<li>σ selects rows, π projects columns, × gives |R|·|S| rows, ÷ answers &quot;for all&quot; queries.</li>
+<li>1NF atomic; 2NF no partial dependency; 3NF no transitive dependency; BCNF every determinant is a super key; 4NF no MVD; 5NF no join dependency.</li>
+<li>Lossless join if common attributes are a key of one side. 3NF keeps both lossless &amp; dependency preservation; BCNF may lose dependencies.</li>
+<li>ACID: Atomicity, Consistency, Isolation, Durability. Atomicity &amp; durability come from the recovery system; isolation from concurrency control.</li>
+<li>Conflict serialisable ⇔ acyclic precedence graph.</li>
+<li>Dirty read = reading uncommitted data. Serializable isolation prevents dirty, non-repeatable and phantom reads.</li>
+<li>2PL guarantees serialisability but not deadlock freedom; strict 2PL prevents cascading rollback.</li>
+<li>Wait-die: older waits, younger dies. Wound-wait: older wounds younger, younger waits.</li>
+<li>WAL: log first, then data. Checkpoints shorten recovery.</li>
+<li>B+ tree: data in leaves, linked leaves, good for range queries; hash index for equality.</li>
+<li>OLTP vs OLAP; ETL; star schema = fact + dimensions. CAP: choose C or A during a partition.</li>
+</ul>
+
+  </div>
+  <nav class="pager"><a class="pager-prev" href="cse-algo.html"><span>Previous</span>Algorithms &amp; Complexity</a><a class="pager-next" href="cse-sql.html"><span>Next</span>SQL</a></nav>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-inner"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#database-basics">Database basics</a></li><li class="lvl3"><a href="#why-a-dbms-instead-of-plain-files">Why a DBMS instead of plain files?</a></li><li class="lvl3"><a href="#people-and-languages">People and languages</a></li><li class="lvl2"><a href="#architecture-and-data-models">Architecture and data models</a></li><li class="lvl3"><a href="#three-schema-ansisparc-architecture">Three-schema (ANSI/SPARC) architecture</a></li><li class="lvl3"><a href="#data-models">Data models</a></li><li class="lvl2"><a href="#entityrelationship-er-model">Entity–Relationship (ER) model</a></li><li class="lvl2"><a href="#the-relational-model">The relational model</a></li><li class="lvl3"><a href="#integrity-constraints">Integrity constraints</a></li><li class="lvl3"><a href="#keys-always-asked">Keys — always asked</a></li><li class="lvl2"><a href="#relational-algebra">Relational algebra</a></li><li class="lvl2"><a href="#functional-dependencies-and-normalisation">Functional dependencies and normalisation</a></li><li class="lvl3"><a href="#attribute-closure-and-candidate-keys-solved">Attribute closure and candidate keys — solved</a></li><li class="lvl3"><a href="#why-normalise-anomalies">Why normalise? Anomalies</a></li><li class="lvl3"><a href="#normal-forms">Normal forms</a></li><li class="lvl3"><a href="#properties-of-a-good-decomposition">Properties of a good decomposition</a></li><li class="lvl2"><a href="#transactions-and-acid">Transactions and ACID</a></li><li class="lvl3"><a href="#schedules-and-serialisability">Schedules and serialisability</a></li><li class="lvl3"><a href="#concurrency-problems-and-isolation-levels">Concurrency problems and isolation levels</a></li><li class="lvl2"><a href="#concurrency-control">Concurrency control</a></li><li class="lvl2"><a href="#recovery">Recovery</a></li><li class="lvl2"><a href="#indexing-and-storage">Indexing and storage</a></li><li class="lvl2"><a href="#distributed-databases-warehousing-and-nosql">Distributed databases, warehousing and NoSQL</a></li><li class="lvl2"><a href="#quick-revision">Quick revision</a></li></ul></div></aside>
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="../";</script>
+<script src="../assets/data/search.js"></script>
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

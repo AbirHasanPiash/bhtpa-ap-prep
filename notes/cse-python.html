@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Essentials · BHTPA AP Prep</title>
+<meta name="description" content="Python&#x27;s data types and mutability, operators (//, %, ** and their traps), strings and slicing, lists/tuples/sets/dicts, comprehensions, functions (*args, **kwargs, LEGB, mutable defaults), generators, OOP, exceptions and 30 verified output traps.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout has-toc">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="../index.html">This week</a>
+<a class="nav-link" href="../exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="../day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="../day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="../day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="../day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="../day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="../day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="../day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="../final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="../exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="../viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library" open><summary>Full library (optional)</summary>
+<a class="nav-link" href="../library.html">Library home</a>
+<a class="nav-link" href="../circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="../practice.html">Topic practice</a>
+<a class="nav-link" href="../pyq.html">Previous year questions</a>
+<a class="nav-link" href="../mock.html">MCQ mock tests</a>
+<a class="nav-link" href="../written.html">Written practice</a>
+<a class="nav-link" href="../review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="../notes.html">All notes</a>
+<a class="nav-link" href="../revision.html">Quick revision of all notes</a>
+<details class="nav-sub" open><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="../notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="../notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="../notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="../notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="../notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link active" href="../notes/cse-python.html" aria-current="page">Python Essentials</a>
+<a class="nav-link" href="../notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="../notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="../notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="../notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="../notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="../notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="../notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="../notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="../notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="../notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="../notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="../notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="../notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="../notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="../notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="../notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="../notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="../notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="../notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="../notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="../notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="../notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="../notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="../notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="../notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="../notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="../notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="../notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="../notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="../exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="../syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="../study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="../resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+
+<article class="note" data-note="cse-python">
+  <header class="page-head">
+    <div class="crumbs"><a href="../notes.html">Notes</a><span>/</span><span class="badge s-cse">CSE &amp; Technical</span></div>
+    <h1>Python Essentials</h1>
+    <p class="lede">Python&#x27;s data types and mutability, operators (//, %, ** and their traps), strings and slicing, lists/tuples/sets/dicts, comprehensions, functions (*args, **kwargs, LEGB, mutable defaults), generators, OOP, exceptions and 30 verified output traps.</p>
+    <div class="note-actions">
+      <span class="muted">≈ 9 min read</span>
+      <button class="btn done-toggle" type="button" data-note="cse-python" aria-pressed="false">Mark as studied</button>
+      <a class="btn btn-primary" href="../practice.html?topic=cse:prog-python">Practice 50 MCQs</a>
+    </div>
+  </header>
+  <div class="prose">
+<h2 id="python-at-a-glance">Python at a glance</h2>
+<ul>
+<li>Created by <strong>Guido van Rossum</strong>, first released in <strong>1991</strong>. Python 2 reached end-of-life in <strong>2020</strong>; Python 3 is current.</li>
+<li><strong>Interpreted</strong>: CPython compiles source to <strong>bytecode</strong> (<code>.pyc</code>), which the Python Virtual Machine runs.</li>
+<li><strong>Dynamically typed</strong> (variables have no declared type) but <strong>strongly typed</strong> (<code>&quot;5&quot; + 3</code> is an error, unlike JavaScript).</li>
+<li><strong>Indentation defines blocks</strong> — there are no braces. <strong>Everything is an object.</strong> Memory is managed by <strong>reference counting + a garbage collector</strong>; the <strong>GIL</strong> lets only one thread run Python bytecode at a time in CPython.</li>
+<li>Style guide: <strong>PEP 8</strong>. The package installer is <strong>pip</strong>. Comments use <code>#</code>; docstrings use <code>&quot;&quot;&quot;…&quot;&quot;&quot;</code>.</li>
+</ul>
+<h2 id="data-types-and-mutability">Data types and mutability</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Example</th>
+<th>Mutable?</th>
+<th>Ordered?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code> (arbitrary precision), <code>float</code>, <code>complex</code></td>
+<td><code>42</code>, <code>3.14</code>, <code>2+3j</code></td>
+<td>No</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>bool</code> (a subclass of <code>int</code>)</td>
+<td><code>True</code>, <code>False</code></td>
+<td>No</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>str</code></td>
+<td><code>&quot;BHTPA&quot;</code></td>
+<td><strong>No</strong></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td><code>[1, 2, 3]</code></td>
+<td><strong>Yes</strong></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>tuple</code></td>
+<td><code>(1, 2, 3)</code></td>
+<td><strong>No</strong></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td><code>{1, 2, 3}</code></td>
+<td>Yes</td>
+<td><strong>No</strong> (unique elements)</td>
+</tr>
+<tr>
+<td><code>frozenset</code></td>
+<td><code>frozenset({1, 2})</code></td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>dict</code></td>
+<td><code>{&quot;a&quot;: 1}</code></td>
+<td>Yes</td>
+<td>Insertion-ordered (Python 3.7+)</td>
+</tr>
+<tr>
+<td><code>NoneType</code></td>
+<td><code>None</code></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Falsy values:</strong> <code>0</code>, <code>0.0</code>, <code>&quot;&quot;</code>, <code>[]</code>, <code>()</code>, <code>{}</code>, <code>set()</code>, <code>None</code>, <code>False</code>. Everything else is truthy — even <code>&quot;0&quot;</code>, <code>&quot; &quot;</code> and <code>[0]</code>.</li>
+<li><code>True + True</code> is <code>2</code>, because bool is a subclass of int.</li>
+<li>Dict keys must be <strong>hashable</strong> (immutable): a tuple can be a key; a list cannot.</li>
+<li><code>{}</code> creates an <strong>empty dict</strong>; use <code>set()</code> for an empty set. <code>(5)</code> is just the int 5; <strong><code>(5,)</code> is a one-element tuple</strong>.</li>
+</ul>
+<h2 id="operators">Operators</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Result</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>7 / 2</code></td>
+<td><code>3.5</code></td>
+<td><code>/</code> always gives a float (true division)</td>
+</tr>
+<tr>
+<td><code>7 // 2</code></td>
+<td><code>3</code></td>
+<td>Floor division</td>
+</tr>
+<tr>
+<td><code>-7 // 2</code></td>
+<td><code>-4</code></td>
+<td>Floors toward −∞ (unlike C's truncation)</td>
+</tr>
+<tr>
+<td><code>-7 % 3</code></td>
+<td><code>2</code></td>
+<td>The result takes the sign of the divisor</td>
+</tr>
+<tr>
+<td><code>7 % -3</code></td>
+<td><code>-2</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>2 ** 3 ** 2</code></td>
+<td><code>512</code></td>
+<td><code>**</code> is right-associative: 2⁹</td>
+</tr>
+<tr>
+<td><code>10 / 5</code></td>
+<td><code>2.0</code></td>
+<td>Still a float</td>
+</tr>
+<tr>
+<td><code>round(2.5)</code>, <code>round(3.5)</code></td>
+<td><code>2</code>, <code>4</code></td>
+<td><strong>Banker's rounding</strong> (round half to even)</td>
+</tr>
+<tr>
+<td><code>int(3.9)</code>, <code>int(-3.9)</code></td>
+<td><code>3</code>, <code>-3</code></td>
+<td><code>int()</code> truncates toward zero</td>
+</tr>
+<tr>
+<td><code>1 &lt; 3 &lt; 2</code></td>
+<td><code>False</code></td>
+<td>Chained comparison: <code>1&lt;3 and 3&lt;2</code></td>
+</tr>
+<tr>
+<td><code>0.1 + 0.2 == 0.3</code></td>
+<td><code>False</code></td>
+<td>Floating-point error</td>
+</tr>
+<tr>
+<td><code>'' or 'x'</code> / <code>'a' and 'b'</code> / <code>0 and 5</code></td>
+<td><code>'x'</code> / <code>'b'</code> / <code>0</code></td>
+<td><code>and</code>/<code>or</code> return an <strong>operand</strong>, not just True/False</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong><code>==</code> compares values; <code>is</code> compares identity</strong> (the same object). <code>[1,2] == [1,2]</code> is True but <code>[1,2] is [1,2]</code> is False. Use <code>is</code> only for <code>None</code> checks.</li>
+<li>Membership: <code>in</code>, <code>not in</code>. The walrus operator <code>:=</code> assigns inside an expression (3.8+).</li>
+<li>Conversions: <code>int('101', 2)</code> = 5; <code>bin(10)</code> = <code>'0b1010'</code>; <code>hex(255)</code> = <code>'0xff'</code>; <code>ord('A')</code> = 65; <code>chr(98)</code> = <code>'b'</code>.</li>
+</ul>
+<h2 id="strings">Strings</h2>
+<pre class="hl" data-lang="python"><code class="language-python"><span class="n">s</span> <span class="o">=</span> <span class="s2">"Python"</span>
+<span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>       <span class="c1"># 'P', 'n'</span>
+<span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span>            <span class="c1"># 'yth'        (stop index excluded)</span>
+<span class="n">s</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>           <span class="c1"># 'nohtyP'     (reverse)</span>
+<span class="n">s</span><span class="p">[::</span><span class="mi">2</span><span class="p">]</span>            <span class="c1"># 'Pto'        (every 2nd char)</span>
+<span class="n">s</span> <span class="o">*</span> <span class="mi">2</span>             <span class="c1"># 'PythonPython'</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>            <span class="c1"># 6</span>
+</code></pre>
+<ul>
+<li>Strings are <strong>immutable</strong>: <code>s[0] = 'J'</code> raises a <code>TypeError</code>. Build a new string instead.</li>
+<li>Useful methods:
+<ul>
+<li><code>upper()</code>, <code>lower()</code>, <code>strip()</code></li>
+<li><code>split(',')</code> → list; <code>'-'.join(list)</code> → str</li>
+<li><code>replace(old, new, count)</code>, <code>find()</code> (−1 if absent), <code>index()</code> (raises an error if absent), <code>count()</code></li>
+<li><code>startswith()</code>, <code>isdigit()</code></li>
+</ul>
+</li>
+<li><strong>f-strings:</strong> <code>f&quot;{name} scored {mark:.2f}&quot;</code>.</li>
+</ul>
+<h2 id="lists-tuples-sets-and-dicts">Lists, tuples, sets and dicts</h2>
+<pre class="hl" data-lang="python"><code class="language-python"><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">];</span> <span class="n">b</span> <span class="o">=</span> <span class="n">a</span><span class="p">;</span>      <span class="n">b</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>   <span class="c1"># a → [1, 2, 3, 4]   (b is an alias)</span>
+<span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">];</span> <span class="n">b</span> <span class="o">=</span> <span class="n">a</span><span class="p">[:];</span>   <span class="n">b</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>   <span class="c1"># a → [1, 2, 3]      (slice = shallow copy)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">sort</span><span class="p">())</span>          <span class="c1"># None — sort() works in place and returns None</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>   <span class="c1"># [3, 2, 1] — sorted() returns a new list</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>List method</th>
+<th>Effect</th>
+<th>Complexity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>append(x)</code></td>
+<td>Add x at the end</td>
+<td>O(1) amortised</td>
+</tr>
+<tr>
+<td><code>extend(iter)</code></td>
+<td>Add all items</td>
+<td>O(k)</td>
+</tr>
+<tr>
+<td><code>insert(i, x)</code></td>
+<td>Insert at an index</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td><code>pop()</code> / <code>pop(i)</code></td>
+<td>Remove the last / i-th item and return it</td>
+<td>O(1) / O(n)</td>
+</tr>
+<tr>
+<td><code>remove(x)</code></td>
+<td>Remove the first occurrence of x</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td><code>x in list</code></td>
+<td>Membership</td>
+<td>O(n) — use a <strong>set</strong> for O(1)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-warn"><div class="callout-title">The 2-D list trap</div>
+<p><code>grid = [[0]*3]*3; grid[0][0] = 1</code> gives <code>[[1,0,0],[1,0,0],[1,0,0]]</code>: all three rows are the <strong>same list object</strong>. Use <code>[[0]*3 for _ in range(3)]</code>. For nested data use <code>copy.deepcopy()</code>.</p>
+</div>
+<ul>
+<li><strong>Tuples:</strong> packing and unpacking <code>a, b = b, a</code> (swap without a temporary variable). They are faster and hashable.</li>
+<li><strong>Set operations:</strong> <code>{1,2,3} | {3,4}</code> → <code>{1,2,3,4}</code> (union), <code>&amp;</code> intersection → <code>{2,3}</code>, <code>-</code> difference, <code>^</code> symmetric difference.</li>
+<li><strong>Dict:</strong> <code>d.get('b', 0)</code> returns 0 instead of a <code>KeyError</code>; <code>d.items()</code>, <code>keys()</code>, <code>values()</code>, <code>update()</code>, <code>pop()</code>.</li>
+<li><strong>Comprehensions:</strong>
+<ul>
+<li>List: <code>[i*i for i in range(5) if i % 2 == 0]</code> → <code>[0, 4, 16]</code>.</li>
+<li>Dict: <code>{i: i*i for i in range(3)}</code> → <code>{0: 0, 1: 1, 2: 4}</code>.</li>
+<li>Set: <code>{x for x in …}</code>.</li>
+</ul>
+</li>
+</ul>
+<h2 id="control-flow">Control flow</h2>
+<ul>
+<li><code>range(start, stop, step)</code> excludes <code>stop</code>: <code>range(1, 10, 3)</code> → 1, 4, 7.</li>
+<li><strong>Loop <code>else</code></strong>: runs when the loop finishes <strong>without <code>break</code></strong>.</li>
+<li><code>pass</code> does nothing (a placeholder). <code>match</code>/<code>case</code> provides pattern matching (Python 3.10+).</li>
+</ul>
+<h2 id="functions">Functions</h2>
+<pre class="hl" data-lang="python"><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">greeting</span><span class="o">=</span><span class="s2">"Hello"</span><span class="p">):</span>          <span class="c1"># default parameter</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">greeting</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!"</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">g</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>                     <span class="c1"># args → tuple, kwargs → dict</span>
+    <span class="k">return</span> <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">g</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">a</span><span class="o">=</span><span class="mi">3</span><span class="p">))</span>                         <span class="c1"># ((1, 2), {'a': 3})</span>
+
+<span class="n">square</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="n">v</span> <span class="o">*</span> <span class="n">v</span>                    <span class="c1"># anonymous one-expression function</span>
+</code></pre>
+<ul>
+<li>A function without <code>return</code> returns <strong><code>None</code></strong>.</li>
+<li><strong>Scope rule LEGB:</strong> Local → Enclosing → Global → Built-in. Use <code>global x</code> to assign to a module variable, and <code>nonlocal n</code> to assign to an enclosing function's variable (closures).</li>
+</ul>
+<div class="callout callout-warn"><div class="callout-title">Mutable default argument</div>
+<p>Default values are evaluated <strong>once</strong>, when the function is defined:</p>
+<pre class="hl" data-lang="python"><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">lst</span><span class="o">=</span><span class="p">[]):</span>
+    <span class="n">lst</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">lst</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>   <span class="c1"># [1]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>   <span class="c1"># [1, 2]  ← the same list is reused!</span>
+</code></pre>
+<p>Use <code>lst=None</code> and create a new list inside the function.</p>
+</div>
+<ul>
+<li><strong>Built-ins:</strong>
+<ul>
+<li><code>map(f, it)</code>, <code>filter(f, it)</code> and <code>zip(a, b)</code> return lazy iterators; wrap them in <code>list()</code> to see the values.</li>
+<li><code>enumerate(seq, start=1)</code>.</li>
+<li><code>any()</code>, <code>all()</code>, <code>sum()</code>, <code>min()</code>, <code>max()</code>, <code>sorted(key=…)</code>.</li>
+</ul>
+</li>
+<li><strong>Generators</strong> use <code>yield</code> and produce values lazily. <code>(i*i for i in range(3))</code> is a generator expression. <code>next()</code> gets the next value; an exhausted generator yields nothing more.</li>
+<li><strong>Decorators</strong> (<code>@timer</code>) wrap functions. <strong>Recursion</strong> is limited to about 1000 calls by default (<code>sys.getrecursionlimit()</code>).</li>
+</ul>
+<h2 id="object-oriented-python">Object-oriented Python</h2>
+<pre class="hl" data-lang="python"><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Account</span><span class="p">:</span>
+    <span class="n">bank</span> <span class="o">=</span> <span class="s2">"Sonali"</span>                  <span class="c1"># class attribute (shared)</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">owner</span><span class="p">,</span> <span class="n">balance</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">owner</span> <span class="o">=</span> <span class="n">owner</span>           <span class="c1"># instance attributes</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span> <span class="o">=</span> <span class="n">balance</span>     <span class="c1"># name-mangled: _Account__balance</span>
+        <span class="n">Account</span><span class="o">.</span><span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">deposit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span> <span class="o">+=</span> <span class="n">amount</span>
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>               <span class="c1"># read-only attribute access</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span> <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">count</span>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_valid</span><span class="p">(</span><span class="n">amount</span><span class="p">):</span> <span class="k">return</span> <span class="n">amount</span> <span class="o">&gt;</span> <span class="mi">0</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span> <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">owner</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">__balance</span><span class="si">}</span><span class="s2">"</span>
+</code></pre>
+<ul>
+<li><code>self</code> is the instance (passed implicitly). <code>__init__</code> initialises the object; it is not strictly the constructor (<code>__new__</code> creates the object).</li>
+<li><strong>Inheritance:</strong> <code>class Savings(Account):</code>. Call <code>super().__init__(…)</code>. <strong>Multiple inheritance</strong> is allowed and resolved by the <strong>MRO</strong> (C3 linearisation; see <code>Class.__mro__</code>).</li>
+<li><strong>Dunder methods:</strong> <code>__str__</code> (print), <code>__repr__</code>, <code>__len__</code>, <code>__eq__</code>, <code>__lt__</code>, and <code>__add__</code> for operator overloading: <code>P(2) + P(3)</code> → <code>P(5)</code>.</li>
+<li><code>@classmethod</code> gets <code>cls</code>; <code>@staticmethod</code> gets neither <code>self</code> nor <code>cls</code>.</li>
+</ul>
+<h2 id="exceptions-files-and-modules">Exceptions, files and modules</h2>
+<pre class="hl" data-lang="python"><code class="language-python"><span class="k">try</span><span class="p">:</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">0</span>
+<span class="k">except</span> <span class="ne">ZeroDivisionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"division error"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"runs only if no exception"</span><span class="p">)</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"always runs"</span><span class="p">)</span>
+</code></pre>
+<ul>
+<li><strong>Common exceptions:</strong>
+<ul>
+<li><code>ZeroDivisionError</code></li>
+<li><code>IndexError</code> (list index out of range)</li>
+<li><code>KeyError</code> (missing dict key)</li>
+<li><code>TypeError</code> (wrong type, e.g. <code>'5' + 3</code>)</li>
+<li><code>ValueError</code> (<code>int('abc')</code>)</li>
+<li><code>NameError</code> (undefined variable)</li>
+<li><code>AttributeError</code></li>
+</ul>
+</li>
+<li>Raise an exception with <code>raise ValueError(&quot;msg&quot;)</code>.</li>
+<li><strong>Files:</strong> <code>with open(&quot;data.txt&quot;, &quot;r&quot;) as f:</code> closes the file automatically. Modes: <code>r</code>, <code>w</code> (overwrite), <code>a</code> (append), <code>rb</code>/<code>wb</code> (binary).</li>
+<li><strong>Modules:</strong>
+<ul>
+<li><code>import math</code>, <code>from math import sqrt</code>, <code>import numpy as np</code>.</li>
+<li>The block <code>if __name__ == &quot;__main__&quot;:</code> runs only when the file is executed directly.</li>
+<li>Standard library: math, random, datetime, os, sys, json, re, collections.</li>
+<li>Popular packages: NumPy, Pandas, Matplotlib, Django, Flask, FastAPI, scikit-learn, TensorFlow, PyTorch.</li>
+</ul>
+</li>
+</ul>
+<h2 id="output-traps-all-verified">Output traps (all verified)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>print(-7 // 2, -7 % 3)</code></td>
+<td><code>-4 2</code></td>
+</tr>
+<tr>
+<td><code>print(2 ** 3 ** 2)</code></td>
+<td><code>512</code></td>
+</tr>
+<tr>
+<td><code>print(round(2.5), round(3.5))</code></td>
+<td><code>2 4</code></td>
+</tr>
+<tr>
+<td><code>print(&quot;Python&quot;[::-1])</code></td>
+<td><code>nohtyP</code></td>
+</tr>
+<tr>
+<td><code>print(&quot;banana&quot;.count(&quot;a&quot;), &quot;banana&quot;.find(&quot;n&quot;))</code></td>
+<td><code>3 2</code></td>
+</tr>
+<tr>
+<td><code>print(&quot;banana&quot;.replace(&quot;a&quot;, &quot;o&quot;, 1))</code></td>
+<td><code>bonana</code></td>
+</tr>
+<tr>
+<td><code>x = [3,1,2]; print(x.sort())</code></td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>print({1, 2, 2, 3})</code></td>
+<td><code>{1, 2, 3}</code></td>
+</tr>
+<tr>
+<td><code>print(type((5)).__name__, type((5,)).__name__)</code></td>
+<td><code>int tuple</code></td>
+</tr>
+<tr>
+<td><code>for i in range(3): pass</code> then <code>else: print(i)</code></td>
+<td><code>2</code> (the loop <code>else</code> runs; <code>i</code> keeps its last value)</td>
+</tr>
+<tr>
+<td><code>print(list(map(lambda v: v*2, [1, 2, 3])))</code></td>
+<td><code>[2, 4, 6]</code></td>
+</tr>
+<tr>
+<td><code>print(list(filter(lambda v: v % 2, range(6))))</code></td>
+<td><code>[1, 3, 5]</code></td>
+</tr>
+<tr>
+<td><code>print(list(zip('ab', [1, 2])))</code></td>
+<td><code>[('a', 1), ('b', 2)]</code></td>
+</tr>
+<tr>
+<td><code>print(any([0, '', 3]), all([1, 'a', []]))</code></td>
+<td><code>True False</code></td>
+</tr>
+<tr>
+<td><code>print(max('apple'))</code></td>
+<td><code>p</code></td>
+</tr>
+<tr>
+<td><code>print(True + True, isinstance(True, int))</code></td>
+<td><code>2 True</code></td>
+</tr>
+<tr>
+<td><code>print([1,2] == [1,2], [1,2] is [1,2])</code></td>
+<td><code>True False</code></td>
+</tr>
+<tr>
+<td><code>print(3 == 3.0)</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>print(int('101', 2), hex(255))</code></td>
+<td><code>5 0xff</code></td>
+</tr>
+<tr>
+<td><code>print(bool('0'), bool(0.0))</code></td>
+<td><code>True False</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="quick-revision">Quick revision</h2>
+<ul>
+<li>Python: Guido van Rossum, 1991; interpreted (bytecode + PVM); dynamically but strongly typed; indentation-based blocks.</li>
+<li>Immutable: int, float, str, tuple, frozenset. Mutable: list, dict, set.</li>
+<li><code>/</code> gives a float; <code>//</code> floors (−7//2 = −4); <code>%</code> takes the divisor's sign (−7 % 3 = 2); <code>**</code> is right-associative.</li>
+<li><code>round()</code> uses banker's rounding (round(2.5) = 2). <code>int()</code> truncates.</li>
+<li><code>is</code> = identity, <code>==</code> = equality. <code>and</code>/<code>or</code> return operands.</li>
+<li>Slicing <code>[start:stop:step]</code> excludes stop; <code>[::-1]</code> reverses.</li>
+<li>Strings are immutable; <code>sort()</code> returns None; <code>sorted()</code> returns a new list.</li>
+<li><code>[[0]*3]*3</code> repeats the same row; use a comprehension instead.</li>
+<li><code>{}</code> is an empty dict; <code>set()</code> is an empty set; <code>(5,)</code> is a one-element tuple.</li>
+<li><code>*args</code> → tuple, <code>**kwargs</code> → dict; mutable default arguments persist between calls.</li>
+<li>LEGB scope; <code>global</code> / <code>nonlocal</code>. A function without return gives None.</li>
+<li>Generators (<code>yield</code>) are lazy; <code>map</code>/<code>filter</code>/<code>zip</code> return iterators.</li>
+<li><code>__init__</code>, <code>self</code>, <code>super()</code>, MRO for multiple inheritance; <code>__str__</code>, <code>__add__</code> overload behaviour; <code>__x</code> is name-mangled.</li>
+<li>try/except/else/finally; <code>with open()</code> auto-closes; <code>if __name__ == &quot;__main__&quot;</code>.</li>
+</ul>
+
+  </div>
+  <nav class="pager"><a class="pager-prev" href="cse-cpp-java.html"><span>Previous</span>C++ and Java Essentials</a><a class="pager-next" href="cse-oop.html"><span>Next</span>Object-Oriented Programming</a></nav>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-inner"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#python-at-a-glance">Python at a glance</a></li><li class="lvl2"><a href="#data-types-and-mutability">Data types and mutability</a></li><li class="lvl2"><a href="#operators">Operators</a></li><li class="lvl2"><a href="#strings">Strings</a></li><li class="lvl2"><a href="#lists-tuples-sets-and-dicts">Lists, tuples, sets and dicts</a></li><li class="lvl2"><a href="#control-flow">Control flow</a></li><li class="lvl2"><a href="#functions">Functions</a></li><li class="lvl2"><a href="#object-oriented-python">Object-oriented Python</a></li><li class="lvl2"><a href="#exceptions-files-and-modules">Exceptions, files and modules</a></li><li class="lvl2"><a href="#output-traps-all-verified">Output traps (all verified)</a></li><li class="lvl2"><a href="#quick-revision">Quick revision</a></li></ul></div></aside>
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="../";</script>
+<script src="../assets/data/search.js"></script>
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

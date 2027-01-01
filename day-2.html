@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2: Networks and subnetting · BHTPA AP Prep</title>
+<meta name="description" content="By tonight you can solve any subnetting question in five minutes, write the OSI layers from memory, and handle the Bangla grammar items that repeat.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-day">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="index.html">This week</a>
+<a class="nav-link" href="exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link active" href="day-2.html" aria-current="page" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library"><summary>Full library (optional)</summary>
+<a class="nav-link" href="library.html">Library home</a>
+<a class="nav-link" href="circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="practice.html">Topic practice</a>
+<a class="nav-link" href="pyq.html">Previous year questions</a>
+<a class="nav-link" href="mock.html">MCQ mock tests</a>
+<a class="nav-link" href="written.html">Written practice</a>
+<a class="nav-link" href="review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="notes.html">All notes</a>
+<a class="nav-link" href="revision.html">Quick revision of all notes</a>
+<details class="nav-sub"><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+<article class="day" data-day="2">
+<header class="page-head day-head">
+  <p class="day-kicker">Day 2 of 7 · Fri 25 Dec</p>
+  <h1>Networks and subnetting</h1>
+  <p class="lede">By tonight you can solve any subnetting question in five minutes, write the OSI layers from memory, and handle the Bangla grammar items that repeat.</p>
+  <ol class="day-steps"><li data-step="learn"><a href="#b-learn">Learn</a></li><li data-step="write"><a href="#b-write">Write on paper</a></li><li data-step="bangla"><a href="#b-bangla">বাংলা</a></li><li data-step="gk"><a href="#b-gk">GK and quiz</a></li></ol>
+  <p class="muted small day-time">About 3 hours in 4 blocks. One block is open at a time; the rest can wait.</p>
+</header>
+<details class="blk" id="b-learn" data-block="learn" data-min="45">
+<summary><span class="blk-no">1</span><span class="blk-t"><span class="blk-label">Learn</span><span class="blk-title">Eight network topics, one short table each</span></span><span class="blk-min">45 min</span></summary>
+<div class="blk-body">
+<div class="blk-timer"><button type="button" class="btn btn-sm" data-timer>Start 45-minute timer</button><span class="blk-clock" aria-live="off"></span></div>
+<div class="prose"><p>Subnetting alone was set in nine of the comparable papers, so it comes first. The rest are short comparison questions. You need the tables, not the theory behind them.</p>
+<h3 id="1-subnetting-in-three-steps">1. Subnetting in three steps</h3>
+<p>Take <code>192.168.10.100/26</code>.</p>
+<ol>
+<li><strong>Host bits</strong> = 32 − 26 = 6. Addresses = 2⁶ = 64. Usable hosts = 64 − 2 = <strong>62</strong>.</li>
+<li><strong>Mask</strong> for /26 ends in 192. <strong>Block size</strong> = 256 − 192 = <strong>64</strong>, so subnets start at 0, 64, 128, 192.</li>
+<li>100 lies between 64 and 128. So the <strong>network is .64</strong> and the <strong>broadcast is .127</strong> (one before the next block). Hosts run from <strong>.65 to .126</strong>.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Mask ends in</th>
+<th>Block size</th>
+<th>Usable hosts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/24</td>
+<td>.0</td>
+<td>256</td>
+<td>254</td>
+</tr>
+<tr>
+<td>/25</td>
+<td>.128</td>
+<td>128</td>
+<td>126</td>
+</tr>
+<tr>
+<td>/26</td>
+<td>.192</td>
+<td>64</td>
+<td>62</td>
+</tr>
+<tr>
+<td>/27</td>
+<td>.224</td>
+<td>32</td>
+<td>30</td>
+</tr>
+<tr>
+<td>/28</td>
+<td>.240</td>
+<td>16</td>
+<td>14</td>
+</tr>
+<tr>
+<td>/29</td>
+<td>.248</td>
+<td>8</td>
+<td>6</td>
+</tr>
+<tr>
+<td>/30</td>
+<td>.252</td>
+<td>4</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>When the prefix is /16 to /23</strong>, do the same thing in the third octet. (For /8 to /15, in the second.) For <code>172.16.45.14/20</code> the mask is 255.255.240.0, so the block size is 16 in the <strong>third</strong> octet. 45 lies between 32 and 48. Network 172.16.32.0, broadcast 172.16.47.255.</p>
+<h3 id="2-the-seven-osi-layers">2. The seven OSI layers</h3>
+<p>From the top: <strong>A</strong>ll <strong>P</strong>eople <strong>S</strong>eem <strong>T</strong>o <strong>N</strong>eed <strong>D</strong>ata <strong>P</strong>rocessing.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Layer</th>
+<th>Its job</th>
+<th>Unit</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>Application</td>
+<td>gives network services to programs</td>
+<td>Data</td>
+<td>HTTP, DNS, SMTP</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Presentation</td>
+<td>translates, encrypts, compresses</td>
+<td>Data</td>
+<td>JPEG, encryption</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Session</td>
+<td>opens, manages and closes sessions</td>
+<td>Data</td>
+<td>login session</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Transport</td>
+<td>end-to-end delivery, ports, error and flow control</td>
+<td>Segment</td>
+<td>TCP, UDP</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Network</td>
+<td>IP addressing and routing</td>
+<td>Packet</td>
+<td>IP, <strong>router</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Data link</td>
+<td>MAC addressing, framing, error detection</td>
+<td>Frame</td>
+<td>Ethernet, <strong>switch</strong></td>
+</tr>
+<tr>
+<td>1</td>
+<td>Physical</td>
+<td>sends bits over the medium</td>
+<td>Bit</td>
+<td>cable, <strong>hub</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>TCP/IP has four layers: Application (OSI 7, 6, 5), Transport (4), Internet (3), Network access (2, 1).</p>
+<h3 id="3-tcp-or-udp">3. TCP or UDP</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>TCP</th>
+<th>UDP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Makes a connection first</td>
+<td>No connection</td>
+</tr>
+<tr>
+<td>Reliable: acknowledges, resends, keeps order</td>
+<td>No guarantee of delivery or order</td>
+</tr>
+<tr>
+<td>Slower, 20–60 byte header</td>
+<td>Faster, 8 byte header</td>
+</tr>
+<tr>
+<td>Web, e-mail, file transfer</td>
+<td>Live video, voice calls, DNS queries</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Three-way handshake:</strong> client sends <strong>SYN</strong>, server replies <strong>SYN + ACK</strong>, client sends <strong>ACK</strong>. The connection is open.</p>
+<h3 id="4-ip-address-or-mac-address">4. IP address or MAC address</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>IP address</th>
+<th>MAC address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logical address, given by the network</td>
+<td>Physical address, fixed in the network card by its maker</td>
+</tr>
+<tr>
+<td>32 bits (IPv4) or 128 bits (IPv6)</td>
+<td>48 bits</td>
+</tr>
+<tr>
+<td>Changes when you join another network</td>
+<td>Normally stays the same</td>
+</tr>
+<tr>
+<td>Network layer, used by routers</td>
+<td>Data link layer, used by switches</td>
+</tr>
+<tr>
+<td><code>192.168.1.10</code></td>
+<td><code>00:1A:2B:3C:4D:5E</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="5-private-addresses-and-nat">5. Private addresses and NAT</h3>
+<p>Private addresses are free to use inside any organisation. They are never routed on the Internet.</p>
+<ul>
+<li>Class A: 10.0.0.0 to 10.255.255.255</li>
+<li>Class B: 172.16.0.0 to 172.31.255.255</li>
+<li>Class C: 192.168.0.0 to 192.168.255.255</li>
+</ul>
+<p><strong>NAT</strong> (Network Address Translation) runs on the router. It replaces a private address with the public one, so many computers can share one public IP address. It saves IPv4 addresses and hides the inside of the network.</p>
+<h3 id="6-hub-switch-router">6. Hub, switch, router</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Hub</th>
+<th>Switch</th>
+<th>Router</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer 1</td>
+<td>Layer 2</td>
+<td>Layer 3</td>
+</tr>
+<tr>
+<td>Sends data out of every port</td>
+<td>Sends it only to the right port, by MAC address</td>
+<td>Sends it to another network, by IP address</td>
+</tr>
+<tr>
+<td>Joins computers in one LAN</td>
+<td>Joins computers in one LAN</td>
+<td>Joins different networks</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="7-dns-dhcp-arp-and-the-port-numbers">7. DNS, DHCP, ARP and the port numbers</h3>
+<ul>
+<li><strong>DNS</strong> turns a name into an IP address.</li>
+<li><strong>DHCP</strong> gives a computer its IP address automatically: Discover, Offer, Request, Acknowledge (DORA).</li>
+<li><strong>ARP</strong> finds the MAC address for a known IP address.</li>
+</ul>
+<p>Ports: FTP 20/21, SSH 22, Telnet 23, SMTP 25, <strong>DNS 53</strong>, DHCP 67/68, <strong>HTTP 80</strong>, POP3 110, IMAP 143, <strong>HTTPS 443</strong>.</p>
+<h3 id="8-http-https-and-status-codes">8. HTTP, HTTPS and status codes</h3>
+<p>HTTP sends plain text on port 80. HTTPS is HTTP inside <strong>TLS</strong> encryption on port 443. It gives three things: nobody can read the data, nobody can change it unnoticed, and a certificate proves who the server is.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>403</td>
+<td>Forbidden: you may not see this</td>
+</tr>
+<tr>
+<td>301</td>
+<td>Moved Permanently</td>
+<td>404</td>
+<td>Not Found</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Bad Request</td>
+<td>500</td>
+<td>Internal Server Error</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Unauthorized: log in first</td>
+<td>503</td>
+<td>Service Unavailable</td>
+</tr>
+</tbody>
+</table></div>
+<p>2xx means success, 3xx redirect, 4xx the client's mistake, 5xx the server's.</p>
+</div>
+<div class="blk-foot"><button type="button" class="btn btn-primary" data-done="learn">Done, open the next block</button></div>
+</div>
+</details>
+<details class="blk" id="b-write" data-block="write" data-min="50">
+<summary><span class="blk-no">2</span><span class="blk-t"><span class="blk-label">Write on paper</span><span class="blk-title">Six answers: three subnetting, three theory</span></span><span class="blk-min">50 min</span></summary>
+<div class="blk-body">
+<div class="blk-timer"><button type="button" class="btn btn-sm" data-timer>Start 50-minute timer</button><span class="blk-clock" aria-live="off"></span></div>
+<div class="prose"><p>Show your steps in the subnetting answers. The steps earn marks even when the last line is wrong.</p>
+</div>
+<div class="written-item" id="s-d2-1" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d2-1" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 1 <span class="badge">5 marks</span></div><p>For the IP address <strong>192.168.5.154/26</strong> find the network address, first and last host, broadcast address and subnet mask. <strong>(5 minutes)</strong></p><p class="seen"><b>Seen in</b> NSDA 2022; the same question with other numbers in NSDA 2024</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>Host bits = 32 − 26 = 6, so each subnet has 2⁶ = 64 addresses. The subnets start at 0, 64, 128 and 192. 154 lies between 128 and 191.</p>
+<ul>
+<li>Network address: <strong>192.168.5.128</strong></li>
+<li>First host: <strong>192.168.5.129</strong></li>
+<li>Last host: <strong>192.168.5.190</strong></li>
+<li>Broadcast address: <strong>192.168.5.191</strong></li>
+<li>Subnet mask: <strong>255.255.255.192</strong> (62 usable hosts)</li>
+</ul></div></details>
+</div>
+<div class="written-item" id="s-d2-2" data-marks="10">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d2-2" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 2 <span class="badge">10 marks</span></div><p>(a) Divide <strong>192.168.1.0/24</strong> into four equal subnets. Give the new mask and the first usable host of each. (b) From <strong>14.24.74.0/24</strong>, make one subnet for 120 hosts and one for 60 hosts, the larger first. <strong>(11 minutes)</strong></p><p class="seen"><b>Seen in</b> (a) Sonali Bank ADA 2026, (b) Bangladesh Bank SO(IT) 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>(a)</strong> Four subnets = 2², so borrow 2 bits: /24 + 2 = <strong>/26</strong>, mask <strong>255.255.255.192</strong>, block size 64.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Subnet</th>
+<th>Network</th>
+<th>First host</th>
+<th>Last host</th>
+<th>Broadcast</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>192.168.1.0</td>
+<td><strong>192.168.1.1</strong></td>
+<td>192.168.1.62</td>
+<td>192.168.1.63</td>
+</tr>
+<tr>
+<td>2</td>
+<td>192.168.1.64</td>
+<td><strong>192.168.1.65</strong></td>
+<td>192.168.1.126</td>
+<td>192.168.1.127</td>
+</tr>
+<tr>
+<td>3</td>
+<td>192.168.1.128</td>
+<td><strong>192.168.1.129</strong></td>
+<td>192.168.1.190</td>
+<td>192.168.1.191</td>
+</tr>
+<tr>
+<td>4</td>
+<td>192.168.1.192</td>
+<td><strong>192.168.1.193</strong></td>
+<td>192.168.1.254</td>
+<td>192.168.1.255</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>(b)</strong> Give the largest need its block first (this is called VLSM).</p>
+<ul>
+<li><strong>120 hosts:</strong> 2⁷ − 2 = 126, which is enough. So 7 host bits, <strong>/25</strong>: network 14.24.74.0, hosts .1 to .126, broadcast 14.24.74.127.</li>
+<li><strong>60 hosts:</strong> 2⁶ − 2 = 62, which is enough. So 6 host bits, <strong>/26</strong>: network 14.24.74.128, hosts .129 to .190, broadcast 14.24.74.191.</li>
+</ul></div></details>
+</div>
+<div class="written-item" id="s-d2-3" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d2-3" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 3 <span class="badge">5 marks</span></div><p>For <strong>105.38.89.234/20</strong> find the network address, the broadcast address and the number of usable hosts. <strong>(6 minutes)</strong></p><p class="seen"><b>Seen in</b> Sonali, Janata and Rupali Bank AHE 2020</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>The mask is 255.255.<strong>240</strong>.0, so the block size is 256 − 240 = <strong>16</strong> in the third octet. The blocks start at 0, 16, 32, 48, 64, <strong>80</strong>, 96. 89 lies between 80 and 95.</p>
+<ul>
+<li>Network address: <strong>105.38.80.0</strong></li>
+<li>Broadcast address: <strong>105.38.95.255</strong></li>
+<li>Usable hosts: 2¹² − 2 = <strong>4094</strong></li>
+</ul></div></details>
+</div>
+<div class="written-item" id="s-d2-4" data-marks="10">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d2-4" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 4 <span class="badge">10 marks</span></div><p>Name the layers of the OSI model and write the function of each. Which layer does a router work at? <strong>(12 minutes)</strong></p><p class="seen"><b>Seen in</b> NSDA 2024, Sonali-Janata 2026, Combined Bank AP Oct 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>The OSI (Open Systems Interconnection) model was made by ISO. It divides network communication into seven layers.</p>
+<ul>
+<li><strong>7. Application:</strong> gives network services such as web and e-mail to the user's programs (HTTP, SMTP, DNS).</li>
+<li><strong>6. Presentation:</strong> changes data into a common format; encrypts and compresses it.</li>
+<li><strong>5. Session:</strong> opens, manages and closes the session between two programs.</li>
+<li><strong>4. Transport:</strong> delivers data from end to end, with port numbers, error control and flow control (TCP, UDP). Unit: segment.</li>
+<li><strong>3. Network:</strong> gives logical (IP) addresses and chooses the route. Unit: packet. <strong>A router works here.</strong></li>
+<li><strong>2. Data link:</strong> delivers frames inside one network using MAC addresses; detects errors. Unit: frame. A switch works here.</li>
+<li><strong>1. Physical:</strong> sends raw bits as electrical, light or radio signals through the medium. Unit: bit. A hub works here.</li>
+</ul>
+<p>Finish with a simple seven-box drawing. It takes 30 seconds and looks complete.</p></div></details>
+</div>
+<div class="written-item" id="s-d2-5" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d2-5" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 5 <span class="badge">5 marks</span></div><p>Differentiate TCP and UDP with an example of each. How does TCP open a connection? <strong>(7 minutes)</strong></p><p class="seen"><b>Seen in</b> NSDA 2024 (handshake), Combined Bank SO(IT) 2024, Sonali-Janata 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>TCP</th>
+<th>UDP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connection-oriented</td>
+<td>Connectionless</td>
+</tr>
+<tr>
+<td>Reliable: acknowledges and resends lost data</td>
+<td>Not reliable: lost data is not resent</td>
+</tr>
+<tr>
+<td>Keeps the order of the data</td>
+<td>Does not keep order</td>
+</tr>
+<tr>
+<td>Slower, header of 20 to 60 bytes</td>
+<td>Faster, header of 8 bytes</td>
+</tr>
+<tr>
+<td>Example: web page, e-mail, file transfer</td>
+<td>Example: live video, voice call, DNS query</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Three-way handshake:</strong> (1) the client sends <strong>SYN</strong>; (2) the server answers <strong>SYN + ACK</strong>; (3) the client sends <strong>ACK</strong>. After that, data can flow in both directions.</p></div></details>
+</div>
+<div class="written-item" id="s-d2-6" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d2-6" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 6 <span class="badge">5 marks</span></div><p>What happens when you type <code>https://bhtpa.gov.bd</code> in a browser and press Enter? <strong>(7 minutes)</strong></p><p class="seen"><b>Seen in</b> Common viva and short question; HTTPS part in BPSC AP 2026 and Combined Bank AP Oct 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><ol>
+<li>The browser asks <strong>DNS</strong> for the IP address of <code>bhtpa.gov.bd</code> (it checks its own cache first).</li>
+<li>It opens a <strong>TCP</strong> connection to that address on port <strong>443</strong> with a three-way handshake.</li>
+<li>It sets up <strong>TLS</strong>: the server shows its certificate, the browser checks it, and both agree on a secret session key.</li>
+<li>The browser sends an encrypted <strong>HTTP GET</strong> request.</li>
+<li>The server sends back a response: a status code such as <strong>200 OK</strong> and the HTML page.</li>
+<li>The browser reads the HTML, asks for the CSS, images and scripts, and draws the page.</li>
+</ol></div></details>
+</div>
+<div class="blk-foot"><button type="button" class="btn btn-primary" data-done="write">Done, open the next block</button></div>
+</div>
+</details>
+<details class="blk" id="b-bangla" data-block="bangla" data-min="45">
+<summary><span class="blk-no">3</span><span class="blk-t"><span class="blk-label">বাংলা</span><span class="blk-title">ব্যাকরণের যে অংশ বারবার আসে</span></span><span class="blk-min">45 min</span></summary>
+<div class="blk-body">
+<div class="blk-timer"><button type="button" class="btn btn-sm" data-timer>Start 45-minute timer</button><span class="blk-clock" aria-live="off"></span></div>
+<div class="prose"><p>Say the answer aloud, then tap. Mark on paper the ones you miss, and read only those again at the end.</p>
+</div>
+<div class="recall"><div class="recall-head"><b>সন্ধি বিচ্ছেদ</b><span class="muted small">8 cards</span><button type="button" class="btn btn-sm" data-recall aria-pressed="false">Show all answers</button></div><details class="rc"><summary>গবেষণা</summary><div class="rc-a">গো + এষণা</div></details><details class="rc"><summary>নাবিক</summary><div class="rc-a">নৌ + ইক</div></details><details class="rc"><summary>উচ্ছ্বাস</summary><div class="rc-a">উৎ + শ্বাস</div></details><details class="rc"><summary>সংবাদ</summary><div class="rc-a">সম্ + বাদ</div></details><details class="rc"><summary>নীরব</summary><div class="rc-a">নিঃ + রব</div></details><details class="rc"><summary>মনোযোগ</summary><div class="rc-a">মনঃ + যোগ</div></details><details class="rc"><summary>ক্ষুধার্ত</summary><div class="rc-a">ক্ষুধা + ঋত</div></details><details class="rc"><summary>পুরস্কার</summary><div class="rc-a">পুরঃ + কার</div></details></div>
+<div class="recall"><div class="recall-head"><b>সমাস: ব্যাসবাক্যসহ নাম</b><span class="muted small">10 cards</span><button type="button" class="btn btn-sm" data-recall aria-pressed="false">Show all answers</button></div><details class="rc"><summary>সিংহাসন</summary><div class="rc-a">সিংহ চিহ্নিত আসন; মধ্যপদলোপী কর্মধারয়</div></details><details class="rc"><summary>বিষাদসিন্ধু</summary><div class="rc-a">বিষাদ রূপ সিন্ধু; রূপক কর্মধারয় (ক্রোধানল, মনমাঝি একই)</div></details><details class="rc"><summary>তুষারশুভ্র</summary><div class="rc-a">তুষারের ন্যায় শুভ্র; উপমান কর্মধারয়</div></details><details class="rc"><summary>রাজপুত্র</summary><div class="rc-a">রাজার পুত্র; ষষ্ঠী তৎপুরুষ</div></details><details class="rc"><summary>পঙ্কজ</summary><div class="rc-a">পঙ্কে জন্মে যা; উপপদ তৎপুরুষ</div></details><details class="rc"><summary>শতাব্দী</summary><div class="rc-a">শত অব্দের সমাহার; দ্বিগু</div></details><details class="rc"><summary>হাতাহাতি</summary><div class="rc-a">হাতে হাতে যে যুদ্ধ; ব্যতিহার বহুব্রীহি</div></details><details class="rc"><summary>কানে-কলম</summary><div class="rc-a">কানে কলম যার; অলুক বহুব্রীহি</div></details><details class="rc"><summary>আপাদমস্তক</summary><div class="rc-a">পা থেকে মাথা পর্যন্ত; অব্যয়ীভাব</div></details><details class="rc"><summary>দেশান্তর</summary><div class="rc-a">অন্য দেশ; নিত্য সমাস</div></details></div>
+<div class="recall"><div class="recall-head"><b>কারক ও বিভক্তি</b><span class="muted small">5 cards</span><button type="button" class="btn btn-sm" data-recall aria-pressed="false">Show all answers</button></div><details class="rc"><summary><strong>পাপে</strong> বিরত হও।</summary><div class="rc-a">অপাদান কারকে সপ্তমী</div></details><details class="rc"><summary><strong>অন্ধজনে</strong> দেহ আলো।</summary><div class="rc-a">সম্প্রদান কারকে সপ্তমী</div></details><details class="rc"><summary><strong>পাগলে</strong> কী না বলে।</summary><div class="rc-a">কর্তৃকারকে সপ্তমী</div></details><details class="rc"><summary><strong>টাকায়</strong> কী না হয়।</summary><div class="rc-a">করণ কারকে সপ্তমী</div></details><details class="rc"><summary><strong>আকাশে</strong> চাঁদ উঠেছে।</summary><div class="rc-a">অধিকরণ কারকে সপ্তমী</div></details></div>
+<div class="recall"><div class="recall-head"><b>শুদ্ধ করুন</b><span class="muted small">8 cards</span><button type="button" class="btn btn-sm" data-recall aria-pressed="false">Show all answers</button></div><details class="rc"><summary>মরিচিকা, পিপিলিকা</summary><div class="rc-a">মরীচিকা, পিপীলিকা</div></details><details class="rc"><summary>মুমুর্ষ, উজ্জল</summary><div class="rc-a">মুমূর্ষু, উজ্জ্বল</div></details><details class="rc"><summary>আকাংখা, ভৌগলিক</summary><div class="rc-a">আকাঙ্ক্ষা, ভৌগোলিক</div></details><details class="rc"><summary>শ্রদ্ধাঞ্জলী, শিরচ্ছেদ</summary><div class="rc-a">শ্রদ্ধাঞ্জলি, শিরশ্ছেদ</div></details><details class="rc"><summary>সব ছাত্ররা এসেছে।</summary><div class="rc-a">সব ছাত্র এসেছে। (অথবা: ছাত্ররা এসেছে)</div></details><details class="rc"><summary>তিনি আদালতে সাক্ষী দিলেন।</summary><div class="rc-a">তিনি আদালতে সাক্ষ্য দিলেন।</div></details><details class="rc"><summary>তার সৌজন্যতায় মুগ্ধ হলাম।</summary><div class="rc-a">তার সৌজন্যে মুগ্ধ হলাম।</div></details><details class="rc"><summary>দারিদ্রতা অভিশাপ।</summary><div class="rc-a">দারিদ্র্য (বা দরিদ্রতা) অভিশাপ।</div></details></div>
+<div class="recall"><div class="recall-head"><b>এক কথায় প্রকাশ</b><span class="muted small">8 cards</span><button type="button" class="btn btn-sm" data-recall aria-pressed="false">Show all answers</button></div><details class="rc"><summary>বাঁচার ইচ্ছা; জয়ের ইচ্ছা; হত্যার ইচ্ছা</summary><div class="rc-a">জিজীবিষা; জিগীষা; জিঘাংসা</div></details><details class="rc"><summary>যার দুই হাত সমান চলে</summary><div class="rc-a">সব্যসাচী</div></details><details class="rc"><summary>যার শত্রু জন্মায়নি</summary><div class="rc-a">অজাতশত্রু</div></details><details class="rc"><summary>যিনি বিদ্যা লাভ করেছেন</summary><div class="rc-a">কৃতবিদ্য</div></details><details class="rc"><summary>যা আঘাত পায়নি</summary><div class="rc-a">অনাহত</div></details><details class="rc"><summary>যার কোনো কিছুতে ভয় নেই</summary><div class="rc-a">অকুতোভয়</div></details><details class="rc"><summary>যে নারী সূর্য দেখেনি</summary><div class="rc-a">অসূর্যম্পশ্যা</div></details><details class="rc"><summary>ঘোড়ার ডাক; ময়ূরের ডাক; হাতির ডাক</summary><div class="rc-a">হ্রেষা; কেকা; বৃংহণ (বৃংহিত)</div></details></div>
+<div class="recall"><div class="recall-head"><b>বাগধারা</b><span class="muted small">8 cards</span><button type="button" class="btn btn-sm" data-recall aria-pressed="false">Show all answers</button></div><details class="rc"><summary>অক্কা পাওয়া</summary><div class="rc-a">মারা যাওয়া</div></details><details class="rc"><summary>কেতাদুরস্ত</summary><div class="rc-a">পরিপাটি</div></details><details class="rc"><summary>ঢাকের কাঠি</summary><div class="rc-a">মোসাহেব, তোষামুদে</div></details><details class="rc"><summary>অরণ্যে রোদন</summary><div class="rc-a">নিষ্ফল আবেদন</div></details><details class="rc"><summary>তাসের ঘর</summary><div class="rc-a">ক্ষণস্থায়ী</div></details><details class="rc"><summary>গড্ডলিকা প্রবাহ</summary><div class="rc-a">অন্ধ অনুকরণ</div></details><details class="rc"><summary>আকাশকুসুম</summary><div class="rc-a">অসম্ভব কল্পনা</div></details><details class="rc"><summary>সাপে-নেউলে</summary><div class="rc-a">ভীষণ শত্রুতা</div></details></div>
+<div class="written-item" id="s-d2-7" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d2-7" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 7 <span class="badge">5 marks</span></div><p>শুদ্ধরূপ লিখুন: <strong>(6 minutes)</strong></p>
+<ol>
+<li>আবশ্যক ব্যায়ে কার্পণ্যতা অনুচিৎ।</li>
+<li>অংক করতে ভুল করিও না।</li>
+<li>আমাদের পাচকী চলিয়া গেছে।</li>
+<li>এ জগতে হায় সে বেশী চাহে আছে যাহার ভুরিভুড়ি।</li>
+<li>দেশবাসীকে স্বাক্ষর করা দরকার।</li>
+</ol><p class="seen"><b>Seen in</b> DoICT Assistant Programmer 2021, real question</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><ol>
+<li>আবশ্যক <strong>ব্যয়ে কার্পণ্য অনুচিত</strong>।</li>
+<li><strong>অঙ্ক</strong> করতে ভুল <strong>করো</strong> না।</li>
+<li>আমাদের <strong>পাচিকা চলে</strong> গেছে।</li>
+<li>এ জগতে হায় <strong>সেই বেশি চায়</strong> আছে <strong>যার ভূরি ভূরি</strong>।</li>
+<li>দেশবাসীকে <strong>সাক্ষর</strong> করা দরকার। (সাক্ষর = অক্ষরজ্ঞানসম্পন্ন; স্বাক্ষর = দস্তখত)</li>
+</ol>
+<p><strong>কী দেখবেন:</strong> বানান, সাধু-চলিতের মিশ্রণ, বাড়তি প্রত্যয় (কার্পণ্য + তা), আর একই রকম শুনতে দুটি শব্দ।</p></div></details>
+</div>
+<div class="blk-foot"><button type="button" class="btn btn-primary" data-done="bangla">Done, open the next block</button></div>
+</div>
+</details>
+<details class="blk" id="b-gk" data-block="gk" data-min="40">
+<summary><span class="blk-no">4</span><span class="blk-t"><span class="blk-label">GK and quiz</span><span class="blk-title">From 1757 to 2026, then 25 questions</span></span><span class="blk-min">40 min</span></summary>
+<div class="blk-body">
+<div class="blk-timer"><button type="button" class="btn btn-sm" data-timer>Start 40-minute timer</button><span class="blk-clock" aria-live="off"></span></div>
+<div class="recall"><div class="recall-head"><b>ইতিহাস ও মুক্তিযুদ্ধ</b><span class="muted small">20 cards</span><button type="button" class="btn btn-sm" data-recall aria-pressed="false">Show all answers</button></div><details class="rc"><summary>পলাশীর যুদ্ধ কবে হয়?</summary><div class="rc-a">২৩ জুন ১৭৫৭</div></details><details class="rc"><summary>বঙ্গভঙ্গ ও বঙ্গভঙ্গ রদ কত সালে?</summary><div class="rc-a">১৯০৫ ও ১৯১১</div></details><details class="rc"><summary>লাহোর প্রস্তাব কে, কবে উত্থাপন করেন?</summary><div class="rc-a">শেরে বাংলা এ কে ফজলুল হক, ২৩ মার্চ ১৯৪০</div></details><details class="rc"><summary>ভাষা আন্দোলনে প্রথম নেতৃত্ব দেয় কোন সংগঠন?</summary><div class="rc-a">তমদ্দুন মজলিস</div></details><details class="rc"><summary>গণপরিষদে বাংলাকে রাষ্ট্রভাষা করার দাবি প্রথম তোলেন কে?</summary><div class="rc-a">ধীরেন্দ্রনাথ দত্ত</div></details><details class="rc"><summary>২১ ফেব্রুয়ারি কবে আন্তর্জাতিক মাতৃভাষা দিবসের স্বীকৃতি পায়?</summary><div class="rc-a">১৭ নভেম্বর ১৯৯৯ (ইউনেস্কো)</div></details><details class="rc"><summary>যুক্তফ্রন্ট নির্বাচন কত সালে? কর্মসূচি কয় দফা?</summary><div class="rc-a">১৯৫৪ সালে; ২১ দফা</div></details><details class="rc"><summary>ছয় দফা কবে, কোথায় ঘোষিত হয়?</summary><div class="rc-a">৫ ফেব্রুয়ারি ১৯৬৬, লাহোরে</div></details><details class="rc"><summary>২৫ মার্চ ১৯৭১ রাতের সামরিক অভিযানের নাম কী?</summary><div class="rc-a">অপারেশন সার্চলাইট</div></details><details class="rc"><summary>কালুরঘাট বেতার কেন্দ্র থেকে স্বাধীনতার ঘোষণা পাঠ করেন কে?</summary><div class="rc-a">মেজর জিয়াউর রহমান (২৭ মার্চ ১৯৭১; পাঠ্যবই অনুযায়ী তাঁর প্রথম ঘোষণা ২৬ মার্চ)</div></details><details class="rc"><summary>মুজিবনগর সরকার কবে গঠিত হয়, কবে শপথ নেয়?</summary><div class="rc-a">১০ এপ্রিল; ১৭ এপ্রিল ১৯৭১ (বৈদ্যনাথতলা, মেহেরপুর)</div></details><details class="rc"><summary>মুজিবনগর সরকারের প্রধানমন্ত্রী কে ছিলেন?</summary><div class="rc-a">তাজউদ্দীন আহমদ</div></details><details class="rc"><summary>মুক্তিবাহিনীর প্রধান সেনাপতি কে ছিলেন?</summary><div class="rc-a">এম এ জি ওসমানী</div></details><details class="rc"><summary>মুক্তিযুদ্ধে সেক্টর কয়টি? ঢাকা কোন সেক্টরে?</summary><div class="rc-a">১১টি; ২ নম্বর সেক্টর</div></details><details class="rc"><summary>বীরশ্রেষ্ঠ কতজন? বীরপ্রতীক নারী কারা?</summary><div class="rc-a">৭ জন; তারামন বিবি ও ডা. সিতারা বেগম</div></details><details class="rc"><summary>একমাত্র বিদেশি বীরপ্রতীক কে?</summary><div class="rc-a">উইলিয়াম ওডারল্যান্ড</div></details><details class="rc"><summary>১৬ ডিসেম্বর ১৯৭১ কে, কার কাছে আত্মসমর্পণ করেন?</summary><div class="rc-a">নিয়াজি, জগজিৎ সিং অরোরার কাছে (রেসকোর্স ময়দান)</div></details><details class="rc"><summary>বাংলাদেশ কবে জাতিসংঘের সদস্য হয়? কততম?</summary><div class="rc-a">১৭ সেপ্টেম্বর ১৯৭৪; ১৩৬তম</div></details><details class="rc"><summary>জুলাই গণঅভ্যুত্থান দিবস কবে পালিত হয়?</summary><div class="rc-a">৫ আগস্ট</div></details><details class="rc"><summary>ত্রয়োদশ জাতীয় সংসদ নির্বাচন ও গণভোট কবে হয়?</summary><div class="rc-a">১২ ফেব্রুয়ারি ২০২৬</div></details></div>
+<div class="sprint-quiz" id="sprint-quiz"></div>
+<div class="blk-foot"><button type="button" class="btn btn-primary" data-done="gk">Finish the day</button></div>
+</div>
+</details>
+<div class="day-end" id="day-end" hidden><h2>Day 2 is done</h2>
+<p>Stop here. Sleep helps today's work stay in your memory, so don't start another topic tonight.</p>
+<div class="btn-row"><a class="btn btn-primary" href="index.html">Back to the week</a><a class="btn" href="day-3.html">Look at Day 3: Databases, SQL and maths</a></div></div>
+</article>
+  </main>
+  
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="";</script>
+<script src="assets/data/search.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/data/sprint.js"></script>
+<script src="assets/data/sprint-quiz.js"></script>
+<script src="assets/js/quiz.js"></script>
+<script src="assets/js/sprint.js"></script>
+</body>
+</html>

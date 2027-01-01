@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Object-Oriented Programming · BHTPA AP Prep</title>
+<meta name="description" content="Classes and objects, the four pillars with code, constructors and destructors (with verified call order), access specifiers, inheritance types and the diamond problem, overloading vs overriding, abstract classes vs interfaces, association/aggregation/composition, static members, SOLID and design patterns.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout has-toc">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="../index.html">This week</a>
+<a class="nav-link" href="../exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="../day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="../day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="../day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="../day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="../day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="../day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="../day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="../final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="../exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="../viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library" open><summary>Full library (optional)</summary>
+<a class="nav-link" href="../library.html">Library home</a>
+<a class="nav-link" href="../circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="../practice.html">Topic practice</a>
+<a class="nav-link" href="../pyq.html">Previous year questions</a>
+<a class="nav-link" href="../mock.html">MCQ mock tests</a>
+<a class="nav-link" href="../written.html">Written practice</a>
+<a class="nav-link" href="../review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="../notes.html">All notes</a>
+<a class="nav-link" href="../revision.html">Quick revision of all notes</a>
+<details class="nav-sub" open><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="../notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="../notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="../notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="../notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="../notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="../notes/cse-python.html">Python Essentials</a>
+<a class="nav-link active" href="../notes/cse-oop.html" aria-current="page">Object-Oriented Programming</a>
+<a class="nav-link" href="../notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="../notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="../notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="../notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="../notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="../notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="../notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="../notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="../notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="../notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="../notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="../notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="../notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="../notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="../notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="../notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="../notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="../notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="../notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="../notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="../notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="../notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="../notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="../notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="../notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="../notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="../notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="../notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="../exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="../syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="../study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="../resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+
+<article class="note" data-note="cse-oop">
+  <header class="page-head">
+    <div class="crumbs"><a href="../notes.html">Notes</a><span>/</span><span class="badge s-cse">CSE &amp; Technical</span></div>
+    <h1>Object-Oriented Programming</h1>
+    <p class="lede">Classes and objects, the four pillars with code, constructors and destructors (with verified call order), access specifiers, inheritance types and the diamond problem, overloading vs overriding, abstract classes vs interfaces, association/aggregation/composition, static members, SOLID and design patterns.</p>
+    <div class="note-actions">
+      <span class="muted">≈ 9 min read</span>
+      <button class="btn done-toggle" type="button" data-note="cse-oop" aria-pressed="false">Mark as studied</button>
+      <a class="btn btn-primary" href="../practice.html?topic=cse:oop">Practice 63 MCQs</a>
+    </div>
+  </header>
+  <div class="prose">
+<h2 id="procedural-vs-object-oriented-programming">Procedural vs object-oriented programming</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Procedural (C, Pascal)</th>
+<th>Object-oriented (C++, Java, Python, C#)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The program is a sequence of <strong>functions/procedures</strong></td>
+<td>The program is a collection of interacting <strong>objects</strong></td>
+</tr>
+<tr>
+<td>Data and functions are separate; data is often global</td>
+<td>Data and the methods that act on it are <strong>bundled</strong> in classes</td>
+</tr>
+<tr>
+<td>Top-down design</td>
+<td>Bottom-up design</td>
+</tr>
+<tr>
+<td>Less data security (global data)</td>
+<td>Data hiding through access control</td>
+</tr>
+<tr>
+<td>Code reuse is harder</td>
+<td>Reuse through inheritance and composition</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>OOP history:</strong></p>
+<ul>
+<li><strong>Simula 67</strong> (Ole-Johan Dahl &amp; Kristen Nygaard, Norway) was the <strong>first OOP language</strong>.</li>
+<li><strong>Smalltalk</strong> (Alan Kay, Xerox PARC) popularised the term &quot;object-oriented&quot;. Smalltalk and Ruby are &quot;pure&quot; OOP, since everything is an object.</li>
+<li><strong>Java</strong> is not 100% pure OOP because it has primitive types (<code>int</code>, <code>char</code>).</li>
+</ul>
+<h2 id="class-and-object">Class and object</h2>
+<ul>
+<li>A <strong>class</strong> is a blueprint or template: it defines <strong>attributes (data members, fields)</strong> and <strong>behaviour (methods, member functions)</strong>.</li>
+<li>An <strong>object</strong> is an <strong>instance</strong> of a class. It has <strong>state</strong> (field values), <strong>behaviour</strong> (methods) and <strong>identity</strong>.</li>
+<li>A class definition occupies no memory for data; memory is allocated when objects are created (e.g. with <code>new</code> in Java/C++).</li>
+</ul>
+<pre class="hl" data-lang="java"><code class="language-java"><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">BankAccount</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">owner</span><span class="p">;</span><span class="w">          </span><span class="c1">// state (encapsulated)</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">balance</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">BankAccount</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">owner</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">opening</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// constructor</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">owner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">owner</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">balance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">opening</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">deposit</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                 </span><span class="c1">// behaviour</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">amount</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">balance</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">amount</span><span class="p">;</span><span class="w">               </span><span class="c1">// validation protects the data</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">getBalance</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">balance</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">       </span><span class="c1">// controlled access (getter)</span>
+<span class="p">}</span>
+</code></pre>
+<h2 id="the-four-pillars">The four pillars</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pillar</th>
+<th>Idea</th>
+<th>How it's done</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Encapsulation</strong></td>
+<td>Bundle data with its methods and <strong>hide internal state</strong></td>
+<td><code>private</code> fields + public getters/setters (as in <code>BankAccount</code>)</td>
+</tr>
+<tr>
+<td><strong>Abstraction</strong></td>
+<td>Show <strong>what</strong> an object does, hide <strong>how</strong></td>
+<td>Abstract classes, interfaces; e.g. you call <code>list.sort()</code> without knowing the algorithm</td>
+</tr>
+<tr>
+<td><strong>Inheritance</strong></td>
+<td>A new class (child/subclass/derived) acquires the properties of an existing class (parent/superclass/base) — an <strong>&quot;is-a&quot;</strong> relationship</td>
+<td><code>class Car extends Vehicle</code> (Java), <code>class Car : public Vehicle</code> (C++), <code>class Car(Vehicle)</code> (Python)</td>
+</tr>
+<tr>
+<td><strong>Polymorphism</strong></td>
+<td>&quot;Many forms&quot;: one interface, different behaviours</td>
+<td>Overloading (compile time) and overriding (run time)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-tip"><div class="callout-title">Encapsulation vs abstraction</div>
+<p><strong>Encapsulation</strong> = <em>hiding data</em> (implementation level: private fields). <strong>Abstraction</strong> = <em>hiding complexity</em> (design level: exposing only the essential interface). An ATM is a good example: you see the screen and buttons (abstraction), and the cash-handling logic and data are locked inside (encapsulation).</p>
+</div>
+<h2 id="inheritance">Inheritance</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Structure</th>
+<th>Supported in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single</td>
+<td>A → B</td>
+<td>All</td>
+</tr>
+<tr>
+<td>Multilevel</td>
+<td>A → B → C</td>
+<td>All</td>
+</tr>
+<tr>
+<td>Hierarchical</td>
+<td>A → B, A → C</td>
+<td>All</td>
+</tr>
+<tr>
+<td><strong>Multiple</strong></td>
+<td>A, B → C (one child, two parents)</td>
+<td><strong>C++, Python</strong>. <strong>Java/C# only through interfaces</strong></td>
+</tr>
+<tr>
+<td>Hybrid</td>
+<td>A combination</td>
+<td>C++, Python</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The diamond problem:</strong> B and C both inherit from A, and D inherits from B and C. Which copy of A's members does D get?</p>
+<ul>
+<li><strong>C++</strong> solves it with <strong>virtual inheritance</strong> (<code>class B : virtual public A</code>).</li>
+<li><strong>Python</strong> uses the <strong>Method Resolution Order (MRO, C3 linearisation)</strong>.</li>
+<li><strong>Java</strong> avoids it by not allowing multiple class inheritance. If two interfaces supply the same default method, the class must override it.</li>
+</ul>
+<p><strong>C++ inheritance modes:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Base member →</th>
+<th><code>public</code> inheritance</th>
+<th><code>protected</code> inheritance</th>
+<th><code>private</code> inheritance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>public</td>
+<td>public</td>
+<td>protected</td>
+<td>private</td>
+</tr>
+<tr>
+<td>protected</td>
+<td>protected</td>
+<td>protected</td>
+<td>private</td>
+</tr>
+<tr>
+<td>private</td>
+<td>not accessible</td>
+<td>not accessible</td>
+<td>not accessible</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="polymorphism">Polymorphism</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method overloading</th>
+<th>Method overriding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Same name, different parameter lists</strong> (number, type or order)</td>
+<td><strong>Same signature</strong> in parent and child classes</td>
+</tr>
+<tr>
+<td>Within the <strong>same class</strong> (or inherited)</td>
+<td>Needs <strong>inheritance</strong></td>
+</tr>
+<tr>
+<td><strong>Compile-time</strong> (static) polymorphism / early binding</td>
+<td><strong>Run-time</strong> (dynamic) polymorphism / late binding</td>
+</tr>
+<tr>
+<td>The return type alone can't distinguish overloads</td>
+<td>The return type must match (or be covariant)</td>
+</tr>
+<tr>
+<td>Example: <code>add(int,int)</code>, <code>add(double,double)</code></td>
+<td>Example: <code>Circle.area()</code> overrides <code>Shape.area()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Dynamic dispatch (verified):</strong> a parent-type reference calls the child's overridden method.</p>
+<pre class="hl" data-lang="java"><code class="language-java"><span class="kd">class</span> <span class="nc">Shape</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">area</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">  </span><span class="n">String</span><span class="w"> </span><span class="nf">name</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"Shape"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">class</span> <span class="nc">Circle</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Shape</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">r</span><span class="p">;</span><span class="w"> </span><span class="n">Circle</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="nd">@Override</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">area</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">Math</span><span class="p">.</span><span class="na">PI</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">r</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="nd">@Override</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">name</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"Circle"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">            </span><span class="c1">// overloading</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Shape</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Circle</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w">                              </span><span class="c1">// upcasting</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="na">name</span><span class="p">());</span><span class="w">                         </span><span class="c1">// Circle</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"%.2f%n"</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">area</span><span class="p">());</span><span class="w">                </span><span class="c1">// 3.14</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">add</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="mf">2.5</span><span class="p">,</span><span class="w"> </span><span class="mf">3.5</span><span class="p">));</span><span class="w">  </span><span class="c1">// 5 6.0</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<ul>
+<li><strong>C++</strong> needs the base method to be declared <strong><code>virtual</code></strong> for run-time polymorphism. Without it, the call is bound by the pointer's static type.</li>
+<li>In <strong>Java</strong>, all non-static, non-final, non-private methods are virtual by default. <strong>Static methods are hidden, not overridden.</strong></li>
+<li><strong>Operator overloading:</strong> supported in <strong>C++</strong> (<code>operator+</code>) and <strong>Python</strong> (<code>__add__</code>), <strong>not in Java</strong> (except the built-in <code>+</code> for strings).</li>
+<li><strong>Generics/templates</strong> (Java generics, C++ templates) are <em>parametric</em> polymorphism.</li>
+</ul>
+<h2 id="constructors-and-destructors">Constructors and destructors</h2>
+<ul>
+<li>A <strong>constructor</strong> has the same name as the class (or <code>__init__</code> in Python). It has <strong>no return type</strong> and runs automatically when an object is created.</li>
+<li>Kinds of constructor:
+<ul>
+<li><strong>Default</strong> (no arguments).</li>
+<li><strong>Parameterised</strong>.</li>
+<li><strong>Copy constructor</strong> (C++: <code>ClassName(const ClassName&amp;)</code>).</li>
+</ul>
+</li>
+<li><strong>Constructor overloading</strong> = several constructors with different parameters.</li>
+<li><strong>Chaining:</strong> <code>this(...)</code> calls another constructor of the same class; <code>super(...)</code> calls the parent's constructor. It must be the <strong>first statement</strong> in Java.</li>
+<li>A <strong>destructor</strong> (C++: <code>~ClassName()</code>) releases resources when an object dies. <strong>Java has no destructors</strong>: garbage collection reclaims memory (<code>finalize()</code> is deprecated). Python has <code>__del__</code>.</li>
+<li><strong>Shallow vs deep copy:</strong>
+<ul>
+<li>A shallow copy copies pointer values, so both objects share the same heap data.</li>
+<li>A deep copy duplicates the pointed-to data.</li>
+<li>Classes that own resources need a user-defined copy constructor (C++ &quot;rule of three/five&quot;).</li>
+</ul>
+</li>
+</ul>
+<p><strong>Order of calls (verified C++ output):</strong> constructors run <strong>base → derived</strong>; destructors run <strong>derived → base</strong>.</p>
+<pre class="hl" data-lang="cpp"><code class="language-cpp"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Base</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Base</span><span class="p">()</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Base constructor</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">Base</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Base destructor</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">show</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Base::show</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Derived</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Base</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Derived</span><span class="p">()</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Derived constructor</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="o">~</span><span class="n">Derived</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Derived destructor</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">show</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Derived::show</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Base</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Derived</span><span class="p">();</span>
+<span class="w">    </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">show</span><span class="p">();</span>
+<span class="w">    </span><span class="k">delete</span><span class="w"> </span><span class="n">p</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="cm">/* Output:</span>
+<span class="cm">Base constructor</span>
+<span class="cm">Derived constructor</span>
+<span class="cm">Derived::show</span>
+<span class="cm">Derived destructor</span>
+<span class="cm">Base destructor   */</span>
+</code></pre>
+<div class="callout callout-warn"><div class="callout-title">Virtual destructor</div>
+<p>If <code>~Base()</code> were <strong>not</strong> virtual, <code>delete p</code> through a <code>Base*</code> would call only the base destructor (undefined behaviour and resource leaks). Always make the base-class destructor virtual when a class is used polymorphically.</p>
+</div>
+<h2 id="access-specifiers">Access specifiers</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Specifier</th>
+<th>Same class</th>
+<th>Same package / friend</th>
+<th>Subclass</th>
+<th>Everywhere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>private</strong></td>
+<td>✓</td>
+<td>✗ (C++ friends ✓)</td>
+<td>✗</td>
+<td>✗</td>
+</tr>
+<tr>
+<td><strong>default</strong> (Java, no keyword)</td>
+<td>✓</td>
+<td>✓ (same package)</td>
+<td>✓ only in the same package</td>
+<td>✗</td>
+</tr>
+<tr>
+<td><strong>protected</strong></td>
+<td>✓</td>
+<td>✓ (Java: same package)</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+<tr>
+<td><strong>public</strong></td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>C++:</strong> members of a <code>class</code> are <strong>private by default</strong>; members of a <code>struct</code> are <strong>public by default</strong>.</li>
+<li><strong>Python</strong> has no enforced access control: <code>_name</code> is protected by convention, and <code>__name</code> triggers <strong>name mangling</strong> (<code>_ClassName__name</code>).</li>
+</ul>
+<h2 id="abstract-classes-and-interfaces">Abstract classes and interfaces</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Abstract class</th>
+<th>Interface (Java)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Declared with <code>abstract</code>; <strong>cannot be instantiated</strong></td>
+<td>A contract of methods a class promises to implement</td>
+</tr>
+<tr>
+<td>Can have <strong>fields (state)</strong>, constructors, and abstract and concrete methods</td>
+<td>No instance fields (constants only); abstract methods, plus <code>default</code> and <code>static</code> methods since <strong>Java 8</strong></td>
+</tr>
+<tr>
+<td>A class can extend <strong>only one</strong> abstract class</td>
+<td>A class can <strong>implement many</strong> interfaces → multiple inheritance of type</td>
+</tr>
+<tr>
+<td>Use for closely related classes sharing code</td>
+<td>Use for capabilities shared by unrelated classes (<code>Comparable</code>, <code>Runnable</code>)</td>
+</tr>
+<tr>
+<td>Members can have any access modifier</td>
+<td>Methods are implicitly <code>public</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>C++:</strong> a class with at least one <strong>pure virtual function</strong> (<code>virtual void draw() = 0;</code>) is abstract.</li>
+<li><strong>Python:</strong> inherit from <code>abc.ABC</code> and decorate methods with <code>@abstractmethod</code>.</li>
+</ul>
+<h2 id="relationships-between-classes">Relationships between classes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Relationship</th>
+<th>Meaning</th>
+<th>Example</th>
+<th>UML</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inheritance (generalisation)</strong></td>
+<td><strong>is-a</strong></td>
+<td>Car is a Vehicle</td>
+<td>Hollow triangle arrow</td>
+</tr>
+<tr>
+<td><strong>Association</strong></td>
+<td>uses / knows</td>
+<td>Teacher teaches Student</td>
+<td>Plain line</td>
+</tr>
+<tr>
+<td><strong>Aggregation</strong></td>
+<td><strong>has-a, weak</strong>: the part can exist without the whole</td>
+<td>Department has Teachers</td>
+<td><strong>Hollow diamond</strong></td>
+</tr>
+<tr>
+<td><strong>Composition</strong></td>
+<td><strong>has-a, strong</strong>: the part dies with the whole</td>
+<td>House has Rooms; Order has OrderLines</td>
+<td><strong>Filled diamond</strong></td>
+</tr>
+<tr>
+<td>Dependency</td>
+<td>Temporarily uses</td>
+<td>A method parameter</td>
+<td>Dashed arrow</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>&quot;Favour composition over inheritance&quot;</strong> — it gives more flexible designs and avoids fragile class hierarchies.</p>
+<h2 id="other-oop-terms">Other OOP terms</h2>
+<ul>
+<li><strong><code>this</code> / <code>self</code></strong> = a reference to the current object. <strong><code>super</code></strong> = a reference to the parent class.</li>
+<li><strong>Static members</strong> belong to the <strong>class</strong>, not to objects: they are shared by all instances. A static method can't use <code>this</code> or access instance fields directly.</li>
+<li><strong><code>final</code></strong> (Java): a final variable can't be reassigned, a final method can't be overridden, and a final class can't be inherited (e.g. <code>String</code>). C# uses <code>sealed</code>.</li>
+<li><strong>Friend function/class</strong> (C++): may access the private members of a class.</li>
+<li><strong>Object slicing</strong> (C++): assigning a derived object to a base object <strong>by value</strong> cuts off the derived part.</li>
+<li><strong>Message passing:</strong> objects communicate by calling each other's methods.</li>
+<li><strong>Dynamic binding:</strong> the method to call is chosen at run time.</li>
+<li><strong>Immutable object:</strong> its state can't change after creation (Java <code>String</code>).</li>
+<li><strong>Cohesion and coupling:</strong> aim for high cohesion and low coupling (see the <a href="cse-se.html">Software engineering note</a>).</li>
+</ul>
+<h2 id="solid-principles">SOLID principles</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>Principle</th>
+<th>One-line meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S</strong></td>
+<td>Single Responsibility</td>
+<td>A class should have only one reason to change</td>
+</tr>
+<tr>
+<td><strong>O</strong></td>
+<td>Open–Closed</td>
+<td>Open for extension, closed for modification</td>
+</tr>
+<tr>
+<td><strong>L</strong></td>
+<td>Liskov Substitution</td>
+<td>Objects of a subclass must be usable wherever the parent is expected</td>
+</tr>
+<tr>
+<td><strong>I</strong></td>
+<td>Interface Segregation</td>
+<td>Many small, specific interfaces are better than one fat interface</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>Dependency Inversion</td>
+<td>Depend on abstractions, not concrete classes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="design-patterns-overview">Design patterns (overview)</h2>
+<ul>
+<li><strong>Singleton:</strong> only one instance (private constructor + static <code>getInstance()</code>). Used for configuration and logging.</li>
+<li><strong>Factory method / Abstract factory:</strong> create objects without naming the concrete class.</li>
+<li><strong>Builder:</strong> construct complex objects step by step.</li>
+<li><strong>Observer:</strong> subscribers are notified when the subject changes (event listeners, MVC).</li>
+<li><strong>Strategy:</strong> swap algorithms at run time.</li>
+<li><strong>Adapter:</strong> make incompatible interfaces work together.</li>
+<li><strong>Decorator:</strong> add behaviour dynamically (Java I/O streams).</li>
+<li><strong>Facade:</strong> a simple interface to a complex subsystem.</li>
+<li><strong>MVC (Model–View–Controller):</strong> an architectural pattern separating data, UI and input handling.</li>
+</ul>
+<h2 id="quick-revision">Quick revision</h2>
+<ul>
+<li>Class = blueprint; object = instance with state, behaviour and identity.</li>
+<li>Four pillars: Encapsulation (data hiding), Abstraction (hide complexity), Inheritance (is-a, reuse), Polymorphism (many forms).</li>
+<li>Overloading = same name, different parameters, compile time. Overriding = same signature in a subclass, run time (needs <code>virtual</code> in C++).</li>
+<li>Java has no multiple inheritance of classes; it uses interfaces. C++ uses virtual inheritance for the diamond problem.</li>
+<li>Constructor: same name as the class, no return type. Base constructor first; destructors in reverse order.</li>
+<li>Java has no destructors (garbage collection). A C++ base class used polymorphically needs a virtual destructor.</li>
+<li>C++ class members are private by default; struct members are public by default.</li>
+<li>Abstract class: can have state, a constructor, and abstract + concrete methods; single inheritance. Interface: a contract; multiple implementation; default methods since Java 8.</li>
+<li>Pure virtual function <code>= 0</code> makes a C++ class abstract.</li>
+<li>Aggregation = hollow diamond (weak has-a); composition = filled diamond (strong has-a).</li>
+<li><code>static</code> belongs to the class; <code>final</code> class can't be inherited (String); <code>this</code> = current object; <code>super</code> = parent.</li>
+<li>Operator overloading: C++ and Python yes, Java no.</li>
+<li>Simula 67 was the first OOP language; Smalltalk coined the term.</li>
+<li>SOLID: Single responsibility, Open–closed, Liskov, Interface segregation, Dependency inversion.</li>
+<li>Singleton = one instance; Observer = publish–subscribe; Factory = object creation; Adapter = interface conversion.</li>
+</ul>
+
+  </div>
+  <nav class="pager"><a class="pager-prev" href="cse-python.html"><span>Previous</span>Python Essentials</a><a class="pager-next" href="cse-ds.html"><span>Next</span>Data Structures</a></nav>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-inner"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#procedural-vs-object-oriented-programming">Procedural vs object-oriented programming</a></li><li class="lvl2"><a href="#class-and-object">Class and object</a></li><li class="lvl2"><a href="#the-four-pillars">The four pillars</a></li><li class="lvl2"><a href="#inheritance">Inheritance</a></li><li class="lvl2"><a href="#polymorphism">Polymorphism</a></li><li class="lvl2"><a href="#constructors-and-destructors">Constructors and destructors</a></li><li class="lvl2"><a href="#access-specifiers">Access specifiers</a></li><li class="lvl2"><a href="#abstract-classes-and-interfaces">Abstract classes and interfaces</a></li><li class="lvl2"><a href="#relationships-between-classes">Relationships between classes</a></li><li class="lvl2"><a href="#other-oop-terms">Other OOP terms</a></li><li class="lvl2"><a href="#solid-principles">SOLID principles</a></li><li class="lvl2"><a href="#design-patterns-overview">Design patterns (overview)</a></li><li class="lvl2"><a href="#quick-revision">Quick revision</a></li></ul></div></aside>
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="../";</script>
+<script src="../assets/data/search.js"></script>
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

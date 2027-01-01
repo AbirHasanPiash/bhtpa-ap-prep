@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 5: OS, digital logic and Bangla writing · BHTPA AP Prep</title>
+<meta name="description" content="By tonight you can draw a Gantt chart, simplify a K-map, write a রচনা from a skeleton, and answer the current-affairs questions of 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-day">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="index.html">This week</a>
+<a class="nav-link" href="exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link active" href="day-5.html" aria-current="page" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library"><summary>Full library (optional)</summary>
+<a class="nav-link" href="library.html">Library home</a>
+<a class="nav-link" href="circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="practice.html">Topic practice</a>
+<a class="nav-link" href="pyq.html">Previous year questions</a>
+<a class="nav-link" href="mock.html">MCQ mock tests</a>
+<a class="nav-link" href="written.html">Written practice</a>
+<a class="nav-link" href="review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="notes.html">All notes</a>
+<a class="nav-link" href="revision.html">Quick revision of all notes</a>
+<details class="nav-sub"><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+<article class="day" data-day="5">
+<header class="page-head day-head">
+  <p class="day-kicker">Day 5 of 7 · Mon 28 Dec</p>
+  <h1>OS, digital logic and Bangla writing</h1>
+  <p class="lede">By tonight you can draw a Gantt chart, simplify a K-map, write a রচনা from a skeleton, and answer the current-affairs questions of 2026.</p>
+  <ol class="day-steps"><li data-step="learn"><a href="#b-learn">Learn</a></li><li data-step="write"><a href="#b-write">Write on paper</a></li><li data-step="bangla"><a href="#b-bangla">বাংলা</a></li><li data-step="gk"><a href="#b-gk">GK and quiz</a></li></ol>
+  <p class="muted small day-time">About 3 hours in 4 blocks. One block is open at a time; the rest can wait.</p>
+</header>
+<details class="blk" id="b-learn" data-block="learn" data-min="45">
+<summary><span class="blk-no">1</span><span class="blk-t"><span class="blk-label">Learn</span><span class="blk-title">Operating system, number systems, memory</span></span><span class="blk-min">45 min</span></summary>
+<div class="blk-body">
+<div class="blk-timer"><button type="button" class="btn btn-sm" data-timer>Start 45-minute timer</button><span class="blk-clock" aria-live="off"></span></div>
+<div class="prose"><h3 id="1-process-or-thread">1. Process or thread</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Thread</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A program that is running</td>
+<td>One path of work inside a process</td>
+</tr>
+<tr>
+<td>Has its own memory</td>
+<td>Shares code, data and files; has its <strong>own stack and registers</strong></td>
+</tr>
+<tr>
+<td>Slower to create and switch</td>
+<td>Faster, so it is called lightweight</td>
+</tr>
+<tr>
+<td>A crash usually stays inside it</td>
+<td>One bad thread can stop the whole process</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-deadlock">2. Deadlock</h3>
+<p>Two or more processes wait for ever, each holding what the other needs. It needs <strong>all four</strong> of these at once:</p>
+<ol>
+<li><strong>Mutual exclusion:</strong> only one process can use the resource at a time.</li>
+<li><strong>Hold and wait:</strong> a process keeps one resource while waiting for another.</li>
+<li><strong>No preemption:</strong> a resource can't be taken away by force.</li>
+<li><strong>Circular wait:</strong> P1 waits for P2, P2 waits for P3, and P3 waits for P1.</li>
+</ol>
+<p><strong>Handling it:</strong> prevent it (break one condition), avoid it (Banker's algorithm), or detect it and recover (stop a process).</p>
+<h3 id="3-cpu-scheduling">3. CPU scheduling</h3>
+<p>Turnaround time = completion − arrival. <strong>Waiting time = turnaround − burst.</strong></p>
+<p>Four processes arrive together: P1 = 6, P2 = 3, P3 = 8, P4 = 2.</p>
+<pre class="hl" data-lang="text"><code class="language-text">FCFS  | P1    | P2 | P3      | P4 |
+      0       6    9         17   19      average wait = (0+6+9+17)/4  = 8
+
+SJF   | P4 | P2 | P1    | P3      |
+      0    2    5       11        19      average wait = (5+2+11+0)/4  = 4.5
+
+RR, q = 3
+      | P1 | P2 | P3 | P4 | P1 | P3 | P3 |
+      0    3    6    9    11   14   17   19   average wait = (8+3+11+9)/4 = 7.75
+</code></pre>
+<p>When all jobs arrive together, SJF gives the smallest possible average waiting time. If short jobs keep coming, a long job may wait for ever (<strong>starvation</strong>). Round robin is fair, so it suits interactive systems.</p>
+<h3 id="4-one-line-definitions">4. One-line definitions</h3>
+<ul>
+<li><strong>Paging:</strong> memory is cut into equal frames and programs into equal pages, so a program needn't sit in one continuous place.</li>
+<li><strong>Page fault:</strong> the needed page isn't in RAM and must be brought from disk.</li>
+<li><strong>Thrashing:</strong> the system spends more time swapping pages than doing work.</li>
+<li><strong>Semaphore:</strong> a counter that controls entry to a shared resource. <code>wait()</code> lowers it, <code>signal()</code> raises it.</li>
+<li><strong>Boot order:</strong> power on, POST by the BIOS or UEFI, boot loader, kernel into RAM, login screen.</li>
+<li><strong>chmod 755:</strong> owner can read, write and execute (7); group and others can read and execute (5, 5).</li>
+</ul>
+<h3 id="5-number-conversion">5. Number conversion</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>From, to</th>
+<th>Do this</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decimal to any base</td>
+<td>divide again and again; read the remainders <strong>upwards</strong></td>
+<td>156 = (10011100)₂ = (9C)₁₆</td>
+</tr>
+<tr>
+<td>Any base to decimal</td>
+<td>digit × place value</td>
+<td>(2F)₁₆ = 2 × 16 + 15 = 47</td>
+</tr>
+<tr>
+<td>Binary and octal</td>
+<td>groups of <strong>3</strong> bits from the right; fill with 0 on the left</td>
+<td>10011100 is 010 011 100 = (234)₈</td>
+</tr>
+<tr>
+<td>Binary and hex</td>
+<td>groups of <strong>4</strong> bits from the right</td>
+<td>1001 1100 = (9C)₁₆</td>
+</tr>
+</tbody>
+</table></div>
+<p>A = 10, B = 11, C = 12, D = 13, E = 14, F = 15.</p>
+<h3 id="6-boolean-algebra-and-the-k-map">6. Boolean algebra and the K-map</h3>
+<p><strong>De Morgan:</strong> (A + B)′ = A′B′ and (AB)′ = A′ + B′. Break the line, change the sign.</p>
+<p><strong>NAND</strong> and <strong>NOR</strong> are universal gates: any circuit can be built from either one alone.</p>
+<p><strong>K-map in three steps</strong></p>
+<ol>
+<li>Label rows and columns in the order <strong>00, 01, 11, 10</strong>, and write the 1s.</li>
+<li>Circle groups of 8, 4, 2 or 1, as large as possible. Groups may wrap round the edges, and the four corners make a group.</li>
+<li>For each group keep only the variables that <strong>don't change</strong>.</li>
+</ol>
+<h3 id="7-memory">7. Memory</h3>
+<p>Fastest to slowest: registers, <strong>cache</strong>, RAM, SSD, hard disk.</p>
+<p><strong>Cache</strong> is a small, very fast memory between the CPU and RAM. It keeps the data used most recently, so the CPU waits less. A <strong>hit</strong> means the data is there; a <strong>miss</strong> means it must come from RAM.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>SRAM</th>
+<th>DRAM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flip-flops, about 6 transistors per bit</td>
+<td>One transistor and one capacitor per bit</td>
+</tr>
+<tr>
+<td>No refresh needed</td>
+<td>Must be refreshed again and again</td>
+</tr>
+<tr>
+<td>Faster, costly</td>
+<td>Slower, cheap</td>
+</tr>
+<tr>
+<td>Used for cache</td>
+<td>Used for main memory</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="8-raid-and-two-kinds-of-chip">8. RAID, and two kinds of chip</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Method</th>
+<th>Usable space of n disks</th>
+<th>Survives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAID 0</td>
+<td>striping</td>
+<td>all n</td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>RAID 1</td>
+<td>mirroring</td>
+<td>half</td>
+<td>one disk of a pair</td>
+</tr>
+<tr>
+<td><strong>RAID 5</strong></td>
+<td>striping + spread parity, at least 3 disks</td>
+<td><strong>n − 1</strong></td>
+<td><strong>one disk</strong></td>
+</tr>
+<tr>
+<td>RAID 6</td>
+<td>double parity, at least 4 disks</td>
+<td>n − 2</td>
+<td>two disks</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Microprocessor</th>
+<th>Microcontroller</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Only the CPU is on the chip</td>
+<td>CPU, RAM, ROM, I/O and timers on one chip</td>
+</tr>
+<tr>
+<td>General work: PCs, servers</td>
+<td>One fixed job: washing machine, IoT device</td>
+</tr>
+<tr>
+<td>Costlier, uses more power</td>
+<td>Cheap, uses little power</td>
+</tr>
+<tr>
+<td>Intel Core, 8086</td>
+<td>8051, Arduino (AVR), PIC</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="blk-foot"><button type="button" class="btn btn-primary" data-done="learn">Done, open the next block</button></div>
+</div>
+</details>
+<details class="blk" id="b-write" data-block="write" data-min="45">
+<summary><span class="blk-no">2</span><span class="blk-t"><span class="blk-label">Write on paper</span><span class="blk-title">Seven short answers</span></span><span class="blk-min">45 min</span></summary>
+<div class="blk-body">
+<div class="blk-timer"><button type="button" class="btn btn-sm" data-timer>Start 45-minute timer</button><span class="blk-clock" aria-live="off"></span></div>
+<div class="written-item" id="s-d5-1" data-marks="10">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d5-1" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 1 <span class="badge">10 marks</span></div><p>All processes arrive at time 0. Draw the Gantt charts for FCFS and SJF and find the turnaround time of each process. <strong>(11 minutes)</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Process</th>
+<th>P1</th>
+<th>P2</th>
+<th>P3</th>
+<th>P4</th>
+<th>P5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Burst time (ms)</td>
+<td>15</td>
+<td>2</td>
+<td>4</td>
+<td>2</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div><p class="seen"><b>Seen in</b> BPSC AP 2026, real question</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>Everything arrives at 0, so turnaround time = completion time.</p>
+<pre class="hl" data-lang="text"><code class="language-text">FCFS | P1      | P2 | P3   | P4 | P5       |
+     0         15   17     21   23         31
+
+SJF  | P2 | P4 | P3   | P5       | P1      |
+     0    2    4      8          16        31
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Burst</th>
+<th>FCFS turnaround</th>
+<th>SJF turnaround</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>15</td>
+<td>15</td>
+<td>31</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>2</td>
+<td>17</td>
+<td>2</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>4</td>
+<td>21</td>
+<td>8</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>2</td>
+<td>23</td>
+<td>4</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>8</td>
+<td>31</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>Average</strong></td>
+<td></td>
+<td><strong>21.4 ms</strong></td>
+<td><strong>12.2 ms</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>SJF is better here because the short jobs don't wait behind the long P1.</p></div></details>
+</div>
+<div class="written-item" id="s-d5-2" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d5-2" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 2 <span class="badge">5 marks</span></div><p>What is a deadlock? Write the four conditions behind it and one way to prevent it. <strong>(6 minutes)</strong></p><p class="seen"><b>Seen in</b> BUET-set AP paper 2025, BPSC AP 2023, Sonali-Janata 2024, Combined Bank AP Oct 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>A <strong>deadlock</strong> is a state in which two or more processes wait for ever, because each holds a resource that another needs. Example: P1 holds the printer and waits for the scanner, while P2 holds the scanner and waits for the printer.</p>
+<p>It happens only when all four conditions hold together:</p>
+<ol>
+<li><strong>Mutual exclusion:</strong> a resource is used by one process at a time.</li>
+<li><strong>Hold and wait:</strong> a process holds one resource and waits for another.</li>
+<li><strong>No preemption:</strong> a resource can't be taken away by force.</li>
+<li><strong>Circular wait:</strong> the processes wait for each other in a circle.</li>
+</ol>
+<p><strong>Prevention:</strong> break any one of them. For example, number all resources and make every process ask for them in increasing order. Then a circular wait can't form.</p></div></details>
+</div>
+<div class="written-item" id="s-d5-3" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d5-3" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 3 <span class="badge">5 marks</span></div><p>Convert: (i) (4673)₈ to hexadecimal, (ii) (7491)₁₀ to hexadecimal. <strong>(5 minutes)</strong></p><p class="seen"><b>Seen in</b> CAAB AP 2022, real question</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>(i)</strong> Octal to binary, 3 bits for each digit: 4 = 100, 6 = 110, 7 = 111, 3 = 011.</p>
+<p>100 110 111 011, regrouped in fours: 1001 1011 1011 = 9, B, B. So <strong>(9BB)₁₆</strong>.</p>
+<p><strong>(ii)</strong> Divide by 16 again and again:</p>
+<ul>
+<li>7491 ÷ 16 = 468, remainder <strong>3</strong></li>
+<li>468 ÷ 16 = 29, remainder <strong>4</strong></li>
+<li>29 ÷ 16 = 1, remainder 13 = <strong>D</strong></li>
+<li>1 ÷ 16 = 0, remainder <strong>1</strong></li>
+</ul>
+<p>Read upwards: <strong>(1D43)₁₆</strong>.</p></div></details>
+</div>
+<div class="written-item" id="s-d5-4" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d5-4" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 4 <span class="badge">5 marks</span></div><p>Simplify with a K-map: Y = A′B′C′D′ + A′B′CD′ + A′BCD′ + A′BCD + AB′C′D′ + AB′CD′ + ABCD′ + ABCD <strong>(7 minutes)</strong></p><p class="seen"><b>Seen in</b> BPSC AP 2023, real question; the same type in Bangladesh Bank SO(IT) 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>The minterms are Σm(0, 2, 6, 7, 8, 10, 14, 15).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>AB \ CD</th>
+<th>00</th>
+<th>01</th>
+<th>11</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>00</strong></td>
+<td><strong>1</strong></td>
+<td>0</td>
+<td>0</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td><strong>01</strong></td>
+<td>0</td>
+<td>0</td>
+<td><strong>1</strong></td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td><strong>11</strong></td>
+<td>0</td>
+<td>0</td>
+<td><strong>1</strong></td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td><strong>10</strong></td>
+<td><strong>1</strong></td>
+<td>0</td>
+<td>0</td>
+<td><strong>1</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The four 1s in the middle right: B = 1 and C = 1 in all of them, so <strong>BC</strong>.</li>
+<li>The four corners: B = 0 and D = 0 in all of them, so <strong>B′D′</strong>.</li>
+</ul>
+<p><strong>Y = BC + B′D′</strong></p></div></details>
+</div>
+<div class="written-item" id="s-d5-5" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d5-5" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 5 <span class="badge">5 marks</span></div><p>A RAID 5 array has five disks of 4 TB each. What is the usable capacity, and why isn't it 20 TB? What happens if one disk fails? <strong>(4 minutes)</strong></p><p class="seen"><b>Seen in</b> Combined Bank AE 2026, real question</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>Usable capacity = (n − 1) × disk size = (5 − 1) × 4 TB = <strong>16 TB</strong>.</p>
+<p>Space equal to one disk (4 TB) holds <strong>parity</strong>, which is spread over all five disks.</p>
+<p>If one disk fails, the data is still available, because the missing part is worked out from the other four disks and the parity. The failed disk should be replaced and rebuilt quickly: a <strong>second</strong> failure before that loses the data.</p></div></details>
+</div>
+<div class="written-item" id="s-d5-6" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d5-6" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 6 <span class="badge">5 marks</span></div><p>Differentiate a microprocessor and a microcontroller, with an example of each. <strong>(5 minutes)</strong></p><p class="seen"><b>Seen in</b> BPSC AP 2017 and 2026, Combined Bank SO(IT) 2024</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Microprocessor</th>
+<th>Microcontroller</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Only the CPU is on the chip; RAM, ROM and I/O are added outside</td>
+<td>CPU, RAM, ROM, I/O ports and timers are all on one chip</td>
+</tr>
+<tr>
+<td>Used for general computing</td>
+<td>Used for one fixed task inside a device</td>
+</tr>
+<tr>
+<td>Fast (GHz), costly, uses more power</td>
+<td>Slower (MHz), cheap, uses little power</td>
+</tr>
+<tr>
+<td>Example: Intel Core i7, 8086 in a PC</td>
+<td>Example: 8051 or Arduino's AVR in a washing machine</td>
+</tr>
+</tbody>
+</table></div></div></details>
+</div>
+<div class="written-item" id="s-d5-7" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d5-7" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 7 <span class="badge">5 marks</span></div><p>Differentiate a process and a thread. <strong>(4 minutes)</strong></p><p class="seen"><b>Seen in</b> RAKUB 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Thread</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A program in execution</td>
+<td>A unit of execution inside a process</td>
+</tr>
+<tr>
+<td>Has its own address space</td>
+<td>Shares code, data and open files with other threads</td>
+</tr>
+<tr>
+<td>Creating and switching takes more time</td>
+<td>Creating and switching is fast</td>
+</tr>
+<tr>
+<td>Communicates by IPC (pipes, messages)</td>
+<td>Communicates through shared memory</td>
+</tr>
+<tr>
+<td>Example: a running browser</td>
+<td>Example: one thread draws the page while another downloads a file</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each thread keeps its own <strong>stack, registers and program counter</strong>.</p></div></details>
+</div>
+<div class="blk-foot"><button type="button" class="btn btn-primary" data-done="write">Done, open the next block</button></div>
+</div>
+</details>
+<details class="blk" id="b-bangla" data-block="bangla" data-min="50">
+<summary><span class="blk-no">3</span><span class="blk-t"><span class="blk-label">বাংলা</span><span class="blk-title">একটি ছকেই রচনা, তারপর অনুবাদ ও সাহিত্য</span></span><span class="blk-min">50 min</span></summary>
+<div class="blk-body">
+<div class="blk-timer"><button type="button" class="btn btn-sm" data-timer>Start 50-minute timer</button><span class="blk-clock" aria-live="off"></span></div>
+<div class="prose"><p>গতকালের ইংরেজি রচনার ছকটিই বাংলায় চলবে: <strong>ভূমিকা, বর্তমান চিত্র, সুফল, সমস্যা, করণীয়, উপসংহার।</strong> একবার ধীরে পড়ুন।</p>
+<div class="callout callout-info"><div class="callout-title">নমুনা: কৃত্রিম বুদ্ধিমত্তা ও ভবিষ্যতের শ্রমবাজার (সোনালী-জনতা ব্যাংক, ২০২৪)</div>
+<p>কৃত্রিম বুদ্ধিমত্তা বা এআই হলো যন্ত্রের এমন ক্ষমতা, যার সাহায্যে সে মানুষের মতো শিখতে, বিশ্লেষণ করতে ও সিদ্ধান্ত নিতে পারে। কয়েক বছর আগেও এটি ছিল গবেষণাগারের বিষয়। আজ তা অফিস, কারখানা ও হাসপাতালে পৌঁছে গেছে। তাই ভবিষ্যতের শ্রমবাজার কেমন হবে, এ প্রশ্ন এখন সবার।</p>
+<p>যেসব কাজ একইভাবে বারবার করতে হয়, এআই সেগুলো দ্রুত নিজের হাতে নিচ্ছে। ডেটা এন্ট্রি, সাধারণ হিসাবরক্ষণ, কল সেন্টারের প্রাথমিক সেবা, এমনকি পোশাক কারখানার কাটিং ও মান যাচাইও এখন যন্ত্র করতে পারে।</p>
+<p>একই সঙ্গে নতুন কাজও তৈরি হচ্ছে। ডেটা বিশ্লেষক, সাইবার নিরাপত্তা বিশেষজ্ঞ ও সফটওয়্যার প্রকৌশলীর চাহিদা বাড়ছে। আমাদের ফ্রিল্যান্সাররা এআই ব্যবহার করে কম সময়ে বেশি কাজ করছেন। কৃষি, চিকিৎসা ও শিক্ষাতেও এর ব্যবহার উৎপাদনশীলতা বাড়াচ্ছে।</p>
+<p>তবে বাংলাদেশের বড় সমস্যা দক্ষতার ঘাটতি। অনেক তরুণ ডিগ্রি পেলেও বাজারের প্রয়োজনীয় দক্ষতা অর্জন করেন না। গ্রামে ভালো ইন্টারনেট ও যন্ত্রের অভাবও রয়েছে।</p>
+<p>এ অবস্থায় তিনটি পদক্ষেপ জরুরি। প্রথমত, স্কুল পর্যায় থেকেই প্রোগ্রামিং ও সমস্যা সমাধান শেখাতে হবে। দ্বিতীয়ত, যাঁদের কাজ ঝুঁকিতে আছে, তাঁদের নতুন দক্ষতার প্রশিক্ষণ দিতে হবে। তৃতীয়ত, এআইয়ের নৈতিক ব্যবহার ও ব্যক্তিগত তথ্যের সুরক্ষা আইন দিয়ে নিশ্চিত করতে হবে।</p>
+<p>যন্ত্র মানুষের কাজের ধরন বদলে দেয়, কিন্তু মানুষের প্রয়োজন শেষ করে না। যে জাতি দক্ষ জনশক্তি গড়তে পারবে, তার কাছে কৃত্রিম বুদ্ধিমত্তা হুমকি নয়, সম্ভাবনা।</p>
+</div>
+<p>নমুনাটিতে প্রায় ২০০ শব্দ আছে। প্রশ্নে ২৫০ শব্দ চাইলে সুফল ও করণীয় অংশে একটি করে উদাহরণ যোগ করুন।</p>
+</div>
+<div class="written-item" id="s-d5-8" data-marks="10">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d5-8" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 8 <span class="badge">10 marks</span></div><p>ভাবসম্প্রসারণ করুন: &quot;বিজ্ঞান দিয়েছে বেগ, কেড়ে নিয়েছে আবেগ।&quot; <strong>(১২ মিনিট)</strong></p>
+<p>তিনটি অংশে লিখুন: মূলভাব (২ বাক্য), সম্প্রসারিত ভাব (২ অনুচ্ছেদ), শিক্ষা (১ বাক্য)।</p><p class="seen"><b>Seen in</b> লিখিত পরীক্ষার নিয়মিত অংশ</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>মূলভাব:</strong> বিজ্ঞান মানুষের জীবনকে গতিময় ও আরামদায়ক করেছে। কিন্তু যান্ত্রিকতার চাপে মায়া-মমতা ও পারস্পরিক সম্পর্ক অনেকটাই হারিয়ে যাচ্ছে।</p>
+<p><strong>সম্প্রসারিত ভাব:</strong> বিজ্ঞানের অবদানে মানুষ আজ মুহূর্তে পৃথিবীর এক প্রান্ত থেকে অন্য প্রান্তে যোগাযোগ করছে। দ্রুতগতির যানবাহনে সে দূরত্ব জয় করেছে, আর ইন্টারনেট ও কৃত্রিম বুদ্ধিমত্তার সাহায্যে জটিল কাজ সহজে করছে।</p>
+<p>কিন্তু এই গতির পেছনে ছুটতে গিয়ে মানুষ ক্রমেই যন্ত্রনির্ভর ও আত্মকেন্দ্রিক হয়ে পড়ছে। একই ঘরে থেকেও পরিবারের সদস্যরা যার যার মোবাইল ফোনে ব্যস্ত। ভার্চুয়াল বন্ধুর সংখ্যা বাড়লেও প্রকৃত সহমর্মিতা কমছে। তবে এর দায় বিজ্ঞানের নয়; দায় বিজ্ঞানকে ব্যবহারের ধরনের।</p>
+<p><strong>শিক্ষা:</strong> বিজ্ঞানের সুফল গ্রহণের পাশাপাশি মানবিক সম্পর্ককে লালন করলেই বেগ ও আবেগের ভারসাম্য রক্ষা করা সম্ভব।</p>
+<p>&quot;কবি বলেছেন&quot; বা &quot;লেখক বলেছেন&quot; লিখবেন না।</p></div></details>
+</div>
+<div class="written-item" id="s-d5-9" data-marks="10">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d5-9" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 9 <span class="badge">10 marks</span></div><p>Translate into Bangla. <strong>(৭ মিনিট)</strong></p>
+<p>Studying abroad can feel very different at first. The food tastes unusual compared to home. People speak quickly, and it is hard to follow. Customs and traditions may seem confusing. Over time, these challenges become learning experiences.</p><p class="seen"><b>Seen in</b> Combined Bank SO(IT) 2026, real question</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>বিদেশে পড়াশোনা শুরুতে অনেকটাই ভিন্ন রকম মনে হতে পারে। দেশের তুলনায় খাবারের স্বাদ অপরিচিত লাগে। মানুষ দ্রুত কথা বলে, ফলে তা বুঝে ওঠা কঠিন হয়। সেখানকার রীতিনীতি ও ঐতিহ্যও বিভ্রান্তিকর মনে হতে পারে। তবে সময়ের সঙ্গে সঙ্গে এই চ্যালেঞ্জগুলোই শেখার অভিজ্ঞতায় পরিণত হয়।</p>
+<p><strong>কৌশল:</strong> শব্দ ধরে ধরে নয়, পুরো বাক্যের অর্থ ধরে স্বাভাবিক বাংলায় লিখুন।</p></div></details>
+</div>
+<div class="prose"><div class="callout callout-tip"><div class="callout-title">দাপ্তরিক আবেদনপত্রের কাঠামো</div>
+<p>তারিখ, বরাবর (পদবি ও ঠিকানা), <strong>বিষয়</strong>, জনাব, &quot;সবিনয় নিবেদন এই যে …&quot;, সমস্যা ও প্রস্তাব, &quot;অতএব …&quot;, বিনীত নিবেদক, নাম (ক খ গ) ও পদবি, সংযুক্তি থাকলে তার উল্লেখ।</p>
+</div>
+</div>
+<div class="recall"><div class="recall-head"><b>সাহিত্য: কে, কী, কবে</b><span class="muted small">20 cards</span><button type="button" class="btn btn-sm" data-recall aria-pressed="false">Show all answers</button></div><details class="rc"><summary>বাংলা সাহিত্যের প্রাচীনতম নিদর্শন কী? কে, কবে আবিষ্কার করেন?</summary><div class="rc-a">চর্যাপদ; হরপ্রসাদ শাস্ত্রী, ১৯০৭, নেপাল</div></details><details class="rc"><summary>মধ্যযুগের প্রথম মুসলমান কবি কে?</summary><div class="rc-a">শাহ মুহম্মদ সগীর ('ইউসুফ-জোলেখা')</div></details><details class="rc"><summary>আলাওল কোন রাজসভার কবি?</summary><div class="rc-a">আরাকান বা রোসাঙ্গ ('পদ্মাবতী')</div></details><details class="rc"><summary>বাংলা গদ্যের জনক; বাংলা উপন্যাসের জনক</summary><div class="rc-a">ঈশ্বরচন্দ্র বিদ্যাসাগর; বঙ্কিমচন্দ্র চট্টোপাধ্যায়</div></details><details class="rc"><summary>প্রথম সার্থক উপন্যাস কোনটি? 'বঙ্গদর্শন'-এর সম্পাদক কে?</summary><div class="rc-a">'দুর্গেশনন্দিনী'; বঙ্কিমচন্দ্র</div></details><details class="rc"><summary>অমিত্রাক্ষর ছন্দ ও সনেটের প্রবর্তক কে?</summary><div class="rc-a">মাইকেল মধুসূদন দত্ত ('মেঘনাদবধ কাব্য')</div></details><details class="rc"><summary>'নীলদর্পণ'; 'বিষাদ-সিন্ধু'</summary><div class="rc-a">দীনবন্ধু মিত্র; মীর মশাররফ হোসেন</div></details><details class="rc"><summary>রবীন্দ্রনাথ কবে নোবেল পান? তাঁর ছদ্মনাম কী?</summary><div class="rc-a">১৯১৩ সালে; ভানুসিংহ ঠাকুর</div></details><details class="rc"><summary>নজরুলের প্রথম কাব্যগ্রন্থ কোনটি? এর প্রথম কবিতা কী?</summary><div class="rc-a">'অগ্নিবীণা'; 'প্রলয়োল্লাস'</div></details><details class="rc"><summary>'বীরবল' কার ছদ্মনাম? তিনি কোন পত্রিকার সম্পাদক?</summary><div class="rc-a">প্রমথ চৌধুরী; 'সবুজপত্র'</div></details><details class="rc"><summary>'নকশী কাঁথার মাঠ' ও 'কবর' কবিতা কার?</summary><div class="rc-a">জসীমউদ্‌দীন</div></details><details class="rc"><summary>'কবর' নাটক কার? বিষয় কী?</summary><div class="rc-a">মুনীর চৌধুরী; ভাষা আন্দোলন</div></details><details class="rc"><summary>'আরেক ফাল্গুন', 'বরফ গলা নদী'</summary><div class="rc-a">জহির রায়হান</div></details><details class="rc"><summary>'লালসালু', 'কাঁদো নদী কাঁদো'</summary><div class="rc-a">সৈয়দ ওয়ালীউল্লাহ</div></details><details class="rc"><summary>'সূর্য-দীঘল বাড়ী'; 'চিলেকোঠার সেপাই'</summary><div class="rc-a">আবু ইসহাক; আখতারুজ্জামান ইলিয়াস</div></details><details class="rc"><summary>'স্বাধীনতা তুমি', 'বন্দী শিবির থেকে'</summary><div class="rc-a">শামসুর রাহমান</div></details><details class="rc"><summary>'আগুনের পরশমণি'; 'হাঙর নদী গ্রেনেড'</summary><div class="rc-a">হুমায়ূন আহমেদ; সেলিনা হোসেন</div></details><details class="rc"><summary>'একাত্তরের দিনগুলি'</summary><div class="rc-a">জাহানারা ইমাম</div></details><details class="rc"><summary>'পায়ের আওয়াজ পাওয়া যায়'</summary><div class="rc-a">সৈয়দ শামসুল হক (মুক্তিযুদ্ধভিত্তিক কাব্যনাটক)</div></details><details class="rc"><summary>বাংলা একাডেমি কবে প্রতিষ্ঠিত হয়?</summary><div class="rc-a">৩ ডিসেম্বর ১৯৫৫</div></details></div>
+<div class="blk-foot"><button type="button" class="btn btn-primary" data-done="bangla">Done, open the next block</button></div>
+</div>
+</details>
+<details class="blk" id="b-gk" data-block="gk" data-min="40">
+<summary><span class="blk-no">4</span><span class="blk-t"><span class="blk-label">GK and quiz</span><span class="blk-title">Current affairs of 2026, then 25 questions</span></span><span class="blk-min">40 min</span></summary>
+<div class="blk-body">
+<div class="blk-timer"><button type="button" class="btn btn-sm" data-timer>Start 40-minute timer</button><span class="blk-clock" aria-live="off"></span></div>
+<div class="prose"><p>Every answer here was checked on 23 December 2026.</p>
+</div>
+<div class="recall"><div class="recall-head"><b>কে কোন পদে</b><span class="muted small">10 cards</span><button type="button" class="btn btn-sm" data-recall aria-pressed="false">Show all answers</button></div><details class="rc"><summary>রাষ্ট্রপতি</summary><div class="rc-a">মির্জা ফখরুল ইসলাম আলমগীর</div></details><details class="rc"><summary>প্রধানমন্ত্রী</summary><div class="rc-a">তারেক রহমান</div></details><details class="rc"><summary>জাতীয় সংসদের স্পিকার</summary><div class="rc-a">হাফিজ উদ্দিন আহমদ</div></details><details class="rc"><summary>প্রধান বিচারপতি</summary><div class="rc-a">জুবায়ের রহমান চৌধুরী</div></details><details class="rc"><summary>অর্থমন্ত্রী</summary><div class="rc-a">আমির খসরু মাহমুদ চৌধুরী</div></details><details class="rc"><summary>বাংলাদেশ ব্যাংকের গভর্নর</summary><div class="rc-a">মো. মোস্তাকুর রহমান</div></details><details class="rc"><summary>প্রধান নির্বাচন কমিশনার</summary><div class="rc-a">এ এম এম নাসির উদ্দীন</div></details><details class="rc"><summary>পিএসসির চেয়ারম্যান</summary><div class="rc-a">অধ্যাপক মোহাম্মদ নাজমুজ্জামান ভূঁইয়া</div></details><details class="rc"><summary>সেনাপ্রধান</summary><div class="rc-a">জেনারেল ওয়াকার-উজ-জামান</div></details><details class="rc"><summary>তথ্য ও যোগাযোগ প্রযুক্তি বিভাগের সচিব</summary><div class="rc-a">মো. মামুনুর রশীদ ভূঞা</div></details></div>
+<div class="recall"><div class="recall-head"><b>বাংলাদেশ ২০২৬</b><span class="muted small">10 cards</span><button type="button" class="btn btn-sm" data-recall aria-pressed="false">Show all answers</button></div><details class="rc"><summary>এলডিসি থেকে উত্তরণের নতুন তারিখ</summary><div class="rc-a">২৪ নভেম্বর ২০২৯ (তিন বছর পেছানো হয়েছে)</div></details><details class="rc"><summary>রূপপুরের বিদ্যুৎ প্রথম জাতীয় গ্রিডে যায়</summary><div class="rc-a">১৭ নভেম্বর ২০২৬ (ইউনিট-১, পরীক্ষামূলক)</div></details><details class="rc"><summary>২০২৬-২৭ অর্থবছরের বাজেট</summary><div class="rc-a">৯ লাখ ৩৮ হাজার কোটি টাকা</div></details><details class="rc"><summary>প্রবৃদ্ধি ও মূল্যস্ফীতির লক্ষ্য, ২০২৬-২৭</summary><div class="rc-a">৬.৫% ও ৭.৫%</div></details><details class="rc"><summary>মাথাপিছু আয় ও প্রবৃদ্ধি, ২০২৫-২৬ (সাময়িক)</summary><div class="rc-a">৩,০২০ মার্কিন ডলার ও ৪.১৪% (জুনের হিসাব; অক্টোবরের হিসাবে প্রবৃদ্ধি ৩.৬৮%)</div></details><details class="rc"><summary>এপ্রিল-মার্চ অর্থবছর চালু হবে</summary><div class="rc-a">২০২৮-২৯ অর্থবছর থেকে</div></details><details class="rc"><summary>ঢাকা বিমানবন্দরের তৃতীয় টার্মিনাল উদ্বোধন</summary><div class="rc-a">১৬ ডিসেম্বর ২০২৬ (আংশিক উদ্বোধন ৭ অক্টোবর ২০২৩)</div></details><details class="rc"><summary>জাতীয় বেতন স্কেল ২০২৬ কার্যকর; ৯ম গ্রেডের শুরু</summary><div class="rc-a">১ জুলাই ২০২৬; ৪৪,০০০ টাকা</div></details><details class="rc"><summary>ইউনিয়ন পরিষদ নির্বাচনের প্রথম ধাপ</summary><div class="rc-a">২১ জানুয়ারি ২০২৭</div></details><details class="rc"><summary>মানব উন্নয়ন সূচক ২০২৬-এ অবস্থান</summary><div class="rc-a">১৯৩ দেশের মধ্যে ১৩৪তম</div></details></div>
+<div class="recall"><div class="recall-head"><b>বিশ্ব ২০২৬</b><span class="muted small">10 cards</span><button type="button" class="btn btn-sm" data-recall aria-pressed="false">Show all answers</button></div><details class="rc"><summary>রোহিঙ্গা গণহত্যা মামলার রায়: কবে, কোন আদালত, কার মামলা?</summary><div class="rc-a">১৯ নভেম্বর ২০২৬; আন্তর্জাতিক বিচার আদালত; গাম্বিয়া বনাম মিয়ানমার। মিয়ানমার দায়ী</div></details><details class="rc"><summary>শান্তিতে নোবেল</summary><div class="rc-a">নাভি পিল্লাই, দক্ষিণ আফ্রিকা</div></details><details class="rc"><summary>সাহিত্যে নোবেল</summary><div class="rc-a">অ্যান কারসন, কানাডা</div></details><details class="rc"><summary>পদার্থবিজ্ঞানে নোবেল</summary><div class="rc-a">ফ্রান্সিস হ্যালজেন (আইসকিউব নিউট্রিনো গবেষণা)</div></details><details class="rc"><summary>ফিফা বিশ্বকাপ</summary><div class="rc-a">স্পেন ১-০ আর্জেন্টিনা</div></details><details class="rc"><summary>কপ-৩১ ও কপ-৩২</summary><div class="rc-a">আনতালিয়া, তুরস্ক (নভেম্বর ২০২৬); ইথিওপিয়া (২০২৭)</div></details><details class="rc"><summary>জি-২০ সম্মেলন</summary><div class="rc-a">মায়ামি, যুক্তরাষ্ট্র (ডিসেম্বর ২০২৬); ২০২৭ সালে যুক্তরাজ্য</div></details><details class="rc"><summary>যুক্তরাজ্য, জাপান ও নেপালের প্রধানমন্ত্রী</summary><div class="rc-a">অ্যান্ডি বার্নহ্যাম; সানায়ে তাকাইচি; বালেন্দ্র শাহ</div></details><details class="rc"><summary>সার্কের মহাসচিব</summary><div class="rc-a">দাশো সোনম তোবগে, ভুটান</div></details><details class="rc"><summary>বুকার পুরস্কার</summary><div class="rc-a">এম জন হ্যারিসন, 'দ্য এন্ড অব এভরিথিং'</div></details></div>
+<div class="sprint-quiz" id="sprint-quiz"></div>
+<div class="blk-foot"><button type="button" class="btn btn-primary" data-done="gk">Finish the day</button></div>
+</div>
+</details>
+<div class="day-end" id="day-end" hidden><h2>Day 5 is done</h2>
+<p>Stop here. Sleep helps today's work stay in your memory, so don't start another topic tonight.</p>
+<div class="btn-row"><a class="btn btn-primary" href="index.html">Back to the week</a><a class="btn" href="day-6.html">Look at Day 6: Short topics and mock paper 1</a></div></div>
+</article>
+  </main>
+  
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="";</script>
+<script src="assets/data/search.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/data/sprint.js"></script>
+<script src="assets/data/sprint-quiz.js"></script>
+<script src="assets/js/quiz.js"></script>
+<script src="assets/js/sprint.js"></script>
+</body>
+</html>

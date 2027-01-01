@@ -1,0 +1,1251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algebra, Indices &amp; Logarithms · BHTPA AP Prep</title>
+<meta name="description" content="Identities and value-finding tricks, factorisation, linear and simultaneous equations, quadratics, inequalities and AM–GM, indices, surds, logarithms, sets and Venn diagrams, functions, AP and GP — with fully solved exam problems.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout has-toc">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="../index.html">This week</a>
+<a class="nav-link" href="../exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="../day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="../day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="../day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="../day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="../day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="../day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="../day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="../final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="../exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="../viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library" open><summary>Full library (optional)</summary>
+<a class="nav-link" href="../library.html">Library home</a>
+<a class="nav-link" href="../circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="../practice.html">Topic practice</a>
+<a class="nav-link" href="../pyq.html">Previous year questions</a>
+<a class="nav-link" href="../mock.html">MCQ mock tests</a>
+<a class="nav-link" href="../written.html">Written practice</a>
+<a class="nav-link" href="../review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="../notes.html">All notes</a>
+<a class="nav-link" href="../revision.html">Quick revision of all notes</a>
+<details class="nav-sub"><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="../notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="../notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="../notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="../notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="../notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="../notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="../notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="../notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="../notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="../notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="../notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="../notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="../notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="../notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="../notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="../notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="../notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="../notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="../notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="../notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="../notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="../notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="../notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="../notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="../notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="../notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub" open><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="../notes/math-arith.html">Arithmetic</a>
+<a class="nav-link active" href="../notes/math-algebra.html" aria-current="page">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="../notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="../notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="../notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="../notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="../notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="../notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="../notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="../exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="../syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="../study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="../resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+
+<article class="note" data-note="math-algebra">
+  <header class="page-head">
+    <div class="crumbs"><a href="../notes.html">Notes</a><span>/</span><span class="badge s-math">Mathematics</span></div>
+    <h1>Algebra, Indices &amp; Logarithms</h1>
+    <p class="lede">Identities and value-finding tricks, factorisation, linear and simultaneous equations, quadratics, inequalities and AM–GM, indices, surds, logarithms, sets and Venn diagrams, functions, AP and GP — with fully solved exam problems.</p>
+    <div class="note-actions">
+      <span class="muted">≈ 30 min read</span>
+      <button class="btn done-toggle" type="button" data-note="math-algebra" aria-pressed="false">Mark as studied</button>
+      <a class="btn btn-primary" href="../practice.html?topic=math:algebra">Practice 134 MCQs</a>
+    </div>
+  </header>
+  <div class="prose">
+<h2 id="how-algebra-is-asked">How algebra is asked</h2>
+<p>Recruitment papers ask SSC-level algebra (বীজগণিত) in a few fixed shapes: &quot;if x + 1/x = 3, find …&quot;, &quot;factorise …&quot;, &quot;solve …&quot;, &quot;if aˣ = b and bʸ = a, find xy&quot;, &quot;log₅ 125 + log₂ 8 = ?&quot;, Venn-diagram counting, and nth-term/sum of a series. Each shape has a 20-second method — learn the method, not just the answer.</p>
+<div class="callout callout-tip"><div class="callout-title">Universal shortcut: substitute numbers</div>
+<p>For &quot;which expression equals …&quot; or &quot;find the value&quot; questions, put simple numbers that satisfy the condition (x = 1, y = 3; a = 1, b = 2) into every option. The one that matches is the answer. For identities, test with two different number pairs to be safe.</p>
+</div>
+<h2 id="algebraic-identities-বীজগাণিতিক-সূত্রাবলি">Algebraic identities (বীজগাণিতিক সূত্রাবলি)</h2>
+<h3 id="core-identities">Core identities</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Identity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>(a + b)² = a² + 2ab + b²</td>
+</tr>
+<tr>
+<td>2</td>
+<td>(a − b)² = a² − 2ab + b²</td>
+</tr>
+<tr>
+<td>3</td>
+<td>(a + b)² = (a − b)² + 4ab and (a − b)² = (a + b)² − 4ab</td>
+</tr>
+<tr>
+<td>4</td>
+<td>a² + b² = (a + b)² − 2ab = (a − b)² + 2ab</td>
+</tr>
+<tr>
+<td>5</td>
+<td>(a + b)² + (a − b)² = 2(a² + b²); (a + b)² − (a − b)² = 4ab</td>
+</tr>
+<tr>
+<td>6</td>
+<td>a² − b² = (a + b)(a − b)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>(a + b)³ = a³ + b³ + 3ab(a + b)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>(a − b)³ = a³ − b³ − 3ab(a − b)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>a³ + b³ = (a + b)(a² − ab + b²) = (a + b)³ − 3ab(a + b)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>a³ − b³ = (a − b)(a² + ab + b²) = (a − b)³ + 3ab(a − b)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>(a + b + c)² = a² + b² + c² + 2(ab + bc + ca)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>If a + b + c = 0, then a³ + b³ + c³ = 3abc</td>
+</tr>
+<tr>
+<td>14</td>
+<td>(x + a)(x + b) = x² + (a + b)x + ab</td>
+</tr>
+<tr>
+<td>15</td>
+<td>a⁴ + a²b² + b⁴ = (a² + ab + b²)(a² − ab + b²)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>a⁴ + 4b⁴ = (a² + 2ab + 2b²)(a² − 2ab + 2b²), so 4x⁴ + 1 = (2x² + 2x + 1)(2x² − 2x + 1)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-x-1x-family">The &quot;x + 1/x&quot; family</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Given</th>
+<th>Then</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x + 1/x = k</td>
+<td>x² + 1/x² = k² − 2; x³ + 1/x³ = k³ − 3k; x⁴ + 1/x⁴ = (k² − 2)² − 2; (x − 1/x)² = k² − 4</td>
+</tr>
+<tr>
+<td>x − 1/x = k</td>
+<td>x² + 1/x² = k² + 2; x³ − 1/x³ = k³ + 3k</td>
+</tr>
+<tr>
+<td>x + 1/x = 2</td>
+<td>x = 1 (so every power gives 1 + 1 = 2)</td>
+</tr>
+<tr>
+<td>x + 1/x = −2</td>
+<td>x = −1</td>
+</tr>
+<tr>
+<td>x = p + √q with p² − q = 1</td>
+<td>1/x = p − √q, so x + 1/x = 2p</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-tip"><div class="callout-title">Value-finding tricks</div>
+<ul>
+<li>Given a + b and ab, everything symmetric follows: a² + b² = (a + b)² − 2ab, a³ + b³ = (a + b)³ − 3ab(a + b).</li>
+<li>Given a + b and a − b: 4ab = (a + b)² − (a − b)² and 2(a² + b²) = (a + b)² + (a − b)².</li>
+<li>Given a + b + c and a² + b² + c²: ab + bc + ca = [(a + b + c)² − (a² + b² + c²)]/2.</li>
+<li>&quot;Perfect square&quot; questions: x² + bx + c is a perfect square when c = (b/2)², i.e. b² = 4c. For ax² + bx + c the condition is b² = 4ac.</li>
+</ul>
+</div>
+<h3 id="worked-examples">Worked examples</h3>
+<p><strong>Example 1.</strong> If a + 1/a = 3, find a² + 1/a², a³ + 1/a³ and a⁴ + 1/a⁴.</p>
+<ul>
+<li>a² + 1/a² = 3² − 2 = <strong>7</strong>.</li>
+<li>a³ + 1/a³ = 3³ − 3 × 3 = <strong>18</strong>.</li>
+<li>a⁴ + 1/a⁴ = 7² − 2 = <strong>47</strong>.</li>
+</ul>
+<p><strong>Example 2.</strong> If x − 1/x = 5, find x² + 1/x².</p>
+<ul>
+<li>x² + 1/x² = (x − 1/x)² + 2 = 25 + 2 = <strong>27</strong>.</li>
+</ul>
+<p><strong>Example 3.</strong> If a + b = 7 and ab = 10, find a² + b², a³ + b³ and a − b.</p>
+<ul>
+<li>a² + b² = 49 − 20 = <strong>29</strong>; a³ + b³ = 7³ − 3 × 10 × 7 = 343 − 210 = <strong>133</strong>.</li>
+<li>(a − b)² = 49 − 40 = 9 → a − b = <strong>±3</strong> (the numbers are 5 and 2).</li>
+</ul>
+<p><strong>Example 4.</strong> If a + b + c = 10 and a² + b² + c² = 38, find ab + bc + ca.</p>
+<ul>
+<li>ab + bc + ca = (100 − 38)/2 = <strong>31</strong>.</li>
+</ul>
+<p><strong>Example 5.</strong> If x = 2 + √3, find x + 1/x and x² + 1/x².</p>
+<ul>
+<li>1/x = 1/(2 + √3) = (2 − √3)/(4 − 3) = 2 − √3 → x + 1/x = <strong>4</strong>.</li>
+<li>x² + 1/x² = 4² − 2 = <strong>14</strong>.</li>
+</ul>
+<p><strong>Example 6.</strong> If x + y + z = 0, what is x³ + y³ + z³?</p>
+<ul>
+<li>By identity 13, x³ + y³ + z³ = <strong>3xyz</strong>.</li>
+</ul>
+<p><strong>Example 7 — perfect squares.</strong> What must be added to 4x² + 12x to make it a perfect square? For what k is 9x² − kx + 16 a perfect square?</p>
+<ul>
+<li>4x² + 12x + 9 = (2x + 3)² → add <strong>9</strong>.</li>
+<li>9x² − kx + 16 = (3x − 4)² needs k = 2 × 3 × 4 = <strong>24</strong> (k = −24 gives (3x + 4)²).</li>
+</ul>
+<div class="callout callout-warn"><div class="callout-title">Identity traps</div>
+<ul>
+<li>(a + b)² ≠ a² + b²; (a − b)³ ≠ a³ − b³ — the middle terms matter.</li>
+<li>a − b from (a − b)² has <strong>two</strong> signs (±); choose using the given condition (e.g. a &gt; b).</li>
+<li>In x + 1/x questions, x³ + 1/x³ = k³ − <strong>3k</strong>, not k³ − 3.</li>
+</ul>
+</div>
+<h2 id="factorisation-উৎপাদকে-বিশ্লেষণ">Factorisation (উৎপাদকে বিশ্লেষণ)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>When / how</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Common factor</td>
+<td>Take out the HCF of all terms: 6x²y − 9xy² = 3xy(2x − 3y)</td>
+</tr>
+<tr>
+<td>Grouping</td>
+<td>Pair terms with a common factor: x³ + x² − 4x − 4 = x²(x + 1) − 4(x + 1)</td>
+</tr>
+<tr>
+<td>Difference of squares</td>
+<td>a² − b² = (a + b)(a − b); look for hidden squares like x² − (y − 3)²</td>
+</tr>
+<tr>
+<td>Splitting the middle term</td>
+<td>ax² + bx + c: find two numbers with product <strong>ac</strong> and sum <strong>b</strong></td>
+</tr>
+<tr>
+<td>Sum/difference of cubes</td>
+<td>a³ ± b³ = (a ± b)(a² ∓ ab + b²)</td>
+</tr>
+<tr>
+<td>Completing the square</td>
+<td>x⁴ + 4 = (x² + 2)² − (2x)²</td>
+</tr>
+<tr>
+<td><strong>Factor theorem</strong></td>
+<td>If f(k) = 0, then (x − k) is a factor. Sum of coefficients = 0 → (x − 1) is a factor; alternating sum = 0 → (x + 1) is a factor</td>
+</tr>
+<tr>
+<td><strong>Remainder theorem</strong></td>
+<td>Remainder of f(x) ÷ (x − k) is f(k); of f(x) ÷ (ax − b) is f(b/a)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>HCF and LCM of algebraic terms (গ.সা.গু. ও ল.সা.গু.):</strong> HCF = HCF of the numbers × each common letter to its <strong>lowest</strong> power; LCM = LCM of the numbers × every letter to its <strong>highest</strong> power. Example: 12x²y³ and 18x³y → HCF = <strong>6x²y</strong>, LCM = <strong>36x³y³</strong>.</p>
+<h3 id="worked-examples-1">Worked examples</h3>
+<p><strong>Example 1.</strong> Factorise x² − 5x − 24.</p>
+<ul>
+<li>Product −24, sum −5 → −8 and +3 → <strong>(x − 8)(x + 3)</strong>.</li>
+</ul>
+<p><strong>Example 2.</strong> Factorise 3x² + 10x + 8.</p>
+<ul>
+<li>ac = 24, b = 10 → 6 and 4: 3x² + 6x + 4x + 8 = 3x(x + 2) + 4(x + 2) = <strong>(3x + 4)(x + 2)</strong>.</li>
+</ul>
+<p><strong>Example 3 — hidden square.</strong> Factorise x² − y² + 6y − 9.</p>
+<ul>
+<li>x² − (y² − 6y + 9) = x² − (y − 3)² = <strong>(x + y − 3)(x − y + 3)</strong>.</li>
+</ul>
+<p><strong>Example 4 — cubes.</strong> Factorise 8x³ + 27y³.</p>
+<ul>
+<li>(2x)³ + (3y)³ = <strong>(2x + 3y)(4x² − 6xy + 9y²)</strong>.</li>
+</ul>
+<p><strong>Example 5 — factor theorem.</strong> Show that (x − 2) is a factor of x³ − 3x² + 4 and factorise it.</p>
+<ul>
+<li>f(2) = 8 − 12 + 4 = 0, so (x − 2) is a factor. Also f(−1) = −1 − 3 + 4 = 0, so (x + 1) is a factor.</li>
+<li>x³ − 3x² + 4 = <strong>(x − 2)²(x + 1)</strong>.</li>
+</ul>
+<p><strong>Example 6 — remainder theorem.</strong> Find the remainder when x³ + 2x² − 5x + 7 is divided by (x − 1).</p>
+<ul>
+<li>f(1) = 1 + 2 − 5 + 7 = <strong>5</strong>.</li>
+</ul>
+<p><strong>Example 7 — completing the square.</strong> Factorise x⁴ + 4.</p>
+<ul>
+<li>x⁴ + 4x² + 4 − 4x² = (x² + 2)² − (2x)² = <strong>(x² + 2x + 2)(x² − 2x + 2)</strong>.</li>
+</ul>
+<p><strong>Example 8 — counting linear factors.</strong> How many linear factors does x³ + x² − 4x − 4 have?</p>
+<ul>
+<li>Grouping: x²(x + 1) − 4(x + 1) = (x + 1)(x² − 4) = (x + 1)(x − 2)(x + 2) → <strong>3 linear factors</strong>.</li>
+</ul>
+<div class="callout callout-warn"><div class="callout-title">Factorisation traps</div>
+<ul>
+<li>Always take out a common factor first; then check whether a bracket factorises again (x² − 4 → (x − 2)(x + 2)).</li>
+<li>x² + y² and x² + xy + y² do <strong>not</strong> factorise over real numbers.</li>
+<li>Check your answer by expanding or by putting x = 1 in both forms.</li>
+</ul>
+</div>
+<h2 id="linear-equations-and-word-problems-সরল-সমীকরণ">Linear equations and word problems (সরল সমীকরণ)</h2>
+<h3 id="translating-words">Translating words</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Words</th>
+<th>Algebra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A two-digit number with tens digit a and units digit b</td>
+<td>10a + b; reversed: 10b + a</td>
+</tr>
+<tr>
+<td>Difference between a number and its reverse</td>
+<td>9 × (difference of digits)</td>
+</tr>
+<tr>
+<td>Sum of a number and its reverse</td>
+<td>11 × (sum of digits)</td>
+</tr>
+<tr>
+<td>Three consecutive integers / odd or even numbers</td>
+<td>n − 1, n, n + 1 / n − 2, n, n + 2 (sum = 3n)</td>
+</tr>
+<tr>
+<td>A fraction</td>
+<td>x/y; &quot;numerator increased by 2&quot; → (x + 2)/y</td>
+</tr>
+<tr>
+<td>Heads and legs (hens and goats)</td>
+<td>heads h + g; legs 2h + 4g</td>
+</tr>
+<tr>
+<td>A number exceeds 301 by as much as it falls short of 381</td>
+<td>it is their average: (301 + 381)/2</td>
+</tr>
+<tr>
+<td>Sums of three numbers taken two at a time are p, q, r</td>
+<td>total = (p + q + r)/2; each number = total − (sum of the other two)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="two-equations-in-two-unknowns">Two equations in two unknowns</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elimination (add/subtract)</td>
+<td>Coefficients match or are easy to match</td>
+</tr>
+<tr>
+<td>Substitution</td>
+<td>One variable is already isolated (y = 2x − 6)</td>
+</tr>
+<tr>
+<td>Add-and-subtract trick</td>
+<td>Symmetric coefficients: 3x + 5y and 5x + 3y — add to get x + y, subtract to get x − y</td>
+</tr>
+<tr>
+<td>Combination without solving</td>
+<td>3 unknowns but 2 equations: find numbers m, n so that m × (eq 1) + n × (eq 2) gives the wanted combination</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a₁x + b₁y = c₁ and a₂x + b₂y = c₂: a₁/a₂ ≠ b₁/b₂ → <strong>one</strong> solution; a₁/a₂ = b₁/b₂ ≠ c₁/c₂ → <strong>no</strong> solution (parallel lines); a₁/a₂ = b₁/b₂ = c₁/c₂ → <strong>infinitely many</strong>.</p>
+<div class="callout callout-tip"><div class="callout-title">Heads-and-legs in one line, and working backwards</div>
+<ul>
+<li>Assume every animal has 2 legs: the extra legs ÷ 2 = number of 4-legged animals. (50 heads, 140 legs → 100 legs if all were hens → 40 extra → 20 goats.)</li>
+<li><strong>Working backwards</strong>: when a story applies steps to an unknown amount, undo them in reverse order. &quot;Deposited x, withdrew half, then added Tk 500; balance Tk 2,000&quot; → 2,000 − 500 = 1,500 → × 2 = <strong>Tk 3,000</strong>.</li>
+<li>If a product is not zero, <strong>no factor can be zero</strong>: xyz = 280 means none of x, y, z is 0.</li>
+</ul>
+</div>
+<h3 id="worked-examples-2">Worked examples</h3>
+<p><strong>Example 1 — heads and legs.</strong> A farm has hens and goats with 50 heads and 140 legs. How many goats are there?</p>
+<ul>
+<li>If all 50 were hens: 100 legs. The extra 40 legs come from goats, 2 extra each → <strong>20 goats</strong> (30 hens).</li>
+</ul>
+<p><strong>Example 2 — digits.</strong> The sum of the digits of a two-digit number is 9. Reversing the digits increases the number by 27. Find the number.</p>
+<ul>
+<li>9(b − a) = 27 → b − a = 3; a + b = 9 → a = 3, b = 6 → <strong>36</strong> (63 − 36 = 27).</li>
+</ul>
+<p><strong>Example 3 — fraction.</strong> If 3 is added to both the numerator and denominator of a fraction, it becomes 2/3; if 2 is subtracted from both, it becomes 1/2. Find the fraction.</p>
+<ul>
+<li>(x + 3)/(y + 3) = 2/3 → 3x − 2y = −3. (x − 2)/(y − 2) = 1/2 → y = 2x − 2.</li>
+<li>3x − 2(2x − 2) = −3 → x = 7, y = 12 → <strong>7/12</strong>. Check: 10/15 = 2/3 and 5/10 = 1/2.</li>
+</ul>
+<p><strong>Example 4 — symmetric coefficients.</strong> Solve 3x + 5y = 37 and 5x + 3y = 35.</p>
+<ul>
+<li>Add: 8(x + y) = 72 → x + y = 9. Subtract: 2(x − y) = −2 → x − y = −1.</li>
+<li><strong>x = 4, y = 5</strong>.</li>
+</ul>
+<p><strong>Example 5 — combination without solving.</strong> If 2p + 3q + r = 50 and 3p + 5q + r = 71, find p + q + r.</p>
+<ul>
+<li>We need m(2, 3, 1) + n(3, 5, 1) = (1, 1, 1): m + n = 1 and 2m + 3n = 1 → n = −1, m = 2 (check: 3m + 5n = 6 − 5 = 1 ✓).</li>
+<li>p + q + r = 2 × 50 − 71 = <strong>29</strong>.</li>
+</ul>
+<p><strong>Example 6 — pairwise sums.</strong> The sums of three numbers taken two at a time are 31, 39 and 46. Find the numbers.</p>
+<ul>
+<li>Total = (31 + 39 + 46)/2 = 58 → numbers 58 − 46 = <strong>12</strong>, 58 − 39 = <strong>19</strong>, 58 − 31 = <strong>27</strong>.</li>
+</ul>
+<p><strong>Example 7 — no solution.</strong> For what value of k do 2x + 3y = 5 and 4x + ky = 7 have no solution?</p>
+<ul>
+<li>Parallel lines need 2/4 = 3/k → <strong>k = 6</strong> (and 5/7 ≠ 1/2, so the lines are distinct).</li>
+</ul>
+<div class="callout callout-warn"><div class="callout-title">Word-problem traps</div>
+<ul>
+<li>&quot;Increased by 2&quot; changes the numerator only; &quot;increased by 2 in both&quot; changes both.</li>
+<li>When digits are reversed, the tens digit of the original becomes the units digit — write 10b + a, not ba.</li>
+<li>Always check the answer in <strong>both</strong> original conditions.</li>
+</ul>
+</div>
+<h2 id="quadratic-equations-দ্বিঘাত-সমীকরণ">Quadratic equations (দ্বিঘাত সমীকরণ)</h2>
+<h3 id="key-formulas">Key formulas</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard form</td>
+<td>ax² + bx + c = 0 (a ≠ 0)</td>
+</tr>
+<tr>
+<td>Roots</td>
+<td>x = [−b ± √(b² − 4ac)]/(2a)</td>
+</tr>
+<tr>
+<td>Discriminant D = b² − 4ac</td>
+<td>D &gt; 0: two distinct real roots; D = 0: equal roots; D &lt; 0: no real roots; D a perfect square (rational a, b, c): rational roots</td>
+</tr>
+<tr>
+<td>Sum and product of roots α, β</td>
+<td>α + β = −b/a; αβ = c/a</td>
+</tr>
+<tr>
+<td>Equation from its roots</td>
+<td>x² − (sum)x + (product) = 0</td>
+</tr>
+<tr>
+<td>Useful combinations</td>
+<td>α² + β² = (α + β)² − 2αβ; 1/α + 1/β = (α + β)/(αβ); (α − β)² = (α + β)² − 4αβ</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-tip"><div class="callout-title">Fast checks</div>
+<ul>
+<li>If a + b + c = 0, one root is <strong>1</strong> and the other is c/a (3x² − 5x + 2: 3 − 5 + 2 = 0 → roots 1 and 2/3).</li>
+<li>If a − b + c = 0, one root is <strong>−1</strong> and the other is −c/a (7x² − x − 8: 7 + 1 − 8 = 0 → roots −1 and 8/7, so x + 1 is a factor).</li>
+<li>Word problems (&quot;product of two consecutive numbers is 132&quot;) — test the options before solving.</li>
+</ul>
+</div>
+<h3 id="worked-examples-3">Worked examples</h3>
+<p><strong>Example 1.</strong> Solve x² − 7x + 12 = 0.</p>
+<ul>
+<li>Product 12, sum −7 → (x − 3)(x − 4) = 0 → <strong>x = 3 or 4</strong>.</li>
+</ul>
+<p><strong>Example 2 — sum and product.</strong> If α and β are the roots of 2x² − 6x + 3 = 0, find α + β, αβ and α² + β².</p>
+<ul>
+<li>α + β = 6/2 = <strong>3</strong>; αβ = <strong>3/2</strong>; α² + β² = 9 − 3 = <strong>6</strong>.</li>
+</ul>
+<p><strong>Example 3 — forming an equation.</strong> Form the quadratic whose roots are 2 + √3 and 2 − √3.</p>
+<ul>
+<li>Sum 4, product 4 − 3 = 1 → <strong>x² − 4x + 1 = 0</strong>.</li>
+</ul>
+<p><strong>Example 4 — equal roots.</strong> For what k does x² − 6x + k = 0 have equal roots?</p>
+<ul>
+<li>D = 36 − 4k = 0 → <strong>k = 9</strong> (root x = 3, twice).</li>
+</ul>
+<p><strong>Example 5 — one root given.</strong> One root of x² − 5x + k = 0 is 2. Find k and the other root.</p>
+<ul>
+<li>4 − 10 + k = 0 → <strong>k = 6</strong>; the other root = (sum) − 2 = 5 − 2 = <strong>3</strong>.</li>
+</ul>
+<p><strong>Example 6 — word problem.</strong> The product of two consecutive positive integers is 132. Find them.</p>
+<ul>
+<li>n(n + 1) = 132 → n² + n − 132 = 0 → (n + 12)(n − 11) = 0 → <strong>11 and 12</strong>.</li>
+</ul>
+<p><strong>Example 7 — expand first.</strong> Solve (x − 2)² = x + 10.</p>
+<ul>
+<li>x² − 4x + 4 = x + 10 → x² − 5x − 6 = 0 → (x − 6)(x + 1) = 0 → <strong>x = 6 or −1</strong>.</li>
+</ul>
+<p><strong>Example 8 — radical equation.</strong> Solve √(x + 7) = x + 1.</p>
+<ul>
+<li>Square: x + 7 = x² + 2x + 1 → x² + x − 6 = 0 → x = 2 or x = −3.</li>
+<li>Check: x = 2 → √9 = 3 = 2 + 1 ✓; x = −3 → √4 = 2 but x + 1 = −2 ✗. Solution set <strong>{2}</strong>.</li>
+</ul>
+<div class="callout callout-warn"><div class="callout-title">Quadratic and radical traps</div>
+<ul>
+<li><strong>Squaring can create false (extraneous) roots.</strong> Always substitute back. √(2x − 3) + 5 = 3 has <strong>no</strong> solution (∅), because a square root can never equal −2.</li>
+<li>Never divide both sides by x — you lose the root x = 0. Factor instead: x² = 5x → x(x − 5) = 0 → x = 0 or 5.</li>
+<li>Sum of roots is <strong>−b/a</strong>, not b/a.</li>
+</ul>
+</div>
+<h2 id="inequalities-and-amgm-অসমতা">Inequalities and AM–GM (অসমতা)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adding/subtracting the same number keeps the sign</td>
+<td>x &gt; y → x + 5 &gt; y + 5</td>
+</tr>
+<tr>
+<td>Multiplying/dividing by a <strong>positive</strong> keeps the sign</td>
+<td>x &gt; y → 3x &gt; 3y</td>
+</tr>
+<tr>
+<td>Multiplying/dividing by a <strong>negative</strong> reverses it</td>
+<td>x &gt; y and z &lt; 0 → xz &lt; yz and x/z &lt; y/z</td>
+</tr>
+<tr>
+<td>Reciprocals of positives reverse it</td>
+<td>a &gt; b &gt; 0 → 1/a &lt; 1/b</td>
+</tr>
+<tr>
+<td>|x − a| &lt; k</td>
+<td>a − k &lt; x &lt; a + k</td>
+</tr>
+<tr>
+<td>|x − a| &gt; k</td>
+<td>x &lt; a − k or x &gt; a + k</td>
+</tr>
+<tr>
+<td>0 &lt; x &lt; 1</td>
+<td>x³ &lt; x² &lt; x &lt; √x &lt; 1/x</td>
+</tr>
+<tr>
+<td>x &gt; 1</td>
+<td>1/x &lt; √x &lt; x &lt; x² &lt; x³</td>
+</tr>
+<tr>
+<td><strong>AM ≥ GM</strong> (positive numbers)</td>
+<td>(a + b)/2 ≥ √(ab), equality when a = b</td>
+</tr>
+<tr>
+<td>Minimum of px + q/x (x &gt; 0)</td>
+<td>2√(pq), at x = √(q/p)</td>
+</tr>
+<tr>
+<td>x + y fixed = s</td>
+<td>xy is largest (s²/4) when x = y</td>
+</tr>
+<tr>
+<td>xy fixed = p</td>
+<td>x + y is smallest (2√p) when x = y</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="worked-examples-4">Worked examples</h3>
+<p><strong>Example 1.</strong> Solve 3 − 2x ≥ 7.</p>
+<ul>
+<li>−2x ≥ 4 → divide by −2 and <strong>reverse</strong>: <strong>x ≤ −2</strong>.</li>
+</ul>
+<p><strong>Example 2 — absolute value.</strong> Solve |2x − 5| &lt; 7.</p>
+<ul>
+<li>−7 &lt; 2x − 5 &lt; 7 → −2 &lt; 2x &lt; 12 → <strong>−1 &lt; x &lt; 6</strong>.</li>
+</ul>
+<p><strong>Example 3 — AM–GM minimum.</strong> Find the minimum value of 4x + 9/x for x &gt; 0.</p>
+<ul>
+<li>4x + 9/x ≥ 2√(4x × 9/x) = 2√36 = <strong>12</strong>, reached when 4x = 9/x, i.e. x = 3/2.</li>
+</ul>
+<p><strong>Example 4 — maximum product.</strong> If x + y = 10 with x, y &gt; 0, find the largest value of xy.</p>
+<ul>
+<li>Largest when x = y = 5 → xy = <strong>25</strong>.</li>
+</ul>
+<p><strong>Example 5 — sign rules.</strong> If x &gt; y and z &lt; 0, which is true: xz &gt; yz, xz &lt; yz, x/z &gt; y/z?</p>
+<ul>
+<li>Multiplying or dividing by a negative reverses the inequality → <strong>xz &lt; yz</strong> (and x/z &lt; y/z).</li>
+</ul>
+<p><strong>Example 6 — numbers between 0 and 1.</strong> For 0 &lt; x &lt; 1, which is largest: x, x², √x or 1/x?</p>
+<ul>
+<li>Try x = 1/4: x = 0.25, x² = 0.0625, √x = 0.5, 1/x = 4 → <strong>1/x</strong> is largest; x² is smallest.</li>
+</ul>
+<p><strong>Example 7 — integer optimisation.</strong> a and b are integers with ab &lt; 0 and a² + b² ≤ 50. What is the least possible value of ab?</p>
+<ul>
+<li>ab is most negative when |a| and |b| are large and equal: a = 5, b = −5 gives a² + b² = 50 and <strong>ab = −25</strong>.</li>
+<li>Other pairs do worse: (6, −4) has 52 &gt; 50; (5, −4) gives −20; (7, −1) gives −7.</li>
+</ul>
+<div class="callout callout-warn"><div class="callout-title">Inequality traps</div>
+<ul>
+<li>Forgetting to reverse the sign after multiplying or dividing by a negative number is the commonest mistake.</li>
+<li>AM–GM works only for <strong>positive</strong> quantities; x + 16/x has no minimum if x may be negative.</li>
+<li>For |x| &gt; k the answer is <strong>two separate intervals</strong> joined by &quot;or&quot;.</li>
+</ul>
+</div>
+<h2 id="indices-সূচক">Indices (সূচক)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Law</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>aᵐ × aⁿ = a<sup>m+n</sup></td>
+<td>2³ × 2⁴ = 2⁷</td>
+</tr>
+<tr>
+<td>aᵐ ÷ aⁿ = a<sup>m−n</sup></td>
+<td>5⁶ ÷ 5² = 5⁴</td>
+</tr>
+<tr>
+<td>(aᵐ)ⁿ = a<sup>mn</sup></td>
+<td>(3²)³ = 3⁶</td>
+</tr>
+<tr>
+<td>(ab)ⁿ = aⁿbⁿ; (a/b)ⁿ = aⁿ/bⁿ</td>
+<td>(2x)³ = 8x³</td>
+</tr>
+<tr>
+<td>a⁰ = 1 (a ≠ 0)</td>
+<td>7⁰ = 1</td>
+</tr>
+<tr>
+<td>a⁻ⁿ = 1/aⁿ</td>
+<td>2⁻³ = 1/8</td>
+</tr>
+<tr>
+<td>a<sup>1/n</sup> = ⁿ√a; a<sup>m/n</sup> = (ⁿ√a)ᵐ</td>
+<td>8<sup>2/3</sup> = 4</td>
+</tr>
+<tr>
+<td>aˣ = aʸ (a &gt; 0, a ≠ 1) → x = y</td>
+<td>2<sup>x−6</sup> = 2⁻⁶ → x = 0</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-tip"><div class="callout-title">Index shortcuts</div>
+<ul>
+<li>Equal powers added: 2¹² + 2¹² + 2¹² + 2¹² = 4 × 2¹² = 2¹⁴ (not 2⁴⁸).</li>
+<li>Chains: aˣ = b and bʸ = a → a<sup>xy</sup> = a → <strong>xy = 1</strong>. aˣ = b, bʸ = c, cᶻ = a → <strong>xyz = 1</strong>.</li>
+<li>Expressions with 2ⁿ, 2ⁿ⁺¹, 2ⁿ⁻²: take out the smallest power and cancel it.</li>
+<li>To compare powers like 2⁶⁰, 3⁴⁸, 4³⁶, 5²⁴, rewrite them with a common exponent (here 12).</li>
+</ul>
+</div>
+<h3 id="worked-examples-5">Worked examples</h3>
+<p><strong>Example 1.</strong> Simplify (2⁵ × 4³)/8³.</p>
+<ul>
+<li>= 2⁵ × 2⁶ ÷ 2⁹ = 2² = <strong>4</strong>.</li>
+</ul>
+<p><strong>Example 2.</strong> Solve 3<sup>2x−1</sup> = 243.</p>
+<ul>
+<li>243 = 3⁵ → 2x − 1 = 5 → <strong>x = 3</strong>.</li>
+</ul>
+<p><strong>Example 3.</strong> Solve 4ˣ = 8.</p>
+<ul>
+<li>2<sup>2x</sup> = 2³ → <strong>x = 3/2</strong>.</li>
+</ul>
+<p><strong>Example 4 — take out the smallest power.</strong> Simplify (5<sup>n+2</sup> − 5ⁿ)/(5<sup>n+1</sup> + 5ⁿ).</p>
+<ul>
+<li>= 5ⁿ(25 − 1)/[5ⁿ(5 + 1)] = 24/6 = <strong>4</strong>.</li>
+</ul>
+<p><strong>Example 5 — fractional powers.</strong> Find 81<sup>3/4</sup> and (1/32)<sup>−2/5</sup>.</p>
+<ul>
+<li>81<sup>3/4</sup> = (⁴√81)³ = 3³ = <strong>27</strong>; (1/32)<sup>−2/5</sup> = 32<sup>2/5</sup> = 2² = <strong>4</strong>.</li>
+</ul>
+<p><strong>Example 6 — common base trick.</strong> If 2ˣ = 3ʸ = 6⁻ᶻ, find 1/x + 1/y + 1/z.</p>
+<ul>
+<li>Let each equal k: 2 = k<sup>1/x</sup>, 3 = k<sup>1/y</sup>, 6 = k<sup>−1/z</sup>. Since 2 × 3 = 6: k<sup>1/x + 1/y</sup> = k<sup>−1/z</sup> → 1/x + 1/y + 1/z = <strong>0</strong>.</li>
+</ul>
+<p><strong>Example 7 — comparing powers.</strong> Which is largest: 2⁶⁰, 3⁴⁸, 4³⁶ or 5²⁴?</p>
+<ul>
+<li>Write each as (…)¹²: 2⁶⁰ = 32¹², 3⁴⁸ = 81¹², 4³⁶ = 64¹², 5²⁴ = 25¹² → <strong>3⁴⁸</strong> is largest.</li>
+</ul>
+<div class="callout callout-warn"><div class="callout-title">Index traps</div>
+<ul>
+<li>aᵐ + aⁿ is <strong>not</strong> a<sup>m+n</sup>; only products combine exponents.</li>
+<li>(−2)² = 4 but −2² = −4: the minus sign is outside the power unless brackets are used.</li>
+<li>0⁰ is undefined; a⁰ = 1 needs a ≠ 0.</li>
+</ul>
+</div>
+<h2 id="surds-করণী">Surds (করণী)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>√a × √b = √(ab)</td>
+<td>√3 × √12 = √36 = 6</td>
+</tr>
+<tr>
+<td>√a ÷ √b = √(a/b)</td>
+<td>√50 ÷ √2 = 5</td>
+</tr>
+<tr>
+<td>Simplify by square factors</td>
+<td>√72 = √(36 × 2) = 6√2</td>
+</tr>
+<tr>
+<td>(a + √b)(a − √b) = a² − b</td>
+<td>(2 + √3)(2 − √3) = 1</td>
+</tr>
+<tr>
+<td>Rationalise 1/(√a + √b)</td>
+<td>multiply by (√a − √b): result (√a − √b)/(a − b)</td>
+</tr>
+<tr>
+<td>√(a + 2√b) = √x + √y</td>
+<td>where x + y = a and xy = b</td>
+</tr>
+<tr>
+<td>Componendo–dividendo</td>
+<td>if p/q = r/s then (p + q)/(p − q) = (r + s)/(r − s)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rational or irrational?</strong> √n is rational only when n is a perfect square (√49 = 7, √(8/18) = √(4/9) = 2/3); ∛343 = 7 is rational, ∛5 is irrational. A recurring decimal (0.5̇ = 5/9) is rational.</p>
+<h3 id="worked-examples-6">Worked examples</h3>
+<p><strong>Example 1.</strong> Rationalise 1/(√5 − √3).</p>
+<ul>
+<li>Multiply by (√5 + √3): (√5 + √3)/(5 − 3) = <strong>(√5 + √3)/2</strong>.</li>
+</ul>
+<p><strong>Example 2.</strong> Simplify (√7 + √3)(√7 − √3).</p>
+<ul>
+<li>= 7 − 3 = <strong>4</strong>.</li>
+</ul>
+<p><strong>Example 3 — square root of a surd.</strong> Simplify √(8 + 2√15).</p>
+<ul>
+<li>Need x + y = 8 and xy = 15 → x = 5, y = 3 → <strong>√5 + √3</strong>.</li>
+</ul>
+<p><strong>Example 4.</strong> If x = √3 + √2, find x² + 1/x².</p>
+<ul>
+<li>1/x = √3 − √2 (because (√3 + √2)(√3 − √2) = 1) → x + 1/x = 2√3 → x² + 1/x² = 12 − 2 = <strong>10</strong>.</li>
+</ul>
+<p><strong>Example 5 — comparing.</strong> Which is larger, √2 or ∛3?</p>
+<ul>
+<li>Raise both to the 6th power: (√2)⁶ = 8 and (∛3)⁶ = 9 → <strong>∛3</strong> is larger. (Likewise √0.3 ≈ 0.548 is larger than 1/2.)</li>
+</ul>
+<p><strong>Example 6 — componendo–dividendo.</strong> If y = 12/13, find [√(1 + y) + √(1 − y)]/[√(1 + y) − √(1 − y)].</p>
+<ul>
+<li>√(1 + y) = √(25/13) = 5/√13 and √(1 − y) = √(1/13) = 1/√13 → (5 + 1)/(5 − 1) = <strong>3/2</strong>.</li>
+</ul>
+<div class="callout callout-warn"><div class="callout-title">Surd traps</div>
+<ul>
+<li>√a + √b ≠ √(a + b): √9 + √16 = 7, but √25 = 5.</li>
+<li>When rationalising, multiply numerator <strong>and</strong> denominator by the conjugate.</li>
+</ul>
+</div>
+<h2 id="logarithms-লগারিদম">Logarithms (লগারিদম)</h2>
+<p>logₐ x = y means aʸ = x, defined for <strong>a &gt; 0, a ≠ 1, x &gt; 0</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Law</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product</td>
+<td>logₐ(mn) = logₐ m + logₐ n</td>
+</tr>
+<tr>
+<td>Quotient</td>
+<td>logₐ(m/n) = logₐ m − logₐ n</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>logₐ(mⁿ) = n logₐ m</td>
+</tr>
+<tr>
+<td>Base itself / one</td>
+<td>logₐ a = 1; logₐ 1 = 0</td>
+</tr>
+<tr>
+<td>Change of base</td>
+<td>logₐ b = log b ÷ log a = 1 ÷ log_b a</td>
+</tr>
+<tr>
+<td>Chain rule</td>
+<td>logₐ b × log_b c = logₐ c</td>
+</tr>
+<tr>
+<td>Power of the base</td>
+<td>log<sub>aⁿ</sub> b = (1/n) logₐ b</td>
+</tr>
+<tr>
+<td>Inverse</td>
+<td>a<sup>logₐ x</sup> = x</td>
+</tr>
+<tr>
+<td>Number of digits of N (N ≥ 1)</td>
+<td>⌊log₁₀ N⌋ + 1</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Common value</th>
+<th>≈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>log₁₀ 2</td>
+<td>0.3010</td>
+</tr>
+<tr>
+<td>log₁₀ 3</td>
+<td>0.4771</td>
+</tr>
+<tr>
+<td>log₁₀ 5 (= 1 − log 2)</td>
+<td>0.6990</td>
+</tr>
+<tr>
+<td>log₁₀ 7</td>
+<td>0.8451</td>
+</tr>
+<tr>
+<td>log₁₀ 10, ln e</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>&quot;log&quot; on its own usually means base 10 (common log); <strong>ln</strong> is the natural log, base e ≈ 2.718.</p>
+<div class="callout callout-exam"><div class="callout-title">Frequently asked</div>
+<ul>
+<li>logₐ a = 1 holds only when <strong>a &gt; 0 and a ≠ 1</strong>.</li>
+<li>log₅ 125 + log₂ 8 = 3 + 3 = <strong>6</strong>.</li>
+<li>The log of zero or of a negative number is <strong>undefined</strong>.</li>
+</ul>
+</div>
+<h3 id="worked-examples-7">Worked examples</h3>
+<p><strong>Example 1.</strong> Evaluate log₂ 64, log₃(1/81) and log₅ √5.</p>
+<ul>
+<li>2⁶ = 64 → <strong>6</strong>; 3⁻⁴ = 1/81 → <strong>−4</strong>; 5<sup>1/2</sup> = √5 → <strong>1/2</strong>.</li>
+</ul>
+<p><strong>Example 2.</strong> Evaluate log₂ 8 + log₃ 27 − log₅ 25.</p>
+<ul>
+<li>3 + 3 − 2 = <strong>4</strong>.</li>
+</ul>
+<p><strong>Example 3 — combining logs.</strong> Show that log(75/16) − 2 log(5/9) + log(32/243) = log 2.</p>
+<ul>
+<li>= log[(75/16) × (81/25) × (32/243)] = log(1,94,400/97,200) = <strong>log 2</strong>.</li>
+</ul>
+<p><strong>Example 4 — using log 2.</strong> Given log 2 = 0.3010, find log 8 and log 5.</p>
+<ul>
+<li>log 8 = 3 log 2 = <strong>0.9030</strong>; log 5 = log(10/2) = 1 − 0.3010 = <strong>0.6990</strong>.</li>
+</ul>
+<p><strong>Example 5.</strong> Solve log₃ x + log₃(x − 6) = 3.</p>
+<ul>
+<li>log₃[x(x − 6)] = 3 → x² − 6x = 27 → (x − 9)(x + 3) = 0 → x = 9 or −3.</li>
+<li>x must be positive (and x − 6 &gt; 0) → <strong>x = 9</strong>.</li>
+</ul>
+<p><strong>Example 6 — change of base.</strong> Find log₄ 8.</p>
+<ul>
+<li>log₂ 8 ÷ log₂ 4 = 3/2 → <strong>1.5</strong>.</li>
+</ul>
+<p><strong>Example 7 — logs of roots.</strong> Find log₂(∜2 × √8).</p>
+<ul>
+<li>∜2 = 2<sup>1/4</sup> and √8 = 2<sup>3/2</sup> → product 2<sup>7/4</sup> → <strong>7/4</strong>.</li>
+</ul>
+<p><strong>Example 8 — number of digits.</strong> How many digits does 2⁵⁰ have? (log 2 = 0.30103)</p>
+<ul>
+<li>log 2⁵⁰ = 50 × 0.30103 = 15.05 → ⌊15.05⌋ + 1 = <strong>16 digits</strong>.</li>
+</ul>
+<div class="callout callout-warn"><div class="callout-title">Log traps</div>
+<ul>
+<li>log(m + n) ≠ log m + log n; log(m/n) ≠ log m/log n.</li>
+<li>Reject any solution that makes the argument of a log zero or negative.</li>
+</ul>
+</div>
+<h2 id="sets-and-venn-diagrams-সেট-ও-ভেনচিত্র">Sets and Venn diagrams (সেট ও ভেনচিত্র)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Formula / fact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subsets of a set with n elements</td>
+<td>2ⁿ (power set P(A) has 2ⁿ members)</td>
+</tr>
+<tr>
+<td>Proper subsets</td>
+<td>2ⁿ − 1</td>
+</tr>
+<tr>
+<td>Two sets</td>
+<td>n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</td>
+</tr>
+<tr>
+<td>Only A</td>
+<td>n(A) − n(A ∩ B)</td>
+</tr>
+<tr>
+<td>Neither A nor B</td>
+<td>n(U) − n(A ∪ B)</td>
+</tr>
+<tr>
+<td>Everyone in at least one set</td>
+<td>n(A ∩ B) = n(A) + n(B) − n(U)</td>
+</tr>
+<tr>
+<td>Three sets</td>
+<td>n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A ∩ B) − n(B ∩ C) − n(C ∩ A) + n(A ∩ B ∩ C)</td>
+</tr>
+<tr>
+<td>De Morgan's laws</td>
+<td>(A ∪ B)′ = A′ ∩ B′; (A ∩ B)′ = A′ ∪ B′</td>
+</tr>
+<tr>
+<td>Cartesian product</td>
+<td>n(A × B) = n(A) × n(B)</td>
+</tr>
+<tr>
+<td>Empty set</td>
+<td>∅ = { } — a subset of every set; {0} and {∅} are <strong>not</strong> empty</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="hl" data-lang="text"><code class="language-text"> U  (everyone in the survey)
+┌────────────────────────────────────┐
+│  ┌──────────┬────────┬──────────┐  │
+│  │  only A  │ A ∩ B  │  only B  │  │
+│  └──────────┴────────┴──────────┘  │
+│    neither A nor B (outside both)  │
+└────────────────────────────────────┘
+</code></pre>
+<div class="callout callout-tip"><div class="callout-title">Three-set problems</div>
+<p>Fill the Venn diagram from the <strong>centre outwards</strong>: all three → exactly two (pair value minus the centre) → only one (single value minus its two pair regions plus the centre). Then add up.</p>
+</div>
+<h3 id="worked-examples-8">Worked examples</h3>
+<p><strong>Example 1.</strong> In a class of 60, 35 students like tea, 30 like coffee and 10 like both. How many like neither?</p>
+<ul>
+<li>n(T ∪ C) = 35 + 30 − 10 = 55 → neither = 60 − 55 = <strong>5</strong>.</li>
+</ul>
+<p><strong>Example 2.</strong> Of 100 people, 72 speak Bangla and 43 speak English, and everyone speaks at least one of them. How many speak both? How many speak only English?</p>
+<ul>
+<li>Both = 72 + 43 − 100 = <strong>15</strong>; only English = 43 − 15 = <strong>28</strong>.</li>
+</ul>
+<p><strong>Example 3 — three sets.</strong> Of 100 students, 50 study Physics, 45 Chemistry and 40 Mathematics; 15 study P and C, 20 study C and M, 10 study P and M, and 5 study all three. How many study none of these? How many study exactly one?</p>
+<ul>
+<li>n(P ∪ C ∪ M) = 50 + 45 + 40 − 15 − 20 − 10 + 5 = 95 → none = <strong>5</strong>.</li>
+<li>Only P = 50 − 15 − 10 + 5 = 30; only C = 45 − 15 − 20 + 5 = 15; only M = 40 − 20 − 10 + 5 = 15 → exactly one = <strong>60</strong>.</li>
+</ul>
+<p><strong>Example 4.</strong> A = {x : x is a prime factor of 30}. List A and count its subsets.</p>
+<ul>
+<li>A = {2, 3, 5} → 2³ = <strong>8</strong> subsets (7 proper subsets).</li>
+</ul>
+<p><strong>Example 5.</strong> A = {x ∈ ℕ : x² = 9 and 2x = 4}. What is A?</p>
+<ul>
+<li>x² = 9 gives x = 3 (in ℕ), but 2x = 4 gives x = 2; no number satisfies both → <strong>A = ∅</strong>.</li>
+</ul>
+<div class="callout callout-warn"><div class="callout-title">Set traps</div>
+<ul>
+<li>Subtract the overlap once for two sets; for three sets add the triple overlap back.</li>
+<li>&quot;Only A&quot; and &quot;A&quot; are different counts.</li>
+<li>The number of subsets includes ∅ and the set itself.</li>
+</ul>
+</div>
+<h2 id="functions-ফাংশন">Functions (ফাংশন)</h2>
+<p>A <strong>function</strong> f: A → B assigns to every element of the domain A <strong>exactly one</strong> value in B. The set of actual outputs is the <strong>range</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>replace x everywhere: f(x) = x² − 3x + 2 → f(2) = 0, f(−1) = 6</td>
+</tr>
+<tr>
+<td>Composition</td>
+<td>(f ∘ g)(x) = f(g(x)) — apply g first</td>
+</tr>
+<tr>
+<td>Inverse</td>
+<td>swap x and y, then solve for y</td>
+</tr>
+<tr>
+<td>Domain restrictions</td>
+<td>denominator ≠ 0; expression under √ ≥ 0; log argument &gt; 0</td>
+</tr>
+<tr>
+<td>Increasing / decreasing</td>
+<td>test the end points and one middle value of the interval</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="worked-examples-9">Worked examples</h3>
+<p><strong>Example 1.</strong> f(x) = 2x + 3 and g(x) = x². Find f(g(2)) and g(f(2)).</p>
+<ul>
+<li>f(g(2)) = f(4) = <strong>11</strong>; g(f(2)) = g(7) = <strong>49</strong> (composition is not commutative).</li>
+</ul>
+<p><strong>Example 2 — inverse.</strong> Find f⁻¹(x) if f(x) = (3x − 2)/5.</p>
+<ul>
+<li>y = (3x − 2)/5 → 5y = 3x − 2 → x = (5y + 2)/3 → <strong>f⁻¹(x) = (5x + 2)/3</strong>.</li>
+</ul>
+<p><strong>Example 3 — domain.</strong> Find the domain of √(4 − x) and of 1/(x² − 9).</p>
+<ul>
+<li>4 − x ≥ 0 → <strong>x ≤ 4</strong>; x² − 9 ≠ 0 → <strong>x ≠ ±3</strong>.</li>
+</ul>
+<p><strong>Example 4.</strong> If f(x) = (x + 1)/(x − 1), find f(f(x)).</p>
+<ul>
+<li>f(f(x)) = [(x + 1)/(x − 1) + 1] ÷ [(x + 1)/(x − 1) − 1] = [2x/(x − 1)] ÷ [2/(x − 1)] = <strong>x</strong> (for x ≠ 1).</li>
+</ul>
+<p><strong>Example 5 — behaviour on an interval.</strong> As x goes from 1 to 4, how does 1/(x − 5) change?</p>
+<ul>
+<li>x − 5 goes from −4 to −1, so 1/(x − 5) goes from −0.25 to −1: it <strong>decreases</strong> all the way. Check middle values too (x = 2 → −1/3).</li>
+</ul>
+<h2 id="arithmetic-and-geometric-progressions-সমান্তর-ও-গুণোত্তর-ধারা">Arithmetic and geometric progressions (সমান্তর ও গুণোত্তর ধারা)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>AP (common difference d)</th>
+<th>GP (common ratio r)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nth term</td>
+<td>tₙ = a + (n − 1)d</td>
+<td>tₙ = a r<sup>n−1</sup></td>
+</tr>
+<tr>
+<td>Sum of n terms</td>
+<td>Sₙ = n/2 [2a + (n − 1)d] = n/2 (first + last)</td>
+<td>Sₙ = a(rⁿ − 1)/(r − 1), r ≠ 1</td>
+</tr>
+<tr>
+<td>Number of terms</td>
+<td>n = (last − first)/d + 1</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Infinite sum</td>
+<td>—</td>
+<td>a/(1 − r) when −1 &lt; r &lt; 1</td>
+</tr>
+<tr>
+<td>Middle (mean) of a and b</td>
+<td>(a + b)/2</td>
+<td>√(ab)</td>
+</tr>
+<tr>
+<td>Three terms</td>
+<td>a − d, a, a + d</td>
+<td>a/r, a, ar</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Special sum</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 + 2 + … + n</td>
+<td>n(n + 1)/2</td>
+</tr>
+<tr>
+<td>1² + 2² + … + n²</td>
+<td>n(n + 1)(2n + 1)/6</td>
+</tr>
+<tr>
+<td>1³ + 2³ + … + n³</td>
+<td>[n(n + 1)/2]²</td>
+</tr>
+<tr>
+<td>First n odd numbers</td>
+<td>n²</td>
+</tr>
+<tr>
+<td>First n even numbers</td>
+<td>n(n + 1)</td>
+</tr>
+<tr>
+<td>1 − 1 + 1 − 1 + … (2n + 1 terms)</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="worked-examples-10">Worked examples</h3>
+<p><strong>Example 1.</strong> Find the 20th term of 7, 11, 15, …</p>
+<ul>
+<li>a = 7, d = 4 → t₂₀ = 7 + 19 × 4 = <strong>83</strong>.</li>
+</ul>
+<p><strong>Example 2.</strong> How many terms are there in 5, 9, 13, …, 101?</p>
+<ul>
+<li>n = (101 − 5)/4 + 1 = <strong>25</strong>.</li>
+</ul>
+<p><strong>Example 3.</strong> Find the sum 2 + 5 + 8 + … to 20 terms.</p>
+<ul>
+<li>Last term = 2 + 19 × 3 = 59 → S = 20/2 × (2 + 59) = <strong>610</strong>.</li>
+</ul>
+<p><strong>Example 4 — AP with negative terms.</strong> Find 30 + 26 + 22 + … + (−10).</p>
+<ul>
+<li>n = (−10 − 30)/(−4) + 1 = 11 → S = 11/2 × (30 − 10) = <strong>110</strong>.</li>
+</ul>
+<p><strong>Example 5 — GP.</strong> For 2, 6, 18, …, find the 8th term and the sum of the first 6 terms.</p>
+<ul>
+<li>t₈ = 2 × 3⁷ = <strong>4,374</strong>; S₆ = 2(3⁶ − 1)/(3 − 1) = <strong>728</strong>.</li>
+</ul>
+<p><strong>Example 6 — two terms given.</strong> In a GP the 2nd term is 6 and the 5th term is 162. Find the 4th term.</p>
+<ul>
+<li>ar⁴ ÷ ar = r³ = 27 → r = 3, a = 2 → t₄ = 2 × 27 = <strong>54</strong>.</li>
+</ul>
+<p><strong>Example 7 — infinite GP.</strong> Find 1 + 1/3 + 1/9 + …</p>
+<ul>
+<li>a/(1 − r) = 1/(1 − 1/3) = <strong>3/2</strong>.</li>
+</ul>
+<p><strong>Example 8 — multiples.</strong> Find the sum of all two-digit numbers divisible by 7.</p>
+<ul>
+<li>14, 21, …, 98: n = (98 − 14)/7 + 1 = 13 → S = 13/2 × (14 + 98) = <strong>728</strong>.</li>
+</ul>
+<div class="callout callout-warn"><div class="callout-title">Progression traps</div>
+<ul>
+<li>The nth term uses (n − 1), not n: the 15th term of 1, 5, 9, … is 1 + 14 × 4 = 57.</li>
+<li>Count terms with (last − first)/d + 1 — forgetting the &quot;+ 1&quot; is the classic slip.</li>
+<li>The infinite GP formula works only when −1 &lt; r &lt; 1.</li>
+</ul>
+</div>
+<h2 id="quick-revision">Quick revision</h2>
+<ul>
+<li>x + 1/x = k → x² + 1/x² = k² − 2, x³ + 1/x³ = k³ − 3k; x − 1/x = k → x² + 1/x² = k² + 2.</li>
+<li>a² + b² = (a + b)² − 2ab; 4ab = (a + b)² − (a − b)²; ab + bc + ca = [(a + b + c)² − Σa²]/2.</li>
+<li>a + b + c = 0 → a³ + b³ + c³ = 3abc.</li>
+<li>a³ ± b³ = (a ± b)(a² ∓ ab + b²); a⁴ + 4b⁴ = (a² + 2ab + 2b²)(a² − 2ab + 2b²).</li>
+<li>Split the middle term: two numbers with product ac and sum b.</li>
+<li>Factor theorem: f(k) = 0 ⇔ (x − k) is a factor; remainder of f(x) ÷ (x − k) = f(k).</li>
+<li>HCF of monomials: lowest powers; LCM: highest powers.</li>
+<li>Two-digit number 10a + b; number − reverse = 9(a − b).</li>
+<li>a₁/a₂ = b₁/b₂ ≠ c₁/c₂ → no solution (parallel lines).</li>
+<li>Roots: sum −b/a, product c/a; D = b² − 4ac decides the nature of the roots.</li>
+<li>Squaring may add extraneous roots — always check (√(2x − 3) + 5 = 3 → ∅).</li>
+<li>Multiplying an inequality by a negative reverses it; |x − a| &lt; k → a − k &lt; x &lt; a + k.</li>
+<li>AM ≥ GM: x + k/x ≥ 2√k for x &gt; 0; x + y fixed → xy largest when x = y.</li>
+<li>aᵐ × aⁿ = a<sup>m+n</sup>; a⁻ⁿ = 1/aⁿ; a⁰ = 1; aˣ = b and bʸ = a → xy = 1.</li>
+<li>2¹² + 2¹² + 2¹² + 2¹² = 2¹⁴.</li>
+<li>(a + √b)(a − √b) = a² − b; rationalise with the conjugate.</li>
+<li>logₐ(mn) = logₐ m + logₐ n; logₐ mⁿ = n logₐ m; logₐ a = 1 needs a &gt; 0, a ≠ 1.</li>
+<li>log 2 ≈ 0.3010, log 3 ≈ 0.4771; digits of N = ⌊log N⌋ + 1.</li>
+<li>n(A ∪ B) = n(A) + n(B) − n(A ∩ B); 3 sets: add singles, subtract pairs, add the triple.</li>
+<li>A set with n elements has 2ⁿ subsets.</li>
+<li>AP: tₙ = a + (n − 1)d, Sₙ = n/2 (first + last); GP: tₙ = a r<sup>n−1</sup>, S∞ = a/(1 − r).</li>
+<li>1 + 2 + … + n = n(n + 1)/2; sum of first n odd numbers = n².</li>
+</ul>
+
+  </div>
+  <nav class="pager"><a class="pager-prev" href="math-arith.html"><span>Previous</span>Arithmetic</a><a class="pager-next" href="math-geometry.html"><span>Next</span>Geometry, Mensuration &amp; Trigonometry</a></nav>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-inner"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#how-algebra-is-asked">How algebra is asked</a></li><li class="lvl2"><a href="#algebraic-identities-বীজগাণিতিক-সূত্রাবলি">Algebraic identities (বীজগাণিতিক সূত্রাবলি)</a></li><li class="lvl3"><a href="#core-identities">Core identities</a></li><li class="lvl3"><a href="#the-x-1x-family">The &quot;x + 1/x&quot; family</a></li><li class="lvl3"><a href="#worked-examples">Worked examples</a></li><li class="lvl2"><a href="#factorisation-উৎপাদকে-বিশ্লেষণ">Factorisation (উৎপাদকে বিশ্লেষণ)</a></li><li class="lvl3"><a href="#worked-examples-1">Worked examples</a></li><li class="lvl2"><a href="#linear-equations-and-word-problems-সরল-সমীকরণ">Linear equations and word problems (সরল সমীকরণ)</a></li><li class="lvl3"><a href="#translating-words">Translating words</a></li><li class="lvl3"><a href="#two-equations-in-two-unknowns">Two equations in two unknowns</a></li><li class="lvl3"><a href="#worked-examples-2">Worked examples</a></li><li class="lvl2"><a href="#quadratic-equations-দ্বিঘাত-সমীকরণ">Quadratic equations (দ্বিঘাত সমীকরণ)</a></li><li class="lvl3"><a href="#key-formulas">Key formulas</a></li><li class="lvl3"><a href="#worked-examples-3">Worked examples</a></li><li class="lvl2"><a href="#inequalities-and-amgm-অসমতা">Inequalities and AM–GM (অসমতা)</a></li><li class="lvl3"><a href="#worked-examples-4">Worked examples</a></li><li class="lvl2"><a href="#indices-সূচক">Indices (সূচক)</a></li><li class="lvl3"><a href="#worked-examples-5">Worked examples</a></li><li class="lvl2"><a href="#surds-করণী">Surds (করণী)</a></li><li class="lvl3"><a href="#worked-examples-6">Worked examples</a></li><li class="lvl2"><a href="#logarithms-লগারিদম">Logarithms (লগারিদম)</a></li><li class="lvl3"><a href="#worked-examples-7">Worked examples</a></li><li class="lvl2"><a href="#sets-and-venn-diagrams-সেট-ও-ভেনচিত্র">Sets and Venn diagrams (সেট ও ভেনচিত্র)</a></li><li class="lvl3"><a href="#worked-examples-8">Worked examples</a></li><li class="lvl2"><a href="#functions-ফাংশন">Functions (ফাংশন)</a></li><li class="lvl3"><a href="#worked-examples-9">Worked examples</a></li><li class="lvl2"><a href="#arithmetic-and-geometric-progressions-সমান্তর-ও-গুণোত্তর-ধারা">Arithmetic and geometric progressions (সমান্তর ও গুণোত্তর ধারা)</a></li><li class="lvl3"><a href="#worked-examples-10">Worked examples</a></li><li class="lvl2"><a href="#quick-revision">Quick revision</a></li></ul></div></aside>
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="../";</script>
+<script src="../assets/data/search.js"></script>
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

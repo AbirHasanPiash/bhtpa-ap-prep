@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Engineering · BHTPA AP Prep</title>
+<meta name="description" content="SDLC and process models (waterfall to Scrum and DevOps), requirements &amp; SRS, design (DFD, UML, cohesion &amp; coupling, patterns), testing levels &amp; techniques with cyclomatic complexity, estimation (COCOMO, function points, PERT), quality models (CMMI) and maintenance &amp; Git.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout has-toc">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="../index.html">This week</a>
+<a class="nav-link" href="../exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="../day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="../day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="../day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="../day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="../day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="../day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="../day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="../final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="../exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="../viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library" open><summary>Full library (optional)</summary>
+<a class="nav-link" href="../library.html">Library home</a>
+<a class="nav-link" href="../circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="../practice.html">Topic practice</a>
+<a class="nav-link" href="../pyq.html">Previous year questions</a>
+<a class="nav-link" href="../mock.html">MCQ mock tests</a>
+<a class="nav-link" href="../written.html">Written practice</a>
+<a class="nav-link" href="../review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="../notes.html">All notes</a>
+<a class="nav-link" href="../revision.html">Quick revision of all notes</a>
+<details class="nav-sub" open><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="../notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="../notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="../notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="../notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="../notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="../notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="../notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="../notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="../notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="../notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="../notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="../notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="../notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="../notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="../notes/cse-web.html">Web Technologies</a>
+<a class="nav-link active" href="../notes/cse-se.html" aria-current="page">Software Engineering</a>
+<a class="nav-link" href="../notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="../notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="../notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="../notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="../notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="../notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="../notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="../notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="../notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="../notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="../notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="../notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="../notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="../notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="../notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="../notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="../notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="../notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="../notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="../exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="../syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="../study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="../resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+
+<article class="note" data-note="cse-se">
+  <header class="page-head">
+    <div class="crumbs"><a href="../notes.html">Notes</a><span>/</span><span class="badge s-cse">CSE &amp; Technical</span></div>
+    <h1>Software Engineering</h1>
+    <p class="lede">SDLC and process models (waterfall to Scrum and DevOps), requirements &amp; SRS, design (DFD, UML, cohesion &amp; coupling, patterns), testing levels &amp; techniques with cyclomatic complexity, estimation (COCOMO, function points, PERT), quality models (CMMI) and maintenance &amp; Git.</p>
+    <div class="note-actions">
+      <span class="muted">≈ 14 min read</span>
+      <button class="btn done-toggle" type="button" data-note="cse-se" aria-pressed="false">Mark as studied</button>
+      <a class="btn btn-primary" href="../practice.html?topic=cse:se">Practice 72 MCQs</a>
+    </div>
+  </header>
+  <div class="prose">
+<h2 id="basics">Basics</h2>
+<p><strong>Software engineering</strong> (IEEE) is the application of a <em>systematic, disciplined, quantifiable approach</em> to the development, operation and maintenance of software. The term became popular at the <strong>NATO Software Engineering Conference (1968)</strong>, called in response to the <strong>&quot;software crisis&quot;</strong>: projects over budget, late, unreliable and hard to maintain.</p>
+<ul>
+<li><strong>Software ≠ program.</strong> Software = programs + documentation + configuration data + operating procedures.</li>
+<li>Software <strong>doesn't wear out</strong>, but it <strong>deteriorates</strong> as changes introduce defects. Hardware follows a &quot;bathtub curve&quot;; software's idealised failure curve declines, then rises with each change.</li>
+<li><strong>Software crisis → solutions:</strong> process models, structured/OO design, testing, CASE tools, metrics.</li>
+</ul>
+<h2 id="sdlc-the-life-cycle">SDLC — the life cycle</h2>
+<ol>
+<li><strong>Feasibility study.</strong> Can and should it be built? Check <strong>TELOS</strong>: Technical, Economic (cost–benefit), Legal, Operational, Schedule.</li>
+<li><strong>Requirements analysis and specification.</strong> Produces the <strong>SRS</strong>.</li>
+<li><strong>Design.</strong> High-level (architecture, modules) and low-level (algorithms, data structures).</li>
+<li><strong>Implementation/coding.</strong></li>
+<li><strong>Testing.</strong></li>
+<li><strong>Deployment.</strong></li>
+<li><strong>Maintenance.</strong> Usually the <strong>costliest</strong> phase over the system's life (often 60%+ of total cost).</li>
+</ol>
+<div class="callout callout-exam"><div class="callout-title">Frequently asked</div>
+<p>The phase where errors are <strong>cheapest to fix</strong> is <strong>requirements</strong>. The cost of fixing a defect grows steeply with each later phase. The <strong>longest/costliest phase overall</strong> is <strong>maintenance</strong>.</p>
+</div>
+<h2 id="process-models">Process models</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Key idea</th>
+<th>Best when</th>
+<th>Weakness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Waterfall</strong> (Royce, 1970)</td>
+<td>Sequential phases; each ends before the next starts</td>
+<td>Requirements are clear and stable (e.g. govt projects with fixed specs)</td>
+<td>No working software until late; changes are costly</td>
+</tr>
+<tr>
+<td><strong>V-model</strong></td>
+<td>Waterfall with a matching test phase for every development phase (verification ↔ validation)</td>
+<td>Safety-critical systems</td>
+<td>Rigid</td>
+</tr>
+<tr>
+<td><strong>Incremental</strong></td>
+<td>Build and deliver in increments, each adding features</td>
+<td>Core needed early, rest later</td>
+<td>Needs good up-front architecture</td>
+</tr>
+<tr>
+<td><strong>Iterative</strong></td>
+<td>Repeated cycles refine the whole system</td>
+<td>Requirements evolve</td>
+<td>Scope creep</td>
+</tr>
+<tr>
+<td><strong>Prototyping</strong></td>
+<td>Build a quick prototype to clarify requirements (<em>throw-away</em> or <em>evolutionary</em>)</td>
+<td>Unclear requirements, UI-heavy systems</td>
+<td>Users may mistake prototype for product</td>
+</tr>
+<tr>
+<td><strong>Spiral</strong> (Boehm, 1986)</td>
+<td>Iterations through 4 quadrants: objectives → <strong>risk analysis</strong> → development → planning</td>
+<td>Large, high-risk projects</td>
+<td>Complex, costly, needs risk expertise</td>
+</tr>
+<tr>
+<td><strong>RAD</strong> (Rapid Application Development)</td>
+<td>Time-boxed (60–90 days), reusable components, user involvement</td>
+<td>Modular business apps with skilled teams</td>
+<td>Not for high-risk/technical systems</td>
+</tr>
+<tr>
+<td><strong>Agile</strong></td>
+<td>Iterative, incremental, customer collaboration, working software every few weeks</td>
+<td>Changing requirements</td>
+<td>Less documentation; needs committed customer</td>
+</tr>
+<tr>
+<td><strong>Big-bang</strong></td>
+<td>Little planning, just code</td>
+<td>Tiny/academic projects</td>
+<td>Very risky</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-tip"><div class="callout-title">Model-matching shortcut</div>
+<p>Risk → <strong>Spiral</strong>. Unclear requirements → <strong>Prototyping</strong>. Fixed requirements → <strong>Waterfall</strong>. Testing paired with each phase → <strong>V-model</strong>. Speed with components → <strong>RAD</strong>. Frequent change → <strong>Agile</strong>.</p>
+</div>
+<h3 id="agile-scrum-xp-kanban-devops">Agile, Scrum, XP, Kanban, DevOps</h3>
+<p><strong>Agile Manifesto (2001)</strong> — 4 values:</p>
+<ul>
+<li><strong>Individuals and interactions</strong> over processes and tools.</li>
+<li><strong>Working software</strong> over comprehensive documentation.</li>
+<li><strong>Customer collaboration</strong> over contract negotiation.</li>
+<li><strong>Responding to change</strong> over following a plan.</li>
+</ul>
+<p>The manifesto also lists 12 principles.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scrum element</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Roles</td>
+<td><strong>Product Owner</strong> (owns the product backlog, maximises value), <strong>Scrum Master</strong> (servant-leader, removes impediments), <strong>Developers</strong> (the self-organising team)</td>
+</tr>
+<tr>
+<td>Artifacts</td>
+<td><strong>Product backlog</strong>, <strong>sprint backlog</strong>, <strong>increment</strong></td>
+</tr>
+<tr>
+<td>Events</td>
+<td><strong>Sprint</strong> (time-box of 1–4 weeks), sprint planning, <strong>daily scrum (15 minutes)</strong>, sprint review, sprint retrospective</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>User stories (&quot;As a <em>user</em>, I want <em>goal</em> so that <em>benefit</em>&quot;), story points, burndown chart, velocity</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>XP (Extreme Programming):</strong> pair programming, <strong>test-driven development (TDD)</strong>, continuous integration, refactoring, small releases, collective code ownership.</li>
+<li><strong>Kanban:</strong> a visual board (To-do → Doing → Done) with <strong>work-in-progress (WIP) limits</strong>; continuous flow, not sprints.</li>
+<li><strong>Lean:</strong> eliminate waste, deliver fast.</li>
+<li><strong>DevOps:</strong> merges development and operations. Practices:
+<ul>
+<li><strong>CI/CD</strong> (continuous integration/delivery/deployment).</li>
+<li>Infrastructure as code.</li>
+<li>Automated testing and monitoring.</li>
+<li>Tools: Git, Jenkins/GitHub Actions, Docker, Kubernetes, Ansible/Terraform.</li>
+</ul>
+</li>
+</ul>
+<h2 id="requirements-engineering">Requirements engineering</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Functional requirements</th>
+<th>Non-functional requirements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>What</strong> the system must do</td>
+<td><strong>How well</strong> it must do it (quality attributes/constraints)</td>
+</tr>
+<tr>
+<td>&quot;The system shall let an investor apply for space online&quot;</td>
+<td>&quot;Pages load within 2 seconds&quot;; &quot;data encrypted at rest&quot;; &quot;99.9% uptime&quot;</td>
+</tr>
+<tr>
+<td>Features, functions, use cases</td>
+<td>Performance, security, usability, reliability, availability, scalability, maintainability, portability</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Process:</strong> elicitation (interviews, questionnaires, observation, brainstorming, JAD workshops, prototyping) → analysis → specification (<strong>SRS</strong>) → validation (reviews, prototypes) → management (change control, <strong>traceability matrix</strong>).</p>
+<p><strong>A good SRS</strong> (IEEE 830 / ISO/IEC/IEEE 29148) is correct, <strong>unambiguous</strong>, complete, consistent, ranked for importance, <strong>verifiable</strong>, modifiable and <strong>traceable</strong>. It states <em>what</em>, not <em>how</em>.</p>
+<h2 id="design-and-modelling">Design and modelling</h2>
+<h3 id="data-flow-diagrams-dfd">Data Flow Diagrams (DFD)</h3>
+<ul>
+<li>Symbols: <strong>process</strong> (circle/rounded box), <strong>data flow</strong> (arrow), <strong>data store</strong> (open rectangle/parallel lines), <strong>external entity</strong> (square).</li>
+<li>The <strong>context diagram = Level-0 DFD</strong>: the whole system as <strong>one process</strong> with its external entities. Level 1, Level 2 … decompose it further. Flows must <strong>balance</strong> between levels.</li>
+<li>A DFD shows <strong>data movement, not control flow</strong> (no loops or decisions).</li>
+</ul>
+<h3 id="uml-unified-modeling-language">UML (Unified Modeling Language)</h3>
+<p>Standardised by the <strong>OMG (1997)</strong>. It came from Booch, Rumbaugh and Jacobson, the &quot;three amigos&quot;. UML 2.x has <strong>14 diagrams</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Structural</th>
+<th>Behavioural</th>
+<th>Interaction (a subset of behavioural)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Class</strong>, object, component, <strong>deployment</strong>, package, composite structure, profile</td>
+<td><strong>Use case</strong>, <strong>activity</strong>, <strong>state machine</strong></td>
+<td><strong>Sequence</strong>, communication, timing, interaction overview</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Use case diagram:</strong> actors (stick figures), use cases (ovals), the system boundary, and <code>«include»</code> (always used) vs <code>«extend»</code> (optional/conditional).</li>
+<li><strong>Class diagram relationships:</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Relationship</th>
+<th>Notation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Association</td>
+<td>Solid line</td>
+<td>&quot;uses / knows&quot;</td>
+</tr>
+<tr>
+<td><strong>Aggregation</strong></td>
+<td>Line with <strong>hollow diamond</strong></td>
+<td>Whole–part, parts can exist independently (Department–Teacher)</td>
+</tr>
+<tr>
+<td><strong>Composition</strong></td>
+<td>Line with <strong>filled diamond</strong></td>
+<td>Strong whole–part, parts die with the whole (House–Room)</td>
+</tr>
+<tr>
+<td>Generalisation / inheritance</td>
+<td>Line with <strong>hollow triangle</strong></td>
+<td>&quot;is-a&quot;</td>
+</tr>
+<tr>
+<td>Realisation</td>
+<td><strong>Dashed</strong> line with hollow triangle</td>
+<td>Class implements interface</td>
+</tr>
+<tr>
+<td>Dependency</td>
+<td><strong>Dashed</strong> arrow</td>
+<td>Temporary use</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Sequence diagram:</strong> messages over time between lifelines; best for showing the <strong>order of interactions</strong>.</li>
+</ul>
+<h3 id="cohesion-and-coupling">Cohesion and coupling</h3>
+<p>Good design has <strong>high cohesion</strong> and <strong>low coupling</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cohesion (worst → best)</th>
+<th>Coupling (worst → best)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coincidental</td>
+<td>Content (one module modifies another's internals)</td>
+</tr>
+<tr>
+<td>Logical</td>
+<td>Common (shared global data)</td>
+</tr>
+<tr>
+<td>Temporal</td>
+<td>External</td>
+</tr>
+<tr>
+<td>Procedural</td>
+<td>Control (passing control flags)</td>
+</tr>
+<tr>
+<td>Communicational</td>
+<td>Stamp (passing whole data structures)</td>
+</tr>
+<tr>
+<td>Sequential</td>
+<td><strong>Data</strong> (passing only needed data) — best</td>
+</tr>
+<tr>
+<td><strong>Functional</strong> — best</td>
+<td>(Message coupling, the loosest, in OO systems)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Other design principles:</p>
+<ul>
+<li>Abstraction, modularity, <strong>information hiding</strong> (Parnas), stepwise refinement, separation of concerns.</li>
+<li><strong>SOLID</strong>: Single responsibility, Open–closed, Liskov substitution, Interface segregation, Dependency inversion.</li>
+<li>DRY (don't repeat yourself), KISS (keep it simple), YAGNI (you aren't gonna need it).</li>
+</ul>
+<h3 id="architecture-styles-and-design-patterns">Architecture styles and design patterns</h3>
+<ul>
+<li><strong>Layered</strong> (presentation–business–data), <strong>client–server</strong>, <strong>MVC</strong>, <strong>microservices</strong> (small independently deployable services) vs <strong>monolith</strong>, event-driven, pipe-and-filter, service-oriented (SOA).</li>
+<li><strong>Design patterns (&quot;Gang of Four&quot;, 1994): 23 patterns</strong> in three groups:
+<ul>
+<li><strong>Creational:</strong> Singleton, Factory Method, Abstract Factory, Builder, Prototype.</li>
+<li><strong>Structural:</strong> Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy.</li>
+<li><strong>Behavioural:</strong> Observer, Strategy, Command, Iterator, State, Template Method, Chain of Responsibility, Mediator, Memento, Visitor, Interpreter.</li>
+</ul>
+</li>
+<li><strong>Singleton</strong> = exactly one instance (e.g. a configuration manager). <strong>Observer</strong> = publish–subscribe notifications. <strong>Adapter</strong> = converts one interface to another. <strong>Factory</strong> = creates objects without exposing the concrete class.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<ul>
+<li><strong>Verification:</strong> &quot;Are we building the product <strong>right</strong>?&quot; (reviews, inspections, conforms to spec). <strong>Validation:</strong> &quot;Are we building the <strong>right</strong> product?&quot; (meets user needs, by testing the running system). Coined by Boehm.</li>
+<li><strong>Error</strong> (human mistake) → <strong>fault/defect/bug</strong> (in the code) → <strong>failure</strong> (wrong behaviour when run).</li>
+<li>Testing shows the <strong>presence</strong> of bugs, never their absence (Dijkstra).</li>
+</ul>
+<h3 id="levels-of-testing">Levels of testing</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Tests</th>
+<th>By</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unit</strong></td>
+<td>Individual functions/classes</td>
+<td>Developers (JUnit, pytest)</td>
+</tr>
+<tr>
+<td><strong>Integration</strong></td>
+<td>Interfaces between modules: <em>top-down</em> (uses <strong>stubs</strong>), <em>bottom-up</em> (uses <strong>drivers</strong>), <em>big-bang</em>, <em>sandwich</em></td>
+<td>Developers/testers</td>
+</tr>
+<tr>
+<td><strong>System</strong></td>
+<td>The complete system against requirements (functional + non-functional)</td>
+<td>Independent testers</td>
+</tr>
+<tr>
+<td><strong>Acceptance</strong></td>
+<td>Whether the customer accepts it: <strong>alpha</strong> (at the developer's site, by users) and <strong>beta</strong> (at the customer's site, real environment), UAT</td>
+<td>Customers/users</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-exam"><div class="callout-title">Stubs vs drivers</div>
+<p><strong>Top-down</strong> integration uses <strong>stubs</strong> (dummy lower modules that are called). <strong>Bottom-up</strong> uses <strong>drivers</strong> (dummy upper modules that call the module under test).</p>
+</div>
+<h3 id="black-box-vs-white-box">Black-box vs white-box</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Black-box (functional, behavioural)</th>
+<th>White-box (structural, glass-box)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Based on the specification; code not seen</td>
+<td>Based on the internal code</td>
+</tr>
+<tr>
+<td>Equivalence partitioning, <strong>boundary value analysis</strong>, decision tables, state transition, cause–effect graphing</td>
+<td>Statement, <strong>branch/decision</strong>, condition, path coverage; basis path testing; loop testing</td>
+</tr>
+<tr>
+<td>Done by testers</td>
+<td>Usually by developers</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Boundary value analysis example:</strong> valid input 1–100 → test <strong>0, 1, 2, 99, 100, 101</strong>. <strong>Equivalence partitioning:</strong> one test from each class: below range, in range, above range.</p>
+<h3 id="cyclomatic-complexity-mccabe">Cyclomatic complexity (McCabe)</h3>
+<p><strong>V(G) = E − N + 2P</strong> (E = edges, N = nodes, P = connected components — 1 for a single program)
+<strong>= number of decision (predicate) nodes + 1 = number of regions</strong> of the planar flow graph.</p>
+<ul>
+<li>A program with 3 independent <code>if</code> statements (no else-if chains) → <strong>V(G) = 4</strong>. That is the number of <strong>independent paths</strong>, and so the minimum number of test cases for basis-path coverage.</li>
+<li>A flow graph with 9 edges and 7 nodes → V(G) = 9 − 7 + 2 = <strong>4</strong>.</li>
+<li>V(G) &gt; 10 is usually considered too complex (refactor).</li>
+</ul>
+<h3 id="other-kinds-of-testing">Other kinds of testing</h3>
+<ul>
+<li><strong>Regression:</strong> re-run tests after changes. <strong>Smoke:</strong> quick check that the build basically works. <strong>Sanity:</strong> narrow check of a specific fix.</li>
+<li><strong>Performance:</strong> <strong>load</strong> (expected load), <strong>stress</strong> (beyond capacity), spike, endurance. Also <strong>security</strong> (penetration testing), usability and compatibility testing.</li>
+<li><strong>Static testing</strong> (reviews, walkthroughs, <strong>inspections</strong> — Fagan) doesn't execute code. <strong>Dynamic testing</strong> runs it.</li>
+<li><strong>TDD:</strong> write a failing test → make it pass → refactor (<strong>red–green–refactor</strong>).</li>
+<li>Tools: Selenium (web UI), JUnit/TestNG, pytest, JMeter (load), Postman (APIs).</li>
+</ul>
+<h2 id="estimation-and-project-management">Estimation and project management</h2>
+<h3 id="size-and-effort">Size and effort</h3>
+<ul>
+<li><strong>LOC/KLOC</strong> — lines of code; simple but language-dependent.</li>
+<li><strong>Function points (Albrecht, IBM 1979)</strong> — language-independent. They count five components: <strong>External Inputs, External Outputs, External Inquiries, Internal Logical Files, External Interface Files</strong>.
+<ul>
+<li><code>FP = UFP × VAF</code>, where <code>VAF = 0.65 + 0.01 × ΣFi</code> (14 general system characteristics, each rated 0–5).</li>
+<li>Example: UFP = 200, ΣFi = 42 → VAF = 1.07 → <strong>FP = 214</strong>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="cocomo-boehm-1981">COCOMO (Boehm, 1981)</h3>
+<p>Basic COCOMO: <strong>Effort E = a × (KLOC)ᵇ person-months</strong>, <strong>Development time D = c × Eᵈ months</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>a</th>
+<th>b</th>
+<th>c</th>
+<th>d</th>
+<th>Typical project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Organic</strong></td>
+<td>2.4</td>
+<td>1.05</td>
+<td>2.5</td>
+<td>0.38</td>
+<td>Small team, familiar problem</td>
+</tr>
+<tr>
+<td><strong>Semi-detached</strong></td>
+<td>3.0</td>
+<td>1.12</td>
+<td>2.5</td>
+<td>0.35</td>
+<td>Medium, mixed experience</td>
+</tr>
+<tr>
+<td><strong>Embedded</strong></td>
+<td>3.6</td>
+<td>1.20</td>
+<td>2.5</td>
+<td>0.32</td>
+<td>Tight hardware/regulatory constraints</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example:</strong> organic project of 32 KLOC → E = 2.4 × 32^1.05 ≈ <strong>91.3 person-months</strong>; D = 2.5 × 91.3^0.38 ≈ <strong>13.9 months</strong>; average staff ≈ 91.3 / 13.9 ≈ <strong>6.6 people</strong>. (Intermediate COCOMO adds 15 cost drivers; COCOMO II is the modern version.)</p>
+<h3 id="scheduling-and-risk">Scheduling and risk</h3>
+<ul>
+<li><strong>Gantt chart</strong> — bars on a timeline (task schedule). <strong>PERT</strong> — a network with probabilistic times: <strong>tₑ = (a + 4m + b) / 6</strong> (optimistic, most likely, pessimistic). Example: a = 2, m = 5, b = 14 → tₑ = <strong>6</strong>.</li>
+<li><strong>CPM</strong> — the <strong>critical path</strong> is the <strong>longest path</strong> through the network. Its activities have <strong>zero slack (float)</strong>, so any delay on it delays the project.</li>
+<li><strong>Brooks' law:</strong> &quot;Adding manpower to a late software project makes it later.&quot;</li>
+<li><strong>Risk management:</strong> identify → analyse (probability × impact) → plan (avoid, mitigate, transfer, accept) → monitor (<strong>RMMM</strong> plan).</li>
+<li><strong>Work Breakdown Structure (WBS)</strong> breaks the project into manageable tasks.</li>
+</ul>
+<h2 id="quality">Quality</h2>
+<ul>
+<li><strong>Quality models:</strong> ISO/IEC 9126, now <strong>ISO/IEC 25010</strong>, with characteristics such as functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability and portability. <strong>McCall's</strong> model is a classic alternative.</li>
+<li><strong>CMMI maturity levels:</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Name</th>
+<th>Characteristic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Initial</td>
+<td>Ad hoc, chaotic, depends on heroes</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Managed (<em>Repeatable</em> in old CMM)</td>
+<td>Basic project management; repeatable</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Defined</td>
+<td>Organisation-wide standard processes</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Quantitatively Managed</td>
+<td>Measured, statistically controlled</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Optimizing</td>
+<td>Continuous process improvement</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>ISO 9001</strong> — a quality management system standard. <strong>Six Sigma</strong> — at most <strong>3.4 defects per million opportunities</strong> (DMAIC).</li>
+<li><strong>SQA</strong> (quality assurance) is process-oriented and prevents defects. <strong>QC</strong> (quality control) is product-oriented and finds defects.</li>
+</ul>
+<h2 id="maintenance-re-engineering-and-configuration-management">Maintenance, re-engineering and configuration management</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Maintenance type</th>
+<th>Purpose</th>
+<th>Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corrective</td>
+<td>Fix bugs found after release</td>
+<td>~20%</td>
+</tr>
+<tr>
+<td>Adaptive</td>
+<td>Adapt to a new environment (OS, laws, hardware)</td>
+<td>~25%</td>
+</tr>
+<tr>
+<td><strong>Perfective</strong></td>
+<td>Add or enhance features, improve performance</td>
+<td><strong>~50% (largest)</strong></td>
+</tr>
+<tr>
+<td>Preventive</td>
+<td>Refactor to prevent future problems</td>
+<td>~5%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Reverse engineering:</strong> recover design from code. <strong>Re-engineering:</strong> restructure or re-implement a legacy system. <strong>Refactoring:</strong> improve internal structure without changing behaviour.</li>
+<li><strong>Software configuration management (SCM):</strong> identification, version control, change control, baselines, status accounting, audits.</li>
+<li><strong>Version control:</strong> <em>centralised</em> (CVS, <strong>SVN</strong>) vs <em>distributed</em> (<strong>Git</strong>, Mercurial).</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Git command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git init</code> / <code>git clone URL</code></td>
+<td>Create a new repo / copy an existing one</td>
+</tr>
+<tr>
+<td><code>git status</code>, <code>git log</code></td>
+<td>See changes / history</td>
+</tr>
+<tr>
+<td><code>git add file</code> → <code>git commit -m &quot;msg&quot;</code></td>
+<td>Stage → record a snapshot locally</td>
+</tr>
+<tr>
+<td><code>git branch</code>, <code>git switch</code> / <code>git checkout</code></td>
+<td>Create / move between branches</td>
+</tr>
+<tr>
+<td><code>git merge</code>, <code>git rebase</code></td>
+<td>Combine branches (rebase rewrites history linearly)</td>
+</tr>
+<tr>
+<td><code>git pull</code> = <code>fetch</code> + <code>merge</code></td>
+<td>Get and integrate remote changes</td>
+</tr>
+<tr>
+<td><code>git push</code></td>
+<td>Upload local commits to the remote</td>
+</tr>
+<tr>
+<td><code>git stash</code></td>
+<td>Temporarily shelve uncommitted changes</td>
+</tr>
+<tr>
+<td><code>git revert</code> vs <code>git reset</code></td>
+<td>Undo with a new commit (safe) vs move the branch pointer back (rewrites history)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Semantic versioning:</strong> <code>MAJOR.MINOR.PATCH</code>. MAJOR = incompatible changes, MINOR = new backward-compatible features, PATCH = bug fixes.</p>
+<h2 id="quick-revision">Quick revision</h2>
+<ul>
+<li>&quot;Software engineering&quot; coined around the 1968 NATO conference (software crisis). Software doesn't wear out; it deteriorates through change.</li>
+<li>SDLC: feasibility → requirements → design → coding → testing → deployment → maintenance. Maintenance is the costliest; requirements errors are the cheapest to fix early.</li>
+<li>Waterfall = sequential; V-model = test phase per development phase; Spiral (Boehm) = risk-driven; Prototyping = unclear requirements; RAD = 60–90-day time-box; Agile = iterative.</li>
+<li>Agile Manifesto 2001: 4 values, 12 principles. Scrum: Product Owner, Scrum Master, Developers; sprint 1–4 weeks; daily scrum 15 minutes.</li>
+<li>Functional = what the system does; non-functional = how well (performance, security…).</li>
+<li>Context diagram = Level-0 DFD; a DFD shows data flow, not control.</li>
+<li>UML: 14 diagrams (OMG). Composition = filled diamond; aggregation = hollow diamond; inheritance = hollow triangle.</li>
+<li>High cohesion (functional is best), low coupling (data is best; content is worst).</li>
+<li>Verification = built right; validation = right product. Top-down integration uses stubs; bottom-up uses drivers.</li>
+<li>Alpha test at developer's site; beta test at customer's site.</li>
+<li>BVA for 1–100 → 0, 1, 2, 99, 100, 101. Cyclomatic complexity = E − N + 2 = decisions + 1.</li>
+<li>FP = UFP × (0.65 + 0.01ΣFi). Basic COCOMO organic: E = 2.4(KLOC)^1.05.</li>
+<li>PERT tₑ = (a + 4m + b)/6. Critical path = longest path, zero slack. Brooks' law.</li>
+<li>CMMI: Initial, Managed, Defined, Quantitatively Managed, Optimizing.</li>
+<li>Perfective maintenance is the largest share. Git is distributed; SVN is centralised.</li>
+<li>GoF: 23 design patterns in 3 groups; Singleton = one instance; Observer = publish–subscribe.</li>
+</ul>
+
+  </div>
+  <nav class="pager"><a class="pager-prev" href="cse-web.html"><span>Previous</span>Web Technologies</a><a class="pager-next" href="cse-toc-compiler.html"><span>Next</span>Theory of Computation &amp; Compiler Design</a></nav>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-inner"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#basics">Basics</a></li><li class="lvl2"><a href="#sdlc-the-life-cycle">SDLC — the life cycle</a></li><li class="lvl2"><a href="#process-models">Process models</a></li><li class="lvl3"><a href="#agile-scrum-xp-kanban-devops">Agile, Scrum, XP, Kanban, DevOps</a></li><li class="lvl2"><a href="#requirements-engineering">Requirements engineering</a></li><li class="lvl2"><a href="#design-and-modelling">Design and modelling</a></li><li class="lvl3"><a href="#data-flow-diagrams-dfd">Data Flow Diagrams (DFD)</a></li><li class="lvl3"><a href="#uml-unified-modeling-language">UML (Unified Modeling Language)</a></li><li class="lvl3"><a href="#cohesion-and-coupling">Cohesion and coupling</a></li><li class="lvl3"><a href="#architecture-styles-and-design-patterns">Architecture styles and design patterns</a></li><li class="lvl2"><a href="#testing">Testing</a></li><li class="lvl3"><a href="#levels-of-testing">Levels of testing</a></li><li class="lvl3"><a href="#black-box-vs-white-box">Black-box vs white-box</a></li><li class="lvl3"><a href="#cyclomatic-complexity-mccabe">Cyclomatic complexity (McCabe)</a></li><li class="lvl3"><a href="#other-kinds-of-testing">Other kinds of testing</a></li><li class="lvl2"><a href="#estimation-and-project-management">Estimation and project management</a></li><li class="lvl3"><a href="#size-and-effort">Size and effort</a></li><li class="lvl3"><a href="#cocomo-boehm-1981">COCOMO (Boehm, 1981)</a></li><li class="lvl3"><a href="#scheduling-and-risk">Scheduling and risk</a></li><li class="lvl2"><a href="#quality">Quality</a></li><li class="lvl2"><a href="#maintenance-re-engineering-and-configuration-management">Maintenance, re-engineering and configuration management</a></li><li class="lvl2"><a href="#quick-revision">Quick revision</a></li></ul></div></aside>
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="../";</script>
+<script src="../assets/data/search.js"></script>
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Architecture &amp; Organisation · BHTPA AP Prep</title>
+<meta name="description" content="Von Neumann vs Harvard, CPU registers and the instruction cycle, instruction formats and addressing modes, RISC vs CISC, pipelining and hazards, memory hierarchy and cache mapping (solved), I/O, interrupts and DMA, buses, Flynn&#x27;s taxonomy, Amdahl&#x27;s law and performance equations.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout has-toc">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="../index.html">This week</a>
+<a class="nav-link" href="../exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="../day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="../day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="../day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="../day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="../day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="../day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="../day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="../final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="../exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="../viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library" open><summary>Full library (optional)</summary>
+<a class="nav-link" href="../library.html">Library home</a>
+<a class="nav-link" href="../circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="../practice.html">Topic practice</a>
+<a class="nav-link" href="../pyq.html">Previous year questions</a>
+<a class="nav-link" href="../mock.html">MCQ mock tests</a>
+<a class="nav-link" href="../written.html">Written practice</a>
+<a class="nav-link" href="../review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="../notes.html">All notes</a>
+<a class="nav-link" href="../revision.html">Quick revision of all notes</a>
+<details class="nav-sub" open><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="../notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="../notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link active" href="../notes/cse-arch.html" aria-current="page">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="../notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="../notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="../notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="../notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="../notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="../notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="../notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="../notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="../notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="../notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="../notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="../notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="../notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="../notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="../notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="../notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="../notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="../notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="../notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="../notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="../notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="../notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="../notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="../notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="../notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="../notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="../notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="../notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="../notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="../notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="../notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="../notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="../exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="../syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="../study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="../resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+
+<article class="note" data-note="cse-arch">
+  <header class="page-head">
+    <div class="crumbs"><a href="../notes.html">Notes</a><span>/</span><span class="badge s-cse">CSE &amp; Technical</span></div>
+    <h1>Computer Architecture &amp; Organisation</h1>
+    <p class="lede">Von Neumann vs Harvard, CPU registers and the instruction cycle, instruction formats and addressing modes, RISC vs CISC, pipelining and hazards, memory hierarchy and cache mapping (solved), I/O, interrupts and DMA, buses, Flynn&#x27;s taxonomy, Amdahl&#x27;s law and performance equations.</p>
+    <div class="note-actions">
+      <span class="muted">≈ 12 min read</span>
+      <button class="btn done-toggle" type="button" data-note="cse-arch" aria-pressed="false">Mark as studied</button>
+      <a class="btn btn-primary" href="../practice.html?topic=cse:arch">Practice 91 MCQs</a>
+    </div>
+  </header>
+  <div class="prose">
+<h2 id="architecture-vs-organisation">Architecture vs organisation</h2>
+<ul>
+<li><strong>Computer architecture</strong> = attributes visible to the programmer: instruction set, data types, number of registers, addressing modes, I/O mechanism. Example: &quot;Does the CPU have a multiply instruction?&quot;</li>
+<li><strong>Computer organisation</strong> = how those features are implemented: control signals, interfaces, memory technology. Example: &quot;Is multiply done by a dedicated unit or by repeated addition?&quot;</li>
+</ul>
+<h2 id="von-neumann-vs-harvard">Von Neumann vs Harvard</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Von Neumann (Princeton)</th>
+<th>Harvard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stored-program concept</strong>: instructions <strong>and</strong> data in the <strong>same</strong> memory</td>
+<td><strong>Separate</strong> memories and buses for instructions and data</td>
+</tr>
+<tr>
+<td>One bus → the <strong>Von Neumann bottleneck</strong> (instruction and data fetches can't overlap)</td>
+<td>Can fetch an instruction and data at the same time</td>
+</tr>
+<tr>
+<td>Described in von Neumann's 1945 EDVAC report; basis of general-purpose computers</td>
+<td>Harvard Mark I; used in DSPs and microcontrollers</td>
+</tr>
+</tbody>
+</table></div>
+<p>Modern CPUs are a <strong>modified Harvard</strong> design: split <strong>L1 instruction and data caches</strong> sitting over a unified main memory.</p>
+<p><strong>Main components:</strong> the CPU (<strong>ALU + Control Unit + registers</strong>), main memory, I/O devices, and the <strong>system bus</strong> (address, data and control lines).</p>
+<h2 id="the-cpu">The CPU</h2>
+<ul>
+<li><strong>ALU</strong> — arithmetic (add, subtract) and logic (AND, OR, compare) operations.</li>
+<li><strong>Control Unit (CU)</strong> — fetches and decodes instructions and generates control signals. It can be <strong>hardwired</strong> (fast; used in RISC) or <strong>microprogrammed</strong> (control signals stored as microinstructions in a control memory; flexible; classic CISC).</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Register</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PC</strong> (Program Counter)</td>
+<td>Address of the <strong>next</strong> instruction</td>
+</tr>
+<tr>
+<td><strong>IR</strong> (Instruction Register)</td>
+<td>The instruction <strong>currently</strong> being executed</td>
+</tr>
+<tr>
+<td><strong>MAR</strong> (Memory Address Register)</td>
+<td>The address to read/write in memory</td>
+</tr>
+<tr>
+<td><strong>MDR / MBR</strong> (Memory Data/Buffer Register)</td>
+<td>The data read from or to be written to memory</td>
+</tr>
+<tr>
+<td><strong>ACC</strong> (Accumulator)</td>
+<td>Intermediate arithmetic results</td>
+</tr>
+<tr>
+<td><strong>SP</strong> (Stack Pointer)</td>
+<td>Top of the stack</td>
+</tr>
+<tr>
+<td>Flag / status register</td>
+<td>Condition bits: Zero, Carry, Sign, Overflow, Parity</td>
+</tr>
+<tr>
+<td>General-purpose registers</td>
+<td>Operands, addresses</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Word size</strong> = the number of bits the CPU processes at once (32-bit, 64-bit). <strong>Clock speed</strong> is measured in Hz; 3 GHz = 3 × 10⁹ cycles per second.</p>
+<h2 id="the-instruction-cycle">The instruction cycle</h2>
+<ol>
+<li><strong>Fetch:</strong> MAR ← PC; MDR ← Memory[MAR]; IR ← MDR; PC ← PC + 1.</li>
+<li><strong>Decode:</strong> the CU interprets the opcode.</li>
+<li><strong>Execute:</strong> fetch operands, perform the operation, store the result.</li>
+<li><strong>Interrupt check:</strong> if an interrupt is pending, save state and jump to the interrupt service routine (ISR).</li>
+</ol>
+<p><strong>Instruction format:</strong> <code>opcode | operand(s)</code>. Machines are classified by the number of addresses in an instruction:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Example for X = A + B</th>
+<th>Typical machine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3-address</td>
+<td><code>ADD X, A, B</code></td>
+<td>RISC (register form)</td>
+</tr>
+<tr>
+<td>2-address</td>
+<td><code>MOV X, A</code> → <code>ADD X, B</code></td>
+<td>x86</td>
+</tr>
+<tr>
+<td>1-address</td>
+<td><code>LOAD A</code> → <code>ADD B</code> → <code>STORE X</code></td>
+<td>Accumulator machine</td>
+</tr>
+<tr>
+<td>0-address</td>
+<td><code>PUSH A</code> → <code>PUSH B</code> → <code>ADD</code> → <code>POP X</code></td>
+<td><strong>Stack machine</strong> (e.g. JVM bytecode)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="addressing-modes">Addressing modes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Operand is …</th>
+<th>Example</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Immediate</strong></td>
+<td>Inside the instruction itself</td>
+<td><code>MOV R1, #5</code></td>
+<td>Fastest — no memory access for the operand; used for constants</td>
+</tr>
+<tr>
+<td><strong>Register</strong></td>
+<td>In a register</td>
+<td><code>ADD R1, R2</code></td>
+<td>Very fast</td>
+</tr>
+<tr>
+<td><strong>Direct (absolute)</strong></td>
+<td>At the memory address given</td>
+<td><code>LOAD 2000</code></td>
+<td>EA = 2000; one memory access</td>
+</tr>
+<tr>
+<td><strong>Indirect</strong></td>
+<td>At the address stored at the given address</td>
+<td><code>LOAD @2000</code></td>
+<td>EA = M[2000]; two memory accesses (pointers)</td>
+</tr>
+<tr>
+<td><strong>Register indirect</strong></td>
+<td>At the address held in a register</td>
+<td><code>LOAD (R1)</code></td>
+<td>EA = R1</td>
+</tr>
+<tr>
+<td><strong>Indexed / displacement</strong></td>
+<td>At base + offset</td>
+<td><code>LOAD 100(R2)</code></td>
+<td>EA = 100 + R2 — <strong>arrays</strong></td>
+</tr>
+<tr>
+<td><strong>Relative</strong></td>
+<td>PC + offset</td>
+<td><code>JMP +8</code></td>
+<td>For <strong>branches</strong>; position-independent code</td>
+</tr>
+<tr>
+<td><strong>Auto-increment / decrement</strong></td>
+<td>Register indirect, then adjust the register</td>
+<td><code>LOAD (R1)+</code></td>
+<td>Stacks and array traversal</td>
+</tr>
+<tr>
+<td><strong>Implied</strong></td>
+<td>Specified by the opcode</td>
+<td><code>CLC</code> (clear carry)</td>
+<td>No operand field</td>
+</tr>
+</tbody>
+</table></div>
+<p>EA = effective address (the actual memory address of the operand).</p>
+<h2 id="risc-vs-cisc">RISC vs CISC</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>RISC (Reduced Instruction Set Computer)</th>
+<th>CISC (Complex Instruction Set Computer)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Few, <strong>simple, fixed-length</strong> instructions</td>
+<td>Many, <strong>complex, variable-length</strong> instructions</td>
+</tr>
+<tr>
+<td><strong>Load/store architecture</strong>: only load and store touch memory</td>
+<td>Instructions can operate directly on memory</td>
+</tr>
+<tr>
+<td>Most instructions take <strong>one cycle</strong></td>
+<td>Instructions take multiple cycles</td>
+</tr>
+<tr>
+<td><strong>Many registers</strong></td>
+<td>Fewer registers</td>
+</tr>
+<tr>
+<td><strong>Hardwired</strong> control</td>
+<td><strong>Microprogrammed</strong> control</td>
+</tr>
+<tr>
+<td>Easy to <strong>pipeline</strong></td>
+<td>Harder to pipeline</td>
+</tr>
+<tr>
+<td>Larger compiled code, simpler hardware</td>
+<td>Smaller code, complex hardware</td>
+</tr>
+<tr>
+<td><strong>ARM</strong>, <strong>RISC-V</strong> (open ISA), MIPS, SPARC, PowerPC</td>
+<td><strong>x86 / x86-64</strong> (Intel, AMD), VAX, Motorola 68k</td>
+</tr>
+</tbody>
+</table></div>
+<p>Smartphones and Apple's M-series chips use <strong>ARM (RISC)</strong>. Modern x86 chips decode CISC instructions into RISC-like micro-operations internally.</p>
+<h2 id="pipelining">Pipelining</h2>
+<p>Pipelining overlaps the stages of successive instructions, like an assembly line. The classic 5-stage RISC pipeline: <strong>IF</strong> (fetch) → <strong>ID</strong> (decode/register read) → <strong>EX</strong> (execute) → <strong>MEM</strong> (memory access) → <strong>WB</strong> (write back).</p>
+<ul>
+<li>With <strong>k</strong> stages and <strong>n</strong> instructions (each stage takes one cycle t):
+<ul>
+<li>Non-pipelined time = <strong>n·k·t</strong>; pipelined time = <strong>(k + n − 1)·t</strong>.</li>
+<li><strong>Speed-up S = n·k / (k + n − 1)</strong>. It approaches <strong>k</strong> for large n.</li>
+<li>Example: k = 5, n = 100 → S = 500 / 104 ≈ <strong>4.81</strong>.</li>
+</ul>
+</li>
+<li>A pipeline improves <strong>throughput</strong>; it does not reduce the latency of a single instruction.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Hazard</th>
+<th>Cause</th>
+<th>Remedies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Structural</strong></td>
+<td>Two instructions need the same hardware resource at once</td>
+<td>Duplicate resources (separate I/D caches), stall</td>
+</tr>
+<tr>
+<td><strong>Data</strong></td>
+<td>An instruction needs a result not yet produced. <strong>RAW</strong> (read after write) is the true dependency; <strong>WAR</strong> and <strong>WAW</strong> are name dependencies</td>
+<td><strong>Forwarding/bypassing</strong>, stalls (bubbles), register renaming, compiler scheduling</td>
+</tr>
+<tr>
+<td><strong>Control (branch)</strong></td>
+<td>The next instruction is unknown until a branch resolves</td>
+<td><strong>Branch prediction</strong>, delayed branch, flushing</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Advanced techniques:</strong></p>
+<ul>
+<li><strong>Superscalar:</strong> several instructions issued per cycle.</li>
+<li><strong>Superpipelining:</strong> more, shorter stages.</li>
+<li><strong>VLIW:</strong> the compiler bundles parallel operations.</li>
+<li><strong>Out-of-order execution</strong> and <strong>speculative execution</strong>. The 2018 Spectre/Meltdown flaws exploited speculation.</li>
+<li><strong>Simultaneous multithreading</strong> (Intel Hyper-Threading).</li>
+</ul>
+<h2 id="memory-hierarchy">Memory hierarchy</h2>
+<p><strong>Registers → L1 → L2 → L3 cache (SRAM) → main memory (DRAM) → SSD/HDD → tape/cloud.</strong> Moving down: <strong>larger, slower and cheaper per bit</strong>.</p>
+<p>The hierarchy works because of <strong>locality of reference</strong>:</p>
+<ul>
+<li><strong>Temporal locality:</strong> recently used items are used again soon (loops).</li>
+<li><strong>Spatial locality:</strong> nearby addresses are used soon (arrays, sequential code).</li>
+</ul>
+<h3 id="cache-performance">Cache performance</h3>
+<ul>
+<li><strong>Hit ratio h</strong> = hits / total accesses; miss rate = 1 − h.</li>
+<li><strong>AMAT (average memory access time) = hit time + miss rate × miss penalty.</strong> Example: hit time 10 ns, miss rate 10%, miss penalty 100 ns → AMAT = 10 + 0.1 × 100 = <strong>20 ns</strong>.</li>
+<li>Some books use the &quot;simultaneous access&quot; form T = h·Tc + (1 − h)·Tm. Read the question's wording.</li>
+</ul>
+<h3 id="cache-mapping">Cache mapping</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mapping</th>
+<th>Rule</th>
+<th>Pros / cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Direct-mapped</strong></td>
+<td>Block → line = (block number) mod (number of lines)</td>
+<td>Simple and fast; suffers <strong>conflict misses</strong></td>
+</tr>
+<tr>
+<td><strong>Fully associative</strong></td>
+<td>Block can go into <strong>any</strong> line</td>
+<td>Fewest conflicts; needs costly parallel tag comparison</td>
+</tr>
+<tr>
+<td><strong>k-way set-associative</strong></td>
+<td>Block → set = (block number) mod (number of sets); any of the k lines in that set</td>
+<td>Practical compromise (e.g. 4-way, 8-way)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Address breakdown — solved.</strong> 32-bit address, <strong>64 KB</strong> cache, <strong>64-byte</strong> blocks:</p>
+<ul>
+<li><strong>Direct-mapped:</strong> offset = log₂64 = <strong>6</strong> bits; lines = 64 KB / 64 B = 1024 → index = <strong>10</strong> bits; tag = 32 − 10 − 6 = <strong>16</strong> bits.</li>
+<li><strong>4-way set-associative:</strong> sets = 1024 / 4 = 256 → index = <strong>8</strong> bits; tag = 32 − 8 − 6 = <strong>18</strong> bits.</li>
+<li><strong>Fully associative:</strong> no index; tag = 32 − 6 = <strong>26</strong> bits.</li>
+</ul>
+<p><strong>Replacement policies:</strong> LRU, FIFO, random, LFU. <strong>Write policies:</strong></p>
+<ul>
+<li><strong>Write-through:</strong> update the cache and main memory together. Simple; often uses a write buffer.</li>
+<li><strong>Write-back:</strong> update memory only when a modified (&quot;<strong>dirty</strong>&quot;) block is evicted. Less memory traffic.</li>
+<li>On a write miss: <strong>write-allocate</strong> or <strong>no-write-allocate</strong>.</li>
+</ul>
+<p><strong>Cache misses — the 3 Cs:</strong></p>
+<ul>
+<li><strong>Compulsory</strong> (cold start).</li>
+<li><strong>Capacity</strong> (the cache is too small).</li>
+<li><strong>Conflict</strong> (blocks collide in the same line or set).</li>
+</ul>
+<p><strong>Cache coherence</strong> in multicore systems keeps every core's copy consistent. Protocols such as <strong>MESI</strong> (Modified, Exclusive, Shared, Invalid) do this.</p>
+<h3 id="storage-devices">Storage devices</h3>
+<ul>
+<li><strong>HDD:</strong> platters → surfaces → tracks → sectors; a <strong>cylinder</strong> = the same track on all surfaces. Access time = seek + rotational latency + transfer.</li>
+<li><strong>Capacity example:</strong> 4 platters (8 surfaces) × 1024 tracks × 64 sectors × 512 bytes = 268,435,456 bytes = <strong>256 MB</strong>.</li>
+<li><strong>SSD:</strong> NAND flash, no moving parts, much faster. <strong>Wear levelling</strong> spreads writes across cells, and the TRIM command keeps performance up. <strong>NVMe</strong> SSDs connect over PCIe.</li>
+</ul>
+<h2 id="io-interrupts-and-dma">I/O, interrupts and DMA</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>How it works</th>
+<th>CPU involvement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Programmed I/O (polling)</strong></td>
+<td>The CPU repeatedly checks the device status</td>
+<td>High — wastes cycles</td>
+</tr>
+<tr>
+<td><strong>Interrupt-driven I/O</strong></td>
+<td>The device interrupts the CPU when ready</td>
+<td>Moderate — the CPU transfers each word</td>
+</tr>
+<tr>
+<td><strong>DMA</strong></td>
+<td>A DMA controller transfers whole blocks between device and memory, then interrupts once</td>
+<td><strong>Lowest</strong> — the CPU only sets up the transfer (cycle stealing or burst mode)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Interrupt types:</strong>
+<ul>
+<li><strong>Hardware</strong> (external devices).</li>
+<li><strong>Software</strong> (trap/<code>INT</code> instructions, system calls).</li>
+<li><strong>Exceptions</strong> (divide by zero, page fault).</li>
+</ul>
+</li>
+<li><strong>Maskable</strong> interrupts can be disabled; <strong>non-maskable (NMI)</strong> ones cannot (e.g. hardware failure).</li>
+<li><strong>Vectored</strong> interrupts supply the ISR address directly. <strong>Daisy chaining</strong> sets priority through serial connection.</li>
+<li><strong>Memory-mapped I/O:</strong> device registers share the memory address space and use ordinary load/store. <strong>Isolated (port-mapped) I/O:</strong> separate address space and special IN/OUT instructions (x86).</li>
+</ul>
+<h2 id="buses-and-interfaces">Buses and interfaces</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bus</th>
+<th>Direction</th>
+<th>Determines</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Address bus</strong></td>
+<td>Unidirectional (CPU → memory/I/O)</td>
+<td><strong>Addressable memory</strong>: n lines → 2ⁿ locations (32-bit → <strong>4 GB</strong>)</td>
+</tr>
+<tr>
+<td><strong>Data bus</strong></td>
+<td><strong>Bidirectional</strong></td>
+<td>How many bits move per transfer</td>
+</tr>
+<tr>
+<td><strong>Control bus</strong></td>
+<td>Mixed</td>
+<td>Read/write signals, interrupts, clock, bus request/grant</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Interface standards:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Standard</th>
+<th>Speed / notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PCIe</strong></td>
+<td>Lanes x1–x16 (graphics cards, NVMe SSDs)</td>
+</tr>
+<tr>
+<td><strong>SATA III</strong></td>
+<td>6 Gbps</td>
+</tr>
+<tr>
+<td><strong>USB 2.0</strong></td>
+<td>480 Mbps</td>
+</tr>
+<tr>
+<td><strong>USB 3.0</strong> (3.1 Gen 1)</td>
+<td>5 Gbps</td>
+</tr>
+<tr>
+<td>USB 3.1 Gen 2</td>
+<td>10 Gbps</td>
+</tr>
+<tr>
+<td><strong>USB4</strong></td>
+<td>40 Gbps</td>
+</tr>
+<tr>
+<td>Thunderbolt</td>
+<td>Shares USB-C connectors</td>
+</tr>
+<tr>
+<td>HDMI / DisplayPort</td>
+<td>Video</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bus arbitration</strong> decides which master uses the bus. It can be centralised or distributed.</p>
+<h2 id="parallel-processing">Parallel processing</h2>
+<p><strong>Flynn's taxonomy:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SISD</strong></td>
+<td>Single instruction, single data</td>
+<td>Classic uniprocessor</td>
+</tr>
+<tr>
+<td><strong>SIMD</strong></td>
+<td>Single instruction, <strong>multiple data</strong></td>
+<td><strong>GPUs</strong>, vector processors, SSE/AVX instructions</td>
+</tr>
+<tr>
+<td>MISD</td>
+<td>Multiple instruction, single data</td>
+<td>Rare (fault-tolerant flight computers)</td>
+</tr>
+<tr>
+<td><strong>MIMD</strong></td>
+<td>Multiple instruction, multiple data</td>
+<td><strong>Multicore CPUs</strong>, clusters, distributed systems</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Further terms: <strong>multicore</strong> (several cores on one chip), <strong>SMP</strong> (shared memory) and <strong>NUMA</strong> (non-uniform memory access), <strong>clusters</strong> and grids.</li>
+<li><strong>GPU:</strong> thousands of simple cores running in parallel (SIMT). Used for graphics and <strong>AI/deep learning</strong> (NVIDIA CUDA).</li>
+<li><strong>Amdahl's law:</strong> speed-up = 1 / ((1 − P) + P/N), where P = parallel fraction and N = processors. With P = 0.9 and N = 10 → <strong>5.26×</strong>. Maximum (N → ∞) = 1/(1 − P) = <strong>10×</strong>.</li>
+<li><strong>Moore's law</strong> (Gordon Moore, 1965): the transistor count on a chip doubles roughly every two years.</li>
+</ul>
+<h2 id="performance-equations">Performance equations</h2>
+<ul>
+<li><strong>CPU time = Instruction count × CPI × clock cycle time = (IC × CPI) / clock rate.</strong>
+<ul>
+<li>Example: 10⁹ instructions, CPI = 2, 2 GHz → 10⁹ × 2 / (2 × 10⁹) = <strong>1 second</strong>.</li>
+</ul>
+</li>
+<li><strong>MIPS = clock rate / (CPI × 10⁶)</strong> → 2 GHz with CPI 2 = <strong>1000 MIPS</strong>.</li>
+<li><strong>CPI</strong> = cycles per instruction; <strong>IPC</strong> = 1/CPI. <strong>FLOPS</strong> measures floating-point throughput. <strong>SPEC</strong> benchmarks compare systems.</li>
+</ul>
+<h3 id="microprocessor-milestones">Microprocessor milestones</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Chip</th>
+<th>Significance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1971</td>
+<td><strong>Intel 4004</strong></td>
+<td>First commercial microprocessor (4-bit)</td>
+</tr>
+<tr>
+<td>1972</td>
+<td>Intel 8008</td>
+<td>8-bit</td>
+</tr>
+<tr>
+<td>1974</td>
+<td>Intel 8080</td>
+<td>8-bit, very popular</td>
+</tr>
+<tr>
+<td>1978</td>
+<td><strong>Intel 8086</strong></td>
+<td>16-bit — the origin of <strong>x86</strong></td>
+</tr>
+<tr>
+<td>1985</td>
+<td>Intel 80386</td>
+<td>32-bit</td>
+</tr>
+<tr>
+<td>1993</td>
+<td>Pentium</td>
+<td>Superscalar</td>
+</tr>
+<tr>
+<td>2003</td>
+<td><strong>AMD64 (x86-64)</strong></td>
+<td>64-bit x86</td>
+</tr>
+<tr>
+<td>1985</td>
+<td>ARM</td>
+<td>Acorn RISC Machine</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="quick-revision">Quick revision</h2>
+<ul>
+<li>Architecture = what the programmer sees; organisation = how it's built.</li>
+<li>Von Neumann: one memory for code and data (stored-program, bottleneck); Harvard: separate memories.</li>
+<li>PC = next instruction address; IR = current instruction; MAR = address; MDR = data; ACC = accumulator.</li>
+<li>Fetch: MAR ← PC, MDR ← M[MAR], IR ← MDR, PC ← PC + 1.</li>
+<li>0-address = stack machine; 1-address = accumulator machine.</li>
+<li>Immediate: operand in the instruction (fastest); direct: EA = address; indirect: EA = M[address]; indexed: base + offset (arrays); relative: PC + offset (branches).</li>
+<li>RISC: simple fixed-length instructions, load/store, many registers, hardwired control (ARM, RISC-V). CISC: complex variable-length instructions, microprogrammed (x86).</li>
+<li>Pipeline speed-up = nk/(k + n − 1) → k. Hazards: structural, data (RAW true dependency), control. Fixes: forwarding, prediction, stalls.</li>
+<li>Locality: temporal and spatial. AMAT = hit time + miss rate × miss penalty.</li>
+<li>Direct-mapped: block mod lines. Set-associative: block mod sets. Address = tag | index | offset.</li>
+<li>Write-through updates memory immediately; write-back uses a dirty bit. Misses: compulsory, capacity, conflict.</li>
+<li>DMA transfers blocks without the CPU; polling wastes CPU time. NMI = non-maskable interrupt.</li>
+<li>Address bus is unidirectional (n lines → 2ⁿ addresses; 32-bit → 4 GB); data bus is bidirectional.</li>
+<li>Flynn: SISD, SIMD (GPU), MISD, MIMD (multicore).</li>
+<li>Amdahl: speed-up = 1/((1−P) + P/N); P = 0.9 → maximum 10×.</li>
+<li>CPU time = IC × CPI / clock rate. MIPS = clock rate/(CPI × 10⁶).</li>
+<li>Intel 4004 (1971) = first microprocessor; 8086 (1978) = origin of x86.</li>
+</ul>
+
+  </div>
+  <nav class="pager"><a class="pager-prev" href="cse-digital.html"><span>Previous</span>Number Systems &amp; Digital Logic</a><a class="pager-next" href="cse-c.html"><span>Next</span>C Programming</a></nav>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-inner"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#architecture-vs-organisation">Architecture vs organisation</a></li><li class="lvl2"><a href="#von-neumann-vs-harvard">Von Neumann vs Harvard</a></li><li class="lvl2"><a href="#the-cpu">The CPU</a></li><li class="lvl2"><a href="#the-instruction-cycle">The instruction cycle</a></li><li class="lvl2"><a href="#addressing-modes">Addressing modes</a></li><li class="lvl2"><a href="#risc-vs-cisc">RISC vs CISC</a></li><li class="lvl2"><a href="#pipelining">Pipelining</a></li><li class="lvl2"><a href="#memory-hierarchy">Memory hierarchy</a></li><li class="lvl3"><a href="#cache-performance">Cache performance</a></li><li class="lvl3"><a href="#cache-mapping">Cache mapping</a></li><li class="lvl3"><a href="#storage-devices">Storage devices</a></li><li class="lvl2"><a href="#io-interrupts-and-dma">I/O, interrupts and DMA</a></li><li class="lvl2"><a href="#buses-and-interfaces">Buses and interfaces</a></li><li class="lvl2"><a href="#parallel-processing">Parallel processing</a></li><li class="lvl2"><a href="#performance-equations">Performance equations</a></li><li class="lvl3"><a href="#microprocessor-milestones">Microprocessor milestones</a></li><li class="lvl2"><a href="#quick-revision">Quick revision</a></li></ul></div></aside>
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="../";</script>
+<script src="../assets/data/search.js"></script>
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

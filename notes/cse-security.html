@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Security &amp; Cryptography · BHTPA AP Prep</title>
+<meta name="description" content="CIA triad and core concepts, malware, social engineering, network and application attacks, cryptography (classical, symmetric, asymmetric with a worked RSA example, hashing, digital signatures, PKI, TLS), authentication &amp; access control, firewalls/IDS/VPN, standards and the Bangladesh context.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout has-toc">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="../index.html">This week</a>
+<a class="nav-link" href="../exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="../day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="../day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="../day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="../day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="../day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="../day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="../day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="../final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="../exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="../viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library" open><summary>Full library (optional)</summary>
+<a class="nav-link" href="../library.html">Library home</a>
+<a class="nav-link" href="../circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="../practice.html">Topic practice</a>
+<a class="nav-link" href="../pyq.html">Previous year questions</a>
+<a class="nav-link" href="../mock.html">MCQ mock tests</a>
+<a class="nav-link" href="../written.html">Written practice</a>
+<a class="nav-link" href="../review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="../notes.html">All notes</a>
+<a class="nav-link" href="../revision.html">Quick revision of all notes</a>
+<details class="nav-sub" open><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="../notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="../notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="../notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="../notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="../notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="../notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="../notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="../notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="../notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="../notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="../notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="../notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="../notes/cse-network.html">Computer Networks</a>
+<a class="nav-link active" href="../notes/cse-security.html" aria-current="page">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="../notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="../notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="../notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="../notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="../notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="../notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="../notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="../notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="../notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="../notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="../notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="../notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="../notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="../notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="../notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="../notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="../notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="../notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="../notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="../notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="../notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="../exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="../syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="../study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="../resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+
+<article class="note" data-note="cse-security">
+  <header class="page-head">
+    <div class="crumbs"><a href="../notes.html">Notes</a><span>/</span><span class="badge s-cse">CSE &amp; Technical</span></div>
+    <h1>Cyber Security &amp; Cryptography</h1>
+    <p class="lede">CIA triad and core concepts, malware, social engineering, network and application attacks, cryptography (classical, symmetric, asymmetric with a worked RSA example, hashing, digital signatures, PKI, TLS), authentication &amp; access control, firewalls/IDS/VPN, standards and the Bangladesh context.</p>
+    <div class="note-actions">
+      <span class="muted">≈ 14 min read</span>
+      <button class="btn done-toggle" type="button" data-note="cse-security" aria-pressed="false">Mark as studied</button>
+      <a class="btn btn-primary" href="../practice.html?topic=cse:security">Practice 93 MCQs</a>
+    </div>
+  </header>
+  <div class="prose">
+<h2 id="core-concepts">Core concepts</h2>
+<p><strong>The CIA triad</strong> is the foundation of information security:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Meaning</th>
+<th>Threat to it</th>
+<th>Controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Confidentiality</strong></td>
+<td>Only authorised people can read data</td>
+<td>Eavesdropping, data leaks</td>
+<td>Encryption, access control</td>
+</tr>
+<tr>
+<td><strong>Integrity</strong></td>
+<td>Data is not altered without authorisation</td>
+<td>Tampering, MITM</td>
+<td>Hashes, HMAC, digital signatures</td>
+</tr>
+<tr>
+<td><strong>Availability</strong></td>
+<td>Systems and data are usable when needed</td>
+<td>DoS/DDoS, ransomware, outages</td>
+<td>Redundancy, backups, DDoS protection</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two more goals:</p>
+<ul>
+<li><strong>Authenticity:</strong> the identity is genuine.</li>
+<li><strong>Non-repudiation:</strong> the sender can't deny sending; this comes from digital signatures.</li>
+</ul>
+<p><strong>AAA</strong> = Authentication (who are you?), Authorisation (what may you do?), Accounting/Auditing (what did you do?).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Vulnerability</strong></td>
+<td>A weakness (unpatched software, weak password)</td>
+</tr>
+<tr>
+<td><strong>Threat</strong></td>
+<td>Something that could exploit a vulnerability (hacker, malware, flood)</td>
+</tr>
+<tr>
+<td><strong>Exploit</strong></td>
+<td>Code or a technique that actually uses a vulnerability</td>
+</tr>
+<tr>
+<td><strong>Risk</strong></td>
+<td>Likelihood × impact of a threat exploiting a vulnerability</td>
+</tr>
+<tr>
+<td><strong>Zero-day</strong></td>
+<td>A vulnerability unknown to the vendor, so no patch exists yet</td>
+</tr>
+<tr>
+<td><strong>Attack surface</strong></td>
+<td>All points where an attacker could try to enter</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Principles:</strong></p>
+<ul>
+<li><strong>Defence in depth:</strong> multiple layers of protection.</li>
+<li><strong>Least privilege:</strong> grant the minimum access needed.</li>
+<li><strong>Separation of duties.</strong></li>
+<li><strong>Zero trust:</strong> &quot;never trust, always verify&quot;, even inside the network.</li>
+<li><strong>Secure by default.</strong></li>
+<li><strong>Security through obscurity</strong> alone is <strong>not</strong> acceptable.</li>
+</ul>
+<h2 id="malware">Malware</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Key characteristic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Virus</strong></td>
+<td>Attaches to a host file/program; spreads when the user runs it</td>
+</tr>
+<tr>
+<td><strong>Worm</strong></td>
+<td><strong>Self-replicating over networks without a host file or user action</strong></td>
+</tr>
+<tr>
+<td><strong>Trojan horse</strong></td>
+<td>Looks legitimate but hides a malicious function; doesn't self-replicate</td>
+</tr>
+<tr>
+<td><strong>Ransomware</strong></td>
+<td><strong>Encrypts the victim's files and demands payment</strong> (WannaCry 2017, a ransomware worm)</td>
+</tr>
+<tr>
+<td>Spyware / keylogger</td>
+<td>Secretly collects information / records keystrokes</td>
+</tr>
+<tr>
+<td>Adware</td>
+<td>Unwanted advertisements</td>
+</tr>
+<tr>
+<td><strong>Rootkit</strong></td>
+<td>Hides deep in the OS (even the kernel) to conceal malicious activity and keep privileged access</td>
+</tr>
+<tr>
+<td><strong>Botnet</strong></td>
+<td>Network of infected &quot;zombie&quot; machines controlled through a C2 (command-and-control) server; used for DDoS and spam</td>
+</tr>
+<tr>
+<td>Backdoor</td>
+<td>A hidden way to bypass authentication</td>
+</tr>
+<tr>
+<td><strong>Logic bomb</strong></td>
+<td>Malicious code that triggers on a condition (a date, an event)</td>
+</tr>
+<tr>
+<td>Fileless malware</td>
+<td>Runs in memory using legitimate tools such as PowerShell</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>History facts:</strong></p>
+<ul>
+<li><strong>Creeper (1971):</strong> the first self-replicating program.</li>
+<li><strong>Elk Cloner (1982):</strong> the first PC virus spread &quot;in the wild&quot; (Apple II).</li>
+<li><strong>Brain (1986):</strong> the first IBM-PC virus, written by two brothers in Lahore, Pakistan.</li>
+<li><strong>Morris worm (1988):</strong> the first major Internet worm.</li>
+<li><strong>ILOVEYOU (2000):</strong> a mass e-mail worm.</li>
+<li><strong>Stuxnet (2010):</strong> attacked industrial control systems.</li>
+</ul>
+<h2 id="social-engineering">Social engineering</h2>
+<p>Attacks on <strong>people</strong> rather than technology:</p>
+<ul>
+<li><strong>Phishing:</strong> fake e-mails or sites that steal credentials. <strong>Spear phishing</strong> targets specific people; <strong>whaling</strong> targets top executives.</li>
+<li><strong>Vishing</strong> (voice calls) and <strong>smishing</strong> (SMS) — common in Bangladesh as fake bKash/OTP calls.</li>
+<li><strong>Pretexting</strong> (an invented scenario), <strong>baiting</strong> (an infected USB drive left as bait), <strong>quid pro quo</strong> (&quot;free help&quot; in exchange for access).</li>
+<li><strong>Tailgating/piggybacking:</strong> following an authorised person through a secure door.</li>
+<li><strong>Business e-mail compromise (BEC):</strong> spoofed executive e-mails ordering payments.</li>
+</ul>
+<div class="callout callout-tip"><div class="callout-title">The best defence</div>
+<p>Train users regularly, verify requests through a second channel, never share OTPs or passwords, and use MFA. Most breaches start with phishing.</p>
+</div>
+<h2 id="network-attacks">Network attacks</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attack</th>
+<th>Description</th>
+<th>Defence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DoS / DDoS</strong></td>
+<td>Overwhelm a service with traffic (SYN flood, UDP flood, DNS/NTP amplification), using one machine (DoS) or many (DDoS, often a botnet)</td>
+<td>Rate limiting, scrubbing services/CDN, SYN cookies</td>
+</tr>
+<tr>
+<td><strong>Man-in-the-middle (MITM)</strong></td>
+<td>The attacker secretly relays or alters communication (ARP spoofing, rogue Wi-Fi)</td>
+<td>TLS, certificate validation, VPN</td>
+</tr>
+<tr>
+<td><strong>Sniffing / eavesdropping</strong></td>
+<td>Capturing packets (e.g. with Wireshark)</td>
+<td>Encryption</td>
+</tr>
+<tr>
+<td><strong>Spoofing</strong></td>
+<td>Faking an IP, MAC, DNS reply or e-mail sender</td>
+<td>Filtering, DNSSEC, SPF/DKIM/DMARC</td>
+</tr>
+<tr>
+<td><strong>DNS cache poisoning</strong></td>
+<td>Inserting fake DNS records so users go to a malicious site</td>
+<td>DNSSEC</td>
+</tr>
+<tr>
+<td><strong>Session hijacking</strong></td>
+<td>Stealing a session token/cookie</td>
+<td>HTTPS, Secure/HttpOnly cookies, short sessions</td>
+</tr>
+<tr>
+<td><strong>Replay attack</strong></td>
+<td>Re-sending captured valid messages</td>
+<td>Nonces, timestamps</td>
+</tr>
+<tr>
+<td><strong>Brute force / dictionary</strong></td>
+<td>Trying many passwords</td>
+<td>Lockout, rate limiting, MFA, strong passwords</td>
+</tr>
+<tr>
+<td><strong>Credential stuffing / password spraying</strong></td>
+<td>Reusing leaked passwords / trying a few common passwords on many accounts</td>
+<td>MFA, breached-password checks</td>
+</tr>
+<tr>
+<td><strong>Rainbow table</strong></td>
+<td>Pre-computed hash tables for cracking password hashes</td>
+<td><strong>Salting</strong> (and slow hashes)</td>
+</tr>
+<tr>
+<td><strong>APT</strong></td>
+<td>A long-term, stealthy, targeted intrusion, often state-sponsored</td>
+<td>Monitoring, threat hunting</td>
+</tr>
+<tr>
+<td><strong>Supply-chain attack</strong></td>
+<td>Compromising a trusted vendor or software update</td>
+<td>Vendor vetting, code signing, SBOM</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Application attacks:</strong> SQL injection, XSS, CSRF (see the <a href="cse-web.html">Web note</a>), <strong>buffer overflow</strong> (writing past a buffer to overwrite memory and hijack execution), command injection, directory (path) traversal (<code>../../etc/passwd</code>), insecure deserialisation.</p>
+<h2 id="cryptography">Cryptography</h2>
+<p><strong>Plaintext</strong> + <strong>key</strong> → <em>encryption algorithm (cipher)</em> → <strong>ciphertext</strong>. <strong>Kerckhoffs's principle:</strong> a system should stay secure even if everything except the key is public.</p>
+<p><strong>Classical ciphers:</strong></p>
+<ul>
+<li><strong>Caesar cipher:</strong> shift each letter (shift 3: <strong>HELLO → KHOOR</strong>).</li>
+<li><strong>Monoalphabetic substitution</strong>, <strong>Vigenère</strong> (polyalphabetic) and <strong>transposition</strong> (rearrange the letters).</li>
+<li><strong>One-time pad:</strong> a truly random key as long as the message, used once. It gives perfect secrecy.</li>
+</ul>
+<h3 id="symmetric-secret-key-cryptography">Symmetric (secret-key) cryptography</h3>
+<p>One shared key both encrypts and decrypts. It is <strong>fast</strong>, but the key must be shared securely.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Key size</th>
+<th>Block</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DES</strong></td>
+<td><strong>56-bit</strong></td>
+<td>64-bit</td>
+<td>16 Feistel rounds; IBM/NBS 1977; now insecure (brute-forced)</td>
+</tr>
+<tr>
+<td><strong>3DES</strong></td>
+<td>112/168-bit</td>
+<td>64-bit</td>
+<td>DES applied three times; deprecated</td>
+</tr>
+<tr>
+<td><strong>AES (Rijndael)</strong></td>
+<td><strong>128/192/256-bit</strong></td>
+<td><strong>128-bit</strong></td>
+<td>NIST standard (2001); <strong>10/12/14 rounds</strong>; the most widely used today</td>
+</tr>
+<tr>
+<td>Blowfish / Twofish</td>
+<td>Variable / up to 256</td>
+<td>64 / 128</td>
+<td>Bruce Schneier</td>
+</tr>
+<tr>
+<td>RC4</td>
+<td>Variable</td>
+<td>Stream</td>
+<td>Stream cipher, now broken</td>
+</tr>
+<tr>
+<td>ChaCha20</td>
+<td>256-bit</td>
+<td>Stream</td>
+<td>Modern, used in TLS 1.3</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Block ciphers</strong> encrypt fixed-size blocks; <strong>stream ciphers</strong> encrypt bit by bit or byte by byte.</li>
+<li>Modes of operation:
+<ul>
+<li><strong>ECB:</strong> insecure, because identical blocks give identical ciphertext.</li>
+<li><strong>CBC</strong> and <strong>CTR</strong>.</li>
+<li><strong>GCM:</strong> authenticated encryption.</li>
+</ul>
+</li>
+<li><strong>Key-distribution problem:</strong> n users need <strong>n(n − 1)/2</strong> symmetric keys but only <strong>2n</strong> keys with asymmetric crypto. For 10 users that is 45 symmetric keys vs 20 asymmetric keys.</li>
+</ul>
+<h3 id="asymmetric-public-key-cryptography">Asymmetric (public-key) cryptography</h3>
+<p>Each user has a <strong>public key</strong> (shared openly) and a <strong>private key</strong> (kept secret). What one key encrypts, only the other can decrypt.</p>
+<ul>
+<li><strong>Confidentiality:</strong> encrypt with the <strong>receiver's public key</strong>; only the receiver's <strong>private key</strong> decrypts.</li>
+<li><strong>Digital signature:</strong> sign with the <strong>sender's private key</strong>; anyone verifies with the <strong>sender's public key</strong>.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Basis</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RSA</strong> (Rivest, Shamir, Adleman, 1977)</td>
+<td>Difficulty of <strong>factoring</strong> large numbers</td>
+<td>Encryption, signatures; keys of 2048+ bits</td>
+</tr>
+<tr>
+<td><strong>Diffie–Hellman</strong> (1976)</td>
+<td>Discrete logarithm</td>
+<td><strong>Key exchange</strong> (not encryption itself)</td>
+</tr>
+<tr>
+<td><strong>ECC</strong></td>
+<td>Elliptic-curve discrete log</td>
+<td>Same security with much smaller keys (256-bit ECC ≈ 3072-bit RSA); used in mobiles and TLS</td>
+</tr>
+<tr>
+<td>DSA / ECDSA</td>
+<td>Discrete log</td>
+<td>Digital signatures</td>
+</tr>
+<tr>
+<td>ElGamal</td>
+<td>Discrete log</td>
+<td>Encryption/signatures</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>RSA worked example (toy numbers):</strong></p>
+<ol>
+<li>Choose primes p = 3, q = 11 → <strong>n = 33</strong>, <strong>φ(n) = (p − 1)(q − 1) = 20</strong>.</li>
+<li>Choose e = 3 (gcd(3, 20) = 1). Find d with e·d ≡ 1 (mod 20) → <strong>d = 7</strong> (3 × 7 = 21).</li>
+<li>Public key (e, n) = (3, 33); private key (d, n) = (7, 33).</li>
+<li>Encrypt m = 4: c = 4³ mod 33 = 64 mod 33 = <strong>31</strong>.</li>
+<li>Decrypt: 31⁷ mod 33 = <strong>4</strong>. ✓</li>
+</ol>
+<p>Asymmetric crypto is slow, so real systems (TLS, PGP) use it to exchange a <strong>session key</strong> and then encrypt the data symmetrically (<strong>hybrid encryption</strong>).</p>
+<h3 id="hash-functions">Hash functions</h3>
+<p>A hash function maps data of any size to a <strong>fixed-length digest</strong>. Its properties:</p>
+<ul>
+<li><strong>One-way</strong> (pre-image resistance).</li>
+<li><strong>Second-pre-image resistance.</strong></li>
+<li><strong>Collision resistance.</strong></li>
+<li>The <strong>avalanche effect</strong>: a tiny input change gives a completely different hash.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Hash</th>
+<th>Output</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MD5</strong></td>
+<td><strong>128 bits</strong></td>
+<td>Broken (collisions); don't use for security</td>
+</tr>
+<tr>
+<td><strong>SHA-1</strong></td>
+<td><strong>160 bits</strong></td>
+<td>Broken (practical collision &quot;SHAttered&quot;, 2017)</td>
+</tr>
+<tr>
+<td><strong>SHA-256</strong> (SHA-2 family)</td>
+<td><strong>256 bits</strong></td>
+<td>Secure; used in TLS certificates and <strong>Bitcoin</strong></td>
+</tr>
+<tr>
+<td>SHA-512</td>
+<td>512 bits</td>
+<td>Secure</td>
+</tr>
+<tr>
+<td>SHA-3 (Keccak)</td>
+<td>224–512 bits</td>
+<td>NIST standard (2015)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Uses: integrity checks (file checksums), <strong>password storage</strong> (with a unique <strong>salt</strong>, using slow hashes such as <strong>bcrypt, scrypt or Argon2</strong>), digital signatures, blockchains.</li>
+<li><strong>HMAC</strong> = hash + secret key → integrity <strong>and</strong> authenticity of a message.</li>
+<li><strong>Hashing ≠ encryption:</strong> hashing is one-way; encryption is reversible with the key.</li>
+</ul>
+<h3 id="digital-signatures-certificates-and-pki">Digital signatures, certificates and PKI</h3>
+<ol>
+<li><strong>Signing:</strong> hash the message, then encrypt the hash with the sender's <strong>private key</strong>. That is the signature.</li>
+<li><strong>Verification:</strong> decrypt the signature with the sender's <strong>public key</strong> and compare it with a fresh hash of the message.</li>
+<li>This provides <strong>authentication, integrity and non-repudiation</strong>, but <strong>not confidentiality</strong>.</li>
+</ol>
+<ul>
+<li><strong>Digital certificate (X.509):</strong> binds a public key to an identity, and is signed by a <strong>Certificate Authority (CA)</strong>. The chain of trust runs from the root CA through intermediate CAs to the site certificate. Revocation is checked through <strong>CRL</strong> or <strong>OCSP</strong>.</li>
+<li><strong>PKI</strong> (public key infrastructure) = CAs, registration authorities, certificates, policies and repositories.</li>
+<li>In Bangladesh, the <strong>Office of the Controller of Certifying Authorities (CCA)</strong> under the ICT Act 2006 licenses CAs and runs the national <strong>Root CA</strong>.</li>
+</ul>
+<h3 id="ssltls-and-https">SSL/TLS and HTTPS</h3>
+<ul>
+<li>SSL 2.0/3.0 are obsolete. <strong>TLS 1.2</strong> and <strong>TLS 1.3 (2018)</strong> are current; TLS 1.3 is faster (1-RTT handshake) and removes weak ciphers.</li>
+<li>The handshake:
+<ol>
+<li>ClientHello → ServerHello + <strong>certificate</strong>.</li>
+<li>Key exchange (ECDHE) → both sides derive <strong>session keys</strong>.</li>
+<li>Data is encrypted with a symmetric cipher (AES-GCM or ChaCha20).</li>
+</ol>
+</li>
+<li><strong>Perfect forward secrecy</strong> (ephemeral keys): a stolen server private key can't decrypt past sessions.</li>
+<li><strong>HTTPS</strong> = HTTP over TLS (port 443). <strong>HSTS</strong> forces browsers to use HTTPS.</li>
+<li><strong>Steganography</strong> hides the <em>existence</em> of a message (e.g. inside an image). <strong>Cryptography</strong> hides its <em>meaning</em>.</li>
+</ul>
+<h2 id="authentication-and-access-control">Authentication and access control</h2>
+<p><strong>Authentication factors:</strong></p>
+<ul>
+<li>Something you <strong>know</strong> (password, PIN).</li>
+<li>Something you <strong>have</strong> (phone OTP, smart card, security key).</li>
+<li>Something you <strong>are</strong> (fingerprint, face, iris).</li>
+<li>Sometimes also somewhere you are, or something you do.</li>
+</ul>
+<p><strong>MFA/2FA</strong> combines factors from <strong>different</strong> categories; a password plus a PIN is <em>not</em> two-factor.</p>
+<ul>
+<li><strong>OTP:</strong> HOTP (counter-based) and <strong>TOTP</strong> (time-based, e.g. Google Authenticator, usually 30-second codes).</li>
+<li><strong>Biometrics:</strong>
+<ul>
+<li><strong>FAR</strong> (false acceptance rate): impostors accepted.</li>
+<li><strong>FRR</strong> (false rejection rate): genuine users rejected.</li>
+<li><strong>CER/EER</strong> (crossover error rate): the point where they're equal. Lower is better.</li>
+</ul>
+</li>
+<li><strong>Single sign-on (SSO):</strong> one login for many systems (SAML, <strong>OpenID Connect</strong>). <strong>OAuth 2.0</strong> is for <em>authorisation</em> (delegated access), and OIDC adds <em>authentication</em> on top.</li>
+<li><strong>Kerberos:</strong> ticket-based authentication with a Key Distribution Centre (KDC), using symmetric cryptography. Used by Active Directory; port 88.</li>
+</ul>
+<p><strong>Access-control models:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Who decides</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DAC</strong> — discretionary</td>
+<td>The <strong>owner</strong> of the resource</td>
+<td>File permissions you set on your files</td>
+</tr>
+<tr>
+<td><strong>MAC</strong> — mandatory</td>
+<td>The system, based on <strong>security labels/clearances</strong></td>
+<td>Military classifications; Bell–LaPadula (&quot;no read up, no write down&quot;)</td>
+</tr>
+<tr>
+<td><strong>RBAC</strong> — role-based</td>
+<td>Access assigned to <strong>roles</strong>, users get roles</td>
+<td>&quot;Accountant&quot;, &quot;Admin&quot; roles in an office system</td>
+</tr>
+<tr>
+<td>ABAC — attribute-based</td>
+<td>Policies over attributes (time, location, department)</td>
+<td>&quot;Allow if department = ICT and on office network&quot;</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="network-security-controls">Network security controls</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Packet-filtering firewall</strong></td>
+<td>Allows/blocks by IP, port and protocol (layers 3–4); stateless</td>
+</tr>
+<tr>
+<td><strong>Stateful firewall</strong></td>
+<td>Tracks connection state</td>
+</tr>
+<tr>
+<td><strong>Proxy / application-level gateway</strong></td>
+<td>Inspects application data (layer 7)</td>
+</tr>
+<tr>
+<td><strong>Next-generation firewall (NGFW)</strong></td>
+<td>Adds application awareness, IPS and user identity</td>
+</tr>
+<tr>
+<td><strong>Web Application Firewall (WAF)</strong></td>
+<td>Protects web apps from SQLi, XSS and similar</td>
+</tr>
+<tr>
+<td><strong>IDS</strong></td>
+<td><strong>Detects</strong> and alerts (passive) — signature-based or anomaly-based; network (NIDS) or host (HIDS)</td>
+</tr>
+<tr>
+<td><strong>IPS</strong></td>
+<td><strong>Detects and blocks</strong> inline (active)</td>
+</tr>
+<tr>
+<td><strong>DMZ</strong></td>
+<td>A buffer network for public-facing servers, between the Internet and the internal LAN</td>
+</tr>
+<tr>
+<td><strong>VPN</strong></td>
+<td>An encrypted tunnel over a public network: <strong>IPsec</strong> (AH = authentication, ESP = encryption; transport or tunnel mode), SSL/TLS VPN, WireGuard</td>
+</tr>
+<tr>
+<td><strong>Honeypot</strong></td>
+<td>A decoy system that attracts and studies attackers</td>
+</tr>
+<tr>
+<td><strong>SIEM</strong></td>
+<td>Collects and correlates logs and raises alerts (e.g. Splunk); used by a <strong>SOC</strong> (Security Operations Centre)</td>
+</tr>
+<tr>
+<td>Antivirus / <strong>EDR</strong></td>
+<td>Endpoint protection: signatures plus behaviour monitoring and response</td>
+</tr>
+<tr>
+<td>UTM</td>
+<td>Unified threat management: firewall + IPS + antivirus + filtering in one box</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Wi-Fi security:</strong> WEP (broken) → WPA → <strong>WPA2 (AES-CCMP)</strong> → <strong>WPA3</strong> (SAE, stronger).</p>
+<h2 id="security-management">Security management</h2>
+<ul>
+<li><strong>ISO/IEC 27001:</strong> the standard for an <strong>Information Security Management System (ISMS)</strong>. ISO/IEC 27002 lists the controls.</li>
+<li><strong>NIST Cybersecurity Framework:</strong> <strong>Identify, Protect, Detect, Respond, Recover</strong>. CSF 2.0 (2024) adds <strong>Govern</strong>.</li>
+<li><strong>PCI DSS:</strong> card-payment data. <strong>GDPR:</strong> EU data protection (2018). Bangladesh has its own <strong>Personal Data Protection Act 2026</strong>.</li>
+<li><strong>Incident response</strong> (NIST): Preparation → Detection &amp; analysis → Containment, eradication &amp; recovery → Post-incident activity (lessons learned).</li>
+<li><strong>Business continuity &amp; disaster recovery:</strong>
+<ul>
+<li><strong>RPO</strong> (recovery point objective): how much data loss is acceptable.</li>
+<li><strong>RTO</strong> (recovery time objective): how fast the system must be restored.</li>
+<li><strong>3-2-1 backup rule:</strong> 3 copies, 2 media types, 1 off-site.</li>
+</ul>
+</li>
+<li><strong>Testing:</strong>
+<ul>
+<li><strong>Vulnerability assessment:</strong> find weaknesses.</li>
+<li><strong>Penetration testing:</strong> exploit them with authorisation. Black-box (no knowledge), white-box (full knowledge), grey-box (partial).</li>
+<li><strong>Red team</strong> attacks, <strong>blue team</strong> defends, <strong>purple team</strong> collaborates.</li>
+<li><strong>Bug bounty</strong> programmes pay outside researchers to find bugs.</li>
+</ul>
+</li>
+<li><strong>CVE:</strong> public IDs for known vulnerabilities. <strong>CVSS:</strong> severity score from 0 to 10.</li>
+</ul>
+<h2 id="bangladesh-context">Bangladesh context</h2>
+<ul>
+<li>
+<p><strong>Laws:</strong></p>
+<ul>
+<li>ICT Act 2006</li>
+<li>Digital Security Act 2018</li>
+<li>Cyber Security Act 2023</li>
+<li>Cyber Protection Ordinance 2025</li>
+<li><strong>Cyber Protection Act 2026</strong></li>
+<li><strong>Personal Data Protection Act 2026</strong></li>
+</ul>
+<p>Details are in the <a href="gk-ict-bhtpa.html">ICT &amp; BHTPA note</a>.</p>
+</li>
+<li>
+<p><strong>Agencies:</strong> the <strong>National Cyber Security Agency</strong>; <strong>BGD e-GOV CIRT</strong> (under BCC), the national incident-response team; the Bangladesh Bank and sector CIRTs.</p>
+</li>
+<li>
+<p><strong>Bangladesh Bank heist (February 2016):</strong> attackers used the bank's <strong>SWIFT</strong> credentials to send fraudulent transfer orders to the Federal Reserve Bank of New York. About <strong>US$81 million</strong> reached accounts at RCBC in the <strong>Philippines</strong>; one transfer was stopped because of a typo. It is a classic case study for strong network segmentation and monitoring of critical systems.</p>
+</li>
+<li>
+<p><strong>ITU Global Cybersecurity Index 2024:</strong> Bangladesh is in <strong>Tier 1 (&quot;role-modelling&quot;)</strong>.</p>
+</li>
+</ul>
+<h2 id="quick-revision">Quick revision</h2>
+<ul>
+<li>CIA = Confidentiality, Integrity, Availability. Non-repudiation comes from digital signatures.</li>
+<li>Vulnerability = weakness; threat = potential danger; exploit = attack code; risk = likelihood × impact; zero-day = no patch yet.</li>
+<li>A virus needs a host and user action; a worm self-replicates over networks; a trojan disguises itself; ransomware encrypts and extorts; a rootkit hides; a logic bomb waits for a trigger.</li>
+<li>Brain (1986) = first IBM-PC virus; Morris worm (1988) = first Internet worm.</li>
+<li>Phishing = e-mail, vishing = voice, smishing = SMS, whaling = executives, tailgating = physical.</li>
+<li>DDoS uses botnets; MITM intercepts; salting defeats rainbow tables.</li>
+<li>Symmetric: DES 56-bit; AES 128-bit block with 128/192/256-bit keys (10/12/14 rounds). n users need n(n−1)/2 symmetric keys.</li>
+<li>Asymmetric: RSA (factoring), Diffie–Hellman (key exchange), ECC (small keys). Encrypt with the receiver's public key; sign with the sender's private key.</li>
+<li>MD5 = 128-bit, SHA-1 = 160-bit (both broken), SHA-256 = 256-bit (used by Bitcoin). Hashing is one-way.</li>
+<li>Digital signature gives authentication + integrity + non-repudiation (not confidentiality).</li>
+<li>TLS 1.3 is current; HTTPS = port 443; X.509 certificates are issued by CAs; Bangladesh's CCA runs the Root CA.</li>
+<li>MFA = factors from different categories. OAuth = authorisation; OIDC/SAML = authentication/SSO; Kerberos = tickets.</li>
+<li>DAC = owner decides; MAC = labels; RBAC = roles. Least privilege; zero trust.</li>
+<li>IDS detects, IPS prevents. A DMZ hosts public servers. A VPN encrypts the tunnel (IPsec: AH + ESP).</li>
+<li>WPA3 is the newest Wi-Fi security; WEP is broken.</li>
+<li>ISO 27001 = ISMS; NIST CSF = Identify, Protect, Detect, Respond, Recover (+ Govern).</li>
+<li>RPO = acceptable data loss; RTO = acceptable downtime; 3-2-1 backups.</li>
+<li>2016 Bangladesh Bank heist: SWIFT, US$81 million to the Philippines.</li>
+</ul>
+
+  </div>
+  <nav class="pager"><a class="pager-prev" href="cse-network.html"><span>Previous</span>Computer Networks</a><a class="pager-next" href="cse-web.html"><span>Next</span>Web Technologies</a></nav>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-inner"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#core-concepts">Core concepts</a></li><li class="lvl2"><a href="#malware">Malware</a></li><li class="lvl2"><a href="#social-engineering">Social engineering</a></li><li class="lvl2"><a href="#network-attacks">Network attacks</a></li><li class="lvl2"><a href="#cryptography">Cryptography</a></li><li class="lvl3"><a href="#symmetric-secret-key-cryptography">Symmetric (secret-key) cryptography</a></li><li class="lvl3"><a href="#asymmetric-public-key-cryptography">Asymmetric (public-key) cryptography</a></li><li class="lvl3"><a href="#hash-functions">Hash functions</a></li><li class="lvl3"><a href="#digital-signatures-certificates-and-pki">Digital signatures, certificates and PKI</a></li><li class="lvl3"><a href="#ssltls-and-https">SSL/TLS and HTTPS</a></li><li class="lvl2"><a href="#authentication-and-access-control">Authentication and access control</a></li><li class="lvl2"><a href="#network-security-controls">Network security controls</a></li><li class="lvl2"><a href="#security-management">Security management</a></li><li class="lvl2"><a href="#bangladesh-context">Bangladesh context</a></li><li class="lvl2"><a href="#quick-revision">Quick revision</a></li></ul></div></aside>
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="../";</script>
+<script src="../assets/data/search.js"></script>
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

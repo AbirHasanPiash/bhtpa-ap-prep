@@ -1,0 +1,1618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ and Java Essentials · BHTPA AP Prep</title>
+<meta name="description" content="C++ classes, constructors, overloading, inheritance, virtual functions, templates, STL and exceptions; Java JVM/JDK, types, strings, OOP rules, interfaces, exceptions, collections, threads and GC — with verified output traps.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout has-toc">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="../index.html">This week</a>
+<a class="nav-link" href="../exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="../day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="../day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="../day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="../day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="../day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="../day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="../day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="../final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="../exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="../viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library" open><summary>Full library (optional)</summary>
+<a class="nav-link" href="../library.html">Library home</a>
+<a class="nav-link" href="../circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="../practice.html">Topic practice</a>
+<a class="nav-link" href="../pyq.html">Previous year questions</a>
+<a class="nav-link" href="../mock.html">MCQ mock tests</a>
+<a class="nav-link" href="../written.html">Written practice</a>
+<a class="nav-link" href="../review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="../notes.html">All notes</a>
+<a class="nav-link" href="../revision.html">Quick revision of all notes</a>
+<details class="nav-sub" open><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="../notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="../notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="../notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="../notes/cse-c.html">C Programming</a>
+<a class="nav-link active" href="../notes/cse-cpp-java.html" aria-current="page">C++ and Java Essentials</a>
+<a class="nav-link" href="../notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="../notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="../notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="../notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="../notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="../notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="../notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="../notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="../notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="../notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="../notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="../notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="../notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="../notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="../notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="../notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="../notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="../notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="../notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="../notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="../notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="../notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="../notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="../notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="../notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="../notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="../notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="../notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="../notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="../notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="../exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="../syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="../study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="../resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+
+<article class="note" data-note="cse-cpp-java">
+  <header class="page-head">
+    <div class="crumbs"><a href="../notes.html">Notes</a><span>/</span><span class="badge s-cse">CSE &amp; Technical</span></div>
+    <h1>C++ and Java Essentials</h1>
+    <p class="lede">C++ classes, constructors, overloading, inheritance, virtual functions, templates, STL and exceptions; Java JVM/JDK, types, strings, OOP rules, interfaces, exceptions, collections, threads and GC — with verified output traps.</p>
+    <div class="note-actions">
+      <span class="muted">≈ 32 min read</span>
+      <button class="btn done-toggle" type="button" data-note="cse-cpp-java" aria-pressed="false">Mark as studied</button>
+      <a class="btn btn-primary" href="../practice.html?topic=cse:prog-cpp,cse:prog-java">Practice 117 MCQs</a>
+    </div>
+  </header>
+  <div class="prose">
+<h2 id="c-basics">C++ basics</h2>
+<ul>
+<li>Created by <strong>Bjarne Stroustrup</strong> at <strong>Bell Labs</strong>: started in 1979 as &quot;C with Classes&quot; and renamed <strong>C++ in 1983</strong> (<code>++</code> is C's increment operator — &quot;C, one better&quot;).</li>
+<li>ISO standards: C++98, C++03, <strong>C++11</strong> (the big modernisation: <code>auto</code>, lambdas, smart pointers, move semantics, <code>nullptr</code>), C++14, C++17, C++20, C++23 — a new edition every three years.</li>
+<li>Multi-paradigm: procedural + object-oriented + generic (templates) + functional (lambdas). It is almost a superset of C.</li>
+<li>Source files <code>.cpp</code>; compile with <code>g++</code>.</li>
+</ul>
+<pre class="hl" data-lang="cpp"><code class="language-cpp"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Enter a number: "</span><span class="p">;</span><span class="w">   </span><span class="c1">// &lt;&lt; is the insertion operator</span>
+<span class="w">    </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w">                     </span><span class="c1">// &gt;&gt; is the extraction operator</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Square = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<p><code>cin</code>, <code>cout</code>, <code>cerr</code> and <code>clog</code> are stream objects declared in <code>&lt;iostream&gt;</code>; <code>endl</code> writes a newline and flushes the stream.</p>
+<h3 id="c-vs-c">C vs C++</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>C</th>
+<th>C++</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paradigm</td>
+<td>Procedural</td>
+<td>Multi-paradigm (procedural, OOP, generic)</td>
+</tr>
+<tr>
+<td>Design approach</td>
+<td>Top-down</td>
+<td>Bottom-up (build classes, then combine them)</td>
+</tr>
+<tr>
+<td>Classes, objects, inheritance, polymorphism</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Data hiding</td>
+<td>No access control</td>
+<td><code>private</code> / <code>protected</code> / <code>public</code></td>
+</tr>
+<tr>
+<td>Function and operator overloading</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>References</td>
+<td>No</td>
+<td>Yes (<code>int &amp;r = x;</code>)</td>
+</tr>
+<tr>
+<td>Dynamic memory</td>
+<td><code>malloc</code> / <code>free</code> (library functions)</td>
+<td><code>new</code> / <code>delete</code> (operators); <code>malloc</code> still works</td>
+</tr>
+<tr>
+<td>Console I/O</td>
+<td><code>printf</code> / <code>scanf</code> from <code>&lt;stdio.h&gt;</code></td>
+<td><code>cin</code> / <code>cout</code> from <code>&lt;iostream&gt;</code></td>
+</tr>
+<tr>
+<td>Exceptions, templates, STL, namespaces</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td><code>_Bool</code> (C99) / <code>&lt;stdbool.h&gt;</code></td>
+<td>Built-in type</td>
+</tr>
+<tr>
+<td><code>struct</code></td>
+<td>Data members only</td>
+<td>Data and functions (members public by default)</td>
+</tr>
+<tr>
+<td><code>sizeof('a')</code></td>
+<td>4 (an <code>int</code>)</td>
+<td>1 (a <code>char</code>)</td>
+</tr>
+<tr>
+<td>Default arguments</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="references-vs-pointers">References vs pointers</h3>
+<p>A <strong>reference</strong> is an alias — another name for an existing variable.</p>
+<pre class="hl" data-lang="cpp"><code class="language-cpp"><span class="kt">void</span><span class="w"> </span><span class="nf">swapRef</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">&amp;</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">&amp;</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// call by reference</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="o">&amp;</span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w">        </span><span class="c1">// r is another name for x</span>
+<span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">15</span><span class="p">;</span><span class="w">            </span><span class="c1">// x becomes 15</span>
+<span class="n">swapRef</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">);</span><span class="w">     </span><span class="c1">// x = 20, y = 15 — no &amp; or * needed at the call</span>
+<span class="w">                   </span><span class="c1">// r (still x) is now 20</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>Pointer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Must be initialised when declared</td>
+<td>May be declared without initialisation</td>
+</tr>
+<tr>
+<td>Cannot be reseated to refer to another object</td>
+<td>Can be pointed elsewhere at any time</td>
+</tr>
+<tr>
+<td>No null reference</td>
+<td>Can be <code>nullptr</code></td>
+</tr>
+<tr>
+<td>Used like the variable itself; no arithmetic</td>
+<td>Needs <code>*</code> and <code>&amp;</code>; supports arithmetic</td>
+</tr>
+<tr>
+<td>No arrays of references, no reference to reference</td>
+<td>Arrays of pointers and pointers to pointers are fine</td>
+</tr>
+</tbody>
+</table></div>
+<p>C++ therefore passes arguments <strong>by value</strong>, <strong>by pointer (address)</strong> or <strong>by reference</strong>. Passing large objects as <code>const T &amp;</code> avoids a copy and still prevents modification.</p>
+<h2 id="c-classes-and-objects">C++ classes and objects</h2>
+<p>A <strong>class</strong> is a user-defined type that bundles data members and member functions; an <strong>object</strong> is an instance of a class. Each object gets its own copy of the data members; member functions are shared.</p>
+<pre class="hl" data-lang="cpp"><code class="language-cpp"><span class="k">class</span><span class="w"> </span><span class="nc">Account</span><span class="w"> </span><span class="p">{</span>
+<span class="k">private</span><span class="o">:</span><span class="w">                       </span><span class="c1">// accessible only inside the class (and friends)</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">balance</span><span class="p">;</span>
+<span class="k">public</span><span class="o">:</span><span class="w">                        </span><span class="c1">// accessible everywhere</span>
+<span class="w">    </span><span class="n">Account</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">balance</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span><span class="w">         </span><span class="c1">// constructor with initialiser list</span>
+<span class="w">    </span><span class="n">Account</span><span class="w"> </span><span class="o">&amp;</span><span class="n">deposit</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">amt</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">            </span><span class="c1">// returns *this for chaining</span>
+<span class="w">        </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">balance</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">amt</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">getBalance</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">balance</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// const: does not modify the object</span>
+<span class="p">};</span>
+
+<span class="n">Account</span><span class="w"> </span><span class="nf">acc</span><span class="p">(</span><span class="mi">100</span><span class="p">);</span>
+<span class="n">acc</span><span class="p">.</span><span class="n">deposit</span><span class="p">(</span><span class="mi">50</span><span class="p">).</span><span class="n">deposit</span><span class="p">(</span><span class="mi">25</span><span class="p">);</span><span class="w">   </span><span class="c1">// balance = 175</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Access specifier</th>
+<th>Same class</th>
+<th>Derived class</th>
+<th>Outside the class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>private</code></td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>protected</code></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>public</code></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong><code>class</code> vs <code>struct</code></strong>: identical except for the default — members and inheritance are <strong>private by default in a <code>class</code></strong> and <strong>public by default in a <code>struct</code></strong>.</li>
+<li>An <strong>empty class</strong> has <code>sizeof</code> = <strong>1</strong>, because every object needs a distinct address.</li>
+<li><strong>Encapsulation</strong> binds data and functions together and hides the data behind a public interface (data hiding). <strong>Abstraction</strong> shows only the essential features.</li>
+<li>The <strong>scope resolution operator <code>::</code></strong> defines members outside the class (<code>void Account::show() { … }</code>) and reaches a global hidden by a local (<code>::x</code>).</li>
+</ul>
+<h3 id="constructors-and-destructors">Constructors and destructors</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Constructor</th>
+<th>Destructor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Same as the class</td>
+<td><code>~</code> followed by the class name</td>
+</tr>
+<tr>
+<td>Return type</td>
+<td>None (not even <code>void</code>)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Parameters</td>
+<td>May have parameters</td>
+<td><strong>None</strong></td>
+</tr>
+<tr>
+<td>Overloading</td>
+<td>Yes — several constructors</td>
+<td><strong>No</strong> — exactly one per class</td>
+</tr>
+<tr>
+<td><code>virtual</code></td>
+<td><strong>Not allowed</strong></td>
+<td>Allowed (and needed in polymorphic base classes)</td>
+</tr>
+<tr>
+<td>Called</td>
+<td>Automatically when an object is created</td>
+<td>Automatically when it is destroyed (end of scope or <code>delete</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kinds of constructor:</p>
+<ul>
+<li><strong>Default constructor</strong> — callable with no arguments. The compiler generates one <strong>only if the class declares no constructor at all</strong>.</li>
+<li><strong>Parameterised constructor</strong> — e.g. <code>Point(int a, int b)</code>.</li>
+<li><strong>Copy constructor</strong> — <code>Point(const Point &amp;p)</code>. Its parameter <strong>must be a reference</strong>: passing by value would itself need a copy, recursing forever. It is called when an object is initialised from another object (<code>Point p2 = p1;</code>), passed by value, or returned by value (the compiler may elide the last two).</li>
+<li>The compiler-generated copy constructor makes a <strong>shallow (member-wise) copy</strong>. A class that owns heap memory needs a <strong>deep copy</strong> — the &quot;rule of three&quot;: copy constructor, copy assignment operator and destructor.</li>
+<li>An <strong>initialiser list</strong> <code>: x(a), y(b)</code> is required for <code>const</code> members, reference members and base classes without a default constructor.</li>
+</ul>
+<pre class="hl" data-lang="cpp"><code class="language-cpp"><span class="k">class</span><span class="w"> </span><span class="nc">Point</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Point</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="n">a</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"param "</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Point</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Point</span><span class="w"> </span><span class="o">&amp;</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"copy "</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="o">~</span><span class="n">Point</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"dtor "</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="n">Point</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"show "</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="n">Point</span><span class="w"> </span><span class="nf">p1</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">   </span><span class="c1">// param</span>
+<span class="n">Point</span><span class="w"> </span><span class="n">p2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p1</span><span class="p">;</span><span class="w">    </span><span class="c1">// copy</span>
+<span class="n">show</span><span class="p">(</span><span class="n">p1</span><span class="p">);</span><span class="w">         </span><span class="c1">// copy (pass by value), show, dtor (parameter destroyed)</span>
+<span class="w">                  </span><span class="c1">// end of main: dtor dtor (p2 first, then p1)</span>
+</code></pre>
+<p><strong>Order of construction:</strong> base-class constructor → member objects (in declaration order) → the derived class's constructor body. <strong>Destructors run in exactly the reverse order</strong>, and local objects are destroyed in reverse order of creation.</p>
+<pre class="hl" data-lang="cpp"><code class="language-cpp"><span class="k">class</span><span class="w"> </span><span class="nc">Base</span><span class="w">   </span><span class="p">{</span><span class="w"> </span><span class="k">public</span><span class="o">:</span><span class="w"> </span><span class="n">Base</span><span class="p">()</span><span class="w">   </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Base() "</span><span class="p">;</span><span class="w">   </span><span class="p">}</span><span class="w"> </span><span class="o">~</span><span class="n">Base</span><span class="p">()</span><span class="w">   </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"~Base() "</span><span class="p">;</span><span class="w">   </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Member</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">public</span><span class="o">:</span><span class="w"> </span><span class="n">Member</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Member() "</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">~</span><span class="n">Member</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"~Member() "</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Derived</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Base</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Member</span><span class="w"> </span><span class="n">m</span><span class="p">;</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Derived</span><span class="p">()</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Derived() "</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="o">~</span><span class="n">Derived</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"~Derived() "</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+<span class="c1">// { Derived d; } prints:</span>
+<span class="c1">// Base() Member() Derived() ~Derived() ~Member() ~Base()</span>
+</code></pre>
+<h3 id="this-static-members-inline-and-friend-functions"><code>this</code>, static members, inline and friend functions</h3>
+<ul>
+<li><strong><code>this</code></strong> is a pointer to the object on which a member function was called (type <code>Account *const</code>). Uses: separating members from same-named parameters (<code>this-&gt;x = x;</code>) and returning <code>*this</code> for chaining. Static member functions have <strong>no <code>this</code></strong>.</li>
+<li>A <strong>static data member</strong> has one copy shared by all objects and must be defined once outside the class (<code>int Counter::count = 0;</code>), unless declared <code>inline</code> (C++17). It does <strong>not</strong> count in <code>sizeof</code> of the object.</li>
+<li>A <strong>static member function</strong> is called as <code>ClassName::f()</code> and can access only static members.</li>
+</ul>
+<pre class="hl" data-lang="cpp"><code class="language-cpp"><span class="k">class</span><span class="w"> </span><span class="nc">Counter</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w">          </span><span class="c1">// one shared copy</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Counter</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">++</span><span class="n">count</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">getCount</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">Counter</span><span class="o">::</span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="c1">// Counter a, b, c;  →  c.id = 3, Counter::getCount() = 3, sizeof(Counter) = 4</span>
+</code></pre>
+<ul>
+<li><strong>Inline function</strong>: a <em>request</em> to expand the body at the call site (no call overhead); the compiler may ignore it. Member functions defined inside the class body are implicitly inline. Inline functions beat macros: they are type-checked and evaluate their arguments once.</li>
+<li><strong>Friend function</strong>: a non-member function declared with <code>friend</code> inside a class, which may then access its private and protected members. A <strong>friend class</strong> gives that access to all its member functions. Friendship is <strong>not inherited, not mutual and not transitive</strong>.</li>
+<li><strong>Default arguments</strong> must be trailing: <code>void f(int a, int b = 2, int c = 3);</code> is valid; <code>void f(int a = 1, int b);</code> is an error.</li>
+</ul>
+<h2 id="c-polymorphism-and-inheritance">C++ polymorphism and inheritance</h2>
+<p><strong>Polymorphism</strong> means &quot;one interface, many forms&quot;.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Compile-time (static, early binding)</th>
+<th>Run-time (dynamic, late binding)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Function overloading, operator overloading, templates</td>
+<td>Virtual functions overridden in derived classes, called through base pointers or references</td>
+</tr>
+<tr>
+<td>Resolved by the compiler</td>
+<td>Resolved during execution through the vtable</td>
+</tr>
+<tr>
+<td>Faster</td>
+<td>More flexible</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="function-and-operator-overloading">Function and operator overloading</h3>
+<ul>
+<li><strong>Function overloading</strong>: the same name with different parameter lists (number, type or order of parameters). The <strong>return type alone cannot distinguish</strong> overloads.</li>
+<li><strong>Operator overloading</strong> gives operators a meaning for user-defined types.</li>
+</ul>
+<pre class="hl" data-lang="cpp"><code class="language-cpp"><span class="kt">int</span><span class="w">    </span><span class="nf">add</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="kt">double</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="kt">int</span><span class="w">    </span><span class="nf">add</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">c</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="c1">// add(2, 3) = 5, add(2.5, 3.0) = 5.5, add(1, 2, 3) = 6</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Complex</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">re</span><span class="p">,</span><span class="w"> </span><span class="n">im</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Complex</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">re</span><span class="p">(</span><span class="n">r</span><span class="p">),</span><span class="w"> </span><span class="n">im</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="n">Complex</span><span class="w"> </span><span class="k">operator</span><span class="o">+</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Complex</span><span class="w"> </span><span class="o">&amp;</span><span class="n">o</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">Complex</span><span class="p">(</span><span class="n">re</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">re</span><span class="p">,</span><span class="w"> </span><span class="n">im</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">im</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+<span class="c1">// Complex(1, 2) + Complex(3, 4)  →  4+6i</span>
+</code></pre>
+<div class="callout callout-exam"><div class="callout-title">Operators that CANNOT be overloaded</div>
+<p><code>::</code> (scope resolution), <code>.</code> (member access), <code>.*</code> (pointer to member), <code>?:</code> (conditional), <code>sizeof</code> and <code>typeid</code>. Overloading cannot invent new operators or change precedence, associativity or the number of operands. <code>=</code>, <code>()</code>, <code>[]</code> and <code>-&gt;</code> can be overloaded <strong>only as member functions</strong>; stream operators <code>&lt;&lt;</code> and <code>&gt;&gt;</code> are usually friend functions.</p>
+</div>
+<h3 id="inheritance">Inheritance</h3>
+<p>Inheritance lets a <strong>derived (child) class</strong> reuse and extend a <strong>base (parent) class</strong> — an &quot;is-a&quot; relationship that promotes code reuse.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single</td>
+<td>A → B</td>
+</tr>
+<tr>
+<td>Multilevel</td>
+<td>A → B → C</td>
+</tr>
+<tr>
+<td>Multiple</td>
+<td>A, B → C (allowed in C++, not for Java classes)</td>
+</tr>
+<tr>
+<td>Hierarchical</td>
+<td>A → B and A → C</td>
+</tr>
+<tr>
+<td>Hybrid</td>
+<td>A combination, e.g. the diamond A → B, A → C, (B, C) → D</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <strong>inheritance mode</strong> (<code>class D : public B</code>) decides how inherited members appear in the derived class:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Member in base</th>
+<th><code>public</code> inheritance</th>
+<th><code>protected</code> inheritance</th>
+<th><code>private</code> inheritance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>public</code></td>
+<td>public</td>
+<td>protected</td>
+<td>private</td>
+</tr>
+<tr>
+<td><code>protected</code></td>
+<td>protected</td>
+<td>protected</td>
+<td>private</td>
+</tr>
+<tr>
+<td><code>private</code></td>
+<td>not accessible</td>
+<td>not accessible</td>
+<td>not accessible</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Default mode: <code>private</code> for a <code>class</code>, <code>public</code> for a <code>struct</code>.</li>
+<li>Private members of the base <strong>are inherited (they take up space) but are not accessible</strong> in the derived class.</li>
+<li>Not inherited: constructors (unless pulled in with <code>using Base::Base;</code>), the destructor, the copy assignment operator and friendship.</li>
+<li><strong>Diamond problem</strong>: if D derives from B and C, which both derive from A, D gets two copies of A's members. Making A a <strong>virtual base class</strong> (<code>class B : virtual public A</code>, <code>class C : virtual public A</code>) keeps a single shared copy.</li>
+</ul>
+<h3 id="virtual-functions-vtable-and-abstract-classes">Virtual functions, vtable and abstract classes</h3>
+<p>Without <code>virtual</code>, a call through a base pointer uses the <strong>pointer's type</strong> (early binding). With <code>virtual</code>, it uses the <strong>actual object's type</strong> (late binding).</p>
+<pre class="hl" data-lang="cpp"><code class="language-cpp"><span class="k">class</span><span class="w"> </span><span class="nc">Shape</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">name</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Shape "</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">                  </span><span class="c1">// non-virtual</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">draw</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Shape::draw "</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">    </span><span class="c1">// virtual</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">Shape</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span><span class="w">                                </span><span class="c1">// virtual destructor</span>
+<span class="p">};</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Circle</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Shape</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">name</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Circle "</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">draw</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Circle::draw "</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="n">Shape</span><span class="w"> </span><span class="o">*</span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Circle</span><span class="p">();</span>
+<span class="n">s</span><span class="o">-&gt;</span><span class="n">name</span><span class="p">();</span><span class="w">     </span><span class="c1">// Shape          (static binding: pointer type)</span>
+<span class="n">s</span><span class="o">-&gt;</span><span class="n">draw</span><span class="p">();</span><span class="w">     </span><span class="c1">// Circle::draw   (dynamic binding: object type)</span>
+<span class="k">delete</span><span class="w"> </span><span class="n">s</span><span class="p">;</span>
+</code></pre>
+<ul>
+<li><strong>vtable</strong>: one table per class holding pointers to its virtual functions. <strong>vptr</strong>: a hidden pointer inside every object of such a class, pointing to the class's vtable. On 64-bit GCC, <code>class { int x; }</code> has <code>sizeof</code> 4, but adding a single virtual function makes it <strong>16</strong> (8-byte vptr + 4-byte int + padding).</li>
+<li><strong>Pure virtual function</strong>: <code>virtual void draw() = 0;</code>. A class with at least one is an <strong>abstract class</strong>: it cannot be instantiated, but pointers and references to it are allowed, and it may have constructors and data members. A derived class must override every pure virtual function to become concrete.</li>
+<li><strong>Virtual destructor</strong>: deleting a derived object through a base pointer whose destructor is not virtual is undefined behaviour (typically only <code>~Base</code> runs). With a virtual destructor, <code>delete</code> runs <code>~Derived</code> and then <code>~Base</code>.</li>
+<li>Constructors and static member functions <strong>cannot</strong> be virtual.</li>
+<li>C++11 <code>override</code> makes the compiler check that a base virtual function really is being overridden; <code>final</code> forbids further overriding or derivation.</li>
+</ul>
+<div class="callout callout-tip"><div class="callout-title">Overriding vs hiding</div>
+<p>Overriding needs the same signature <strong>and</strong> a <code>virtual</code> function in the base class. A derived function with the same name but a different signature <strong>hides</strong> every base overload of that name instead.</p>
+</div>
+<h2 id="c-templates-stl-memory-and-exceptions">C++ templates, STL, memory and exceptions</h2>
+<h3 id="templates-generic-programming">Templates (generic programming)</h3>
+<pre class="hl" data-lang="cpp"><code class="language-cpp"><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w">              </span><span class="c1">// "template &lt;class T&gt;" means the same</span>
+<span class="n">T</span><span class="w"> </span><span class="n">maxOf</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Box</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="n">val</span><span class="p">;</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Box</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">val</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="n">get</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">val</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+<span class="c1">// maxOf(3, 7) = 7, maxOf(2.5, 1.5) = 2.5, maxOf&lt;string&gt;("apple", "mango") = mango</span>
+<span class="c1">// Box&lt;int&gt; b(42);  b.get() = 42</span>
+</code></pre>
+<p>The compiler generates a separate version for each type used (<strong>instantiation at compile time</strong>): no run-time cost, but a larger executable. Templates are the foundation of the STL.</p>
+<h3 id="the-standard-template-library-stl">The Standard Template Library (STL)</h3>
+<p>Three main components: <strong>containers</strong>, <strong>algorithms</strong> and <strong>iterators</strong> (plus function objects).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Container</th>
+<th>Built on</th>
+<th>Access</th>
+<th>Insert / delete</th>
+<th>Order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vector</code></td>
+<td>Dynamic array</td>
+<td>O(1) random access</td>
+<td>O(1) amortised at the end; O(n) in the middle</td>
+<td>Insertion order</td>
+</tr>
+<tr>
+<td><code>deque</code></td>
+<td>Chunks of arrays</td>
+<td>O(1) random access</td>
+<td>O(1) at both ends</td>
+<td>Insertion order</td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td>Doubly linked list</td>
+<td>O(n); no <code>[]</code></td>
+<td>O(1) anywhere, given an iterator</td>
+<td>Insertion order</td>
+</tr>
+<tr>
+<td><code>set</code> / <code>multiset</code></td>
+<td>Balanced BST (red-black tree)</td>
+<td>O(log n) search</td>
+<td>O(log n)</td>
+<td><strong>Sorted</strong>; <code>set</code> keeps unique keys</td>
+</tr>
+<tr>
+<td><code>map</code> / <code>multimap</code></td>
+<td>Red-black tree of key–value pairs</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+<td><strong>Sorted by key</strong></td>
+</tr>
+<tr>
+<td><code>unordered_set</code> / <code>unordered_map</code></td>
+<td>Hash table</td>
+<td>O(1) average, O(n) worst</td>
+<td>O(1) average</td>
+<td>No order</td>
+</tr>
+<tr>
+<td><code>stack</code></td>
+<td>Adaptor over <code>deque</code></td>
+<td><code>top()</code> only</td>
+<td>O(1)</td>
+<td>LIFO</td>
+</tr>
+<tr>
+<td><code>queue</code></td>
+<td>Adaptor over <code>deque</code></td>
+<td><code>front()</code> / <code>back()</code></td>
+<td>O(1)</td>
+<td>FIFO</td>
+</tr>
+<tr>
+<td><code>priority_queue</code></td>
+<td>Adaptor: binary heap on a <code>vector</code></td>
+<td><code>top()</code> = largest</td>
+<td>O(log n)</td>
+<td><strong>Max-heap</strong> by default</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="hl" data-lang="cpp"><code class="language-cpp"><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">};</span>
+<span class="n">v</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
+<span class="n">sort</span><span class="p">(</span><span class="n">v</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">end</span><span class="p">());</span><span class="w">        </span><span class="c1">// 1 2 3 5 8   (v.size() = 5)</span>
+<span class="n">set</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">};</span><span class="w">       </span><span class="c1">// 1 2 3       (sorted, duplicates dropped)</span>
+<span class="n">map</span><span class="o">&lt;</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">m</span><span class="p">;</span>
+<span class="n">m</span><span class="p">[</span><span class="s">"dhaka"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">m</span><span class="p">[</span><span class="s">"bogura"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="n">m</span><span class="p">[</span><span class="s">"dhaka"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w">   </span><span class="c1">// bogura=2 dhaka=3, size 2</span>
+</code></pre>
+<p><code>&lt;algorithm&gt;</code> provides <code>sort</code> (O(n log n)), <code>stable_sort</code>, <code>binary_search</code>, <code>find</code>, <code>reverse</code>, <code>count</code>, <code>max_element</code>; <code>accumulate</code> is in <code>&lt;numeric&gt;</code>. <code>begin()</code> points to the first element and <code>end()</code> to <strong>one past the last</strong>.</p>
+<h3 id="newdelete-vs-mallocfree"><code>new</code>/<code>delete</code> vs <code>malloc</code>/<code>free</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>new</code> / <code>delete</code></th>
+<th><code>malloc</code> / <code>free</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operators (can be overloaded)</td>
+<td>Library functions (<code>&lt;cstdlib&gt;</code>)</td>
+</tr>
+<tr>
+<td>Call <strong>constructors and destructors</strong></td>
+<td>Do not</td>
+</tr>
+<tr>
+<td>Return a typed pointer; size computed automatically</td>
+<td>Return <code>void *</code>; size given in bytes</td>
+</tr>
+<tr>
+<td>Throw <code>std::bad_alloc</code> on failure</td>
+<td>Return <code>NULL</code> on failure</td>
+</tr>
+<tr>
+<td><code>new int(7)</code>, <code>new int[3]</code>; free arrays with <strong><code>delete[]</code></strong></td>
+<td><code>malloc(3 * sizeof(int))</code>, <code>free(p)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Never mix the two families (<code>free</code> on memory from <code>new</code>, or <code>delete</code> on memory from <code>malloc</code>, is undefined behaviour), and always use <code>delete[]</code> for memory from <code>new[]</code>. Modern C++ prefers smart pointers (<code>unique_ptr</code>, <code>shared_ptr</code>) that free memory automatically (RAII).</p>
+<h3 id="namespaces">Namespaces</h3>
+<p>A <strong>namespace</strong> groups names to prevent clashes; the standard library lives in <code>std</code>. Use <code>std::cout</code>, or <code>using namespace std;</code>, or <code>using std::cout;</code>. <code>::name</code> refers to the global namespace.</p>
+<h3 id="exception-handling">Exception handling</h3>
+<pre class="hl" data-lang="cpp"><code class="language-cpp"><span class="kt">int</span><span class="w"> </span><span class="nf">divide</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="n">runtime_error</span><span class="p">(</span><span class="s">"divide by zero"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">divide</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="p">;</span><span class="w">     </span><span class="c1">// 5</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">divide</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="p">;</span><span class="w">      </span><span class="c1">// throws</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"not reached"</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">runtime_error</span><span class="w"> </span><span class="o">&amp;</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"caught: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">what</span><span class="p">();</span><span class="w">   </span><span class="c1">// caught: divide by zero</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(...)</span><span class="w"> </span><span class="p">{</span><span class="w">                       </span><span class="c1">// catch-all: must come last</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"other"</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<ul>
+<li><code>throw</code> can throw a value of any type: <code>throw 42;</code> is caught by <code>catch (int n)</code>.</li>
+<li>Handlers are tried <strong>in order</strong>, so put derived exception classes before their bases and <code>catch (...)</code> last.</li>
+<li>During <strong>stack unwinding</strong>, destructors of local objects run. An uncaught exception calls <code>std::terminate()</code>.</li>
+<li>Standard hierarchy: <code>std::exception</code> → <code>logic_error</code> (<code>out_of_range</code>, <code>invalid_argument</code>), <code>runtime_error</code> (<code>overflow_error</code>), <code>bad_alloc</code>, <code>bad_cast</code>. <code>noexcept</code> marks functions that promise not to throw.</li>
+</ul>
+<div class="callout callout-warn"><div class="callout-title">Where C++ differs from C</div>
+<ul>
+<li>Since C++17, <code>i = i++;</code> is <strong>well defined</strong> (the right side is sequenced before the assignment) and leaves <code>i</code> unchanged; in C it is undefined. <code>i++ + ++i</code> is still undefined in both.</li>
+<li><code>sizeof('a')</code> is 1 in C++ but 4 in C. <code>char s[5] = &quot;Hello&quot;;</code> compiles in C but is an error in C++.</li>
+</ul>
+</div>
+<h2 id="java-platform-and-basics">Java platform and basics</h2>
+<ul>
+<li>Developed by <strong>James Gosling</strong> and his team at <strong>Sun Microsystems</strong> (project started in 1991 under the name &quot;Oak&quot;; released as Java in <strong>1995</strong>). <strong>Oracle</strong> acquired Sun in <strong>2010</strong>.</li>
+<li>Long-term-support (LTS) releases: Java 8, 11, 17, 21 and <strong>25</strong> (September 2025); a feature release appears every six months.</li>
+<li>Motto: <strong>&quot;Write Once, Run Anywhere&quot; (WORA)</strong> — source code compiles to platform-independent <strong>bytecode</strong> that runs on any machine with a JVM.</li>
+</ul>
+<pre class="hl" data-lang="text"><code class="language-text">Hello.java ──javac──► Hello.class (bytecode) ──JVM: class loader → bytecode verifier → interpreter + JIT──► machine code
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Contains</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>JVM</strong> (Java Virtual Machine)</td>
+<td>Class loader, bytecode verifier, interpreter, <strong>JIT compiler</strong>, garbage collector</td>
+<td>Executes bytecode; the JVM itself is <strong>platform dependent</strong></td>
+</tr>
+<tr>
+<td><strong>JRE</strong> (Java Runtime Environment)</td>
+<td>JVM + core class libraries</td>
+<td>Needed to <strong>run</strong> Java programs</td>
+</tr>
+<tr>
+<td><strong>JDK</strong> (Java Development Kit)</td>
+<td>JRE + tools: <code>javac</code> (compiler), <code>java</code> (launcher), <code>javadoc</code>, <code>jar</code>, <code>jdb</code> (debugger)</td>
+<td>Needed to <strong>develop</strong> Java programs</td>
+</tr>
+</tbody>
+</table></div>
+<p>JDK ⊃ JRE ⊃ JVM. The <strong>JIT (Just-In-Time) compiler</strong> turns frequently executed (&quot;hot&quot;) bytecode into native machine code at run time, which is why Java is much faster than a pure interpreter. Bytecode is platform independent; the JVM is not.</p>
+<p><strong>Features:</strong> simple, object-oriented, platform independent, secure (no explicit pointers, bytecode verifier, sandbox), robust (strong typing, exception handling, garbage collection), multithreaded, distributed, high performance (JIT), dynamic.</p>
+<p><strong>Java does NOT have:</strong> explicit pointers, operator overloading (except <code>+</code> for strings), multiple inheritance of classes, global variables, <code>goto</code> (<code>goto</code> and <code>const</code> are reserved words that are never used), destructors, unsigned integer types (except <code>char</code>), default arguments, header files or a preprocessor.</p>
+<pre class="hl" data-lang="java"><code class="language-java"><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span><span class="w">                                  </span><span class="c1">// must be saved as Main.java</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">        </span><span class="c1">// entry point</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Hello, BHTPA!"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<p><code>main</code> is <code>public</code> (the JVM calls it from outside the class), <code>static</code> (no object exists yet) and <code>void</code>; <code>args[0]</code> is the <strong>first command-line argument</strong>, not the program name. A file may contain only one <code>public</code> top-level class, and its name must match the file name. (Java 25 also allows a simplified <code>void main()</code> in compact source files, but exam questions expect the classic signature.)</p>
+<h3 id="primitive-types">Primitive types</h3>
+<p>Java fixes the sizes on every platform:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Size</th>
+<th>Range / values</th>
+<th>Default value (fields, arrays)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>byte</code></td>
+<td>1 byte</td>
+<td>−128 to 127</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>short</code></td>
+<td>2 bytes</td>
+<td>−32,768 to 32,767</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td>4 bytes</td>
+<td>−2³¹ to 2³¹ − 1 (about ±2.1 × 10⁹)</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td>8 bytes</td>
+<td>−2⁶³ to 2⁶³ − 1</td>
+<td>0L</td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>4 bytes</td>
+<td>IEEE 754 single precision</td>
+<td>0.0f</td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>8 bytes</td>
+<td>IEEE 754 double precision</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td><strong>2 bytes</strong></td>
+<td><strong>Unicode</strong> (UTF-16) unit, 0 to 65,535, unsigned</td>
+<td><code>'\u0000'</code></td>
+</tr>
+<tr>
+<td><code>boolean</code></td>
+<td>not precisely defined</td>
+<td><code>true</code> or <code>false</code> only</td>
+<td><code>false</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Fields</strong> (instance and static variables) and array elements receive default values (object references default to <code>null</code>). <strong>Local variables get no default</strong> — using one before assigning it is a compile error.</li>
+<li><code>boolean</code> is not a number: <code>if (1)</code> and <code>int x = true;</code> do not compile.</li>
+<li>Literals: <code>100L</code> is a long, <code>3.14</code> is a <strong>double</strong> (so <code>float f = 3.14;</code> is a compile error — write <code>3.14f</code>), <code>0x1F</code> hex, <code>017</code> octal, <code>0b101</code> binary, <code>1_000_000</code> (underscores allowed).</li>
+<li><strong>Widening</strong> happens automatically: byte → short → int → long → float → double, and char → int. <strong>Narrowing</strong> needs a cast: <code>(int) 3.99</code> = 3, <code>(byte) 130</code> = −126.</li>
+<li>In expressions <code>byte</code>, <code>short</code> and <code>char</code> are promoted to <code>int</code>: <code>byte b = 10; b = b + 1;</code> is a <strong>compile error</strong>, but <code>b += 1;</code> compiles (compound assignment casts implicitly).</li>
+<li>Integer overflow wraps silently and is well defined: <code>Integer.MAX_VALUE + 1</code> = −2147483648.</li>
+<li>Integer division by zero throws <strong><code>ArithmeticException</code></strong>; floating-point division by zero gives <code>Infinity</code>, and <code>0.0 / 0.0</code> gives <code>NaN</code>.</li>
+<li><code>%</code> takes the sign of the dividend (<code>-7 % 2</code> = −1) and also works on doubles (<code>7.5 % 2</code> = 1.5).</li>
+<li><code>&gt;&gt;</code> is the sign-preserving right shift; <code>&gt;&gt;&gt;</code> is the <strong>unsigned right shift</strong> (fills with zeros).</li>
+<li>On booleans, <code>&amp;</code> and <code>|</code> evaluate <strong>both</strong> operands; <code>&amp;&amp;</code> and <code>||</code> short-circuit.</li>
+</ul>
+<h3 id="wrapper-classes-and-autoboxing">Wrapper classes and autoboxing</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Primitive</th>
+<th>Wrapper</th>
+<th>Primitive</th>
+<th>Wrapper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>byte</code></td>
+<td><code>Byte</code></td>
+<td><code>float</code></td>
+<td><code>Float</code></td>
+</tr>
+<tr>
+<td><code>short</code></td>
+<td><code>Short</code></td>
+<td><code>double</code></td>
+<td><code>Double</code></td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td><strong><code>Integer</code></strong></td>
+<td><code>char</code></td>
+<td><strong><code>Character</code></strong></td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td><code>Long</code></td>
+<td><code>boolean</code></td>
+<td><code>Boolean</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Autoboxing</strong> converts a primitive to its wrapper automatically (<code>Integer i = 5;</code>); <strong>unboxing</strong> does the reverse (<code>int n = i;</code>). Both arrived in Java 5. Unboxing a <code>null</code> wrapper throws <code>NullPointerException</code>.</li>
+<li>Collections store objects only, so <code>List&lt;int&gt;</code> is illegal — use <code>List&lt;Integer&gt;</code>.</li>
+<li>Conversions: <code>Integer.parseInt(&quot;42&quot;)</code> → int, <code>Integer.valueOf(&quot;42&quot;)</code> → Integer, <code>String.valueOf(42)</code> or <code>Integer.toString(42)</code> → &quot;42&quot;.</li>
+</ul>
+<div class="callout callout-warn"><div class="callout-title">Integer cache trap</div>
+<p>Autoboxing uses <code>Integer.valueOf</code>, which caches the values <strong>−128 to 127</strong>. So <code>Integer a = 127, b = 127;</code> gives <code>a == b</code> → <strong>true</strong> (the same cached object), but with 128 the result is <strong>false</strong> (two different objects). Compare wrapper values with <code>equals()</code>.</p>
+</div>
+<h2 id="java-strings-and-arrays">Java strings and arrays</h2>
+<h3 id="string-the-string-pool-and-immutability">String, the string pool and immutability</h3>
+<ul>
+<li><code>String</code> is a <strong>final, immutable</strong> class: <code>concat</code>, <code>toUpperCase</code>, <code>replace</code> and similar methods return a <strong>new</strong> string and never change the original.</li>
+<li>String <strong>literals</strong> are stored once in the <strong>string constant pool</strong>; <code>new String(&quot;x&quot;)</code> always creates a separate object on the heap. <code>intern()</code> returns the pooled copy.</li>
+<li><strong><code>==</code> compares references</strong> (the same object?); <strong><code>equals()</code> compares contents</strong>. <code>equalsIgnoreCase()</code> ignores case; <code>compareTo()</code> returns a negative, zero or positive int (lexicographic order).</li>
+</ul>
+<pre class="hl" data-lang="java"><code class="language-java"><span class="n">String</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"BHTPA"</span><span class="p">;</span>
+<span class="n">String</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"BHTPA"</span><span class="p">;</span>
+<span class="n">String</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">String</span><span class="p">(</span><span class="s">"BHTPA"</span><span class="p">);</span>
+<span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">b</span><span class="p">);</span><span class="w">         </span><span class="c1">// true  (same pooled literal)</span>
+<span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">c</span><span class="p">);</span><span class="w">         </span><span class="c1">// false (different objects)</span>
+<span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="n">c</span><span class="p">));</span><span class="w">    </span><span class="c1">// true  (same characters)</span>
+<span class="n">String</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"hello"</span><span class="p">;</span>
+<span class="n">s</span><span class="p">.</span><span class="na">concat</span><span class="p">(</span><span class="s">" world"</span><span class="p">);</span><span class="w">                 </span><span class="c1">// result discarded: s is still "hello"</span>
+<span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="na">concat</span><span class="p">(</span><span class="s">" world"</span><span class="p">);</span><span class="w">             </span><span class="c1">// now "hello world"</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Example with <code>s = &quot;hello world&quot;</code></th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>length()</code></td>
+<td><code>s.length()</code></td>
+<td>11</td>
+</tr>
+<tr>
+<td><code>charAt(i)</code></td>
+<td><code>s.charAt(4)</code></td>
+<td><code>'o'</code></td>
+</tr>
+<tr>
+<td><code>substring(begin, end)</code></td>
+<td><code>s.substring(1, 4)</code> (end is exclusive)</td>
+<td><code>&quot;ell&quot;</code></td>
+</tr>
+<tr>
+<td><code>indexOf(x)</code></td>
+<td><code>s.indexOf('o')</code></td>
+<td>4 (−1 if absent)</td>
+</tr>
+<tr>
+<td><code>toUpperCase()</code></td>
+<td><code>s.toUpperCase()</code></td>
+<td><code>&quot;HELLO WORLD&quot;</code></td>
+</tr>
+<tr>
+<td>Others</td>
+<td><code>trim()</code>, <code>split(regex)</code>, <code>replace(a, b)</code>, <code>contains(x)</code>, <code>startsWith(x)</code>, <code>isEmpty()</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Concatenation is evaluated left to right</strong>: <code>&quot;&quot; + 1 + 2</code> → <code>&quot;12&quot;</code>, but <code>1 + 2 + &quot;&quot;</code> → <code>&quot;3&quot;</code>. <code>'a' + 'b'</code> is the int <strong>195</strong> (char arithmetic), while <code>(char)('a' + 1)</code> is <code>'b'</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>String</code></th>
+<th><code>StringBuilder</code></th>
+<th><code>StringBuffer</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mutable?</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Thread-safe?</td>
+<td>Yes (immutable)</td>
+<td><strong>No</strong></td>
+<td><strong>Yes</strong> (synchronized methods)</td>
+</tr>
+<tr>
+<td>Speed for repeated changes</td>
+<td>Slow (new object every time)</td>
+<td><strong>Fastest</strong></td>
+<td>Slower than StringBuilder</td>
+</tr>
+<tr>
+<td>Introduced</td>
+<td>Java 1.0</td>
+<td>Java 5</td>
+<td>Java 1.0</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>new StringBuilder(&quot;abc&quot;).append(&quot;de&quot;).reverse()</code> gives <code>&quot;edcba&quot;</code>. Use <code>StringBuilder</code> when building strings inside loops.</p>
+<h3 id="arrays">Arrays</h3>
+<ul>
+<li>Arrays are <strong>objects</strong>: <code>int[] a = new int[5];</code> (elements default to 0, <code>false</code> or <code>null</code>) or <code>int[] b = {1, 2, 3};</code>.</li>
+<li>Array length is a <strong>field</strong>, <code>a.length</code>; string length is a <strong>method</strong>, <code>s.length()</code>; collections use <code>size()</code>.</li>
+<li>An invalid index throws <strong><code>ArrayIndexOutOfBoundsException</code></strong> — Java checks bounds, unlike C.</li>
+<li>2-D arrays are arrays of arrays and may be <strong>jagged</strong>: <code>int[][] j = new int[3][]; j[0] = new int[2];</code> (rows 1 and 2 stay <code>null</code> until created).</li>
+<li>Helpers: <code>Arrays.sort(a)</code>, <code>Arrays.toString(a)</code>, <code>Arrays.fill</code>, <code>Arrays.asList</code>, <code>System.arraycopy</code>.</li>
+</ul>
+<h2 id="java-object-oriented-programming">Java object-oriented programming</h2>
+<h3 id="access-modifiers">Access modifiers</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Modifier</th>
+<th>Same class</th>
+<th>Same package</th>
+<th>Subclass in another package</th>
+<th>Any other class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>private</code></td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>default (no keyword, &quot;package-private&quot;)</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>protected</code></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes (through inheritance)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>public</code></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>From most to least restrictive: <strong>private → default → protected → public</strong>. A top-level class can be only <code>public</code> or default.</p>
+<h3 id="static-final-finally-finalize"><code>static</code>, <code>final</code>, <code>finally</code>, <code>finalize</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>static</code></td>
+<td>Belongs to the <strong>class</strong>, not to objects: one copy shared by all instances. Static methods are called without an object (<code>Math.sqrt</code>), cannot use <code>this</code> or <code>super</code>, and cannot touch instance members directly. A <strong>static block</strong> runs once when the class is loaded.</td>
+</tr>
+<tr>
+<td><code>final</code></td>
+<td>Variable → constant (assigned once); method → <strong>cannot be overridden</strong>; class → <strong>cannot be extended</strong> (e.g. <code>String</code>, <code>Integer</code>, <code>Math</code>).</td>
+</tr>
+<tr>
+<td><code>finally</code></td>
+<td>Block after <code>try</code>/<code>catch</code> that <strong>always runs</strong> — even after <code>return</code> — unless the JVM exits (<code>System.exit</code>) or crashes. Used for clean-up.</td>
+</tr>
+<tr>
+<td><code>finalize()</code></td>
+<td>Method of <code>Object</code> that the garbage collector <em>might</em> call before reclaiming an object. Deprecated since Java 9; never rely on it.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="constructors-and-constructor-chaining">Constructors and constructor chaining</h3>
+<ul>
+<li>Same name as the class and <strong>no return type</strong>; cannot be <code>static</code>, <code>final</code> or <code>abstract</code>; <strong>not inherited</strong>.</li>
+<li>The compiler supplies a <strong>default no-argument constructor only if the class declares no constructor</strong>.</li>
+<li><strong><code>this(...)</code></strong> calls another constructor of the same class; <strong><code>super(...)</code></strong> calls the parent's constructor. Either must be the <strong>first statement</strong>, so one constructor cannot contain both. If neither is written, the compiler inserts <code>super()</code> — so if the parent has no no-arg constructor, the child must call <code>super(args)</code> explicitly.</li>
+</ul>
+<p><strong>Order of execution:</strong> static blocks (once, when the class is loaded; parent first) → on every <code>new</code>: parent instance initialisers and constructor → child instance initialisers → child constructor body.</p>
+<pre class="hl" data-lang="java"><code class="language-java"><span class="kd">class</span> <span class="nc">Animal</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"static-Animal "</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"init-Animal "</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Animal</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Animal() "</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="kd">class</span> <span class="nc">Dog</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Animal</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"static-Dog "</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"init-Dog "</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Dog</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">this</span><span class="p">(</span><span class="s">"Tom"</span><span class="p">);</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Dog() "</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Dog</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kd">super</span><span class="p">();</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Dog("</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">") "</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="c1">// first  new Dog():  static-Animal static-Dog init-Animal Animal() init-Dog Dog(Tom) Dog()</span>
+<span class="c1">// second new Dog():  init-Animal Animal() init-Dog Dog(Tom) Dog()</span>
+</code></pre>
+<h3 id="overloading-vs-overriding">Overloading vs overriding</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Overloading</th>
+<th>Overriding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where</td>
+<td>Same class (or inherited methods)</td>
+<td>A subclass redefines a superclass method</td>
+</tr>
+<tr>
+<td>Parameters</td>
+<td><strong>Must differ</strong> (number, type or order)</td>
+<td><strong>Must be identical</strong></td>
+</tr>
+<tr>
+<td>Return type</td>
+<td>Anything</td>
+<td>Same type or a subtype (covariant return)</td>
+</tr>
+<tr>
+<td>Access modifier</td>
+<td>Anything</td>
+<td><strong>Same or less restrictive</strong> (cannot reduce visibility)</td>
+</tr>
+<tr>
+<td>Checked exceptions</td>
+<td>Anything</td>
+<td>Cannot add new or broader checked exceptions</td>
+</tr>
+<tr>
+<td><code>static</code>, <code>private</code>, <code>final</code> methods</td>
+<td>Can be overloaded</td>
+<td><strong>Cannot be overridden</strong> (a static method with the same signature <em>hides</em> the parent's)</td>
+</tr>
+<tr>
+<td>Binding</td>
+<td>Compile time (static polymorphism)</td>
+<td>Run time (dynamic method dispatch)</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="hl" data-lang="java"><code class="language-java"><span class="kd">class</span> <span class="nc">Parent</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Parent"</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">show</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Parent.show "</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">info</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Parent.info "</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="kd">class</span> <span class="nc">Child</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Parent</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Child"</span><span class="p">;</span>
+<span class="w">    </span><span class="nd">@Override</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">show</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Child.show "</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">info</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"Child.info "</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">Parent</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Child</span><span class="p">();</span>
+<span class="n">p</span><span class="p">.</span><span class="na">show</span><span class="p">();</span><span class="w">                    </span><span class="c1">// Child.show  — instance methods are dispatched dynamically</span>
+<span class="n">p</span><span class="p">.</span><span class="na">info</span><span class="p">();</span><span class="w">                    </span><span class="c1">// Parent.info — static methods are not (method hiding)</span>
+<span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="na">name</span><span class="p">);</span><span class="w">  </span><span class="c1">// Parent      — fields are not polymorphic either</span>
+</code></pre>
+<p>Overload resolution chooses the most specific method and prefers <strong>widening, then boxing, then varargs</strong>. With overloads <code>print(int)</code>, <code>print(long)</code>, <code>print(double)</code>, <code>print(String)</code> and <code>print(Object)</code>: <code>print('a')</code> → int, <code>print(5.0f)</code> → double, <code>print(null)</code> → String (more specific than Object), and <code>print(Integer.valueOf(7))</code> → Object (an Integer reaches Object by subtyping before any unboxing is tried).</p>
+<h3 id="abstract-class-vs-interface">Abstract class vs interface</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Abstract class</th>
+<th>Interface</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Declared / used with</td>
+<td><code>abstract class</code>, <code>extends</code></td>
+<td><code>interface</code>, <code>implements</code></td>
+</tr>
+<tr>
+<td>Methods</td>
+<td>Abstract and concrete</td>
+<td>Abstract by default (<code>public abstract</code>); <strong>Java 8</strong> added <code>default</code> and <code>static</code> methods, Java 9 <code>private</code> methods</td>
+</tr>
+<tr>
+<td>Variables</td>
+<td>Any (instance, static, final…)</td>
+<td>Only constants: implicitly <code>public static final</code></td>
+</tr>
+<tr>
+<td>Constructors</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Inheritance</td>
+<td>A class extends <strong>only one</strong> class</td>
+<td>A class may implement <strong>many</strong> interfaces; an interface may extend many interfaces</td>
+</tr>
+<tr>
+<td>Instantiation</td>
+<td>Not allowed</td>
+<td>Not allowed</td>
+</tr>
+<tr>
+<td>Purpose</td>
+<td>Common base with shared state and code (&quot;is-a&quot;)</td>
+<td>A contract or capability (&quot;can-do&quot;)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A class with an abstract method must itself be <code>abstract</code>; an abstract class may also have <strong>no</strong> abstract methods.</li>
+<li><strong>Java has no multiple inheritance of classes</strong> (avoiding the diamond problem), but a class can implement several interfaces. If two interfaces provide the same default method, the class must override it.</li>
+<li>A <strong>functional interface</strong> has exactly one abstract method (<code>Runnable</code>, <code>Comparator</code>) and can be implemented by a <strong>lambda</strong> (Java 8): <code>Runnable r = () -&gt; System.out.println(&quot;run&quot;);</code>.</li>
+<li>Keywords: class <strong>extends</strong> class, class <strong>implements</strong> interface, interface <strong>extends</strong> interface(s).</li>
+</ul>
+<h3 id="packages-and-the-object-class">Packages and the <code>Object</code> class</h3>
+<ul>
+<li><code>package bd.gov.bhtpa;</code> must be the <strong>first statement</strong> of a file; then <code>import java.util.*;</code> or <code>import java.util.List;</code>.</li>
+<li><strong><code>java.lang</code> is imported automatically</strong> (String, Math, System, Object, the wrapper classes, Thread).</li>
+<li>Common packages: <code>java.util</code> (collections, <code>Scanner</code>), <code>java.io</code> (files and streams), <code>java.net</code> (networking), <code>java.sql</code> (JDBC), <code>java.awt</code> and <code>javax.swing</code> (GUI), <code>java.time</code> (dates).</li>
+<li><strong><code>Object</code></strong> is the root of every class. Its methods: <code>equals()</code>, <code>hashCode()</code>, <code>toString()</code>, <code>getClass()</code>, <code>clone()</code>, <code>wait()</code>, <code>notify()</code>, <code>notifyAll()</code>, <code>finalize()</code>.</li>
+</ul>
+<h2 id="java-exceptions">Java exceptions</h2>
+<pre class="hl" data-lang="text"><code class="language-text">                          Throwable
+               ┌──────────────┴──────────────┐
+             Error                       Exception
+   OutOfMemoryError,              ┌──────────┴─────────────────┐
+   StackOverflowError      RuntimeException             checked exceptions:
+                           (unchecked):                 IOException, FileNotFoundException,
+                           ArithmeticException,         SQLException, ClassNotFoundException,
+                           NullPointerException,        InterruptedException
+                           ArrayIndexOutOfBoundsException,
+                           ClassCastException, NumberFormatException,
+                           IllegalArgumentException
+</code></pre>
+<ul>
+<li><strong>Checked exceptions</strong> are enforced at compile time: a method must catch them or declare them with <code>throws</code>. <strong>Unchecked</strong> exceptions are <code>RuntimeException</code>, <code>Error</code> and their subclasses.</li>
+<li>Catch blocks are tried in order; a superclass catch placed before a subclass catch makes the later one unreachable — a <strong>compile error</strong>. Java 7 added multi-catch, <code>catch (IOException | SQLException e)</code>, and <strong>try-with-resources</strong>, <code>try (FileReader f = new FileReader(&quot;a.txt&quot;)) { … }</code>, which closes the resource automatically.</li>
+<li><code>finally</code> runs even when the <code>try</code> block returns. If <code>finally</code> itself returns, its value <strong>overrides</strong> the earlier return.</li>
+</ul>
+<pre class="hl" data-lang="java"><code class="language-java"><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">test</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"finally "</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span><span class="w">                                   </span><span class="c1">// prints "finally " and returns 1</span>
+
+<span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">test2</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">RuntimeException</span><span class="p">(</span><span class="s">"x"</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">RuntimeException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span><span class="w">                                   </span><span class="c1">// returns 3</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>throw</code></th>
+<th><code>throws</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A statement that throws one exception object: <code>throw new IllegalArgumentException(&quot;bad&quot;);</code></td>
+<td>A clause in the method header listing exceptions the method may pass on: <code>void read() throws IOException</code></td>
+</tr>
+<tr>
+<td>Used inside a method body</td>
+<td>Used in a method signature</td>
+</tr>
+<tr>
+<td>Followed by an object</td>
+<td>Followed by one or more class names</td>
+</tr>
+</tbody>
+</table></div>
+<p>A custom checked exception extends <code>Exception</code>; a custom unchecked exception extends <code>RuntimeException</code>.</p>
+<h2 id="java-collections-and-generics">Java collections and generics</h2>
+<pre class="hl" data-lang="text"><code class="language-text">Iterable
+ └─ Collection
+     ├─ List  → ArrayList, LinkedList, Vector → Stack
+     ├─ Set   → HashSet → LinkedHashSet;  SortedSet → TreeSet
+     └─ Queue → PriorityQueue;  Deque → ArrayDeque, LinkedList
+Map (not a Collection) → HashMap → LinkedHashMap;  SortedMap → TreeMap;  Hashtable
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Duplicates?</th>
+<th>Order</th>
+<th>Typical class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>List</code></td>
+<td>Allowed</td>
+<td>Insertion order, index-based</td>
+<td><code>ArrayList</code></td>
+</tr>
+<tr>
+<td><code>Set</code></td>
+<td><strong>Not allowed</strong></td>
+<td>HashSet: none; LinkedHashSet: insertion; TreeSet: sorted</td>
+<td><code>HashSet</code></td>
+</tr>
+<tr>
+<td><code>Queue</code> / <code>Deque</code></td>
+<td>Allowed</td>
+<td>FIFO, or both ends; PriorityQueue: by priority</td>
+<td><code>ArrayDeque</code></td>
+</tr>
+<tr>
+<td><code>Map</code></td>
+<td>Keys unique, values may repeat</td>
+<td>HashMap: none; LinkedHashMap: insertion; TreeMap: sorted keys</td>
+<td><code>HashMap</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>ArrayList</code></th>
+<th><code>LinkedList</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structure</td>
+<td>Resizable array</td>
+<td>Doubly linked list</td>
+</tr>
+<tr>
+<td><code>get(i)</code></td>
+<td><strong>O(1)</strong></td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Insert/delete in the middle</td>
+<td>O(n) (elements shift)</td>
+<td>O(1) once the position is reached</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Less</td>
+<td>More (two links per node)</td>
+</tr>
+<tr>
+<td>Implements</td>
+<td><code>List</code></td>
+<td><code>List</code> and <code>Deque</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>HashMap</code></th>
+<th><code>TreeMap</code></th>
+<th><code>Hashtable</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordering</td>
+<td>None</td>
+<td><strong>Sorted by key</strong></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Null keys / values</td>
+<td><strong>One null key</strong>, any number of null values</td>
+<td>No null key (natural ordering)</td>
+<td><strong>No null key or value</strong></td>
+</tr>
+<tr>
+<td>Synchronized?</td>
+<td>No</td>
+<td>No</td>
+<td><strong>Yes</strong> (legacy class)</td>
+</tr>
+<tr>
+<td><code>get</code> / <code>put</code></td>
+<td>O(1) average</td>
+<td>O(log n) (red-black tree)</td>
+<td>O(1) average</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>HashSet</code> is backed by a <code>HashMap</code>. Objects used as keys must override <strong>both <code>equals()</code> and <code>hashCode()</code></strong> consistently (equal objects must have equal hash codes).</li>
+<li><code>Vector</code> and <code>Hashtable</code> are legacy synchronized classes; modern code uses <code>ArrayList</code>/<code>HashMap</code>, or <code>ConcurrentHashMap</code> when thread safety is needed.</li>
+<li><strong><code>Collection</code></strong> is an interface; <strong><code>Collections</code></strong> is a utility class (<code>sort</code>, <code>reverse</code>, <code>max</code>, <code>unmodifiableList</code>).</li>
+<li>Modifying a collection while iterating over it (other than through the iterator) throws <code>ConcurrentModificationException</code> — iterators are fail-fast.</li>
+<li><code>list.remove(0)</code> removes <strong>index</strong> 0, while <code>list.remove(Integer.valueOf(3))</code> removes the <strong>first element equal to 3</strong>.</li>
+</ul>
+<h3 id="generics">Generics</h3>
+<ul>
+<li>Give <strong>compile-time type safety</strong> and remove casts: <code>List&lt;String&gt; names = new ArrayList&lt;&gt;();</code> (<code>&lt;&gt;</code> is the diamond operator, Java 7).</li>
+<li>Implemented by <strong>type erasure</strong>: type arguments are removed after compilation, so <code>new ArrayList&lt;Integer&gt;().getClass() == new ArrayList&lt;String&gt;().getClass()</code> is true.</li>
+<li>Type arguments must be reference types: <code>List&lt;Integer&gt;</code>, never <code>List&lt;int&gt;</code>.</li>
+<li>Bounds and wildcards: <code>&lt;T extends Comparable&lt;T&gt;&gt;</code>, <code>List&lt;?&gt;</code>, <code>List&lt;? extends Number&gt;</code> (safe to read), <code>List&lt;? super Integer&gt;</code> (safe to add to).</li>
+</ul>
+<h2 id="java-threads-and-garbage-collection">Java threads and garbage collection</h2>
+<h3 id="creating-threads">Creating threads</h3>
+<pre class="hl" data-lang="java"><code class="language-java"><span class="kd">class</span> <span class="nc">MyThread</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Thread</span><span class="w"> </span><span class="p">{</span><span class="w">                         </span><span class="c1">// way 1: extend Thread</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">run</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"running"</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="n">Runnable</span><span class="w"> </span><span class="n">task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"running"</span><span class="p">);</span><span class="w">    </span><span class="c1">// way 2: implement Runnable</span>
+
+<span class="k">new</span><span class="w"> </span><span class="n">MyThread</span><span class="p">().</span><span class="na">start</span><span class="p">();</span>
+<span class="k">new</span><span class="w"> </span><span class="n">Thread</span><span class="p">(</span><span class="n">task</span><span class="p">).</span><span class="na">start</span><span class="p">();</span>
+</code></pre>
+<ul>
+<li>Implementing <code>Runnable</code> is usually better: the class can still extend another class, and the task is separate from the thread. <code>Callable</code> (which returns a result) with an <code>ExecutorService</code> is the modern approach.</li>
+<li><strong><code>start()</code></strong> creates a new thread, which then calls <code>run()</code>. Calling <strong><code>run()</code> directly</strong> simply executes it in the <strong>current</strong> thread, like any method. Calling <code>start()</code> twice on the same thread throws <code>IllegalThreadStateException</code>.</li>
+</ul>
+<p><strong>Thread life cycle</strong> (<code>Thread.State</code>): <strong>NEW</strong> (created, not started) → <strong>RUNNABLE</strong> (ready or running) → <strong>BLOCKED</strong> (waiting for a monitor lock) / <strong>WAITING</strong> (<code>wait()</code>, <code>join()</code>) / <strong>TIMED_WAITING</strong> (<code>sleep(ms)</code>, <code>wait(ms)</code>) → <strong>TERMINATED</strong> (<code>run()</code> finished).</p>
+<h3 id="synchronisation-and-inter-thread-communication">Synchronisation and inter-thread communication</h3>
+<ul>
+<li>A <code>synchronized</code> method or block lets only one thread at a time hold an object's <strong>monitor lock</strong>, preventing race conditions. A <code>static synchronized</code> method locks the class object.</li>
+<li><code>wait()</code>, <code>notify()</code> and <code>notifyAll()</code> are methods of <strong><code>Object</code></strong> (not <code>Thread</code>) and must be called while holding the lock (inside <code>synchronized</code>), or <code>IllegalMonitorStateException</code> is thrown.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>sleep()</code></th>
+<th><code>wait()</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Static method of <code>Thread</code></td>
+<td>Instance method of <code>Object</code></td>
+</tr>
+<tr>
+<td><strong>Keeps</strong> any locks it holds</td>
+<td><strong>Releases</strong> the lock</td>
+</tr>
+<tr>
+<td>Wakes up when the time is over</td>
+<td>Wakes up on <code>notify()</code>/<code>notifyAll()</code> (or a timeout)</td>
+</tr>
+<tr>
+<td>Can be called anywhere</td>
+<td>Only in a synchronized context</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>join()</code> waits for another thread to finish; <code>yield()</code> hints that the current thread is willing to give up the CPU; <code>volatile</code> makes a variable's writes visible to all threads.</li>
+<li>Priorities run from <strong>1 (<code>MIN_PRIORITY</code>) to 10 (<code>MAX_PRIORITY</code>)</strong>; the default is <strong>5 (<code>NORM_PRIORITY</code>)</strong>. <strong>Daemon threads</strong> (such as the garbage collector) do not keep the JVM alive.</li>
+</ul>
+<h3 id="garbage-collection-and-memory-areas">Garbage collection and memory areas</h3>
+<ul>
+<li>The JVM automatically frees objects that are no longer <strong>reachable</strong> from any live reference — there is no <code>free</code> or <code>delete</code>. An object becomes eligible when its references are set to <code>null</code>, reassigned or go out of scope (including &quot;islands&quot; of objects that refer only to each other).</li>
+<li><code>System.gc()</code> and <code>Runtime.getRuntime().gc()</code> only <strong>request</strong> a collection; nothing is guaranteed.</li>
+<li>Memory areas: <strong>heap</strong> (all objects and arrays; young and old generations), <strong>stack</strong> (one per thread: frames, local variables, references), <strong>method area / Metaspace</strong> (class metadata, static variables).</li>
+<li>A Java program can still run out of memory (<code>OutOfMemoryError</code>) if it keeps references it no longer needs.</li>
+</ul>
+<h2 id="java-predict-the-output">Java: predict the output</h2>
+<p>Every line below was run on Java 21.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Output</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Integer a = 127, b = 127;</code> then <code>System.out.println(a == b);</code></td>
+<td><code>true</code></td>
+<td>Both refer to the same cached Integer</td>
+</tr>
+<tr>
+<td><code>Integer c = 128, d = 128;</code> then <code>System.out.println(c == d);</code></td>
+<td><code>false</code></td>
+<td>Two different objects; use <code>equals</code></td>
+</tr>
+<tr>
+<td><code>System.out.println(&quot;&quot; + 1 + 2);</code></td>
+<td><code>12</code></td>
+<td>String concatenation from the left</td>
+</tr>
+<tr>
+<td><code>System.out.println(1 + 2 + &quot;&quot;);</code></td>
+<td><code>3</code></td>
+<td>Addition happens first</td>
+</tr>
+<tr>
+<td><code>System.out.println('a' + 'b');</code></td>
+<td><code>195</code></td>
+<td>chars are promoted to int: 97 + 98</td>
+</tr>
+<tr>
+<td><code>System.out.println((char)('a' + 1));</code></td>
+<td><code>b</code></td>
+<td>Cast back to char</td>
+</tr>
+<tr>
+<td><code>System.out.println(5 / 2 + &quot; &quot; + 5 / 2.0);</code></td>
+<td><code>2 2.5</code></td>
+<td>Integer vs floating-point division</td>
+</tr>
+<tr>
+<td><code>int i = 5; i = i++;</code> then print <code>i</code></td>
+<td><code>5</code></td>
+<td>The old value 5 is assigned back (well defined in Java)</td>
+</tr>
+<tr>
+<td><code>int j = 5; int k = j++ + ++j;</code> then print <code>j</code> and <code>k</code></td>
+<td><code>7 12</code></td>
+<td>Operands evaluated left to right: 5 + 7</td>
+</tr>
+<tr>
+<td><code>System.out.println((byte) 130);</code></td>
+<td><code>-126</code></td>
+<td>130 − 256</td>
+</tr>
+<tr>
+<td><code>System.out.println(Integer.MAX_VALUE + 1);</code></td>
+<td><code>-2147483648</code></td>
+<td>Silent wrap-around</td>
+</tr>
+<tr>
+<td><code>System.out.println(Math.round(2.5) + &quot; &quot; + Math.round(-2.5));</code></td>
+<td><code>3 -2</code></td>
+<td><code>round(x)</code> = floor(x + 0.5)</td>
+</tr>
+<tr>
+<td><code>System.out.println(0.1 + 0.2 == 0.3);</code></td>
+<td><code>false</code></td>
+<td>Binary floating point is inexact</td>
+</tr>
+<tr>
+<td><code>System.out.println(10 == 10.0);</code></td>
+<td><code>true</code></td>
+<td>The int is widened to double</td>
+</tr>
+<tr>
+<td><code>System.out.println(1.0 / 0);</code></td>
+<td><code>Infinity</code></td>
+<td>Floating-point division by zero does not throw</td>
+</tr>
+<tr>
+<td><code>System.out.println(10 / 0);</code></td>
+<td><code>ArithmeticException: / by zero</code></td>
+<td>Integer division by zero throws</td>
+</tr>
+<tr>
+<td><code>String s = &quot;hi&quot;; s.concat(&quot;!&quot;);</code> then print <code>s</code></td>
+<td><code>hi</code></td>
+<td>Strings are immutable; the result was discarded</td>
+</tr>
+<tr>
+<td><code>int x = 0; if (false &amp; (++x &gt; 0)) {}</code> then print <code>x</code></td>
+<td><code>1</code></td>
+<td><code>&amp;</code> evaluates both operands</td>
+</tr>
+<tr>
+<td><code>int y = 10; y += 2.7;</code> then print <code>y</code></td>
+<td><code>12</code></td>
+<td>Compound assignment casts 12.7 back to int</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>switch on a String falls through like C:</strong></p>
+<pre class="hl" data-lang="java"><code class="language-java"><span class="n">String</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"B"</span><span class="p">;</span>
+<span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s">"A"</span><span class="p">:</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"A"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s">"B"</span><span class="p">:</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"B"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="s">"C"</span><span class="p">:</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"C"</span><span class="p">);</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">default</span><span class="p">:</span><span class="w">  </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="s">"D"</span><span class="p">);</span>
+<span class="p">}</span><span class="w">                                   </span><span class="c1">// prints BC</span>
+</code></pre>
+<p><strong><code>remove(int)</code> vs <code>remove(Object)</code>:</strong></p>
+<pre class="hl" data-lang="java"><code class="language-java"><span class="n">List</span><span class="o">&lt;</span><span class="n">Integer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">(</span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">));</span>
+<span class="n">list</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w">                        </span><span class="c1">// [5, 3, 8, 3, 1]</span>
+<span class="n">list</span><span class="p">.</span><span class="na">remove</span><span class="p">(</span><span class="n">Integer</span><span class="p">.</span><span class="na">valueOf</span><span class="p">(</span><span class="mi">3</span><span class="p">));</span><span class="w">    </span><span class="c1">// removes the first 3 → [5, 8, 3, 1]</span>
+<span class="n">list</span><span class="p">.</span><span class="na">remove</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span><span class="w">                     </span><span class="c1">// removes index 0     → [8, 3, 1]</span>
+<span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">list</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">list</span><span class="p">.</span><span class="na">size</span><span class="p">());</span><span class="w">   </span><span class="c1">// [8, 3, 1] 3</span>
+</code></pre>
+<div class="callout callout-exam"><div class="callout-title">Classic Java one-liners</div>
+<ul>
+<li>Java is <strong>platform independent</strong>; the <strong>JVM is platform dependent</strong>. <code>javac</code> produces <strong>bytecode</strong> (<code>.class</code>).</li>
+<li><code>String</code> is immutable and <code>final</code>; <code>StringBuffer</code> is synchronized; <code>StringBuilder</code> is not (and is faster).</li>
+<li><code>wait</code>, <code>notify</code>, <code>notifyAll</code> belong to <code>Object</code>; <code>sleep</code> and <code>yield</code> are static methods of <code>Thread</code>.</li>
+<li><strong>Interfaces</strong> provide multiple inheritance of type; classes allow only single inheritance.</li>
+<li>The default value of a <code>boolean</code> field is <code>false</code>; of a <code>char</code> field <code>'\u0000'</code>; of an object reference <code>null</code>.</li>
+</ul>
+</div>
+<h2 id="quick-revision">Quick revision</h2>
+<ul>
+<li>C++: Stroustrup, Bell Labs, 1979 (&quot;C with Classes&quot;), renamed C++ in 1983. Java: Gosling, Sun Microsystems, 1995 (Oak); Oracle since 2010.</li>
+<li>C++ references must be initialised, cannot be reseated and cannot be null; pointers can do all three.</li>
+<li><code>class</code> members are private by default; <code>struct</code> members are public. Empty class size = 1.</li>
+<li>Constructors: no return type, can be overloaded, cannot be virtual. Destructor: one per class, no parameters, can be virtual.</li>
+<li>Copy constructor takes <code>const X&amp;</code> (by value would recurse). Default copy = shallow copy.</li>
+<li>Construction order: base → members → derived; destruction is the reverse.</li>
+<li>Static members are shared; static functions have no <code>this</code>. Friendship is not inherited, mutual or transitive.</li>
+<li>Cannot overload <code>::</code>, <code>.</code>, <code>.*</code>, <code>?:</code>, <code>sizeof</code>, <code>typeid</code>. Return type alone cannot overload a function.</li>
+<li>Virtual function → late binding through the vtable/vptr; pure virtual <code>= 0</code> makes a class abstract.</li>
+<li>Use a virtual destructor in a polymorphic base class; virtual base classes solve the diamond problem.</li>
+<li><code>public</code> inheritance keeps access levels; <code>private</code> inheritance makes everything private; base private members are never accessible.</li>
+<li>STL <code>map</code>/<code>set</code> = red-black tree (sorted, O(log n)); <code>unordered_map</code> = hash table (O(1) average); <code>priority_queue</code> = max-heap.</li>
+<li><code>new</code> calls constructors and throws <code>bad_alloc</code>; <code>malloc</code> returns NULL; arrays need <code>delete[]</code>.</li>
+<li>JDK = JRE + tools; JRE = JVM + libraries; JIT compiles hot bytecode to native code. WORA.</li>
+<li>Java sizes: byte 1, short 2, int 4, long 8, float 4, double 8, <strong>char 2 (Unicode)</strong>; locals have no default value.</li>
+<li><code>float f = 3.14;</code> fails (3.14 is double); <code>byte b = b + 1</code> fails, <code>b += 1</code> compiles.</li>
+<li><code>==</code> compares references; <code>equals()</code> compares contents. Integer cache: −128 to 127.</li>
+<li>String immutable; StringBuilder fast and unsynchronized; StringBuffer synchronized.</li>
+<li>Access: private &lt; default (package) &lt; protected &lt; public.</li>
+<li><code>final</code> class cannot be extended, <code>final</code> method cannot be overridden; <code>finally</code> always runs; <code>finalize</code> is deprecated.</li>
+<li><code>this()</code>/<code>super()</code> must be the first statement; the compiler inserts <code>super()</code> if absent.</li>
+<li>Overloading = same name, different parameters (compile time); overriding = same signature in a subclass (run time). Static methods are hidden, not overridden.</li>
+<li>Interfaces: constants are <code>public static final</code>; Java 8 default and static methods; a class implements many interfaces.</li>
+<li>Checked exceptions (IOException, SQLException) must be caught or declared; RuntimeExceptions are unchecked. <code>throw</code> throws, <code>throws</code> declares.</li>
+<li>HashMap allows one null key; Hashtable allows none and is synchronized; TreeMap is sorted.</li>
+<li>ArrayList: O(1) <code>get</code>; LinkedList: cheap insert/delete. Set rejects duplicates.</li>
+<li><code>start()</code> creates a new thread; <code>run()</code> alone does not. <code>sleep</code> keeps the lock, <code>wait</code> releases it.</li>
+<li>Thread priority 1–10, default 5. <code>System.gc()</code> is only a request.</li>
+</ul>
+
+  </div>
+  <nav class="pager"><a class="pager-prev" href="cse-c.html"><span>Previous</span>C Programming</a><a class="pager-next" href="cse-python.html"><span>Next</span>Python Essentials</a></nav>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-inner"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#c-basics">C++ basics</a></li><li class="lvl3"><a href="#c-vs-c">C vs C++</a></li><li class="lvl3"><a href="#references-vs-pointers">References vs pointers</a></li><li class="lvl2"><a href="#c-classes-and-objects">C++ classes and objects</a></li><li class="lvl3"><a href="#constructors-and-destructors">Constructors and destructors</a></li><li class="lvl3"><a href="#this-static-members-inline-and-friend-functions">this, static members, inline and friend functions</a></li><li class="lvl2"><a href="#c-polymorphism-and-inheritance">C++ polymorphism and inheritance</a></li><li class="lvl3"><a href="#function-and-operator-overloading">Function and operator overloading</a></li><li class="lvl3"><a href="#inheritance">Inheritance</a></li><li class="lvl3"><a href="#virtual-functions-vtable-and-abstract-classes">Virtual functions, vtable and abstract classes</a></li><li class="lvl2"><a href="#c-templates-stl-memory-and-exceptions">C++ templates, STL, memory and exceptions</a></li><li class="lvl3"><a href="#templates-generic-programming">Templates (generic programming)</a></li><li class="lvl3"><a href="#the-standard-template-library-stl">The Standard Template Library (STL)</a></li><li class="lvl3"><a href="#newdelete-vs-mallocfree">new/delete vs malloc/free</a></li><li class="lvl3"><a href="#namespaces">Namespaces</a></li><li class="lvl3"><a href="#exception-handling">Exception handling</a></li><li class="lvl2"><a href="#java-platform-and-basics">Java platform and basics</a></li><li class="lvl3"><a href="#primitive-types">Primitive types</a></li><li class="lvl3"><a href="#wrapper-classes-and-autoboxing">Wrapper classes and autoboxing</a></li><li class="lvl2"><a href="#java-strings-and-arrays">Java strings and arrays</a></li><li class="lvl3"><a href="#string-the-string-pool-and-immutability">String, the string pool and immutability</a></li><li class="lvl3"><a href="#arrays">Arrays</a></li><li class="lvl2"><a href="#java-object-oriented-programming">Java object-oriented programming</a></li><li class="lvl3"><a href="#access-modifiers">Access modifiers</a></li><li class="lvl3"><a href="#static-final-finally-finalize">static, final, finally, finalize</a></li><li class="lvl3"><a href="#constructors-and-constructor-chaining">Constructors and constructor chaining</a></li><li class="lvl3"><a href="#overloading-vs-overriding">Overloading vs overriding</a></li><li class="lvl3"><a href="#abstract-class-vs-interface">Abstract class vs interface</a></li><li class="lvl3"><a href="#packages-and-the-object-class">Packages and the Object class</a></li><li class="lvl2"><a href="#java-exceptions">Java exceptions</a></li><li class="lvl2"><a href="#java-collections-and-generics">Java collections and generics</a></li><li class="lvl3"><a href="#generics">Generics</a></li><li class="lvl2"><a href="#java-threads-and-garbage-collection">Java threads and garbage collection</a></li><li class="lvl3"><a href="#creating-threads">Creating threads</a></li><li class="lvl3"><a href="#synchronisation-and-inter-thread-communication">Synchronisation and inter-thread communication</a></li><li class="lvl3"><a href="#garbage-collection-and-memory-areas">Garbage collection and memory areas</a></li><li class="lvl2"><a href="#java-predict-the-output">Java: predict the output</a></li><li class="lvl2"><a href="#quick-revision">Quick revision</a></li></ul></div></aside>
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="../";</script>
+<script src="../assets/data/search.js"></script>
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

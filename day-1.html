@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1: Programs on paper · BHTPA AP Prep</title>
+<meta name="description" content="By tonight you can write the standard short C programs by hand, trace output questions without guessing, and translate a Bangla passage.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-day">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="index.html">This week</a>
+<a class="nav-link" href="exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link active" href="day-1.html" aria-current="page" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library"><summary>Full library (optional)</summary>
+<a class="nav-link" href="library.html">Library home</a>
+<a class="nav-link" href="circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="practice.html">Topic practice</a>
+<a class="nav-link" href="pyq.html">Previous year questions</a>
+<a class="nav-link" href="mock.html">MCQ mock tests</a>
+<a class="nav-link" href="written.html">Written practice</a>
+<a class="nav-link" href="review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="notes.html">All notes</a>
+<a class="nav-link" href="revision.html">Quick revision of all notes</a>
+<details class="nav-sub"><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+<article class="day" data-day="1">
+<header class="page-head day-head">
+  <p class="day-kicker">Day 1 of 7 · Thu 24 Dec</p>
+  <h1>Programs on paper</h1>
+  <p class="lede">By tonight you can write the standard short C programs by hand, trace output questions without guessing, and translate a Bangla passage.</p>
+  <ol class="day-steps"><li data-step="learn"><a href="#b-learn">Learn</a></li><li data-step="write"><a href="#b-write">Write on paper</a></li><li data-step="english"><a href="#b-english">English</a></li><li data-step="gk"><a href="#b-gk">GK and quiz</a></li></ol>
+  <p class="muted small day-time">About 3 hours in 4 blocks. One block is open at a time; the rest can wait.</p>
+</header>
+<details class="blk" id="b-learn" data-block="learn" data-min="45">
+<summary><span class="blk-no">1</span><span class="blk-t"><span class="blk-label">Learn</span><span class="blk-title">Four patterns behind almost every programming question</span></span><span class="blk-min">45 min</span></summary>
+<div class="blk-body">
+<div class="blk-timer"><button type="button" class="btn btn-sm" data-timer>Start 45-minute timer</button><span class="blk-clock" aria-live="off"></span></div>
+<div class="prose"><p>Papers for this post keep asking the same small programs: primes, palindromes, Armstrong numbers, digit sums, the largest element, factorial. They all come from four patterns. Read each one, then copy it by hand once.</p>
+<h3 id="1-take-a-number-apart">1. Take a number apart</h3>
+<p><code>n % 10</code> gives the last digit. <code>n / 10</code> removes it.</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">rev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">scanf</span><span class="p">(</span><span class="s">"%d"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">n</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w">        </span><span class="cm">/* last digit */</span>
+<span class="w">        </span><span class="n">rev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rev</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">d</span><span class="p">;</span><span class="w">    </span><span class="cm">/* build the reverse */</span>
+<span class="w">        </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">d</span><span class="p">;</span><span class="w">              </span><span class="cm">/* add the digits */</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Reverse = %d, digit sum = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">rev</span><span class="p">,</span><span class="w"> </span><span class="n">sum</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">rev</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"Palindrome"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"Not a palindrome"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<pre class="hl" data-lang="text"><code class="language-text">Input: 1331
+Reverse = 1331, digit sum = 8
+Palindrome
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>If they ask for</th>
+<th>Change this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reverse of a number</td>
+<td>print <code>rev</code></td>
+</tr>
+<tr>
+<td>Palindrome number</td>
+<td>compare <code>rev == n</code></td>
+</tr>
+<tr>
+<td>Sum of digits</td>
+<td>print <code>sum</code></td>
+</tr>
+<tr>
+<td>Armstrong number, 3 digits (153)</td>
+<td>use <code>sum += d * d * d;</code> and compare <code>sum == n</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-test-divisors">2. Test divisors</h3>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">isPrime</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">scanf</span><span class="p">(</span><span class="s">"%d"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">n</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isPrime</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d "</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">);</span>
+<span class="w">            </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Sum = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">sum</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<pre class="hl" data-lang="text"><code class="language-text">Input: 20
+2 3 5 7 11 13 17 19
+Sum = 77
+</code></pre>
+<p><strong>The line examiners want:</strong> we stop at √n because if n = a × b, one of the two factors is never larger than √n.</p>
+<p>GCD uses the same idea with less code. LCM = a / GCD × b.</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="nf">gcd</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">        </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">        </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<h3 id="3-walk-through-an-array-once">3. Walk through an array once</h3>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;limits.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">45</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">45</span><span class="p">,</span><span class="w"> </span><span class="mi">31</span><span class="p">},</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">largest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT_MIN</span><span class="p">,</span><span class="w"> </span><span class="n">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT_MIN</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">largest</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">largest</span><span class="p">;</span>
+<span class="w">            </span><span class="n">largest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">second</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">largest</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Largest = %d, second largest = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">largest</span><span class="p">,</span><span class="w"> </span><span class="n">second</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<pre class="hl" data-lang="text"><code class="language-text">Largest = 45, second largest = 31
+</code></pre>
+<p>Bubble sort is the sort they ask you to write. After each pass the largest remaining value has moved to the end.</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">void</span><span class="w"> </span><span class="nf">bubbleSort</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[],</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">swapped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">i</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kt">int</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">j</span><span class="p">];</span>
+<span class="w">                </span><span class="n">a</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">];</span>
+<span class="w">                </span><span class="n">a</span><span class="p">[</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+<span class="w">                </span><span class="n">swapped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">swapped</span><span class="p">)</span><span class="w"> </span><span class="k">break</span><span class="p">;</span><span class="w">   </span><span class="cm">/* already sorted: best case O(n) */</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<h3 id="4-let-the-function-call-itself">4. Let the function call itself</h3>
+<p>Every recursive answer needs two parts: a <strong>base case</strong> that stops, and a call on a <strong>smaller</strong> input.</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">fact</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w">   </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">fact</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">fib</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w">          </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">fib</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fib</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">power</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">power</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p><code>fact(5)</code> = 120. <code>fib</code> gives 0, 1, 1, 2, 3, 5, 8. <code>power(2, 10)</code> = 1024.</p>
+<h3 id="two-small-extras">Two small extras</h3>
+<p><strong>String palindrome:</strong> move two indexes inwards. To reverse the string instead, swap <code>s[i]</code> and <code>s[j]</code> in the same loop.</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">isPalindrome</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">s</span><span class="p">[])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">strlen</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">j</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="o">++</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">s</span><span class="p">[</span><span class="n">j</span><span class="o">--</span><span class="p">])</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<p><strong>Swap:</strong> the function must receive addresses. With plain <code>int</code> parameters it only swaps its own copies.</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">void</span><span class="w"> </span><span class="nf">swap</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">x</span><span class="p">;</span>
+<span class="w">    </span><span class="o">*</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">y</span><span class="p">;</span>
+<span class="w">    </span><span class="o">*</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+<span class="p">}</span><span class="w">                      </span><span class="cm">/* call it as swap(&amp;a, &amp;b); */</span>
+</code></pre>
+<h3 id="output-questions-eight-traps">Output questions: eight traps</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Result</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>printf(&quot;%d&quot;, 7 / 2);</code></td>
+<td>3</td>
+<td>int ÷ int drops the fraction. <code>7 / 2.0</code> is 3.5</td>
+</tr>
+<tr>
+<td><code>int a = 5, b = a++, c = ++a;</code></td>
+<td>a = 7, b = 5, c = 7</td>
+<td><code>a++</code> gives the old value, <code>++a</code> the new one</td>
+</tr>
+<tr>
+<td><code>if (x = 0) puts(&quot;A&quot;); else puts(&quot;B&quot;);</code></td>
+<td>B</td>
+<td><code>=</code> assigns. The value 0 is false</td>
+</tr>
+<tr>
+<td><code>printf(&quot;%d&quot;, 3 &gt; 2 &gt; 1);</code></td>
+<td>0</td>
+<td><code>3 &gt; 2</code> is 1, then <code>1 &gt; 1</code> is 0</td>
+</tr>
+<tr>
+<td><code>sizeof(&quot;abc&quot;)</code> and <code>strlen(&quot;abc&quot;)</code></td>
+<td>4 and 3</td>
+<td><code>sizeof</code> counts the hidden <code>'\0'</code></td>
+</tr>
+<tr>
+<td><code>a = 1; b = 5; if (a || ++b) …</code></td>
+<td>b stays 5</td>
+<td>The left side is true, so the right side never runs</td>
+</tr>
+<tr>
+<td><code>int a[5] = {1, 2};</code></td>
+<td><code>a[4]</code> is 0</td>
+<td>The elements you leave out become 0</td>
+</tr>
+<tr>
+<td><code>for (i = 0; i &lt; 3; i++);</code> then print <code>i</code></td>
+<td>3</td>
+<td>The semicolon is the whole loop body</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="compiler-or-interpreter">Compiler or interpreter</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Compiler</th>
+<th>Interpreter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Translates</td>
+<td>the whole program at once</td>
+<td>one statement at a time</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>a machine-code (object) file</td>
+<td>no separate file</td>
+</tr>
+<tr>
+<td>Running speed</td>
+<td>faster</td>
+<td>slower</td>
+</tr>
+<tr>
+<td>Errors</td>
+<td>listed together after compiling</td>
+<td>stops at the first one it meets</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>C, C++</td>
+<td>Python, PHP</td>
+</tr>
+</tbody>
+</table></div>
+<p>Java uses both. <code>javac</code> compiles to bytecode, then the JVM interprets it and compiles the busy parts (JIT).</p>
+<div class="callout callout-tip"><div class="callout-title">How to write a program answer</div>
+<p>Three parts, always: one line saying the logic, the full program with <code>#include</code> and <code>main</code>, and a sample input with its output. The sample shows the examiner that your logic works.</p>
+</div>
+</div>
+<div class="blk-foot"><button type="button" class="btn btn-primary" data-done="learn">Done, open the next block</button></div>
+</div>
+</details>
+<details class="blk" id="b-write" data-block="write" data-min="55">
+<summary><span class="blk-no">2</span><span class="blk-t"><span class="blk-label">Write on paper</span><span class="blk-title">Six answers, by hand, before you look</span></span><span class="blk-min">55 min</span></summary>
+<div class="blk-body">
+<div class="blk-timer"><button type="button" class="btn btn-sm" data-timer>Start 55-minute timer</button><span class="blk-clock" aria-live="off"></span></div>
+<div class="prose"><p>Close the first block. Write each answer on paper in the time shown, then open the model answer and compare.</p>
+</div>
+<div class="written-item" id="s-d1-1" data-marks="10">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d1-1" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 1 <span class="badge">10 marks</span></div><p>Write a C program that reads two numbers A and B and prints all prime numbers between them, with how many there are. <strong>(12 minutes)</strong></p><p class="seen"><b>Seen in</b> NSDA 2022 and 2024, TSS 2022, Combined Bank SO(IT) 2024</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>Logic:</strong> a number is prime if it is at least 2 and nothing from 2 to √n divides it. Test every number from A to B.</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">isPrime</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">scanf</span><span class="p">(</span><span class="s">"%d %d"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">b</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isPrime</span><span class="p">(</span><span class="n">i</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d "</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">);</span>
+<span class="w">            </span><span class="n">count</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Total = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<pre class="hl" data-lang="text"><code class="language-text">Input: 10 30
+11 13 17 19 23 29
+Total = 6
+</code></pre>
+<p><strong>Check yours:</strong> it rejects 0 and 1, it stops at √n, and it prints the count after the loop.</p></div></details>
+</div>
+<div class="written-item" id="s-d1-2" data-marks="10">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d1-2" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 2 <span class="badge">10 marks</span></div><p>Read n integers into an array. Print the largest and the second largest <strong>without sorting</strong>. <strong>(10 minutes)</strong></p><p class="seen"><b>Seen in</b> Bridge Authority 2025 (largest element)</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>Logic:</strong> keep the two best values while walking through the array once. When a new largest appears, the old largest becomes the second.</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;limits.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">100</span><span class="p">],</span><span class="w"> </span><span class="n">largest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT_MIN</span><span class="p">,</span><span class="w"> </span><span class="n">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT_MIN</span><span class="p">;</span>
+<span class="w">    </span><span class="n">scanf</span><span class="p">(</span><span class="s">"%d"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">n</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">scanf</span><span class="p">(</span><span class="s">"%d"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">largest</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">largest</span><span class="p">;</span>
+<span class="w">            </span><span class="n">largest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">second</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">largest</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">second</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">INT_MIN</span><span class="p">)</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"Largest = %d, no second largest</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">largest</span><span class="p">);</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"Largest = %d, second largest = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">largest</span><span class="p">,</span><span class="w"> </span><span class="n">second</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<pre class="hl" data-lang="text"><code class="language-text">Input: 5 8 20 3 20 15
+Largest = 20, second largest = 15
+</code></pre>
+<p>One pass, so the time is <strong>O(n)</strong> and the extra space is <strong>O(1)</strong>. Sorting first would cost O(n log n).</p></div></details>
+</div>
+<div class="written-item" id="s-d1-3" data-marks="8">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d1-3" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 3 <span class="badge">8 marks</span></div><p>Write a C program that checks whether a word is a palindrome, for example LEVEL. <strong>(8 minutes)</strong></p><p class="seen"><b>Seen in</b> BUET-set AP paper 2025, BREB 2023 (reverse a string)</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>Logic:</strong> compare the first and last characters, then move both indexes inwards until they meet.</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">s</span><span class="p">[</span><span class="mi">100</span><span class="p">];</span>
+<span class="w">    </span><span class="n">scanf</span><span class="p">(</span><span class="s">"%99s"</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">strlen</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">s</span><span class="p">[</span><span class="n">j</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">i</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="n">j</span><span class="o">--</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s is %sa palindrome</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">""</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"not "</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<pre class="hl" data-lang="text"><code class="language-text">Input: LEVEL
+LEVEL is a palindrome
+</code></pre></div></details>
+</div>
+<div class="written-item" id="s-d1-4" data-marks="8">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d1-4" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 4 <span class="badge">8 marks</span></div><p>Write the output of each piece of code. <strong>(8 minutes)</strong></p>
+<p>(a)</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d %d"</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">sum</span><span class="p">);</span>
+</code></pre>
+<p>(b)</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">char</span><span class="w"> </span><span class="n">s</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"HI</span><span class="se">\0</span><span class="s">TECH"</span><span class="p">;</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%zu %zu %s"</span><span class="p">,</span><span class="w"> </span><span class="n">strlen</span><span class="p">(</span><span class="n">s</span><span class="p">),</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">s</span><span class="p">),</span><span class="w"> </span><span class="n">s</span><span class="p">);</span>
+</code></pre>
+<p>(c)</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+<span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">++</span><span class="n">b</span><span class="p">;</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d %d %d"</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
+</code></pre>
+<p>(d) Print <code>f(7)</code> when</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre><p class="seen"><b>Seen in</b> NSDA 2022, TSS 2022, BREB 2023 and 2025</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><ul>
+<li><strong>(a) <code>8 19</code></strong>. 3 and 6 are skipped, the loop breaks at 8, so the sum is 1 + 2 + 4 + 5 + 7 = 19.</li>
+<li><strong>(b) <code>2 8 HI</code></strong>. <code>strlen</code> and <code>%s</code> stop at the first <code>'\0'</code>. <code>sizeof</code> counts all 8 characters, including both <code>'\0'</code>.</li>
+<li><strong>(c) <code>0 5 0</code></strong>. <code>a</code> is false, so <code>&amp;&amp;</code> never evaluates <code>++b</code>.</li>
+<li><strong>(d) <code>16</code></strong>. 7 + 5 + 3 + 1.</li>
+</ul></div></details>
+</div>
+<div class="written-item" id="s-d1-5" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d1-5" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 5 <span class="badge">5 marks</span></div><p>Write a function that swaps two integers. Why does it fail with call by value? <strong>(6 minutes)</strong></p><p class="seen"><b>Seen in</b> BPSC AP 2023</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><pre class="hl" data-lang="c"><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">swap</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">x</span><span class="p">;</span>
+<span class="w">    </span><span class="o">*</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">y</span><span class="p">;</span>
+<span class="w">    </span><span class="o">*</span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+<span class="w">    </span><span class="n">swap</span><span class="p">(</span><span class="o">&amp;</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">b</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"a = %d, b = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<pre class="hl" data-lang="text"><code class="language-text">a = 20, b = 10
+</code></pre>
+<p>In <strong>call by value</strong> the function gets <strong>copies</strong> of the arguments. Swapping the copies changes nothing in the caller. Here the caller passes the <strong>addresses</strong>, so <code>*x</code> and <code>*y</code> are the original variables. (C passes pointers to get this effect. C++ also has true references, <code>int &amp;x</code>.)</p></div></details>
+</div>
+<div class="written-item" id="s-d1-6" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d1-6" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 6 <span class="badge">5 marks</span></div><p>Give four differences between a compiler and an interpreter. Which one does Java use? <strong>(6 minutes)</strong></p><p class="seen"><b>Seen in</b> CAAB 2022, BPSC 2023, Sonali-Janata 2026, Combined Bank AP Oct 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Compiler</th>
+<th>Interpreter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Translates the whole program before it runs</td>
+<td>Translates and runs one statement at a time</td>
+</tr>
+<tr>
+<td>Produces an object or executable file</td>
+<td>Produces no separate file</td>
+</tr>
+<tr>
+<td>The program runs faster</td>
+<td>The program runs slower</td>
+</tr>
+<tr>
+<td>Reports all errors after compiling</td>
+<td>Stops at the first error</td>
+</tr>
+<tr>
+<td>C, C++</td>
+<td>Python, PHP</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Java uses both.</strong> The compiler (<code>javac</code>) turns source code into platform-independent bytecode. The JVM then interprets the bytecode, and its JIT compiler turns frequently used parts into machine code. That is why the same Java program runs on any system with a JVM.</p></div></details>
+</div>
+<div class="blk-foot"><button type="button" class="btn btn-primary" data-done="write">Done, open the next block</button></div>
+</div>
+</details>
+<details class="blk" id="b-english" data-block="english" data-min="40">
+<summary><span class="blk-no">3</span><span class="blk-t"><span class="blk-label">English</span><span class="blk-title">Translation, prepositions and corrections</span></span><span class="blk-min">40 min</span></summary>
+<div class="blk-body">
+<div class="blk-timer"><button type="button" class="btn btn-sm" data-timer>Start 40-minute timer</button><span class="blk-clock" aria-live="off"></span></div>
+<div class="prose"><p>Translation into English has been set in almost every comparable paper, usually for 10 marks. It rewards short, correct sentences, not big words.</p>
+<p><strong>Four steps</strong></p>
+<ol>
+<li>Find the verb. Decide the tense, and whether the sentence is active or passive.</li>
+<li>Find who does it. Write subject, verb, object.</li>
+<li>Cut a long Bangla sentence into two short English ones.</li>
+<li>Read once more, looking only for <em>a/an/the</em>, plural <em>-s</em> and tense.</li>
+</ol>
+<p><strong>Phrases that come up again and again</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>বাংলা</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>…-এর ফলে</td>
+<td>as a result of / owing to</td>
+</tr>
+<tr>
+<td>পাশাপাশি</td>
+<td>besides / along with</td>
+</tr>
+<tr>
+<td>তবে / অথচ</td>
+<td>however / yet</td>
+</tr>
+<tr>
+<td>…-এর লক্ষ্যে</td>
+<td>in order to / with the aim of</td>
+</tr>
+<tr>
+<td>গুরুত্বপূর্ণ ভূমিকা পালন করে</td>
+<td>plays an important role in</td>
+</tr>
+<tr>
+<td>পদক্ষেপ গ্রহণ করা</td>
+<td>to take steps</td>
+</tr>
+<tr>
+<td>কর্মসংস্থান সৃষ্টি</td>
+<td>job creation</td>
+</tr>
+<tr>
+<td>দক্ষ জনশক্তি</td>
+<td>skilled manpower</td>
+</tr>
+<tr>
+<td>টেকসই উন্নয়ন</td>
+<td>sustainable development</td>
+</tr>
+<tr>
+<td>জীবনযাত্রার মান</td>
+<td>standard of living</td>
+</tr>
+<tr>
+<td>অপরিহার্য / জরুরি</td>
+<td>essential</td>
+</tr>
+<tr>
+<td>দিন দিন বাড়ছে</td>
+<td>is increasing day by day</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="written-item" id="s-d1-7" data-marks="10">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d1-7" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 7 <span class="badge">10 marks</span></div><p>Translate into English. <strong>(8 minutes)</strong></p>
+<p>তথ্য ও যোগাযোগ প্রযুক্তির উন্নয়নের ফলে আজ বিশ্ব একটি বৈশ্বিক গ্রামে পরিণত হয়েছে। এই প্রযুক্তির সৃষ্টি ও ব্যবহার শিক্ষা, স্বাস্থ্য, কৃষি, ব্যাংকিংসহ বিভিন্ন খাতে সেবা প্রদানে গতি এনেছে এবং মানুষের জীবনযাত্রার মান উন্নয়নে সহায়ক হয়েছে। তবে এর অপব্যবহারের ফলে যেমন সাইবার অপরাধ ও তথ্য ফাঁস বাড়ছে, তেমনি আমাদের নিরাপত্তার জন্য প্রযুক্তির সঠিক ও দায়িত্বশীল ব্যবহার জরুরি।</p><p class="seen"><b>Seen in</b> Combined Bank SO(IT) 2026, real question</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>Owing to the development of information and communication technology, the world has become a global village today. The creation and use of this technology have speeded up services in various sectors, including education, health, agriculture and banking, and have helped to improve people's standard of living. However, its misuse is increasing cybercrime and data leaks. The proper and responsible use of technology is therefore essential for our security.</p>
+<p><strong>Notice:</strong> the long last sentence became two short ones. <em>Owing to</em> covers &quot;ফলে&quot;, and <em>however</em> covers &quot;তবে&quot;.</p></div></details>
+</div>
+<div class="written-item" id="s-d1-8" data-marks="10">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d1-8" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 8 <span class="badge">10 marks</span></div><p>Translate into English. <strong>(8 minutes)</strong></p>
+<p>বাংলাদেশ হাই-টেক পার্ক কর্তৃপক্ষ দেশে তথ্যপ্রযুক্তি শিল্পের বিকাশে কাজ করছে। গাজীপুরের কালিয়াকৈরে দেশের সবচেয়ে বড় হাই-টেক পার্ক গড়ে তোলা হয়েছে। এসব পার্কে বিনিয়োগকারীরা কর অব্যাহতিসহ নানা সুবিধা পান। তবে শুধু অবকাঠামো নির্মাণ করলেই হবে না, দক্ষ জনশক্তিও তৈরি করতে হবে। তরুণদের যথাযথ প্রশিক্ষণ দেওয়া গেলে দেশে কর্মসংস্থান বাড়বে এবং রপ্তানি আয়ও বৃদ্ধি পাবে।</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>The Bangladesh Hi-Tech Park Authority is working to develop the information technology industry in the country. The country's largest hi-tech park has been built at Kaliakoir in Gazipur. Investors in these parks enjoy various benefits, including tax exemption. However, building infrastructure alone is not enough; skilled manpower must also be created. If young people are given proper training, employment will increase in the country and export earnings will also grow.</p>
+<p><strong>Notice:</strong> &quot;গড়ে তোলা হয়েছে&quot; has no doer, so it becomes passive: <em>has been built</em>.</p></div></details>
+</div>
+<div class="recall"><div class="recall-head"><b>Prepositions: say the missing word first</b><span class="muted small">20 cards</span><button type="button" class="btn btn-sm" data-recall aria-pressed="false">Show all answers</button></div><details class="rc"><summary>He is accused ___ theft.</summary><div class="rc-a"><strong>of</strong> (accuse someone <em>of</em> something)</div></details><details class="rc"><summary>Abide ___ the rules.</summary><div class="rc-a"><strong>by</strong></div></details><details class="rc"><summary>We must comply ___ the order.</summary><div class="rc-a"><strong>with</strong></div></details><details class="rc"><summary>She is good ___ mathematics.</summary><div class="rc-a"><strong>at</strong></div></details><details class="rc"><summary>He was deprived ___ his property.</summary><div class="rc-a"><strong>of</strong></div></details><details class="rc"><summary>He is confident ___ success.</summary><div class="rc-a"><strong>of</strong></div></details><details class="rc"><summary>They entrusted him ___ the task.</summary><div class="rc-a"><strong>with</strong> (but entrust the task <em>to</em> him)</div></details><details class="rc"><summary>I prefer tea ___ coffee.</summary><div class="rc-a"><strong>to</strong> (never <em>than</em>)</div></details><details class="rc"><summary>My parents always stand ___ me.</summary><div class="rc-a"><strong>by</strong> (= support)</div></details><details class="rc"><summary>He differs ___ me on this point.</summary><div class="rc-a"><strong>with</strong> (a person); differ <em>from</em> = be unlike</div></details><details class="rc"><summary>He is addicted ___ gambling.</summary><div class="rc-a"><strong>to</strong></div></details><details class="rc"><summary>The book consists ___ ten chapters.</summary><div class="rc-a"><strong>of</strong></div></details><details class="rc"><summary>He died ___ cancer.</summary><div class="rc-a"><strong>of</strong> (a disease)</div></details><details class="rc"><summary>She is married ___ an engineer.</summary><div class="rc-a"><strong>to</strong></div></details><details class="rc"><summary>Water is essential ___ life.</summary><div class="rc-a"><strong>for</strong> or <strong>to</strong></div></details><details class="rc"><summary>He is junior ___ me.</summary><div class="rc-a"><strong>to</strong> (never <em>than</em>)</div></details><details class="rc"><summary>He put stress ___ punctuality.</summary><div class="rc-a"><strong>on</strong></div></details><details class="rc"><summary>The offer was too good to turn ___.</summary><div class="rc-a"><strong>down</strong> (= refuse)</div></details><details class="rc"><summary>He deals ___ rice.</summary><div class="rc-a"><strong>in</strong> (goods); deal <em>with</em> a problem</div></details><details class="rc"><summary>Smoking is injurious ___ health.</summary><div class="rc-a"><strong>to</strong></div></details></div>
+<div class="recall"><div class="recall-head"><b>Correct the sentence</b><span class="muted small">12 cards</span><button type="button" class="btn btn-sm" data-recall aria-pressed="false">Show all answers</button></div><details class="rc"><summary>The train stops on all stations.</summary><div class="rc-a">The train stops <strong>at</strong> all stations.</div></details><details class="rc"><summary>They competed the prize.</summary><div class="rc-a">They competed <strong>for</strong> the prize.</div></details><details class="rc"><summary>We go to school with a view to study.</summary><div class="rc-a">… with a view to <strong>studying</strong>.</div></details><details class="rc"><summary>One of my friend is a programmer.</summary><div class="rc-a">One of my <strong>friends</strong> is a programmer.</div></details><details class="rc"><summary>He is senior than me.</summary><div class="rc-a">He is senior <strong>to</strong> me.</div></details><details class="rc"><summary>Each of the boys have a laptop.</summary><div class="rc-a">Each of the boys <strong>has</strong> a laptop.</div></details><details class="rc"><summary>I have seen him yesterday.</summary><div class="rc-a">I <strong>saw</strong> him yesterday.</div></details><details class="rc"><summary>The informations are correct.</summary><div class="rc-a">The <strong>information is</strong> correct.</div></details><details class="rc"><summary>We discussed about the matter.</summary><div class="rc-a">We <strong>discussed the matter</strong>.</div></details><details class="rc"><summary>It is high time he changes his habits.</summary><div class="rc-a">It is high time he <strong>changed</strong> his habits.</div></details><details class="rc"><summary>No sooner had I run the program when it failed.</summary><div class="rc-a">… <strong>than</strong> it failed.</div></details><details class="rc"><summary>Neither he nor his friends was present.</summary><div class="rc-a">Neither he nor his friends <strong>were</strong> present.</div></details></div>
+<div class="blk-foot"><button type="button" class="btn btn-primary" data-done="english">Done, open the next block</button></div>
+</div>
+</details>
+<details class="blk" id="b-gk" data-block="gk" data-min="40">
+<summary><span class="blk-no">4</span><span class="blk-t"><span class="blk-label">GK and quiz</span><span class="blk-title">BHTPA and the ICT sector, then 25 questions</span></span><span class="blk-min">40 min</span></summary>
+<div class="blk-body">
+<div class="blk-timer"><button type="button" class="btn btn-sm" data-timer>Start 40-minute timer</button><span class="blk-clock" aria-live="off"></span></div>
+<div class="prose"><p>In a written paper GK comes as one-line answers with no options. So say each answer aloud before you tap.</p>
+</div>
+<div class="recall"><div class="recall-head"><b>হাই-টেক পার্ক ও আইসিটি খাত</b><span class="muted small">21 cards</span><button type="button" class="btn btn-sm" data-recall aria-pressed="false">Show all answers</button></div><details class="rc"><summary>BHTPA-এর পূর্ণরূপ কী?</summary><div class="rc-a">Bangladesh Hi-Tech Park Authority (বাংলাদেশ হাই-টেক পার্ক কর্তৃপক্ষ)</div></details><details class="rc"><summary>BHTPA কোন আইনে প্রতিষ্ঠিত?</summary><div class="rc-a">বাংলাদেশ হাই-টেক পার্ক কর্তৃপক্ষ আইন, ২০১০ (২০১০ সালের ৮ নং আইন)</div></details><details class="rc"><summary>এটি কোন বিভাগ ও মন্ত্রণালয়ের অধীন?</summary><div class="rc-a">তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ; ডাক, টেলিযোগাযোগ ও তথ্যপ্রযুক্তি মন্ত্রণালয়</div></details><details class="rc"><summary>BHTPA-এর প্রধান কার্যালয় কোথায়?</summary><div class="rc-a">আইসিটি টাওয়ার, আগারগাঁও, ঢাকা</div></details><details class="rc"><summary>কর্তৃপক্ষের বোর্ড অব গভর্নরসের চেয়ারম্যান কে?</summary><div class="rc-a">প্রধানমন্ত্রী</div></details><details class="rc"><summary>বর্তমান ব্যবস্থাপনা পরিচালক কে?</summary><div class="rc-a">মোঃ মাসুদ আলম (BHTPA ওয়েবসাইট, ২৩ ডিসেম্বর ২০২৬)</div></details><details class="rc"><summary>দেশের সবচেয়ে বড় হাই-টেক পার্ক কোনটি?</summary><div class="rc-a">কালিয়াকৈর হাই-টেক পার্ক, গাজীপুর (৩৫৫ একর)</div></details><details class="rc"><summary>যশোরের সফটওয়্যার টেকনোলজি পার্ক কবে উদ্বোধন হয়?</summary><div class="rc-a">ডিসেম্বর ২০১৭</div></details><details class="rc"><summary>জাতীয় ডেটা সেন্টার (টিয়ার-৪) কোথায়?</summary><div class="rc-a">কালিয়াকৈর, গাজীপুর</div></details><details class="rc"><summary>One Stop Service বলতে কী বোঝায়?</summary><div class="rc-a">বিনিয়োগকারীকে সব অনুমোদন ও সেবা এক জায়গা থেকে দেওয়া (হাই-টেক পার্ক কর্তৃপক্ষ আইনের ২১ ধারা)</div></details><details class="rc"><summary>বিডা, বেজা ও পিপিপি কর্তৃপক্ষ একীভূত হয়ে কোন সংস্থা হয়েছে?</summary><div class="rc-a">ইনভেস্ট বাংলাদেশ (আইন ২০২৬, কার্যকর ২০ আগস্ট ২০২৬); হাই-টেক পার্ক কর্তৃপক্ষ আলাদাই আছে</div></details><details class="rc"><summary>ডাক, টেলিযোগাযোগ ও তথ্যপ্রযুক্তি মন্ত্রী কে?</summary><div class="rc-a">ফকির মাহবুব আনাম</div></details><details class="rc"><summary>বাংলাদেশে প্রথম কম্পিউটার কোনটি, কোথায়?</summary><div class="rc-a">IBM 1620; পরমাণু শক্তি কেন্দ্র, ঢাকা (১৯৬৪)</div></details><details class="rc"><summary>বাংলাদেশে ইন্টারনেট চালু হয় কবে?</summary><div class="rc-a">১৯৯৬ সালে</div></details><details class="rc"><summary>প্রথম ও দ্বিতীয় সাবমেরিন কেবলের ল্যান্ডিং স্টেশন কোথায়?</summary><div class="rc-a">SEA-ME-WE 4: কক্সবাজার (২০০৬); SEA-ME-WE 5: কুয়াকাটা (২০১৭)</div></details><details class="rc"><summary>বাংলাদেশ স্যাটেলাইট-১ কবে উৎক্ষেপণ হয়?</summary><div class="rc-a">১২ মে ২০১৮, স্পেসএক্সের ফ্যালকন ৯ রকেটে</div></details><details class="rc"><summary>স্যাটেলাইটের মালিক হিসেবে বাংলাদেশ কততম দেশ?</summary><div class="rc-a">৫৭তম</div></details><details class="rc"><summary>তথ্য ও যোগাযোগ প্রযুক্তি আইন কত সালের?</summary><div class="rc-a">২০০৬</div></details><details class="rc"><summary>বর্তমান সাইবার আইনের নাম কী?</summary><div class="rc-a">সাইবার সুরক্ষা আইন, ২০২৬</div></details><details class="rc"><summary>ব্যক্তিগত তথ্য রক্ষার নতুন আইনটির নাম কী?</summary><div class="rc-a">ব্যক্তিগত উপাত্ত সুরক্ষা আইন, ২০২৬</div></details><details class="rc"><summary>জাতিসংঘের ই-গভর্নমেন্ট সূচক ২০২৬-এ বাংলাদেশের অবস্থান কত?</summary><div class="rc-a">৯৭তম (২০২৪ সালে ছিল ১০০তম)</div></details></div>
+<div class="sprint-quiz" id="sprint-quiz"></div>
+<div class="blk-foot"><button type="button" class="btn btn-primary" data-done="gk">Finish the day</button></div>
+</div>
+</details>
+<div class="day-end" id="day-end" hidden><h2>Day 1 is done</h2>
+<p>Stop here. Sleep helps today's work stay in your memory, so don't start another topic tonight.</p>
+<div class="btn-row"><a class="btn btn-primary" href="index.html">Back to the week</a><a class="btn" href="day-2.html">Look at Day 2: Networks and subnetting</a></div></div>
+</article>
+  </main>
+  
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="";</script>
+<script src="assets/data/search.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/data/sprint.js"></script>
+<script src="assets/data/sprint-quiz.js"></script>
+<script src="assets/js/quiz.js"></script>
+<script src="assets/js/sprint.js"></script>
+</body>
+</html>

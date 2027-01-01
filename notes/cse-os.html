@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operating Systems · BHTPA AP Prep</title>
+<meta name="description" content="Processes, threads, CPU scheduling, synchronisation, deadlock, memory management, virtual memory, file systems, disk scheduling and Linux basics — with fully solved numericals.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout has-toc">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="../index.html">This week</a>
+<a class="nav-link" href="../exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="../day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="../day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="../day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="../day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="../day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="../day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="../day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="../final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="../exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="../viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library" open><summary>Full library (optional)</summary>
+<a class="nav-link" href="../library.html">Library home</a>
+<a class="nav-link" href="../circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="../practice.html">Topic practice</a>
+<a class="nav-link" href="../pyq.html">Previous year questions</a>
+<a class="nav-link" href="../mock.html">MCQ mock tests</a>
+<a class="nav-link" href="../written.html">Written practice</a>
+<a class="nav-link" href="../review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="../notes.html">All notes</a>
+<a class="nav-link" href="../revision.html">Quick revision of all notes</a>
+<details class="nav-sub" open><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="../notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="../notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="../notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="../notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="../notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="../notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="../notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="../notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="../notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="../notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="../notes/cse-sql.html">SQL</a>
+<a class="nav-link active" href="../notes/cse-os.html" aria-current="page">Operating Systems</a>
+<a class="nav-link" href="../notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="../notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="../notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="../notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="../notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="../notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="../notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="../notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="../notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="../notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="../notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="../notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="../notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="../notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="../notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="../notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="../notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="../notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="../notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="../notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="../notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="../notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="../notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="../exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="../syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="../study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="../resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+
+<article class="note" data-note="cse-os">
+  <header class="page-head">
+    <div class="crumbs"><a href="../notes.html">Notes</a><span>/</span><span class="badge s-cse">CSE &amp; Technical</span></div>
+    <h1>Operating Systems</h1>
+    <p class="lede">Processes, threads, CPU scheduling, synchronisation, deadlock, memory management, virtual memory, file systems, disk scheduling and Linux basics — with fully solved numericals.</p>
+    <div class="note-actions">
+      <span class="muted">≈ 11 min read</span>
+      <button class="btn done-toggle" type="button" data-note="cse-os" aria-pressed="false">Mark as studied</button>
+      <a class="btn btn-primary" href="../practice.html?topic=cse:os">Practice 94 MCQs</a>
+    </div>
+  </header>
+  <div class="prose">
+<h2 id="what-an-operating-system-does">What an operating system does</h2>
+<p>An <strong>operating system (OS)</strong> is system software that manages hardware and provides services to programs. It is the intermediary between the user/applications and the hardware, and acts as a <strong>resource manager</strong> (CPU, memory, devices, files).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process management</td>
+<td>Creating/deleting processes, scheduling, synchronisation, IPC, deadlock handling</td>
+</tr>
+<tr>
+<td>Memory management</td>
+<td>Allocating/freeing memory, paging, segmentation, virtual memory</td>
+</tr>
+<tr>
+<td>File management</td>
+<td>Files &amp; directories, access control, mapping files to storage</td>
+</tr>
+<tr>
+<td>Device (I/O) management</td>
+<td>Drivers, buffering, caching, spooling</td>
+</tr>
+<tr>
+<td>Storage management</td>
+<td>Free-space management, disk scheduling</td>
+</tr>
+<tr>
+<td>Protection &amp; security</td>
+<td>Authentication, access rights, isolation between processes</td>
+</tr>
+<tr>
+<td>User interface</td>
+<td>CLI (shell) and GUI</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-exam"><div class="callout-title">Frequently asked</div>
+<ul>
+<li>The <strong>shell</strong> is the command interpreter (e.g. <code>bash</code>, <code>cmd.exe</code>, PowerShell). The <strong>kernel</strong> is the core that stays in memory.</li>
+<li>A <strong>compiler is NOT</strong> part of the OS. &quot;Which is not an OS function?&quot; → compiling/creating source code.</li>
+<li>The OS of the original IBM PC: <strong>MS-DOS</strong> (1981). Linux was created by <strong>Linus Torvalds (1991)</strong>; Unix at <strong>Bell Labs (1969, Ken Thompson &amp; Dennis Ritchie)</strong>.</li>
+</ul>
+</div>
+<h3 id="types-of-operating-systems">Types of operating systems</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Idea</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Batch</td>
+<td>Jobs collected and run in batches, no interaction</td>
+<td>Early IBM mainframes</td>
+</tr>
+<tr>
+<td>Multiprogramming</td>
+<td>Several programs in memory; CPU switches when one waits for I/O → better CPU utilisation</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Time-sharing / multitasking</td>
+<td>CPU time sliced among users/tasks quickly → interactive</td>
+<td>Unix, Windows, Linux</td>
+</tr>
+<tr>
+<td>Multiprocessing</td>
+<td>Two or more CPUs share memory (SMP/AMP)</td>
+<td>Modern servers</td>
+</tr>
+<tr>
+<td>Distributed</td>
+<td>Many networked computers appear as one system</td>
+<td>Amoeba, cluster OSs</td>
+</tr>
+<tr>
+<td>Network OS</td>
+<td>Provides file/print sharing over a network</td>
+<td>Windows Server, Novell NetWare</td>
+</tr>
+<tr>
+<td>Real-time (RTOS)</td>
+<td>Guaranteed response within deadline. <strong>Hard RT</strong>: missing a deadline is failure (airbag, pacemaker). <strong>Soft RT</strong>: occasional miss tolerated (video streaming)</td>
+<td>VxWorks, FreeRTOS, QNX</td>
+</tr>
+<tr>
+<td>Embedded / mobile</td>
+<td>Small footprint, specific device</td>
+<td>Android, iOS, embedded Linux</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="kernel-designs">Kernel designs</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kernel</th>
+<th>Description</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monolithic</td>
+<td>All OS services run in kernel space as one large program — fast, less isolated</td>
+<td><strong>Linux</strong>, traditional Unix, MS-DOS</td>
+</tr>
+<tr>
+<td>Microkernel</td>
+<td>Only minimal services (IPC, scheduling, basic memory) in kernel; drivers &amp; file systems run in user space — reliable, more message passing</td>
+<td>Minix, QNX, L4</td>
+</tr>
+<tr>
+<td>Hybrid</td>
+<td>Mix of both</td>
+<td>Windows NT/10/11, macOS (XNU)</td>
+</tr>
+<tr>
+<td>Exokernel</td>
+<td>Minimal abstraction, applications manage resources</td>
+<td>Research systems</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="user-mode-kernel-mode-and-system-calls">User mode, kernel mode and system calls</h3>
+<ul>
+<li>The CPU has (at least) two modes: <strong>user mode</strong> (restricted) and <strong>kernel/supervisor mode</strong> (privileged). A <strong>mode bit</strong> tells which one is active.</li>
+<li>A <strong>system call</strong> is how a user program requests an OS service; it causes a <strong>trap</strong> (software interrupt) that switches to kernel mode.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Unix/Linux examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process control</td>
+<td><code>fork()</code>, <code>exec()</code>, <code>wait()</code>, <code>exit()</code>, <code>kill()</code></td>
+</tr>
+<tr>
+<td>File management</td>
+<td><code>open()</code>, <code>read()</code>, <code>write()</code>, <code>close()</code>, <code>lseek()</code></td>
+</tr>
+<tr>
+<td>Device management</td>
+<td><code>ioctl()</code>, <code>read()</code>, <code>write()</code></td>
+</tr>
+<tr>
+<td>Information</td>
+<td><code>getpid()</code>, <code>alarm()</code>, <code>sleep()</code></td>
+</tr>
+<tr>
+<td>Communication</td>
+<td><code>pipe()</code>, <code>shmget()</code>, <code>mmap()</code>, <code>socket()</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Interrupt</strong> = signal from hardware (keyboard, timer, disk). <strong>Trap/exception</strong> = generated by software (system call, divide-by-zero, page fault).</li>
+<li><strong>Booting</strong>: power on → firmware (<strong>BIOS</strong> or <strong>UEFI</strong>) runs POST → loads <strong>bootloader</strong> (e.g. GRUB, Windows Boot Manager) from MBR/GPT → loads the <strong>kernel</strong> → first user process (<code>init</code>/<code>systemd</code> on Linux). <strong>Bootstrap program</strong> is stored in ROM/firmware.</li>
+</ul>
+<h2 id="processes-and-threads">Processes and threads</h2>
+<p>A <strong>process</strong> is a program in execution. A program is passive (a file); a process is active (program + current activity).</p>
+<p><strong>Memory layout of a process:</strong> text (code) · data (global/static variables) · heap (dynamic allocation, grows up) · stack (function calls/local variables, grows down).</p>
+<h3 id="process-states">Process states</h3>
+<pre class="hl" data-lang="text"><code class="language-text">            admitted          dispatch
+   NEW ───────────────► READY ─────────► RUNNING ──── exit ───► TERMINATED
+                          ▲   ◄─────────    │
+                          │    interrupt /  │ I/O or event wait
+                          │    time-out     ▼
+                          └─────────── WAITING (BLOCKED)
+                           I/O or event completion
+</code></pre>
+<ul>
+<li>A process goes <strong>Running → Ready</strong> on a timer interrupt (pre-emption), and <strong>Running → Waiting</strong> when it requests I/O.</li>
+<li><strong>Waiting → Running directly is NOT possible</strong> — it must go to Ready first.</li>
+<li>Swapped-out processes may be in <em>suspended ready</em> / <em>suspended blocked</em> states.</li>
+</ul>
+<h3 id="process-control-block-pcb">Process Control Block (PCB)</h3>
+<p>The OS keeps one PCB (task control block) per process: <strong>process ID, state, program counter, CPU registers, scheduling info (priority), memory-management info (page/segment tables), accounting info, I/O status (open files)</strong>.</p>
+<p>A <strong>context switch</strong> saves the state of the running process into its PCB and loads another process's PCB. It is pure overhead (no useful work is done during it).</p>
+<h3 id="schedulers">Schedulers</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scheduler</th>
+<th>Also called</th>
+<th>Decides</th>
+<th>Frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Long-term</td>
+<td>Job scheduler</td>
+<td>Which jobs enter the ready queue → controls <strong>degree of multiprogramming</strong></td>
+<td>Infrequent</td>
+</tr>
+<tr>
+<td>Short-term</td>
+<td>CPU scheduler</td>
+<td>Which ready process gets the CPU next</td>
+<td>Very frequent (ms)</td>
+</tr>
+<tr>
+<td>Medium-term</td>
+<td>Swapper</td>
+<td>Swaps processes out/in of memory</td>
+<td>Occasional</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <strong>dispatcher</strong> gives CPU control to the process chosen by the short-term scheduler; the time it takes is <strong>dispatch latency</strong>.</p>
+<h3 id="fork-favourite-exam-question"><code>fork()</code> — favourite exam question</h3>
+<ul>
+<li><code>fork()</code> creates a child process that is a copy of the parent. It returns <strong>0 in the child</strong>, the <strong>child's PID in the parent</strong>, and <strong>−1 on failure</strong>.</li>
+<li><code>n</code> successive <code>fork()</code> calls create <strong>2ⁿ processes in total</strong> (2ⁿ − 1 children).</li>
+</ul>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;unistd.h&gt;</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">fork</span><span class="p">();</span>
+<span class="w">    </span><span class="n">fork</span><span class="p">();</span>
+<span class="w">    </span><span class="n">fork</span><span class="p">();</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"hello</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span><span class="w">   </span><span class="cm">/* printed 2^3 = 8 times */</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<ul>
+<li><strong>Zombie process</strong>: has finished but its parent has not yet called <code>wait()</code> (entry still in process table).</li>
+<li><strong>Orphan process</strong>: parent terminated first; it is adopted by <code>init</code>/<code>systemd</code> (PID 1).</li>
+</ul>
+<h3 id="threads">Threads</h3>
+<p>A <strong>thread</strong> is the basic unit of CPU utilisation inside a process. Threads of the same process <strong>share code, data (globals), heap and open files</strong> but each has its <strong>own thread ID, program counter, register set and stack</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Thread</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Heavyweight; own address space</td>
+<td>Lightweight; shares the process's address space</td>
+</tr>
+<tr>
+<td>Creation &amp; context switch costly</td>
+<td>Cheaper to create and switch</td>
+</tr>
+<tr>
+<td>Communicate via IPC</td>
+<td>Communicate via shared memory directly</td>
+</tr>
+<tr>
+<td>One crashing doesn't affect others (isolation)</td>
+<td>One faulty thread can crash the whole process</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>User-level threads</strong>: managed by a library, kernel unaware; fast, but one blocking call blocks all.</li>
+<li><strong>Kernel-level threads</strong>: managed by OS; can run truly in parallel on multiple cores.</li>
+<li>Multithreading models: <strong>many-to-one</strong>, <strong>one-to-one</strong> (Linux, Windows), <strong>many-to-many</strong>.</li>
+</ul>
+<h3 id="inter-process-communication-ipc">Inter-process communication (IPC)</h3>
+<p>Two basic models: <strong>shared memory</strong> (fast, needs synchronisation) and <strong>message passing</strong> (send/receive; easier in distributed systems). Mechanisms: <strong>pipes</strong> (unidirectional; named pipe = FIFO), message queues, shared memory, <strong>sockets</strong>, <strong>signals</strong> (e.g. <code>SIGKILL</code> = 9, <code>SIGTERM</code> = 15, <code>SIGINT</code> = Ctrl+C).</p>
+<h2 id="cpu-scheduling">CPU scheduling</h2>
+<p><strong>Criteria:</strong> maximise CPU utilisation and throughput; minimise turnaround, waiting and response time.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Formula / meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arrival time (AT)</td>
+<td>When the process enters the ready queue</td>
+</tr>
+<tr>
+<td>Burst time (BT)</td>
+<td>CPU time needed</td>
+</tr>
+<tr>
+<td>Completion time (CT)</td>
+<td>When it finishes</td>
+</tr>
+<tr>
+<td><strong>Turnaround time (TAT)</strong></td>
+<td><strong>TAT = CT − AT</strong></td>
+</tr>
+<tr>
+<td><strong>Waiting time (WT)</strong></td>
+<td><strong>WT = TAT − BT</strong></td>
+</tr>
+<tr>
+<td>Response time</td>
+<td>First time it gets the CPU − AT</td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td>Processes completed per unit time</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pre-emptive</strong> scheduling can take the CPU away from a running process (on arrival of a higher-priority/shorter job or time-quantum expiry); <strong>non-pre-emptive</strong> lets it run until it finishes or blocks.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Pre-emptive?</th>
+<th>Key facts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FCFS</td>
+<td>No</td>
+<td>Simplest (FIFO queue); suffers <strong>convoy effect</strong> (short jobs wait behind a long one)</td>
+</tr>
+<tr>
+<td>SJF</td>
+<td>No</td>
+<td>Gives <strong>minimum average waiting time</strong> (optimal) but needs burst times in advance; may starve long jobs</td>
+</tr>
+<tr>
+<td>SRTF (Shortest Remaining Time First)</td>
+<td>Yes</td>
+<td>Pre-emptive SJF; optimal for average WT among pre-emptive</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>Either</td>
+<td>Starvation of low priority → fixed by <strong>aging</strong> (gradually raising priority)</td>
+</tr>
+<tr>
+<td>Round Robin (RR)</td>
+<td>Yes</td>
+<td>Time quantum <em>q</em>; designed for <strong>time-sharing</strong>; very large <em>q</em> → behaves like FCFS; very small <em>q</em> → too many context switches</td>
+</tr>
+<tr>
+<td>Multilevel queue</td>
+<td>—</td>
+<td>Separate queues (system, interactive, batch) with fixed priorities</td>
+</tr>
+<tr>
+<td>Multilevel feedback queue</td>
+<td>Yes</td>
+<td>Processes move between queues based on behaviour; most general</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="solved-example-use-this-to-practise-all-four">Solved example (use this to practise all four)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Arrival</th>
+<th>Burst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>3</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>FCFS</strong> — Gantt: <code>P1 0–5 | P2 5–8 | P3 8–9 | P4 9–11</code>
+CT = 5, 8, 9, 11 → TAT = 5, 7, 7, 8 (avg <strong>6.75</strong>) → WT = 0, 4, 6, 6 (avg <strong>4.0</strong>).</p>
+<p><strong>SJF (non-pre-emptive)</strong> — at t = 0 only P1 is present, so it runs to 5; then the shortest available: P3, P4, P2.
+Gantt: <code>P1 0–5 | P3 5–6 | P4 6–8 | P2 8–11</code> → TAT = 5, 10, 4, 5 (avg <strong>6.0</strong>) → WT = 0, 7, 3, 3 (avg <strong>3.25</strong>).</p>
+<p><strong>SRTF (pre-emptive)</strong> — Gantt: <code>P1 0–1 | P2 1–2 | P3 2–3 | P2 3–5 | P4 5–7 | P1 7–11</code>
+CT = P1 11, P2 5, P3 3, P4 7 → TAT = 11, 4, 1, 4 (avg <strong>5.0</strong>) → WT = 6, 1, 0, 2 (avg <strong>2.25</strong>). (At t = 3, P2 and P4 both need 2 units; the tie goes to the earlier arrival, P2.)</p>
+<p><strong>Round Robin, q = 2</strong> — Gantt: <code>P1 0–2 | P2 2–4 | P3 4–5 | P1 5–7 | P4 7–9 | P2 9–10 | P1 10–11</code>
+CT = P1 11, P2 10, P3 5, P4 9 → TAT = 11, 9, 3, 6 (avg <strong>7.25</strong>) → WT = 6, 6, 2, 4 (avg <strong>4.5</strong>).</p>
+<div class="callout callout-tip"><div class="callout-title">Shortcut for waiting time</div>
+<p>WT = TAT − BT, and <strong>average WT under SJF/SRTF is always ≤ any other order</strong>. If an MCQ asks &quot;which algorithm gives the minimum average waiting time&quot;, answer <strong>SJF</strong> (non-pre-emptive) or <strong>SRTF</strong> (if pre-emption is allowed).</p>
+</div>
+<div class="callout callout-warn"><div class="callout-title">Round-robin convention</div>
+<p>When a quantum expires at the same instant a new process arrives, most textbooks (and the solution above) put the <strong>newly arrived process in the queue before</strong> the pre-empted one. State your assumption in written answers.</p>
+</div>
+<h2 id="process-synchronisation">Process synchronisation</h2>
+<p>A <strong>race condition</strong> occurs when the result depends on the order in which concurrent processes access shared data. The code that accesses shared data is the <strong>critical section</strong>.</p>
+<p>Any solution to the critical-section problem must satisfy:</p>
+<ol>
+<li><strong>Mutual exclusion</strong> — only one process in the critical section at a time.</li>
+<li><strong>Progress</strong> — if nobody is inside, the choice of who enters next cannot be postponed indefinitely.</li>
+<li><strong>Bounded waiting</strong> — a limit on how many times others can enter before a waiting process gets its turn (no starvation).</li>
+</ol>
+<h3 id="tools">Tools</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peterson's solution</td>
+<td>Software solution for <strong>2 processes</strong> using <code>flag[]</code> and <code>turn</code></td>
+</tr>
+<tr>
+<td>Test-and-Set / Compare-and-Swap</td>
+<td>Atomic hardware instructions</td>
+</tr>
+<tr>
+<td><strong>Mutex lock</strong></td>
+<td><code>acquire()</code>/<code>release()</code>; only the owner can release; spinlock = busy-waiting mutex</td>
+</tr>
+<tr>
+<td><strong>Semaphore</strong></td>
+<td>Integer variable accessed only by atomic <code>wait()</code>/<strong>P</strong> (decrement, block if &lt; 0) and <code>signal()</code>/<strong>V</strong> (increment, wake one). <strong>Binary</strong> semaphore (0/1) vs <strong>counting</strong> semaphore (0..n)</td>
+</tr>
+<tr>
+<td>Monitor</td>
+<td>High-level construct; only one process active inside at a time; uses condition variables</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Semaphore arithmetic:</strong> a counting semaphore initialised to 10 undergoes 6 P (wait) and 4 V (signal) operations → final value = 10 − 6 + 4 = <strong>8</strong>.</p>
+<h3 id="classic-problems">Classic problems</h3>
+<ul>
+<li><strong>Producer–consumer (bounded buffer)</strong>: semaphores <code>mutex = 1</code>, <code>empty = n</code>, <code>full = 0</code>.</li>
+<li><strong>Readers–writers</strong>: many readers may read together; a writer needs exclusive access.</li>
+<li><strong>Dining philosophers</strong>: 5 philosophers, 5 chopsticks — illustrates deadlock and starvation.</li>
+</ul>
+<h2 id="deadlock">Deadlock</h2>
+<p>A set of processes is <strong>deadlocked</strong> when each waits for a resource held by another in the set.</p>
+<p><strong>Four necessary conditions (Coffman conditions) — all four must hold simultaneously:</strong></p>
+<ol>
+<li><strong>Mutual exclusion</strong></li>
+<li><strong>Hold and wait</strong></li>
+<li><strong>No pre-emption</strong></li>
+<li><strong>Circular wait</strong></li>
+</ol>
+<div class="callout callout-tip"><div class="callout-title">Mnemonic</div>
+<p>&quot;<strong>M</strong>y <strong>H</strong>ouse <strong>N</strong>eeds <strong>C</strong>leaning&quot; → Mutual exclusion, Hold &amp; wait, No pre-emption, Circular wait.</p>
+</div>
+<p>In a <strong>resource-allocation graph</strong>, a cycle <strong>guarantees deadlock if each resource type has a single instance</strong>; with multiple instances a cycle means deadlock is <em>possible</em>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prevention</td>
+<td>Make one of the four conditions impossible (e.g. impose a global ordering of resources → no circular wait)</td>
+</tr>
+<tr>
+<td><strong>Avoidance</strong></td>
+<td>Grant requests only if the system stays in a <strong>safe state</strong> — <strong>Banker's algorithm</strong> (Dijkstra)</td>
+</tr>
+<tr>
+<td>Detection &amp; recovery</td>
+<td>Allow deadlock, detect with a wait-for graph, then kill processes or pre-empt resources</td>
+</tr>
+<tr>
+<td>Ignore (Ostrich algorithm)</td>
+<td>Pretend it never happens — used by most general-purpose OSs (Windows, Linux)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="bankers-algorithm-solved">Banker's algorithm — solved</h3>
+<p>Resources A = 10, B = 5, C = 7. <strong>Need = Max − Allocation.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Allocation (A B C)</th>
+<th>Max (A B C)</th>
+<th>Need (A B C)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>0 1 0</td>
+<td>7 5 3</td>
+<td>7 4 3</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>2 0 0</td>
+<td>3 2 2</td>
+<td>1 2 2</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>3 0 2</td>
+<td>9 0 2</td>
+<td>6 0 0</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>2 1 1</td>
+<td>2 2 2</td>
+<td>0 1 1</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>0 0 2</td>
+<td>4 3 3</td>
+<td>4 3 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Available = (3, 3, 2). Work through: P1 (need 1 2 2 ≤ 3 3 2) → Work = 5 3 2 → P3 → 7 4 3 → P4 → 7 4 5 → P2 → 10 4 7 → P0 → 10 5 7.
+<strong>Safe sequence: ⟨P1, P3, P4, P2, P0⟩</strong> — the system is in a safe state. (Other safe orders also exist.)</p>
+<div class="callout callout-exam"><div class="callout-title">Minimum resources to guarantee no deadlock</div>
+<p>If <strong>n</strong> processes each need at most <strong>k</strong> units of one resource type, deadlock is impossible when total units <strong>R ≥ n(k − 1) + 1</strong>.
+Example: 3 processes each needing 4 tape drives → R ≥ 3 × 3 + 1 = <strong>10</strong>.</p>
+</div>
+<h2 id="memory-management">Memory management</h2>
+<ul>
+<li><strong>Logical (virtual) address</strong>: generated by the CPU. <strong>Physical address</strong>: seen by memory. The <strong>MMU</strong> translates at run time.</li>
+<li><strong>Base (relocation) register + limit register</strong> give simple protection.</li>
+<li><strong>Swapping</strong>: moving a whole process between memory and disk.</li>
+</ul>
+<h3 id="contiguous-allocation">Contiguous allocation</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Picks</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First fit</td>
+<td>First hole big enough</td>
+<td>Fast</td>
+</tr>
+<tr>
+<td>Best fit</td>
+<td>Smallest hole big enough</td>
+<td>Leaves tiny useless holes</td>
+</tr>
+<tr>
+<td>Worst fit</td>
+<td>Largest hole</td>
+<td>Leaves big holes</td>
+</tr>
+<tr>
+<td>Next fit</td>
+<td>Like first fit, starting from last position</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Internal fragmentation</strong>: wasted space <em>inside</em> an allocated block (fixed partitions, paging's last page).</li>
+<li><strong>External fragmentation</strong>: enough total free memory but not contiguous (variable partitions, segmentation). Cure: <strong>compaction</strong> or paging.</li>
+</ul>
+<h3 id="paging">Paging</h3>
+<p>Physical memory is divided into fixed-size <strong>frames</strong>; logical memory into <strong>pages</strong> of the same size. A <strong>page table</strong> maps page → frame. Paging removes external fragmentation (may have internal fragmentation in the last page).</p>
+<p>Logical address = <strong>page number (p)</strong> + <strong>offset (d)</strong>. If the page size is 2ⁿ bytes, the offset has <strong>n bits</strong>.</p>
+<p><strong>Worked numericals</strong></p>
+<ul>
+<li>32-bit logical address, 4 KB page → offset = 12 bits, page number = 20 bits → <strong>2²⁰ = 1,048,576 page-table entries</strong>. With 4-byte entries, the page table is <strong>4 MB</strong>.</li>
+<li>Logical address space of 64 pages × 1 KB, physical memory of 32 frames → logical address = 6 + 10 = <strong>16 bits</strong>; physical address = 5 + 10 = <strong>15 bits</strong>.</li>
+</ul>
+<p><strong>TLB (Translation Look-aside Buffer)</strong> is a small, fast associative cache of page-table entries.</p>
+<p><strong>Effective access time:</strong> <code>EAT = h × (t_TLB + t_mem) + (1 − h) × (t_TLB + 2·t_mem)</code>
+Example: TLB 20 ns, memory 100 ns, hit ratio 80% → 0.8 × 120 + 0.2 × 220 = <strong>140 ns</strong>.</p>
+<p>Large page tables are handled with <strong>multilevel (hierarchical) paging</strong>, <strong>hashed page tables</strong> or an <strong>inverted page table</strong> (one entry per frame).</p>
+<h3 id="segmentation">Segmentation</h3>
+<p>Memory is divided into variable-size logical <strong>segments</strong> (code, data, stack…). Logical address = (segment number, offset); the segment table holds <strong>base and limit</strong>. It matches the programmer's view but suffers <strong>external fragmentation</strong>. Intel x86 used <strong>segmentation with paging</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Paging</th>
+<th>Segmentation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed-size pages</td>
+<td>Variable-size segments</td>
+</tr>
+<tr>
+<td>Invisible to programmer</td>
+<td>Visible (logical units)</td>
+</tr>
+<tr>
+<td>Internal fragmentation</td>
+<td>External fragmentation</td>
+</tr>
+<tr>
+<td>Page table</td>
+<td>Segment table (base, limit)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="virtual-memory">Virtual memory</h2>
+<p><strong>Virtual memory</strong> lets a process run without being completely in RAM; parts are loaded on demand from disk (swap space). Benefits: programs larger than RAM, higher multiprogramming.</p>
+<ul>
+<li><strong>Demand paging</strong>: a page is loaded only when referenced. A reference to a page not in memory → <strong>page fault</strong> (trap) → OS finds a free frame (or a victim), reads the page from disk, updates the page table, restarts the instruction.</li>
+<li><code>EAT = (1 − p) × memory_access + p × page_fault_service_time</code> where p = page-fault rate.</li>
+<li><strong>Copy-on-write</strong>: after <code>fork()</code>, parent and child share pages until one writes.</li>
+</ul>
+<h3 id="page-replacement-algorithms">Page-replacement algorithms</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Replaces</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIFO</td>
+<td>Oldest page in memory</td>
+<td>Simple; suffers <strong>Belady's anomaly</strong></td>
+</tr>
+<tr>
+<td><strong>Optimal (OPT/MIN)</strong></td>
+<td>Page not used for the <strong>longest time in future</strong></td>
+<td>Lowest possible faults; not implementable (needs future knowledge) — used as a benchmark</td>
+</tr>
+<tr>
+<td><strong>LRU</strong></td>
+<td>Page <strong>least recently used</strong></td>
+<td>Good approximation of OPT; a <strong>stack algorithm</strong> (no Belady's anomaly)</td>
+</tr>
+<tr>
+<td>LFU / MFU</td>
+<td>Least / most frequently used</td>
+<td>Counting based</td>
+</tr>
+<tr>
+<td>Clock (second chance)</td>
+<td>FIFO with a reference bit</td>
+<td>Practical LRU approximation</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Solved example</strong> — reference string <code>7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1</code>, <strong>3 frames</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Page faults</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIFO</td>
+<td><strong>15</strong></td>
+</tr>
+<tr>
+<td>LRU</td>
+<td><strong>12</strong></td>
+</tr>
+<tr>
+<td>Optimal</td>
+<td><strong>9</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Belady's anomaly</strong> — with FIFO, <em>more frames can cause more faults</em>. String <code>1 2 3 4 1 2 5 1 2 3 4 5</code>: <strong>3 frames → 9 faults, 4 frames → 10 faults</strong>. LRU and Optimal never show it (they are stack algorithms).</p>
+<h3 id="thrashing">Thrashing</h3>
+<p><strong>Thrashing</strong> = the system spends more time paging than executing, because processes don't have enough frames. CPU utilisation drops sharply as the degree of multiprogramming rises past a point. Remedies: <strong>working-set model</strong>, page-fault-frequency control, reducing multiprogramming.</p>
+<h2 id="file-systems-and-io">File systems and I/O</h2>
+<ul>
+<li><strong>Access methods</strong>: sequential, direct (random), indexed.</li>
+<li><strong>Directory structures</strong>: single-level, two-level, tree (hierarchical), acyclic graph (shared files/links), general graph.</li>
+<li><strong>Allocation methods</strong>:</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>How</th>
+<th>Pros / cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contiguous</td>
+<td>Consecutive blocks</td>
+<td>Fast sequential &amp; direct access; external fragmentation</td>
+</tr>
+<tr>
+<td>Linked</td>
+<td>Each block points to the next (FAT is a variant)</td>
+<td>No external fragmentation; slow direct access</td>
+</tr>
+<tr>
+<td>Indexed</td>
+<td>An index block holds all pointers (Unix <strong>inode</strong>)</td>
+<td>Direct access; index overhead</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Free-space management</strong>: bit vector (bitmap), linked list, grouping, counting.</li>
+<li>Common file systems: <strong>FAT32</strong> (max file size 4 GB), <strong>exFAT</strong>, <strong>NTFS</strong> (Windows, journaling), <strong>ext4</strong> (Linux), <strong>APFS</strong> (Apple).</li>
+<li>A <strong>hard link</strong> points to the same inode; a <strong>soft (symbolic) link</strong> points to a path name.</li>
+</ul>
+<h3 id="raid">RAID</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Technique</th>
+<th>Minimum disks</th>
+<th>Fault tolerance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAID 0</td>
+<td>Striping</td>
+<td>2</td>
+<td>None (fastest)</td>
+</tr>
+<tr>
+<td>RAID 1</td>
+<td>Mirroring</td>
+<td>2</td>
+<td>1 disk</td>
+</tr>
+<tr>
+<td>RAID 5</td>
+<td>Striping + <strong>distributed parity</strong></td>
+<td>3</td>
+<td>1 disk</td>
+</tr>
+<tr>
+<td>RAID 6</td>
+<td>Striping + double parity</td>
+<td>4</td>
+<td>2 disks</td>
+</tr>
+<tr>
+<td>RAID 10</td>
+<td>Mirroring + striping</td>
+<td>4</td>
+<td>1 disk per mirror</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="io-techniques">I/O techniques</h3>
+<p><strong>Programmed I/O (polling)</strong> → CPU busy-waits; <strong>interrupt-driven I/O</strong> → device interrupts when ready; <strong>DMA (Direct Memory Access)</strong> → a DMA controller moves blocks between device and memory without the CPU, interrupting once at the end. <strong>Spooling</strong> (Simultaneous Peripheral Operations On-Line) queues output, e.g. for printers. <strong>Buffering</strong> smooths speed differences.</p>
+<h2 id="disk-scheduling">Disk scheduling</h2>
+<p><strong>Disk access time = seek time + rotational latency + transfer time.</strong> Average rotational latency = half a rotation (at 7,200 RPM → 60/7200/2 s ≈ <strong>4.17 ms</strong>). Disk scheduling minimises <strong>seek time</strong> (head movement).</p>
+<p><strong>Solved example</strong> — request queue <code>98, 183, 37, 122, 14, 124, 65, 67</code>, head at <strong>53</strong>, cylinders <strong>0–199</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Order served</th>
+<th>Total head movement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FCFS</td>
+<td>as given</td>
+<td><strong>640</strong></td>
+</tr>
+<tr>
+<td>SSTF (shortest seek first)</td>
+<td>65, 67, 37, 14, 98, 122, 124, 183</td>
+<td><strong>236</strong></td>
+</tr>
+<tr>
+<td>SCAN (elevator), moving toward 0</td>
+<td>37, 14, (0), 65, 67, 98, 122, 124, 183</td>
+<td><strong>236</strong></td>
+</tr>
+<tr>
+<td>C-SCAN, moving toward 199</td>
+<td>65 … 183, (199), jump to (0), 14, 37</td>
+<td><strong>382</strong> (counting the return jump) / 183 (not counting it)</td>
+</tr>
+<tr>
+<td>LOOK, moving toward 199</td>
+<td>65 … 183, then 37, 14</td>
+<td><strong>299</strong></td>
+</tr>
+<tr>
+<td>C-LOOK, moving toward 199</td>
+<td>65 … 183, jump to 14, 37</td>
+<td><strong>322</strong> (counting the jump) / 153 (not counting)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-warn"><div class="callout-title">Read the question carefully</div>
+<p>SCAN/C-SCAN go to the <strong>end of the disk</strong> before turning; LOOK/C-LOOK turn at the <strong>last request</strong>. Whether the C-SCAN/C-LOOK return jump is counted varies between books — choose the option that matches one of the conventions.</p>
+</div>
+<ul>
+<li>SSTF can <strong>starve</strong> far requests. SCAN gives more uniform waiting; C-SCAN is fairer still.</li>
+</ul>
+<h2 id="linux-essentials">Linux essentials</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Use</th>
+<th>Command</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pwd</code></td>
+<td>Print working directory</td>
+<td><code>ps</code>, <code>top</code></td>
+<td>Show processes</td>
+</tr>
+<tr>
+<td><code>ls -l</code></td>
+<td>Long listing</td>
+<td><code>kill -9 PID</code></td>
+<td>Force-kill a process</td>
+</tr>
+<tr>
+<td><code>cd</code>, <code>mkdir</code>, <code>rmdir</code></td>
+<td>Navigate / create / remove dir</td>
+<td><code>df -h</code>, <code>du -sh</code></td>
+<td>Disk free / usage</td>
+</tr>
+<tr>
+<td><code>cp</code>, <code>mv</code>, <code>rm -r</code></td>
+<td>Copy / move-rename / remove</td>
+<td><code>grep pattern file</code></td>
+<td>Search text</td>
+</tr>
+<tr>
+<td><code>cat</code>, <code>less</code>, <code>head</code>, <code>tail</code></td>
+<td>View files</td>
+<td><code>find / -name x</code></td>
+<td>Find files</td>
+</tr>
+<tr>
+<td><code>chmod</code>, <code>chown</code></td>
+<td>Change permissions / owner</td>
+<td><code>tar -czvf a.tgz dir</code></td>
+<td>Archive &amp; compress</td>
+</tr>
+<tr>
+<td><code>sudo</code></td>
+<td>Run as superuser</td>
+<td><code>ssh</code>, <code>scp</code></td>
+<td>Remote login / copy</td>
+</tr>
+<tr>
+<td><code>man</code></td>
+<td>Manual page</td>
+<td><code>cmd1 | cmd2</code></td>
+<td>Pipe output to input</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Permissions:</strong> <code>r = 4, w = 2, x = 1</code> for owner, group, others. <code>chmod 755 file</code> → <code>rwxr-xr-x</code>; <code>chmod 644</code> → <code>rw-r--r--</code>. <code>&gt;</code> redirects output (overwrite), <code>&gt;&gt;</code> appends.</p>
+<p><strong>Important directories:</strong> <code>/etc</code> (configuration), <code>/home</code> (user files), <code>/bin</code> &amp; <code>/usr/bin</code> (programs), <code>/var</code> (logs, variable data), <code>/tmp</code> (temporary), <code>/dev</code> (device files), <code>/proc</code> (process info), <code>/boot</code> (kernel &amp; bootloader). The super-user is <strong>root</strong> (UID 0).</p>
+<h2 id="quick-revision">Quick revision</h2>
+<ul>
+<li>OS = resource manager; <strong>kernel</strong> is its core; <strong>shell</strong> = command interpreter.</li>
+<li>Linux kernel = <strong>monolithic</strong>; Minix/QNX = microkernel; Windows NT &amp; macOS = hybrid.</li>
+<li>System call → <strong>trap</strong> → kernel mode. <code>fork()</code> returns 0 to child; <strong>n forks → 2ⁿ processes</strong>.</li>
+<li>Process states: New, Ready, Running, Waiting, Terminated; Waiting → Running directly is impossible.</li>
+<li>PCB holds PID, state, PC, registers, scheduling &amp; memory info. Context switch = overhead.</li>
+<li>Long-term scheduler controls the <strong>degree of multiprogramming</strong>.</li>
+<li><strong>TAT = CT − AT; WT = TAT − BT.</strong> SJF/SRTF → minimum average waiting time.</li>
+<li>FCFS → convoy effect; Priority → starvation, fixed by <strong>aging</strong>; RR → time-sharing, big quantum ≈ FCFS.</li>
+<li>Critical-section requirements: mutual exclusion, progress, bounded waiting.</li>
+<li>Semaphore: P/wait decrements, V/signal increments. Producer–consumer: mutex 1, empty n, full 0.</li>
+<li>Deadlock needs <strong>all four</strong>: mutual exclusion, hold &amp; wait, no pre-emption, circular wait.</li>
+<li>Banker's algorithm = deadlock <strong>avoidance</strong>; Need = Max − Allocation. No deadlock if R ≥ n(k−1)+1.</li>
+<li>Paging → no external fragmentation; segmentation → external fragmentation.</li>
+<li>Page size 2ⁿ → offset n bits. EAT with TLB = h(t+m) + (1−h)(t+2m).</li>
+<li><strong>Optimal</strong> page replacement = fewest faults (benchmark); <strong>FIFO</strong> shows <strong>Belady's anomaly</strong>; LRU doesn't.</li>
+<li>Thrashing = too much paging; fix with working-set model.</li>
+<li>RAID 0 striping, RAID 1 mirroring, RAID 5 distributed parity (min 3 disks).</li>
+<li>DMA moves data without CPU involvement; spooling is used for printers.</li>
+<li>Disk access time = seek + rotational latency + transfer. SSTF may starve requests; SCAN = elevator.</li>
+<li><code>chmod 755</code> = rwxr-xr-x; root has UID 0; <code>kill -9</code> sends SIGKILL.</li>
+</ul>
+
+  </div>
+  <nav class="pager"><a class="pager-prev" href="cse-sql.html"><span>Previous</span>SQL</a><a class="pager-next" href="cse-network.html"><span>Next</span>Computer Networks</a></nav>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-inner"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#what-an-operating-system-does">What an operating system does</a></li><li class="lvl3"><a href="#types-of-operating-systems">Types of operating systems</a></li><li class="lvl3"><a href="#kernel-designs">Kernel designs</a></li><li class="lvl3"><a href="#user-mode-kernel-mode-and-system-calls">User mode, kernel mode and system calls</a></li><li class="lvl2"><a href="#processes-and-threads">Processes and threads</a></li><li class="lvl3"><a href="#process-states">Process states</a></li><li class="lvl3"><a href="#process-control-block-pcb">Process Control Block (PCB)</a></li><li class="lvl3"><a href="#schedulers">Schedulers</a></li><li class="lvl3"><a href="#fork-favourite-exam-question">fork() — favourite exam question</a></li><li class="lvl3"><a href="#threads">Threads</a></li><li class="lvl3"><a href="#inter-process-communication-ipc">Inter-process communication (IPC)</a></li><li class="lvl2"><a href="#cpu-scheduling">CPU scheduling</a></li><li class="lvl3"><a href="#solved-example-use-this-to-practise-all-four">Solved example (use this to practise all four)</a></li><li class="lvl2"><a href="#process-synchronisation">Process synchronisation</a></li><li class="lvl3"><a href="#tools">Tools</a></li><li class="lvl3"><a href="#classic-problems">Classic problems</a></li><li class="lvl2"><a href="#deadlock">Deadlock</a></li><li class="lvl3"><a href="#bankers-algorithm-solved">Banker&#x27;s algorithm — solved</a></li><li class="lvl2"><a href="#memory-management">Memory management</a></li><li class="lvl3"><a href="#contiguous-allocation">Contiguous allocation</a></li><li class="lvl3"><a href="#paging">Paging</a></li><li class="lvl3"><a href="#segmentation">Segmentation</a></li><li class="lvl2"><a href="#virtual-memory">Virtual memory</a></li><li class="lvl3"><a href="#page-replacement-algorithms">Page-replacement algorithms</a></li><li class="lvl3"><a href="#thrashing">Thrashing</a></li><li class="lvl2"><a href="#file-systems-and-io">File systems and I/O</a></li><li class="lvl3"><a href="#raid">RAID</a></li><li class="lvl3"><a href="#io-techniques">I/O techniques</a></li><li class="lvl2"><a href="#disk-scheduling">Disk scheduling</a></li><li class="lvl2"><a href="#linux-essentials">Linux essentials</a></li><li class="lvl2"><a href="#quick-revision">Quick revision</a></li></ul></div></aside>
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="../";</script>
+<script src="../assets/data/search.js"></script>
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

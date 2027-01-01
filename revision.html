@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last-minute revision · BHTPA AP Prep</title>
+<meta name="description" content="Quick revision of all notes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-revision">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout has-toc">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="index.html">This week</a>
+<a class="nav-link" href="exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library" open><summary>Full library (optional)</summary>
+<a class="nav-link" href="library.html">Library home</a>
+<a class="nav-link" href="circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="practice.html">Topic practice</a>
+<a class="nav-link" href="pyq.html">Previous year questions</a>
+<a class="nav-link" href="mock.html">MCQ mock tests</a>
+<a class="nav-link" href="written.html">Written practice</a>
+<a class="nav-link" href="review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="notes.html">All notes</a>
+<a class="nav-link active" href="revision.html" aria-current="page">Quick revision of all notes</a>
+<details class="nav-sub"><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+<header class="page-head"><h1>Last-minute revision</h1><p class="lede">Every note's key facts in one printable page.</p></header><div class="prose" data-page="revision"><p>The <strong>Quick revision</strong> section of every note on one page. Read it in the last few days before the exam, and again on the morning of the exam. Tap a heading to open the full note.</p>
+<h2 id="cse-technical">CSE &amp; Technical</h2>
+<h3 id="computer-fundamentals-ict-basics"><a href="notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a></h3>
+<ul>
+<li>Father of the computer: <strong>Charles Babbage</strong>; first programmer: <strong>Ada Lovelace</strong>; WWW: <strong>Tim Berners-Lee</strong>; e-mail: <strong>Ray Tomlinson</strong>; mouse: <strong>Douglas Engelbart</strong>; Linux: <strong>Linus Torvalds</strong>.</li>
+<li>ENIAC (1946): first general-purpose electronic computer; UNIVAC I: first commercial computer (USA).</li>
+<li>Bangladesh's first computer: IBM 1620 at the Atomic Energy Centre, Dhaka (1964).</li>
+<li>Generations: vacuum tubes → transistors → ICs → microprocessors → AI.</li>
+<li>Analog = continuous, digital = discrete, hybrid = both. Supercomputers are the fastest (FLOPS).</li>
+<li>RAM is volatile; ROM holds the BIOS; the CMOS battery keeps BIOS settings.</li>
+<li>1 nibble = 4 bits; 1 byte = 8 bits; 1 KB = 1024 bytes; YB is the largest common unit.</li>
+<li>OMR = exam answer sheets; OCR = text recognition; MICR = bank cheques; plotter = large drawings.</li>
+<li>Laser printer speed in PPM; dot-matrix in CPS; quality in DPI.</li>
+<li>Compiler translates the whole program; interpreter goes line by line; assembler converts assembly.</li>
+<li>Freeware = free but closed; shareware = trial; open source = source available.</li>
+<li>FORTRAN (1957) = first high-level language; C = Dennis Ritchie (1972); Java = James Gosling (1995); Python = Guido van Rossum (1991).</li>
+<li>Ctrl+Z undo, Ctrl+Y redo, F7 spell check, F12 Save As, F5 slideshow, Shift+Delete = permanent delete, Win+L lock.</li>
+<li>Excel: 1,048,576 rows × 16,384 columns (XFD); $A$1 absolute; COUNTA counts non-empty cells; #DIV/0! = division by zero.</li>
+<li>.docx Word, .xlsx Excel, .pptx PowerPoint, .apk Android, .exe Windows, .dll library, .class Java bytecode.</li>
+<li>CC is visible, BCC is hidden. Mbps = bits; MB/s = bytes (×8).</li>
+</ul>
+<h3 id="number-systems-digital-logic"><a href="notes/cse-digital.html">Number Systems &amp; Digital Logic</a></h3>
+<ul>
+<li>(156)₁₀ = (10011100)₂; (101101)₂ = 45; 0.625 = 0.101₂; (11010111)₂ = (327)₈ = (D7)₁₆; (2AF)₁₆ = 687.</li>
+<li>n-bit two's complement range: −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1; 8-bit = −128 … 127. 2's complement = invert + 1; one zero only.</li>
+<li>IEEE 754 single: 1 + 8 + 23 bits, bias 127; double: 1 + 11 + 52, bias 1023.</li>
+<li>BCD: 4 bits per digit (1010–1111 invalid); Excess-3 = BCD + 3; Gray code changes one bit at a time.</li>
+<li>ASCII 7-bit: 'A' 65, 'a' 97, '0' 48. UTF-8 is variable-length and ASCII-compatible.</li>
+<li>De Morgan: (A+B)' = A'B', (AB)' = A' + B'. Absorption: A + AB = A. A + A'B = A + B.</li>
+<li>NAND/NOR are universal. NAND needs 1/2/3/4 gates for NOT/AND/OR/XOR.</li>
+<li>XOR = 1 when the inputs differ; XNOR = equality.</li>
+<li>2ⁿ truth-table rows; 2^(2ⁿ) functions of n variables.</li>
+<li>K-map groups are powers of 2, wrap around, use Gray order; don't-cares help.</li>
+<li>Half adder: S = A⊕B, C = AB. Full adder = 2 half adders + OR.</li>
+<li>MUX: 2ⁿ inputs need n select lines. Decoder: n → 2ⁿ.</li>
+<li>Flip-flop = 1 bit, edge-triggered; latch = level-triggered. SR: S = R = 1 invalid. JK: J = K = 1 toggles; race-around fixed by master–slave.</li>
+<li>D flip-flop: Q⁺ = D. T flip-flop: Q⁺ = T ⊕ Q.</li>
+<li>Mod-N counter needs ⌈log₂N⌉ flip-flops; ring counter n states; Johnson counter 2n states.</li>
+<li>SRAM = cache (no refresh); DRAM = main memory (refresh). EPROM = UV erase; EEPROM = electrical erase.</li>
+<li>2ⁿ locations need n address lines; 4K × 8 → 12 address + 8 data lines.</li>
+</ul>
+<h3 id="computer-architecture-organisation"><a href="notes/cse-arch.html">Computer Architecture &amp; Organisation</a></h3>
+<ul>
+<li>Architecture = what the programmer sees; organisation = how it's built.</li>
+<li>Von Neumann: one memory for code and data (stored-program, bottleneck); Harvard: separate memories.</li>
+<li>PC = next instruction address; IR = current instruction; MAR = address; MDR = data; ACC = accumulator.</li>
+<li>Fetch: MAR ← PC, MDR ← M[MAR], IR ← MDR, PC ← PC + 1.</li>
+<li>0-address = stack machine; 1-address = accumulator machine.</li>
+<li>Immediate: operand in the instruction (fastest); direct: EA = address; indirect: EA = M[address]; indexed: base + offset (arrays); relative: PC + offset (branches).</li>
+<li>RISC: simple fixed-length instructions, load/store, many registers, hardwired control (ARM, RISC-V). CISC: complex variable-length instructions, microprogrammed (x86).</li>
+<li>Pipeline speed-up = nk/(k + n − 1) → k. Hazards: structural, data (RAW true dependency), control. Fixes: forwarding, prediction, stalls.</li>
+<li>Locality: temporal and spatial. AMAT = hit time + miss rate × miss penalty.</li>
+<li>Direct-mapped: block mod lines. Set-associative: block mod sets. Address = tag | index | offset.</li>
+<li>Write-through updates memory immediately; write-back uses a dirty bit. Misses: compulsory, capacity, conflict.</li>
+<li>DMA transfers blocks without the CPU; polling wastes CPU time. NMI = non-maskable interrupt.</li>
+<li>Address bus is unidirectional (n lines → 2ⁿ addresses; 32-bit → 4 GB); data bus is bidirectional.</li>
+<li>Flynn: SISD, SIMD (GPU), MISD, MIMD (multicore).</li>
+<li>Amdahl: speed-up = 1/((1−P) + P/N); P = 0.9 → maximum 10×.</li>
+<li>CPU time = IC × CPI / clock rate. MIPS = clock rate/(CPI × 10⁶).</li>
+<li>Intel 4004 (1971) = first microprocessor; 8086 (1978) = origin of x86.</li>
+</ul>
+<h3 id="c-programming"><a href="notes/cse-c.html">C Programming</a></h3>
+<ul>
+<li>C: Dennis Ritchie, Bell Labs, <strong>1972</strong>, for UNIX; B → C; standards C89, C99, C11, C17, C23.</li>
+<li>Build: <strong>preprocess → compile → assemble → link</strong>; the loader puts the program in memory.</li>
+<li><strong>32 keywords</strong> in C89; <code>main</code>, <code>printf</code>, <code>NULL</code>, <code>include</code> are not keywords; <code>sizeof</code> is.</li>
+<li>Identifiers: letters, digits, <code>_</code>; cannot start with a digit; case-sensitive.</li>
+<li>LP64 sizes: char 1, short 2, int 4, long 8, long long 8, float 4, double 8, pointer 8. Old Turbo C int = 2.</li>
+<li><code>'A'</code> is an int in C (<code>sizeof('A')</code> = 4); <code>&quot;abc&quot;</code> occupies 4 bytes; <code>3.14</code> is a double.</li>
+<li><code>010</code> is octal 8; <code>0x10</code> is 16. <code>%</code> takes the sign of the dividend; <code>/</code> truncates toward zero.</li>
+<li>Signed overflow = UB; unsigned overflow wraps modulo 2ⁿ. <code>-1 &lt; 1u</code> is false.</li>
+<li>Precedence: postfix &gt; unary &gt; <code>* / %</code> &gt; <code>+ -</code> &gt; shifts &gt; relational &gt; equality &gt; <code>&amp;</code> &gt; <code>^</code> &gt; <code>|</code> &gt; <code>&amp;&amp;</code> &gt; <code>||</code> &gt; <code>?:</code> &gt; assignment &gt; comma.</li>
+<li>Unary, <code>?:</code> and assignment associate <strong>right to left</strong>.</li>
+<li><code>&amp;&amp;</code> and <code>||</code> short-circuit; logical results are 1 or 0. Comma operator yields its rightmost operand.</li>
+<li>Modifying a variable twice between sequence points (<code>i = i++</code>) is <strong>undefined behaviour</strong>.</li>
+<li><code>switch</code> needs an integer expression and constant case labels; without <code>break</code> it falls through.</li>
+<li><code>do-while</code> runs at least once (exit-controlled). <code>continue</code> in a <code>for</code> loop jumps to the update.</li>
+<li>C always passes arguments <strong>by value</strong>; pass addresses to modify the caller's variables.</li>
+<li><code>a[i]</code> ≡ <code>*(a + i)</code> ≡ <code>i[a]</code>; an array parameter decays to a pointer (<code>sizeof</code> = 8).</li>
+<li>Row-major address: <code>B + (i × C + j) × w</code>; column-major: <code>B + (j × R + i) × w</code>.</li>
+<li><code>sizeof</code> includes <code>'\0'</code> and counts the whole array; <code>strlen</code> does not. <code>strcmp</code> returns 0 for equal strings.</li>
+<li><code>const int *p</code>: value is read-only; <code>int *const p</code>: pointer is read-only.</li>
+<li>Dangling = points to freed/dead memory; wild = uninitialised; NULL = points nowhere; <code>void *</code> = generic.</li>
+<li>Struct size includes padding (<code>{char; int}</code> = 8); union size = largest member rounded up.</li>
+<li>enum starts at 0 and counts up by 1; <code>typedef char *P; P a, b;</code> makes two pointers, <code>#define</code> doesn't.</li>
+<li><code>static</code> local: initialised once, keeps its value, default 0; <code>auto</code> locals hold garbage; <code>register</code> has no address.</li>
+<li><code>malloc</code> → garbage, <code>calloc</code> → zeros, <code>realloc</code> → resize, <code>free</code> → release; all in <code>&lt;stdlib.h&gt;</code>; NULL on failure.</li>
+<li><code>#define SQ(x) x*x</code> → <code>SQ(2+3)</code> = 11. <code>#include &quot;f.h&quot;</code> searches the current directory first.</li>
+<li><code>fopen</code> modes: <code>&quot;r&quot;</code> fails if missing, <code>&quot;w&quot;</code> truncates, <code>&quot;a&quot;</code> appends. <code>fgets</code> keeps the <code>'\n'</code>. <code>fseek</code> + <code>ftell</code> gives a file's size.</li>
+<li><code>argc</code> counts the program name; <code>argv[0]</code> is the program name; arguments are strings.</li>
+</ul>
+<h3 id="c-and-java-essentials"><a href="notes/cse-cpp-java.html">C++ and Java Essentials</a></h3>
+<ul>
+<li>C++: Stroustrup, Bell Labs, 1979 (&quot;C with Classes&quot;), renamed C++ in 1983. Java: Gosling, Sun Microsystems, 1995 (Oak); Oracle since 2010.</li>
+<li>C++ references must be initialised, cannot be reseated and cannot be null; pointers can do all three.</li>
+<li><code>class</code> members are private by default; <code>struct</code> members are public. Empty class size = 1.</li>
+<li>Constructors: no return type, can be overloaded, cannot be virtual. Destructor: one per class, no parameters, can be virtual.</li>
+<li>Copy constructor takes <code>const X&amp;</code> (by value would recurse). Default copy = shallow copy.</li>
+<li>Construction order: base → members → derived; destruction is the reverse.</li>
+<li>Static members are shared; static functions have no <code>this</code>. Friendship is not inherited, mutual or transitive.</li>
+<li>Cannot overload <code>::</code>, <code>.</code>, <code>.*</code>, <code>?:</code>, <code>sizeof</code>, <code>typeid</code>. Return type alone cannot overload a function.</li>
+<li>Virtual function → late binding through the vtable/vptr; pure virtual <code>= 0</code> makes a class abstract.</li>
+<li>Use a virtual destructor in a polymorphic base class; virtual base classes solve the diamond problem.</li>
+<li><code>public</code> inheritance keeps access levels; <code>private</code> inheritance makes everything private; base private members are never accessible.</li>
+<li>STL <code>map</code>/<code>set</code> = red-black tree (sorted, O(log n)); <code>unordered_map</code> = hash table (O(1) average); <code>priority_queue</code> = max-heap.</li>
+<li><code>new</code> calls constructors and throws <code>bad_alloc</code>; <code>malloc</code> returns NULL; arrays need <code>delete[]</code>.</li>
+<li>JDK = JRE + tools; JRE = JVM + libraries; JIT compiles hot bytecode to native code. WORA.</li>
+<li>Java sizes: byte 1, short 2, int 4, long 8, float 4, double 8, <strong>char 2 (Unicode)</strong>; locals have no default value.</li>
+<li><code>float f = 3.14;</code> fails (3.14 is double); <code>byte b = b + 1</code> fails, <code>b += 1</code> compiles.</li>
+<li><code>==</code> compares references; <code>equals()</code> compares contents. Integer cache: −128 to 127.</li>
+<li>String immutable; StringBuilder fast and unsynchronized; StringBuffer synchronized.</li>
+<li>Access: private &lt; default (package) &lt; protected &lt; public.</li>
+<li><code>final</code> class cannot be extended, <code>final</code> method cannot be overridden; <code>finally</code> always runs; <code>finalize</code> is deprecated.</li>
+<li><code>this()</code>/<code>super()</code> must be the first statement; the compiler inserts <code>super()</code> if absent.</li>
+<li>Overloading = same name, different parameters (compile time); overriding = same signature in a subclass (run time). Static methods are hidden, not overridden.</li>
+<li>Interfaces: constants are <code>public static final</code>; Java 8 default and static methods; a class implements many interfaces.</li>
+<li>Checked exceptions (IOException, SQLException) must be caught or declared; RuntimeExceptions are unchecked. <code>throw</code> throws, <code>throws</code> declares.</li>
+<li>HashMap allows one null key; Hashtable allows none and is synchronized; TreeMap is sorted.</li>
+<li>ArrayList: O(1) <code>get</code>; LinkedList: cheap insert/delete. Set rejects duplicates.</li>
+<li><code>start()</code> creates a new thread; <code>run()</code> alone does not. <code>sleep</code> keeps the lock, <code>wait</code> releases it.</li>
+<li>Thread priority 1–10, default 5. <code>System.gc()</code> is only a request.</li>
+</ul>
+<h3 id="python-essentials"><a href="notes/cse-python.html">Python Essentials</a></h3>
+<ul>
+<li>Python: Guido van Rossum, 1991; interpreted (bytecode + PVM); dynamically but strongly typed; indentation-based blocks.</li>
+<li>Immutable: int, float, str, tuple, frozenset. Mutable: list, dict, set.</li>
+<li><code>/</code> gives a float; <code>//</code> floors (−7//2 = −4); <code>%</code> takes the divisor's sign (−7 % 3 = 2); <code>**</code> is right-associative.</li>
+<li><code>round()</code> uses banker's rounding (round(2.5) = 2). <code>int()</code> truncates.</li>
+<li><code>is</code> = identity, <code>==</code> = equality. <code>and</code>/<code>or</code> return operands.</li>
+<li>Slicing <code>[start:stop:step]</code> excludes stop; <code>[::-1]</code> reverses.</li>
+<li>Strings are immutable; <code>sort()</code> returns None; <code>sorted()</code> returns a new list.</li>
+<li><code>[[0]*3]*3</code> repeats the same row; use a comprehension instead.</li>
+<li><code>{}</code> is an empty dict; <code>set()</code> is an empty set; <code>(5,)</code> is a one-element tuple.</li>
+<li><code>*args</code> → tuple, <code>**kwargs</code> → dict; mutable default arguments persist between calls.</li>
+<li>LEGB scope; <code>global</code> / <code>nonlocal</code>. A function without return gives None.</li>
+<li>Generators (<code>yield</code>) are lazy; <code>map</code>/<code>filter</code>/<code>zip</code> return iterators.</li>
+<li><code>__init__</code>, <code>self</code>, <code>super()</code>, MRO for multiple inheritance; <code>__str__</code>, <code>__add__</code> overload behaviour; <code>__x</code> is name-mangled.</li>
+<li>try/except/else/finally; <code>with open()</code> auto-closes; <code>if __name__ == &quot;__main__&quot;</code>.</li>
+</ul>
+<h3 id="object-oriented-programming"><a href="notes/cse-oop.html">Object-Oriented Programming</a></h3>
+<ul>
+<li>Class = blueprint; object = instance with state, behaviour and identity.</li>
+<li>Four pillars: Encapsulation (data hiding), Abstraction (hide complexity), Inheritance (is-a, reuse), Polymorphism (many forms).</li>
+<li>Overloading = same name, different parameters, compile time. Overriding = same signature in a subclass, run time (needs <code>virtual</code> in C++).</li>
+<li>Java has no multiple inheritance of classes; it uses interfaces. C++ uses virtual inheritance for the diamond problem.</li>
+<li>Constructor: same name as the class, no return type. Base constructor first; destructors in reverse order.</li>
+<li>Java has no destructors (garbage collection). A C++ base class used polymorphically needs a virtual destructor.</li>
+<li>C++ class members are private by default; struct members are public by default.</li>
+<li>Abstract class: can have state, a constructor, and abstract + concrete methods; single inheritance. Interface: a contract; multiple implementation; default methods since Java 8.</li>
+<li>Pure virtual function <code>= 0</code> makes a C++ class abstract.</li>
+<li>Aggregation = hollow diamond (weak has-a); composition = filled diamond (strong has-a).</li>
+<li><code>static</code> belongs to the class; <code>final</code> class can't be inherited (String); <code>this</code> = current object; <code>super</code> = parent.</li>
+<li>Operator overloading: C++ and Python yes, Java no.</li>
+<li>Simula 67 was the first OOP language; Smalltalk coined the term.</li>
+<li>SOLID: Single responsibility, Open–closed, Liskov, Interface segregation, Dependency inversion.</li>
+<li>Singleton = one instance; Observer = publish–subscribe; Factory = object creation; Adapter = interface conversion.</li>
+</ul>
+<h3 id="data-structures"><a href="notes/cse-ds.html">Data Structures</a></h3>
+<ul>
+<li>Arrays: O(1) access, contiguous; row-major LOC = Base + w[(i − LR)N + (j − LC)].</li>
+<li>Linked list: O(1) insert at head, O(n) access. Reversal uses prev/cur/next pointers. Floyd's algorithm detects cycles.</li>
+<li>Stack = LIFO (push/pop, recursion, undo, expressions). Queue = FIFO (BFS, scheduling).</li>
+<li>Postfix = reverse Polish; prefix = Polish. A + B * C → A B C * +.</li>
+<li>Circular queue: rear = (rear + 1) % n; full when (rear + 1) % n == front.</li>
+<li>Priority queue → heap. Deque = insert/delete at both ends.</li>
+<li>n nodes → n − 1 edges; max nodes at level l = 2ˡ; height-h tree holds ≤ 2^(h+1) − 1 nodes; full tree: leaves = internal + 1; n + 1 null pointers.</li>
+<li>Preorder Root-L-R, inorder L-Root-R, postorder L-R-Root. Inorder of a BST is sorted.</li>
+<li>BST worst case O(n) (skewed). AVL balance factor ∈ {−1, 0, 1}; rotations LL, RR, LR, RL.</li>
+<li>B-tree: all leaves on one level (databases). B+ tree: data in linked leaves.</li>
+<li>Heap: complete binary tree; children of i at 2i+1 and 2i+2; build O(n); heap sort O(n log n).</li>
+<li>Hashing O(1) average. Linear probing → primary clustering; chaining uses lists; load factor α = n/m (Java rehashes at 0.75).</li>
+<li>Kₙ has n(n−1)/2 edges; the sum of degrees = 2E.</li>
+<li>BFS uses a queue (shortest path, unweighted); DFS uses a stack (topological sort, cycles). Both are O(V + E).</li>
+<li>Adjacency list for sparse graphs (O(V + E)); matrix for dense graphs (O(V²)).</li>
+<li>Catalan numbers: 1, 1, 2, 5, 14, 42 — binary trees with n nodes; stack permutations.</li>
+</ul>
+<h3 id="algorithms-complexity"><a href="notes/cse-algo.html">Algorithms &amp; Complexity</a></h3>
+<ul>
+<li>O = upper bound, Ω = lower bound, Θ = tight bound. Order: 1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; 2ⁿ &lt; n!.</li>
+<li>Loop with i *= 2 → O(log n); nested loops → O(n²).</li>
+<li>Master theorem: merge sort 2T(n/2) + n → n log n; binary search T(n/2) + 1 → log n; Strassen → n^2.81.</li>
+<li>Tower of Hanoi: 2ⁿ − 1 moves.</li>
+<li>Binary search needs a sorted array: O(log n), at most ⌊log₂n⌋ + 1 comparisons (1000 → 10).</li>
+<li>Merge sort O(n log n) always, stable, O(n) space. Quick sort O(n²) worst (sorted input, bad pivot), fastest on average.</li>
+<li>Heap sort O(n log n), in-place, not stable. Insertion sort best case O(n). Selection sort n − 1 swaps.</li>
+<li>Stable sorts: bubble, insertion, merge, counting, radix. Not stable: selection, quick, heap.</li>
+<li>Comparison sorting lower bound: Ω(n log n).</li>
+<li>Greedy: activity selection (earliest finish), fractional knapsack (value/weight), Huffman, Prim, Kruskal, Dijkstra.</li>
+<li>DP: 0/1 knapsack O(nW), LCS O(mn), matrix chain O(n³), Floyd–Warshall O(V³), Bellman–Ford O(VE).</li>
+<li>Dijkstra: no negative edges. Bellman–Ford: detects negative cycles. MST has V − 1 edges.</li>
+<li>Huffman codes are prefix-free; merge the two smallest frequencies repeatedly.</li>
+<li>8-Queens: 92 solutions (backtracking).</li>
+<li>NP-complete: SAT (Cook 1971), 3-SAT, vertex cover, Hamiltonian cycle, TSP decision. Halting problem: undecidable. P vs NP is open.</li>
+</ul>
+<h3 id="database-management-systems"><a href="notes/cse-dbms.html">Database Management Systems</a></h3>
+<ul>
+<li>DBMS advantages: less redundancy, integrity, atomicity, concurrency, security.</li>
+<li>DDL: CREATE/ALTER/DROP/TRUNCATE; DML: SELECT/INSERT/UPDATE/DELETE; DCL: GRANT/REVOKE; TCL: COMMIT/ROLLBACK/SAVEPOINT.</li>
+<li>Three levels: external, conceptual, internal. Physical independence is easier than logical independence.</li>
+<li>Relational model: E. F. Codd (1970). ER model: Peter Chen (1976).</li>
+<li>Degree = number of columns; cardinality = number of rows.</li>
+<li>Weak entity = double rectangle; multivalued = double ellipse; derived = dashed ellipse; total participation = double line.</li>
+<li>M:N relationship → separate table; 1:N → FK on the N side.</li>
+<li>Candidate key = minimal super key; primary key can't be NULL (entity integrity); FK enforces referential integrity.</li>
+<li>σ selects rows, π projects columns, × gives |R|·|S| rows, ÷ answers &quot;for all&quot; queries.</li>
+<li>1NF atomic; 2NF no partial dependency; 3NF no transitive dependency; BCNF every determinant is a super key; 4NF no MVD; 5NF no join dependency.</li>
+<li>Lossless join if common attributes are a key of one side. 3NF keeps both lossless &amp; dependency preservation; BCNF may lose dependencies.</li>
+<li>ACID: Atomicity, Consistency, Isolation, Durability. Atomicity &amp; durability come from the recovery system; isolation from concurrency control.</li>
+<li>Conflict serialisable ⇔ acyclic precedence graph.</li>
+<li>Dirty read = reading uncommitted data. Serializable isolation prevents dirty, non-repeatable and phantom reads.</li>
+<li>2PL guarantees serialisability but not deadlock freedom; strict 2PL prevents cascading rollback.</li>
+<li>Wait-die: older waits, younger dies. Wound-wait: older wounds younger, younger waits.</li>
+<li>WAL: log first, then data. Checkpoints shorten recovery.</li>
+<li>B+ tree: data in leaves, linked leaves, good for range queries; hash index for equality.</li>
+<li>OLTP vs OLAP; ETL; star schema = fact + dimensions. CAP: choose C or A during a partition.</li>
+</ul>
+<h3 id="sql"><a href="notes/cse-sql.html">SQL</a></h3>
+<ul>
+<li>SQL is declarative. DDL, DML, DCL, TCL; <code>TRUNCATE</code> is DDL, <code>DELETE</code> is DML.</li>
+<li>Written order: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY. Execution: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY.</li>
+<li><code>= NULL</code> never matches; use <code>IS NULL</code>. Aggregates ignore NULLs; <code>COUNT(*)</code> counts all rows.</li>
+<li><code>BETWEEN</code> is inclusive. <code>%</code> = many characters, <code>_</code> = one character in LIKE.</li>
+<li>WHERE filters rows; HAVING filters groups; aggregates are not allowed in WHERE.</li>
+<li>INNER = matches only; LEFT/RIGHT keep all of one side; FULL keeps both; CROSS = m × n rows.</li>
+<li>UNION removes duplicates; UNION ALL keeps them; column counts must match.</li>
+<li><code>NOT IN</code> with a NULL in the subquery returns no rows — prefer <code>NOT EXISTS</code>.</li>
+<li>RANK leaves gaps after ties; DENSE_RANK doesn't; ROW_NUMBER is unique.</li>
+<li>DELETE (rows, rollback possible, triggers fire) vs TRUNCATE (all rows, fast) vs DROP (whole table).</li>
+<li>PRIMARY KEY = UNIQUE + NOT NULL; one primary key per table, many UNIQUE constraints allowed.</li>
+<li>A view is a stored query (virtual table); a materialised view stores data.</li>
+<li>An index speeds up reads but slows down writes.</li>
+<li>Second highest salary: <code>MAX(salary) WHERE salary &lt; (SELECT MAX(salary) …)</code>.</li>
+<li><code>GRANT</code>/<code>REVOKE</code> manage privileges; <code>COMMIT</code>/<code>ROLLBACK</code>/<code>SAVEPOINT</code> manage transactions.</li>
+</ul>
+<h3 id="operating-systems"><a href="notes/cse-os.html">Operating Systems</a></h3>
+<ul>
+<li>OS = resource manager; <strong>kernel</strong> is its core; <strong>shell</strong> = command interpreter.</li>
+<li>Linux kernel = <strong>monolithic</strong>; Minix/QNX = microkernel; Windows NT &amp; macOS = hybrid.</li>
+<li>System call → <strong>trap</strong> → kernel mode. <code>fork()</code> returns 0 to child; <strong>n forks → 2ⁿ processes</strong>.</li>
+<li>Process states: New, Ready, Running, Waiting, Terminated; Waiting → Running directly is impossible.</li>
+<li>PCB holds PID, state, PC, registers, scheduling &amp; memory info. Context switch = overhead.</li>
+<li>Long-term scheduler controls the <strong>degree of multiprogramming</strong>.</li>
+<li><strong>TAT = CT − AT; WT = TAT − BT.</strong> SJF/SRTF → minimum average waiting time.</li>
+<li>FCFS → convoy effect; Priority → starvation, fixed by <strong>aging</strong>; RR → time-sharing, big quantum ≈ FCFS.</li>
+<li>Critical-section requirements: mutual exclusion, progress, bounded waiting.</li>
+<li>Semaphore: P/wait decrements, V/signal increments. Producer–consumer: mutex 1, empty n, full 0.</li>
+<li>Deadlock needs <strong>all four</strong>: mutual exclusion, hold &amp; wait, no pre-emption, circular wait.</li>
+<li>Banker's algorithm = deadlock <strong>avoidance</strong>; Need = Max − Allocation. No deadlock if R ≥ n(k−1)+1.</li>
+<li>Paging → no external fragmentation; segmentation → external fragmentation.</li>
+<li>Page size 2ⁿ → offset n bits. EAT with TLB = h(t+m) + (1−h)(t+2m).</li>
+<li><strong>Optimal</strong> page replacement = fewest faults (benchmark); <strong>FIFO</strong> shows <strong>Belady's anomaly</strong>; LRU doesn't.</li>
+<li>Thrashing = too much paging; fix with working-set model.</li>
+<li>RAID 0 striping, RAID 1 mirroring, RAID 5 distributed parity (min 3 disks).</li>
+<li>DMA moves data without CPU involvement; spooling is used for printers.</li>
+<li>Disk access time = seek + rotational latency + transfer. SSTF may starve requests; SCAN = elevator.</li>
+<li><code>chmod 755</code> = rwxr-xr-x; root has UID 0; <code>kill -9</code> sends SIGKILL.</li>
+</ul>
+<h3 id="computer-networks"><a href="notes/cse-network.html">Computer Networks</a></h3>
+<ul>
+<li>OSI (ISO) = 7 layers: Application, Presentation, Session, Transport, Network, Data link, Physical.</li>
+<li>PDUs: segment (L4), packet (L3), frame (L2), bits (L1). Router L3, switch/bridge L2, hub/repeater L1.</li>
+<li>Encryption &amp; compression → Presentation; dialog control → Session; routing → Network.</li>
+<li>TCP/IP = 4 layers (Application, Transport, Internet, Network access).</li>
+<li>Mesh links = n(n − 1)/2. Star = central device; bus = single backbone.</li>
+<li>MAC = 48 bits; IPv4 = 32 bits; IPv6 = 128 bits. Ethernet MTU = 1500 B; minimum frame 64 B.</li>
+<li>CSMA/CD → Ethernet; CSMA/CA → Wi-Fi. Pure ALOHA 18.4%, slotted 36.8%.</li>
+<li>Class A 1–126, B 128–191, C 192–223, D multicast, E experimental; 127.x = loopback.</li>
+<li>Private: 10/8, 172.16/12, 192.168/16. APIPA 169.254/16.</li>
+<li>Usable hosts = 2ʰ − 2; /30 → 2 hosts; /26 → 62 hosts; /24 → 254 hosts.</li>
+<li>ARP: IP → MAC. DHCP: DORA, UDP 67/68. DNS: port 53. ping/traceroute use ICMP.</li>
+<li>TCP: reliable, 20-byte header, 3-way handshake (SYN, SYN-ACK, ACK). UDP: 8-byte header, fast.</li>
+<li>Ports: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, HTTP 80, POP3 110, IMAP 143, HTTPS 443, RDP 3389, MySQL 3306.</li>
+<li>RIP = distance vector (hop count ≤ 15); OSPF = link state (Dijkstra); BGP = Internet's exterior routing.</li>
+<li>Hamming: 2ʳ ≥ m + r + 1; detect d errors → distance d + 1; correct d → 2d + 1.</li>
+<li>Go-Back-N resends everything after the lost frame; Selective Repeat resends only the lost one.</li>
+<li>SMTP sends mail; POP3 downloads; IMAP synchronises. HTTPS = HTTP + TLS on port 443.</li>
+<li>Bluetooth 802.15.1, Wi-Fi 802.11, Ethernet 802.3, WiMAX 802.16, VLAN 802.1Q.</li>
+</ul>
+<h3 id="cyber-security-cryptography"><a href="notes/cse-security.html">Cyber Security &amp; Cryptography</a></h3>
+<ul>
+<li>CIA = Confidentiality, Integrity, Availability. Non-repudiation comes from digital signatures.</li>
+<li>Vulnerability = weakness; threat = potential danger; exploit = attack code; risk = likelihood × impact; zero-day = no patch yet.</li>
+<li>A virus needs a host and user action; a worm self-replicates over networks; a trojan disguises itself; ransomware encrypts and extorts; a rootkit hides; a logic bomb waits for a trigger.</li>
+<li>Brain (1986) = first IBM-PC virus; Morris worm (1988) = first Internet worm.</li>
+<li>Phishing = e-mail, vishing = voice, smishing = SMS, whaling = executives, tailgating = physical.</li>
+<li>DDoS uses botnets; MITM intercepts; salting defeats rainbow tables.</li>
+<li>Symmetric: DES 56-bit; AES 128-bit block with 128/192/256-bit keys (10/12/14 rounds). n users need n(n−1)/2 symmetric keys.</li>
+<li>Asymmetric: RSA (factoring), Diffie–Hellman (key exchange), ECC (small keys). Encrypt with the receiver's public key; sign with the sender's private key.</li>
+<li>MD5 = 128-bit, SHA-1 = 160-bit (both broken), SHA-256 = 256-bit (used by Bitcoin). Hashing is one-way.</li>
+<li>Digital signature gives authentication + integrity + non-repudiation (not confidentiality).</li>
+<li>TLS 1.3 is current; HTTPS = port 443; X.509 certificates are issued by CAs; Bangladesh's CCA runs the Root CA.</li>
+<li>MFA = factors from different categories. OAuth = authorisation; OIDC/SAML = authentication/SSO; Kerberos = tickets.</li>
+<li>DAC = owner decides; MAC = labels; RBAC = roles. Least privilege; zero trust.</li>
+<li>IDS detects, IPS prevents. A DMZ hosts public servers. A VPN encrypts the tunnel (IPsec: AH + ESP).</li>
+<li>WPA3 is the newest Wi-Fi security; WEP is broken.</li>
+<li>ISO 27001 = ISMS; NIST CSF = Identify, Protect, Detect, Respond, Recover (+ Govern).</li>
+<li>RPO = acceptable data loss; RTO = acceptable downtime; 3-2-1 backups.</li>
+<li>2016 Bangladesh Bank heist: SWIFT, US$81 million to the Philippines.</li>
+</ul>
+<h3 id="web-technologies"><a href="notes/cse-web.html">Web Technologies</a></h3>
+<ul>
+<li>HTML = structure, CSS = presentation, JavaScript = behaviour. HTML is a markup language.</li>
+<li><code>&lt;h1&gt;</code> is the largest heading; <code>&lt;br&gt;</code> and <code>&lt;img&gt;</code> have no closing tag; <code>&lt;a href&gt;</code> makes a link; <code>&lt;th&gt;</code> is a table header cell.</li>
+<li>HTML5 semantic tags: header, nav, main, section, article, aside, footer. Canvas = raster, SVG = vector.</li>
+<li>CSS priority: inline &gt; ID &gt; class &gt; element; <code>!important</code> overrides. External CSS uses <code>&lt;link&gt;</code>.</li>
+<li>Box model: content, padding, border, margin; content-box width excludes padding &amp; border.</li>
+<li><code>display: none</code> removes the element; <code>visibility: hidden</code> keeps its space. Flexbox = 1-D, Grid = 2-D; Bootstrap = 12 columns.</li>
+<li>JavaScript: Brendan Eich 1995; ES6 = 2015; <code>===</code> is strict equality; <code>typeof null</code> is &quot;object&quot;.</li>
+<li><code>var</code> is function-scoped and hoisted; <code>let</code>/<code>const</code> are block-scoped.</li>
+<li>AJAX updates part of a page without reloading; <code>fetch</code> + async/await.</li>
+<li>HTTP is stateless. GET retrieves (data in URL); POST submits (data in body); PUT/DELETE are idempotent.</li>
+<li>200 OK, 201 Created, 301 permanent redirect, 304 Not Modified, 401 unauthenticated, 403 forbidden, 404 not found, 500 server error, 503 unavailable.</li>
+<li>Cookies live in the browser; sessions live on the server.</li>
+<li>REST = stateless, resources + HTTP verbs, usually JSON; SOAP = XML + WSDL.</li>
+<li>PHP: <code>$</code> variables, <code>.</code> concatenation, superglobals <code>$_GET</code>/<code>$_POST</code>/<code>$_SESSION</code>; <code>require</code> fails fatally, <code>include</code> only warns.</li>
+<li>LAMP = Linux + Apache + MySQL + PHP. Nginx and Apache are web servers.</li>
+<li>OWASP Top 10: injection, broken access control, XSS (via injection), CSRF defences = tokens + SameSite.</li>
+</ul>
+<h3 id="software-engineering"><a href="notes/cse-se.html">Software Engineering</a></h3>
+<ul>
+<li>&quot;Software engineering&quot; coined around the 1968 NATO conference (software crisis). Software doesn't wear out; it deteriorates through change.</li>
+<li>SDLC: feasibility → requirements → design → coding → testing → deployment → maintenance. Maintenance is the costliest; requirements errors are the cheapest to fix early.</li>
+<li>Waterfall = sequential; V-model = test phase per development phase; Spiral (Boehm) = risk-driven; Prototyping = unclear requirements; RAD = 60–90-day time-box; Agile = iterative.</li>
+<li>Agile Manifesto 2001: 4 values, 12 principles. Scrum: Product Owner, Scrum Master, Developers; sprint 1–4 weeks; daily scrum 15 minutes.</li>
+<li>Functional = what the system does; non-functional = how well (performance, security…).</li>
+<li>Context diagram = Level-0 DFD; a DFD shows data flow, not control.</li>
+<li>UML: 14 diagrams (OMG). Composition = filled diamond; aggregation = hollow diamond; inheritance = hollow triangle.</li>
+<li>High cohesion (functional is best), low coupling (data is best; content is worst).</li>
+<li>Verification = built right; validation = right product. Top-down integration uses stubs; bottom-up uses drivers.</li>
+<li>Alpha test at developer's site; beta test at customer's site.</li>
+<li>BVA for 1–100 → 0, 1, 2, 99, 100, 101. Cyclomatic complexity = E − N + 2 = decisions + 1.</li>
+<li>FP = UFP × (0.65 + 0.01ΣFi). Basic COCOMO organic: E = 2.4(KLOC)^1.05.</li>
+<li>PERT tₑ = (a + 4m + b)/6. Critical path = longest path, zero slack. Brooks' law.</li>
+<li>CMMI: Initial, Managed, Defined, Quantitatively Managed, Optimizing.</li>
+<li>Perfective maintenance is the largest share. Git is distributed; SVN is centralised.</li>
+<li>GoF: 23 design patterns in 3 groups; Singleton = one instance; Observer = publish–subscribe.</li>
+</ul>
+<h3 id="theory-of-computation-compiler-design"><a href="notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a></h3>
+<ul>
+<li>Σ* includes ε; there are kⁿ strings of length n over k symbols.</li>
+<li>DFA = one move per symbol; NFA = many or ε-moves; both accept the regular languages. NFA → DFA (subset construction) needs up to 2ⁿ states.</li>
+<li>Moore output depends on the state; Mealy on the state and input.</li>
+<li>Regex precedence: star &gt; concatenation &gt; union. (0+1)*01 = strings ending in 01.</li>
+<li>{0ⁿ1ⁿ} is not regular (pumping lemma) but is context-free; {aⁿbⁿcⁿ} is not context-free.</li>
+<li>Regular languages are closed under complement and intersection; CFLs are not.</li>
+<li>Chomsky: Type 3 regular (FA), Type 2 CFL (PDA), Type 1 CSL (LBA), Type 0 RE (TM).</li>
+<li>Ambiguous grammar = more than one parse tree for some string. CNF: A → BC | a.</li>
+<li>NPDA is more powerful than DPDA; NFA = DFA in power; non-deterministic TM = TM.</li>
+<li>The halting problem and PCP are undecidable; CFG membership is decidable (CYK, O(n³)).</li>
+<li>Compiler phases: lexical → syntax → semantic → intermediate code → optimisation → code generation; symbol table throughout.</li>
+<li>Token vs lexeme vs pattern; Lex/Flex builds scanners. <code>int a = b + 10;</code> has 7 tokens.</li>
+<li>Top-down (LL) can't handle left recursion; bottom-up (LR) handles more. LALR is used by YACC/Bison. LR(1) ⊃ LALR ⊃ SLR ⊃ LR(0).</li>
+<li>Remove left recursion: A → βA′, A′ → αA′ | ε.</li>
+<li>Three-address code has at most one operator; a DAG detects common subexpressions.</li>
+<li>Constant folding, CSE, dead-code elimination, code motion, strength reduction, peephole optimisation.</li>
+<li>Linker joins object files; loader loads into memory; cross-compiler targets another platform; JIT compiles at run time.</li>
+</ul>
+<h3 id="ai-machine-learning-cloud-emerging-tech"><a href="notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a></h3>
+<ul>
+<li>&quot;AI&quot; was coined by John McCarthy (Dartmouth, 1956); Turing Test 1950; LISP and Prolog are the AI languages.</li>
+<li>A*: f = g + h; optimal with an admissible heuristic. Minimax plus alpha–beta pruning for games. Hill climbing gets stuck at local maxima.</li>
+<li>Fuzzy logic (Zadeh) uses truth values in [0, 1]. Expert systems = knowledge base + inference engine.</li>
+<li>Deep Blue 1997; AlphaGo 2016; ChatGPT Nov 2022; 2024 Nobels (Hinton/Hopfield physics; AlphaFold chemistry).</li>
+<li>Supervised = labelled data (classification/regression); unsupervised = clustering (k-means), PCA; reinforcement = rewards.</li>
+<li>Logistic regression is a classifier; k-NN is a lazy learner; random forest = an ensemble of decision trees.</li>
+<li>Overfitting = high variance; underfitting = high bias.</li>
+<li>Precision = TP/(TP+FP); recall = TP/(TP+FN); F1 = harmonic mean of the two.</li>
+<li>CNN for images, RNN/LSTM for sequences, Transformer (2017, attention) for LLMs; GAN = generator vs discriminator; ReLU is the most common activation.</li>
+<li>TensorFlow is Google's; PyTorch is Meta's. LLM hallucination; RAG; EU AI Act 2024.</li>
+<li>Cloud: IaaS (EC2), PaaS (App Engine), SaaS (Gmail), FaaS (Lambda). Public, private, hybrid, community.</li>
+<li>Type 1 hypervisor = bare metal (ESXi, Hyper-V); Type 2 = hosted (VirtualBox). Docker containers; Kubernetes orchestration.</li>
+<li>Big data 5 Vs; Hadoop = HDFS + MapReduce; Spark is in-memory.</li>
+<li>IoT coined by Kevin Ashton (1999); MQTT protocol; Zigbee and LoRa connectivity.</li>
+<li>Blockchain: hash-linked blocks, PoW/PoS; Bitcoin 2008/09 (Nakamoto); Ethereum smart contracts.</li>
+<li>5G: eMBB, URLLC (1 ms), mMTC. Qubits, superposition, entanglement; Shor's algorithm threatens RSA.</li>
+<li>4IR: Klaus Schwab (WEF). Sophia robot got Saudi citizenship in 2017.</li>
+</ul>
+<h3 id="computer-graphics-multimedia-other-gap-topics"><a href="notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a></h3>
+<ul>
+<li><strong>Raster</strong> = pixels, loses quality when enlarged (photos: JPEG, PNG, GIF, BMP). <strong>Vector</strong> = mathematical shapes, scales without loss (SVG, EPS, AI).</li>
+<li>Frame buffer = width × height × bpp ÷ 8. 1024 × 768 × 24-bit = <strong>2.25 MB</strong>. 24-bit = <strong>true colour</strong> (16.7 million colours); 32-bit adds alpha.</li>
+<li><strong>RGB is additive</strong> (screens; R + G + B = white). <strong>CMY/CMYK is subtractive</strong> (printing; K = black). C = 1 − R, M = 1 − G, Y = 1 − B. <strong>HSV</strong> is for colour pickers; <strong>YUV/YIQ</strong> is for TV and compression.</li>
+<li><strong>Bresenham</strong> uses integer-only line drawing; <strong>DDA</strong> uses floating point. <strong>Cohen–Sutherland</strong> clips lines with 4-bit codes. <strong>Z-buffer</strong> removes hidden surfaces. <strong>Homogeneous coordinates</strong> turn all 2D transformations into 3 × 3 matrices.</li>
+<li><strong>Lossless:</strong> PNG, GIF, FLAC, ZIP. <strong>Lossy:</strong> JPEG, MP3, AAC, H.264. GIF = 256 colours + animation; PNG = transparency; MIDI = instructions, not sound.</li>
+<li>CD audio = 44.1 kHz × 16-bit × 2 channels ≈ <strong>1,411 kbps</strong> (≈ 10 MB per minute). <strong>Nyquist:</strong> sample at least twice the highest frequency.</li>
+<li><strong>Transmission delay = L ÷ R</strong> (size and bandwidth). <strong>Propagation delay = d ÷ s</strong> (distance; s ≈ 2 × 10⁸ m/s). <strong>Throughput ≤ bandwidth.</strong></li>
+<li><strong>Centralised</strong> has a single point of failure. <strong>Distributed</strong> is fault tolerant and scalable but complex. <strong>Edge</strong> processes near the data source for low latency.</li>
+<li><strong>3.5 GHz = 3.5 × 10⁹ cycles/s</strong>. CPU time = IC × CPI ÷ clock rate. MIPS = clock ÷ (CPI × 10⁶).</li>
+<li><strong>Microcontroller</strong> = CPU + memory + I/O on one chip, for embedded systems (8051, Arduino). <strong>Microprocessor</strong> = CPU only (8086, Core i7).</li>
+<li>8086: 16-bit, 20-bit address (1 MB). Physical address = segment × 10H + offset. <code>MOV AX, 1234H</code> is <strong>immediate</strong>; <code>MOV AX, [1234H]</code> is <strong>direct</strong> (reads memory).</li>
+</ul>
+<h3 id="discrete-mathematics"><a href="notes/cse-discrete.html">Discrete Mathematics</a></h3>
+<ul>
+<li>p → q is false only when p is true and q false; p → q ≡ ¬p ∨ q ≡ ¬q → ¬p (contrapositive).</li>
+<li>2ⁿ truth-table rows; tautology is always true; De Morgan for logic and sets.</li>
+<li>Modus ponens: p → q, p ⊢ q. Modus tollens: p → q, ¬q ⊢ ¬p.</li>
+<li>|P(A)| = 2ⁿ; |A × B| = mn; |A ∪ B| = |A| + |B| − |A ∩ B|.</li>
+<li>Equivalence = reflexive + symmetric + transitive; partial order = reflexive + antisymmetric + transitive (Hasse diagram).</li>
+<li>Relations on an n-set: 2^(n²) total, 2^(n²−n) reflexive, 2^(n(n+1)/2) symmetric.</li>
+<li>Functions A → B: nᵐ; bijections n!; inverse exists only for bijections.</li>
+<li>Pigeonhole: N objects in k boxes → at least ⌈N/k⌉ in one box.</li>
+<li>P(n, r) = n!/(n−r)!; C(n, r) = n!/(r!(n−r)!); circular (n−1)!; MISSISSIPPI = 34,650; D(4) = 9.</li>
+<li>Σ degrees = 2E; Kₙ has n(n−1)/2 edges; a tree has n−1 edges; Cayley: nⁿ⁻² labelled trees.</li>
+<li>Euler circuit: all degrees even; Euler path: 0 or 2 odd-degree vertices; Hamiltonian cycle is NP-complete.</li>
+<li>Planar: V − E + F = 2; K₅ and K₃,₃ are non-planar; four-colour theorem (1976).</li>
+<li>Bipartite ⇔ no odd cycle ⇔ 2-colourable.</li>
+<li>Euclid: gcd(a, b) = gcd(b, a mod b); lcm = ab/gcd.</li>
+</ul>
+<h2 id="বাংলা">বাংলা</h2>
+<h3 id="বাংলা-ব্যাকরণ"><a href="notes/bn-grammar.html">বাংলা ব্যাকরণ</a></h3>
+<ul>
+<li>ভাষার ক্ষুদ্রতম একক <strong>ধ্বনি</strong>; ধ্বনির লিখিত রূপ <strong>বর্ণ</strong>; বর্ণমালায় ৫০টি বর্ণ (স্বর ১১, ব্যঞ্জন ৩৯)।</li>
+<li>শহীদুল্লাহ: <strong>গৌড়ী প্রাকৃত, ৭ম শতক</strong>; সুনীতিকুমার: <strong>মাগধী প্রাকৃত, ১০ম শতক</strong>।</li>
+<li>সন্ধি ও ণত্ব-ষত্ব = ধ্বনিতত্ত্ব; সমাস, কারক, প্রত্যয়, উপসর্গ = রূপতত্ত্ব; বাচ্য, উক্তি, যতিচিহ্ন = বাক্যতত্ত্ব।</li>
+<li>মহাপ্রাণ = বর্গের ২য় ও ৪র্থ; ঘোষ = ৩য়, ৪র্থ, ৫ম; উষ্ম = শ ষ স হ; শিস = শ ষ স; নিলীন বর্ণ = অ; অযোগবাহ = ং ঃ।</li>
+<li>মৌলিক স্বর ৭টি; যৌগিক স্বরের প্রতীক ঐ, ঔ; মাত্রাহীন ব্যঞ্জন ৬টি; 'ক্ষ্ণ' = ক্ + ষ্ + ণ।</li>
+<li>আজি &gt; আইজ = অপিনিহিতি; করিয়া &gt; করে = অভিশ্রুতি; দেশি &gt; দিশি = স্বরসংগতি; গল্প &gt; গপ্প = সমীভবন; শরীর &gt; শরীল = বিষমীভবন।</li>
+<li>গবেষণা = গো + এষণা; নাবিক = নৌ + ইক; সংযোজন = সম্ + যোজন; উচ্ছ্বাস = উৎ + শ্বাস; অহরহ = অহঃ + অহ; নীরব = নিঃ + রব।</li>
+<li>নিপাতনে সিদ্ধ: কুলটা, গবাক্ষ, মার্তণ্ড, আশ্চর্য, বৃহস্পতি, পতঞ্জলি, ষোড়শ, একাদশ, তস্কর, গোষ্পদ।</li>
+<li>সমাস: দ্বন্দ্বে উভয়, অব্যয়ীভাবে পূর্বপদ, বহুব্রীহিতে অন্যপদ, বাকিতে পরপদ প্রধান।</li>
+<li>সিংহাসন = মধ্যপদলোপী কর্মধারয়; বিষাদসিন্ধু = রূপক; বিস্ময়াপন্ন = দ্বিতীয়া তৎপুরুষ; কানে-কলম = অলুক বহুব্রীহি; দেশান্তর = নিত্য; প্রভাব = প্রাদি; আপাদমস্তক = অব্যয়ীভাব।</li>
+<li>কারক ৬টি, বিভক্তি ৭টি; সম্বন্ধ ও সম্বোধন পদ কারক নয়; পাপে বিরত হও = অপাদানে ৭মী।</li>
+<li>কৃৎ প্রত্যয় ধাতুর সঙ্গে, তদ্ধিত শব্দের সঙ্গে; গীতি = √গৈ + ক্তি; খোদাই = খোদা + আই (তদ্ধিত)।</li>
+<li>বাংলা উপসর্গ ২১, তৎসম ২০; উভয় তালিকায়: আ, নি, বি, সু; উপসর্গের অর্থদ্যোতকতা আছে, নিজস্ব অর্থ নেই।</li>
+<li>তৎসম-অর্ধতৎসম-তদ্ভব-দেশি-বিদেশি; চাবি, আলমারি = পর্তুগিজ; দারোগা = তুর্কি; রিকশা = জাপানি।</li>
+<li>হস্তী, গবেষণা = রূঢ়ি; পঙ্কজ = যোগরূঢ়; অল্পসল্প = অনুকার দ্বিরুক্তি; কবি কবি = পুনরাবৃত্ত।</li>
+<li>দুঃখ = গুণবাচক বিশেষ্য; 'সামান্য একটু দুধ' — সামান্য = বিশেষণীয় বিশেষণ, একটু = পরিমাণবাচক বিশেষণ।</li>
+<li>বচন ২, লিঙ্গ ৪, পুরুষ ৩; বিদ্বান &gt; বিদুষী, মহান &gt; মহতী, সম্রাট &gt; সম্রাজ্ঞী।</li>
+<li>নিত্যবৃত্ত অতীত = অতীতের অভ্যাস; ভাব ৪টি: নির্দেশক, অনুজ্ঞা, সাপেক্ষ, আকাঙ্ক্ষা।</li>
+<li>কর্মবাচ্যে কর্তায় দ্বারা/কর্তৃক; ভাববাচ্যে কর্তায় ষষ্ঠী বা দ্বিতীয়া (আমার যাওয়া হবে না)।</li>
+<li>বাক্যের গুণ: আকাঙ্ক্ষা, আসত্তি, যোগ্যতা; পদক্রম ভুল = আসত্তি লঙ্ঘন।</li>
+<li>এক সমাপিকা ক্রিয়া = সরল বাক্য; আশ্রিত খণ্ডবাক্য = জটিল; স্বাধীন বাক্য + সংযোজক = যৌগিক।</li>
+<li>কমা = 'এক' বলার সময়; সেমিকোলন = দ্বিগুণ; দাঁড়ি = এক সেকেন্ড; হাইফেনে থামতে হয় না।</li>
+<li>ঋ, র, ষ-এর পরে ণ; সমাসে ও বিদেশি শব্দে ণ হয় না (সর্বনাম, কর্নেল); সাৎ প্রত্যয়ে ষ হয় না (ধূলিসাৎ)।</li>
+<li>শুদ্ধ বানান: দারিদ্র্য, স্বাগতম, মুমূর্ষু, মুহূর্ত, মুহুর্মুহু, মনীষী, ভাগীরথী, গড্ডলিকা, সূক্ষ্ম, মন্ত্রিসভা।</li>
+<li>চলিত রীতির প্রবর্তক প্রমথ চৌধুরী (সবুজপত্র, ১৯১৪); সাধু-চলিতের মিশ্রণ = গুরুচণ্ডালী দোষ।</li>
+</ul>
+<h3 id="শব্দভান্ডার-সমার্থক-বিপরীত-বাগধারা-এক-কথায়-প্রকাশ"><a href="notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a></h3>
+<ul>
+<li>নদী = সরিৎ, তটিনী, স্রোতস্বিনী, কল্লোলিনী; বিদ্যুৎ = দামিনী, সৌদামিনী, ক্ষণপ্রভা, চপলা।</li>
+<li>আগুন = অনল, পাবক, বহ্নি, হুতাশন, কৃশানু; মেঘ = জীমূত, নীরদ, বারিদ, বলাহক।</li>
+<li>সমুদ্র = অর্ণব, পারাবার, রত্নাকর, জলধি; সূর্য = মার্তণ্ড, মিহির, তপন, ভানু, অর্ক।</li>
+<li>পৃথিবী = মেদিনী, বসুধা, অবনী, ক্ষিতি; হাতি = করী, দন্তী, মাতঙ্গ, কুঞ্জর।</li>
+<li>দ্বিজ = পাখি, দাঁত, ব্রাহ্মণ; অম্বর = আকাশ, বস্ত্র; কুল = বংশ, কূল = তীর।</li>
+<li>জঙ্গম-স্থাবর, ব্যষ্টি-সমষ্টি, সন্ধি-বিগ্রহ, বন্ধুর-মসৃণ, ঐহিক-পারত্রিক, অর্বাচীন-প্রাচীন।</li>
+<li>সংশয়-প্রত্যয়, গরল-অমৃত, কৃতজ্ঞ-কৃতঘ্ন, অধমর্ণ-উত্তমর্ণ, খাতক-মহাজন, ক্ষীয়মাণ-বর্ধমান।</li>
+<li>অর্ধচন্দ্র = গলাধাক্কা; অরণ্যে রোদন = নিষ্ফল আবেদন; একাদশে বৃহস্পতি = সৌভাগ্য।</li>
+<li>ভিজে বেড়াল = কপটচারী; বিড়াল তপস্বী = ভণ্ড; ডুমুরের ফুল = দুর্লভ বস্তু।</li>
+<li>মণিকাঞ্চন যোগ = রাজযোটক = সোনায় সোহাগা = উপযুক্ত মিলন; শাঁখের করাত = উভয় সংকট।</li>
+<li>গণেশ উল্টানো = দেউলিয়া হওয়া; পটল তোলা = মারা যাওয়া; চক্ষুদান করা = চুরি করা।</li>
+<li>জিজীবিষা = বাঁচার ইচ্ছা; জিগীষা = জয়ের ইচ্ছা; জিঘাংসা = হত্যার ইচ্ছা; মুমূর্ষু = মৃত্যু আসন্ন যার।</li>
+<li>সব্যসাচী, অজাতশত্রু, পণ্ডিতম্মন্য, অকৃতদার, বিপত্নীক, অসূর্যম্পশ্যা, ওষধি, বনস্পতি।</li>
+<li>হ্রেষা = ঘোড়ার ডাক; বৃংহণ = হাতির ডাক; কেকা = ময়ূরের ডাক; নিক্বণ = নূপুরের শব্দ।</li>
+<li>Deputation = প্রেষণ; Requisition = অধিযাচন; Gratuity = আনুতোষিক; Fellowship = অধিবৃত্তি।</li>
+<li>Notification = প্রজ্ঞাপন; Ordinance = অধ্যাদেশ; Ex-officio = পদাধিকারবলে; Archives = মহাফেজখানা।</li>
+<li>Empty vessels sound much = অসারের তর্জন-গর্জন সার; A stitch in time saves nine = সময়ের এক ফোঁড়, অসময়ের দশ ফোঁড়।</li>
+</ul>
+<h3 id="বাংলা-সাহিত্য"><a href="notes/bn-literature.html">বাংলা সাহিত্য</a></h3>
+<ul>
+<li>যুগ: প্রাচীন (৬৫০/৯৫০–১২০০), মধ্য (১২০১/১৩৫০–১৮০০), আধুনিক (১৮০১–); আধুনিক যুগ শুরু <strong>ঊনবিংশ শতকে</strong>।</li>
+<li>চর্যাপদ: <strong>হরপ্রসাদ শাস্ত্রী, ১৯০৭, নেপাল</strong>; প্রকাশ ১৯১৬; সাড়ে ৪৬টি পদ; <strong>কাহ্নপা ১৩টি</strong>; আদি কবি <strong>লুইপা</strong>; তিব্বতি অনুবাদ <strong>কীর্তিচন্দ্র</strong>।</li>
+<li>শ্রীকৃষ্ণকীর্তন: <strong>বড়ু চণ্ডীদাস (অনন্ত)</strong>, আবিষ্কার <strong>১৯০৯, বসন্তরঞ্জন রায়</strong>, ১৩ খণ্ড; চরিত্র রাধা, কৃষ্ণ, বড়াই।</li>
+<li>মুকুন্দরাম = <strong>কবিকঙ্কণ</strong> (চণ্ডীমঙ্গল); ভারতচন্দ্র = <strong>রায়গুণাকর</strong> (অন্নদামঙ্গল); রামপ্রসাদ = <strong>কবিরঞ্জন</strong> (শাক্ত পদাবলি)।</li>
+<li>প্রথম মুসলমান কবি <strong>শাহ মুহম্মদ সগীর</strong>; প্রথম মহিলা কবি <strong>চন্দ্রাবতী</strong>; আরাকান রাজসভা <strong>দৌলত কাজী ও আলাওল (রোসাঙ্গ)</strong>।</li>
+<li><strong>লায়লী-মজনু</strong> = বাহরাম খান; <strong>গুলে বকাওলী</strong> = নওয়াজিস খান; <strong>মর্সিয়া</strong> = শোকগীতি; ময়মনসিংহ গীতিকা = চন্দ্রকুমার দে (সংগ্রহ), দীনেশচন্দ্র সেন (সম্পাদনা)।</li>
+<li>ফোর্ট উইলিয়াম কলেজ: ১৮০০ প্রতিষ্ঠা, ১৮০১ বাংলা বিভাগ (উইলিয়াম কেরি); <strong>'লিপিমালা'</strong> রামরাম বসু।</li>
+<li>বাংলা গদ্যের জনক <strong>বিদ্যাসাগর</strong>; 'আলালের ঘরের দুলাল' = <strong>টেকচাঁদ ঠাকুর (প্যারীচাঁদ মিত্র)</strong>।</li>
+<li>মধুসূদন: অমিত্রাক্ষর ছন্দ ও সনেটের প্রবর্তক; <strong>'মেঘনাদবধ কাব্য', 'শর্মিষ্ঠা', 'কৃষ্ণকুমারী'</strong>; <strong>'নীলদর্পণ'</strong> = দীনবন্ধু মিত্র।</li>
+<li>বঙ্কিম: 'সাহিত্যসম্রাট', <strong>'দুর্গেশনন্দিনী'</strong> (প্রথম সার্থক উপন্যাস), <strong>'বঙ্গদর্শন'</strong>; মীর মশাররফ: <strong>'বিষাদ-সিন্ধু'</strong>, <strong>'রত্নবতী'</strong>।</li>
+<li>রবীন্দ্রনাথ: নোবেল <strong>১৯১৩</strong>; <strong>ভানুসিংহ ঠাকুর</strong>; প্রথম সার্থক ছোটগল্প <strong>'দেনাপাওনা'</strong>; 'আমার সোনার বাংলা'।</li>
+<li>নজরুল: প্রথম কাব্য <strong>'অগ্নিবীণা'</strong>; উপন্যাস বাঁধনহারা, মৃত্যুক্ষুধা, কুহেলিকা; পত্রিকা <strong>'ধূমকেতু'</strong>।</li>
+<li>'বীরবল' = প্রমথ চৌধুরী (<strong>সবুজপত্র</strong>, চলিত রীতি); 'অনিলা দেবী' = শরৎচন্দ্র; 'পরশুরাম' = রাজশেখর বসু ('গড্ডলিকা')।</li>
+<li>রোকেয়া: <em><strong>Sultana's Dream</strong></em>, 'অবরোধবাসিনী'; জীবনানন্দ: 'ঝরা পালক', 'বনলতা সেন'; জসীমউদ্‌দীন: 'নকশী কাঁথার মাঠ', 'কবর'।</li>
+<li>'লালসালু' <strong>সৈয়দ ওয়ালীউল্লাহ</strong>; 'কবর' <strong>মুনীর চৌধুরী</strong>; 'হাজার বছর ধরে' <strong>জহির রায়হান</strong>; 'সংশপ্তক' <strong>শহীদুল্লা কায়সার</strong>।</li>
+<li>'চিলেকোঠার সেপাই' <strong>আখতারুজ্জামান ইলিয়াস</strong>; 'সোনালী কাবিন' <strong>আল মাহমুদ</strong>; 'হাঙর নদী গ্রেনেড' <strong>সেলিনা হোসেন</strong>।</li>
+<li>ভাষা আন্দোলন: প্রথম কবিতা <strong>মাহবুব-উল-আলম চৌধুরী</strong>, প্রথম সংকলন <strong>হাসান হাফিজুর রহমান</strong>, নাটক 'কবর', উপন্যাস 'আরেক ফাল্গুন'।</li>
+<li>মুক্তিযুদ্ধ: যুদ্ধকালে রচিত <strong>'রাইফেল রোটি আওরাত'</strong>, প্রথম প্রকাশিত <strong>'জাহান্নাম হইতে বিদায়'</strong>; <strong>'একাত্তরের দিনগুলি'</strong> জাহানারা ইমাম; <strong>'পায়ের আওয়াজ পাওয়া যায়'</strong> সৈয়দ শামসুল হক।</li>
+<li>প্রথম বাংলা সংবাদপত্র <strong>'সমাচার দর্পণ'</strong>; সাময়িকপত্র <strong>'দিগদর্শন'</strong> (১৮১৮); 'শিখা' = বুদ্ধির মুক্তি আন্দোলন।</li>
+</ul>
+<h2 id="english">English</h2>
+<h3 id="english-grammar"><a href="notes/en-grammar.html">English Grammar</a></h3>
+<ul>
+<li><em>a/an</em> follows <strong>sound</strong>: <em>an hour, an MBA, a university, a one-eyed man</em>.</li>
+<li>No article with abstract/material nouns in a general sense (<em>Honesty is…</em>) or a single mountain (<em>Mount Everest</em>); <em>the</em> with rivers, seas, mountain ranges, unique objects and superlatives.</li>
+<li><em>One of</em> + plural noun + <strong>singular</strong> verb; <em>each/every/either/neither</em> → singular; <em>the number of</em> → singular, <em>a number of</em> → plural.</li>
+<li><em>as well as / along with / with</em> → verb agrees with the <strong>first</strong> subject; <em>either…or / neither…nor</em> → the <strong>nearer</strong> subject.</li>
+<li>A sum of money, time or distance → singular (<em>Fifty miles is…</em>); <em>news, measles, mathematics</em> → singular; <em>cattle, police, people</em> → plural.</li>
+<li>Pronoun order 2-3-1 for courtesy; 1-2-3 when admitting a fault (<em>I, you and he are to blame</em>).</li>
+<li>Future in <em>when / if / as soon as</em> clauses → present simple; never the present perfect with <em>yesterday/ago</em>.</li>
+<li><em>since</em> + point of time, <em>for</em> + period; <em>No sooner … than</em>; <em>Hardly/Scarcely … when</em>.</li>
+<li>Imperative passive: <strong><em>Let</em> + object + <em>be</em> + V3</strong>; <em>Who…?</em> → <em>By whom…?</em>; <em>made him work</em> → <em>he was made <strong>to</strong> work</em>.</li>
+<li>Narration: a past reporting verb shifts tenses back; SON rule for pronouns; <em>said to</em> → <em>told / asked / requested / advised</em>.</li>
+<li><em>prefer … to</em>; <em>senior/junior/superior/inferior to</em>; <em>married to</em>; <em>insist on</em>; <em>part from</em> (person) / <em>with</em> (thing); <em>die of</em> (disease) / <em>for</em> (country); <em>agree to</em> (proposal) / <em>with</em> (person); <em>approve of</em>; <em>accustomed to</em>; <em>obstacle to</em>.</li>
+<li>No preposition after <em>discuss, reach, resemble, marry, enter</em> (a room), <em>comprise</em>.</li>
+<li>Third conditional: <em>If + had + V3, would have + V3</em> = <em>Had I known…</em>; never <em>would</em> in the <em>if</em>-clause.</li>
+<li>Subjunctive: <em>I wish I were / had known</em>; <em>It is high time we left</em>; <em>as if he were</em>; <em>lest … should</em>.</li>
+<li>Bare infinitive after <em>make, let, see, hear, had better, would rather</em>; V-ing after <em>look forward to, be used to, avoid, deny, enjoy</em>.</li>
+<li>Gerund = noun job (<em>Flying kites is fun</em>); participle = adjective job (<em>a flying bird</em>); <em>Having</em> + V3 = earlier action.</li>
+<li>Noun clause = subject/object (<em>Nobody knows when he will die</em>); adjective clause qualifies a noun (<em>the man who came</em>); <em>so that</em> = purpose; <em>even though</em> = concession.</li>
+<li>Degree: <em>the best</em> ↔ <em>better than any other</em> ↔ <em>No other … as good as</em>; <em>one of the best</em> ↔ <em>better than most other</em> ↔ <em>Very few … as good as</em>.</li>
+<li>Tags: <em>I am → aren't I?</em>; <em>Let's → shall we?</em>; imperative → <em>will you?</em>; <em>never/seldom/few/little</em> → positive tag; <em>nobody/everyone</em> → <em>they</em>.</li>
+<li>Affirmative → negative: <em>only</em> → <em>none but</em>; <em>always</em> → <em>never</em> + opposite; <em>must</em> → <em>cannot but</em>; <em>too…to</em> → <em>so…that…not</em>.</li>
+<li>Translation: take the tense from the Bangla verb, use the passive for impersonal Bangla forms, translate meaning not words.</li>
+<li>Letters: <em>Dear Sir or Madam … Yours faithfully</em>; a named person → <em>Yours sincerely</em>; always include a one-line subject.</li>
+</ul>
+<h3 id="vocabulary-idioms-phrases"><a href="notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a></h3>
+<ul>
+<li>Antonym questions hide a <strong>synonym</strong> among the options: <em>pernicious</em> → beneficial (not destructive); <em>esoteric</em> → simple; <em>laconic</em> → verbose; <em>segregate</em> → combine.</li>
+<li>relentless = merciless; versatile = multifaceted; epoch = era; alacrity = enthusiasm; candid = frank; exonerate = absolve; sangfroid = composure; erudite = learned; taciturn = habitually silent.</li>
+<li>humane ↔ cruel; native ↔ alien; inhibit ↔ encourage; abdication ↔ coronation; transitory ↔ permanent; procrastinate ↔ expedite; myriad ↔ limited; zenith ↔ nadir.</li>
+<li><em>A piece of cake</em> = very easy; <em>at arm's length</em> = at a distance; <em>at stake</em> = at risk; <em>hold good</em> = remain valid; <em>down-to-earth</em> = realistic; <em>in cold blood</em> = deliberately and cruelly.</li>
+<li><em>A white elephant</em> = costly but useless; <em>a bolt from the blue</em> = sudden shock; <em>rule of thumb</em> = rough practical rule; <em>in the doldrums</em> = gloomy; <em>the green-eyed monster</em> = jealousy.</li>
+<li><em>Once <strong>in</strong> a blue moon</em> (not <em>one</em>), <em>a <strong>foregone</strong> conclusion</em>, <em>rise <strong>to</strong> the occasion</em>, <em>all <strong>of</strong> a sudden</em>.</li>
+<li><em>run over</em> = knock down (vehicle); <em>give in</em> = surrender; <em>take aback</em> = surprise; <em>put off</em> = postpone; <em>put up with</em> = tolerate; <em>look into</em> = investigate; <em>take after</em> = resemble.</li>
+<li>polyglot (many languages), panacea (cure for all), centenarian (100 years), misnomer (wrong name), fatalist, irrevocable, itinerary (plan of a journey), topiary, curator (museum), tanner (leather), demagogue.</li>
+<li>theology = religion; dermatology = skin; psephology = elections; ergonomics = people working with tools; bibliography = list of books.</li>
+<li>-cide = killing (regicide, fratricide, genocide); -cracy = rule (plutocracy, theocracy); -phobia = fear (hydrophobia, claustrophobia).</li>
+<li>Spelling traps: bureaucracy, jewellery/jewelry, arraign, yolk, camouflage, catastrophe, miscellaneous, rebellious, sacrilegious, inaugurate, supersede, occurrence, accommodation, monkeys.</li>
+<li><em>N.B.</em> = nota bene (note well); <em>e.g.</em> = for example; <em>i.e.</em> = that is; <em>en route</em> = on the way; <em>bona fide</em> = genuine; <em>sine die</em> = indefinitely; <em>prima facie</em> = at first sight; <em>status quo</em> = existing state.</li>
+<li><em>-let, -ling, -ette, -kin</em> make diminutives (booklet = small book); <em>unfield, disbrace, regitism</em> are non-words.</li>
+<li>Analogy: make a bridge sentence — ANTIDOTE : POISON = counteracts; HEART : HUMAN ≈ ENGINE : CAR (vital working part).</li>
+<li>Joey (kangaroo), filly (young female horse), cygnet (swan), leveret (hare), fawn (deer); <em>vixen</em> = female fox; <em>stag/hind</em>, <em>ram/ewe</em>, <em>boar/sow</em>.</li>
+<li>Collective: pride of lions, gaggle of geese, swarm of bees, school of fish, fleet of ships, bench of judges, galaxy of stars.</li>
+<li>Confusables: discreet (tactful) / discrete (separate); eminent / imminent; principal / principle; stationary / stationery; ingenious / ingenuous; credible / creditable / credulous.</li>
+</ul>
+<h3 id="english-literature"><a href="notes/en-literature.html">English Literature</a></h3>
+<ul>
+<li>Periods: Old English 450–1066 · Middle English 1066–1500 · <strong>Renaissance 1500–1660</strong> (Elizabethan 1558–1603) · Restoration 1660–1700 · Augustan 1700–1745 · <strong>Romantic 1798–1832</strong> · <strong>Victorian 1832–1901</strong> · Modern 1901–1945.</li>
+<li>Chaucer = Father of English Poetry (<em>The Canterbury Tales</em>, <em>The House of Fame</em>); Bacon = Father of the English Essay; Dryden = Father of English Criticism; Fielding = Father of the English Novel.</li>
+<li>Shakespeare: 37 plays, 154 sonnets; four great tragedies <em>Hamlet, Othello, King Lear, Macbeth</em>; <em>As You Like It</em> and <em>Twelfth Night</em> are comedies; <em>The Tempest</em> is a romance (a play).</li>
+<li>&quot;To be or not to be&quot; — <em>Hamlet</em>; &quot;a tale told by an idiot&quot; — <em>Macbeth</em>; &quot;the green-eyed monster&quot; (jealousy) — <em>Othello</em>; &quot;Sweet are the uses of adversity&quot; — <em>As You Like It</em>.</li>
+<li>Milton — <em>Paradise Lost</em> (epic in blank verse); Pope — <em>The Rape of the Lock</em> (mock-epic, heroine Belinda); Swift (Irish) — <em>Gulliver's Travels</em>; Defoe — <em>Robinson Crusoe</em>.</li>
+<li>Blake was a poet <strong>and</strong> painter; Burns is Scotland's national poet; Gray wrote the <em>Elegy</em>.</li>
+<li>Romantics: Wordsworth and Coleridge (<em>Lyrical Ballads</em>, 1798), Byron, Shelley (&quot;Ode to the West Wind&quot;, &quot;Ozymandias&quot;), Keats (odes); Jane Austen and Scott wrote in the same period.</li>
+<li>Victorians: Tennyson (<em>In Memoriam</em>), Browning (dramatic monologue), Dickens (<em>A Tale of Two Cities</em> — a novel), the Brontës, Hardy.</li>
+<li>Moderns: T. S. Eliot (<em>The Waste Land</em>, a Modernist), Yeats, Joyce (<em>Ulysses</em>), Forster (<em>A Passage to India</em>), Conrad (<em>Heart of Darkness</em>), Orwell (<em>Animal Farm</em>, <em>1984</em>), Woolf.</li>
+<li>Drama: Shaw (<em>Pygmalion</em>, <em>Man and Superman</em>), Beckett (<em>Waiting for Godot</em>, Absurd), Pinter (Nobel 2005), Osborne (<em>Look Back in Anger</em>).</li>
+<li>Hemingway — <em>A Farewell to Arms</em>, <em>The Old Man and the Sea</em>; Coelho — <em>The Alchemist</em>; Pamuk — <em>Istanbul: Memories and the City</em>.</li>
+<li>Irish writers: Swift, Goldsmith, Sheridan, Wilde, Shaw, Yeats, Joyce, Beckett, Heaney.</li>
+<li>Epic = long heroic narrative poem; elegy = poem of mourning; ode = lyric of praise; sonnet = 14 lines; blank verse = unrhymed iambic pentameter; conflict is the essence of drama.</li>
+<li>Simile uses <em>like/as</em>; metaphor is an implied comparison (&quot;The patriot is the star of the country&quot;); hyperbole = exaggeration; oxymoron = contradictory pair; synecdoche = part for whole.</li>
+<li>Prologue, epilogue, monologue, soliloquy are dramatic terms; a <em>demagogue</em> is a political agitator, not a literary term.</li>
+<li>Nobel: Tagore 1913 (first Asian), Kipling 1907, Shaw 1925, Eliot 1948, Hemingway 1954, Beckett 1969, Pinter 2005, Ishiguro 2017, Han Kang 2024, <strong>László Krasznahorkai 2025</strong>; the 2026 prize is due on 8 Oct 2026.</li>
+</ul>
+<h2 id="mathematics">Mathematics</h2>
+<h3 id="arithmetic"><a href="notes/math-arith.html">Arithmetic</a></h3>
+<ul>
+<li>Percentage change = change ÷ original × 100; &quot;A is r% more than B&quot; → B is r/(100 + r) × 100 % less than A.</li>
+<li>Successive changes: a + b + ab/100; +20% then −20% = −4%.</li>
+<li>Price up r% → consumption down r/(100 + r) × 100 % (25% → 20%).</li>
+<li>Profit % is on CP; discount % is on MP; MP/CP = (100 + p)/(100 − d).</li>
+<li>Successive discounts 20% and 10% = 28%; same SP with ±x% → loss of x²/100 %.</li>
+<li>CP of x articles = SP of y articles → profit (x − y)/y × 100.</li>
+<li>a : b and b : c → make b equal; partnership share ∝ capital × time.</li>
+<li>Alligation: cheaper : dearer = (d − m) : (m − c); replacement leaves V(1 − x/V)ⁿ.</li>
+<li>Combined average = (n₁a₁ + n₂a₂)/(n₁ + n₂); a newcomer = new average + old count × rise.</li>
+<li>SI = Prn/100; CI = P(1 + r/100)ⁿ − P; half-yearly → rate r/2, periods 2n.</li>
+<li>CI − SI for 2 years = P(r/100)²; 2-year CI at 10% = 21% of P.</li>
+<li>Population P(1 + r/100)ⁿ; depreciation V(1 − r/100)ⁿ.</li>
+<li>Together: ab/(a + b); man-days M₁D₁H₁/W₁ = M₂D₂H₂/W₂.</li>
+<li>Pipes: inlet +1/a, outlet −1/b; leak alone empties in at/(t − a).</li>
+<li>km/h × 5/18 = m/s; average speed over equal distances = 2uv/(u + v).</li>
+<li>Relative speed: add for opposite directions, subtract for the same direction.</li>
+<li>Train crossing a platform: (L + P)/v; crossing a pole: L/v.</li>
+<li>Boats: b = (D + U)/2, s = (D − U)/2.</li>
+<li>Straight row: gaps + 1 trees; closed loop: gaps.</li>
+<li>Odd days: ordinary year 1, leap year 2, 100 years 5, 400 years 0; code 0 = Sunday.</li>
+<li>Leap year: divisible by 4; century years only if divisible by 400.</li>
+<li>Clock angle = |30H − 5.5M|; hands together 22 times and at right angles 44 times a day.</li>
+<li>Mirror time = 11:60 − actual time.</li>
+</ul>
+<h3 id="algebra-indices-logarithms"><a href="notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a></h3>
+<ul>
+<li>x + 1/x = k → x² + 1/x² = k² − 2, x³ + 1/x³ = k³ − 3k; x − 1/x = k → x² + 1/x² = k² + 2.</li>
+<li>a² + b² = (a + b)² − 2ab; 4ab = (a + b)² − (a − b)²; ab + bc + ca = [(a + b + c)² − Σa²]/2.</li>
+<li>a + b + c = 0 → a³ + b³ + c³ = 3abc.</li>
+<li>a³ ± b³ = (a ± b)(a² ∓ ab + b²); a⁴ + 4b⁴ = (a² + 2ab + 2b²)(a² − 2ab + 2b²).</li>
+<li>Split the middle term: two numbers with product ac and sum b.</li>
+<li>Factor theorem: f(k) = 0 ⇔ (x − k) is a factor; remainder of f(x) ÷ (x − k) = f(k).</li>
+<li>HCF of monomials: lowest powers; LCM: highest powers.</li>
+<li>Two-digit number 10a + b; number − reverse = 9(a − b).</li>
+<li>a₁/a₂ = b₁/b₂ ≠ c₁/c₂ → no solution (parallel lines).</li>
+<li>Roots: sum −b/a, product c/a; D = b² − 4ac decides the nature of the roots.</li>
+<li>Squaring may add extraneous roots — always check (√(2x − 3) + 5 = 3 → ∅).</li>
+<li>Multiplying an inequality by a negative reverses it; |x − a| &lt; k → a − k &lt; x &lt; a + k.</li>
+<li>AM ≥ GM: x + k/x ≥ 2√k for x &gt; 0; x + y fixed → xy largest when x = y.</li>
+<li>aᵐ × aⁿ = a<sup>m+n</sup>; a⁻ⁿ = 1/aⁿ; a⁰ = 1; aˣ = b and bʸ = a → xy = 1.</li>
+<li>2¹² + 2¹² + 2¹² + 2¹² = 2¹⁴.</li>
+<li>(a + √b)(a − √b) = a² − b; rationalise with the conjugate.</li>
+<li>logₐ(mn) = logₐ m + logₐ n; logₐ mⁿ = n logₐ m; logₐ a = 1 needs a &gt; 0, a ≠ 1.</li>
+<li>log 2 ≈ 0.3010, log 3 ≈ 0.4771; digits of N = ⌊log N⌋ + 1.</li>
+<li>n(A ∪ B) = n(A) + n(B) − n(A ∩ B); 3 sets: add singles, subtract pairs, add the triple.</li>
+<li>A set with n elements has 2ⁿ subsets.</li>
+<li>AP: tₙ = a + (n − 1)d, Sₙ = n/2 (first + last); GP: tₙ = a r<sup>n−1</sup>, S∞ = a/(1 − r).</li>
+<li>1 + 2 + … + n = n(n + 1)/2; sum of first n odd numbers = n².</li>
+</ul>
+<h3 id="geometry-mensuration-trigonometry"><a href="notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a></h3>
+<ul>
+<li>Complementary 90°, supplementary 180°; co-interior angles between parallels add to 180°.</li>
+<li>Exterior angle of a triangle = sum of the two interior opposite angles; a − b &lt; c &lt; a + b.</li>
+<li>Internal bisectors of B, C meet at 90° + A/2; external at 90° − A/2.</li>
+<li>Triplets: 3–4–5, 5–12–13, 8–15–17, 7–24–25, 20–21–29; 30–60–90 sides 1 : √3 : 2.</li>
+<li>Similar triangles: area ratio = (side ratio)²; DE ∥ BC → AD/DB = AE/EC.</li>
+<li>Congruence: SSS, SAS, ASA, AAS, RHS (not SSA, not AAA).</li>
+<li>Heron: √[s(s − a)(s − b)(s − c)]; equilateral (√3/4)a²; right-triangle in-radius (a + b − c)/2.</li>
+<li>Rhombus area d₁d₂/2; trapezium ½(a + b)h; square area d²/2.</li>
+<li>Polygon: interior sum (n − 2)180°; exterior 360°/n; diagonals n(n − 3)/2.</li>
+<li>Angle at centre = 2 × angle at circumference; angle in a semicircle 90°; cyclic quadrilateral opposite angles 180°.</li>
+<li>Tangent ⟂ radius; touching circles: d = r₁ ± r₂.</li>
+<li>Arc = (θ/360)2πr; sector = (θ/360)πr²; chord = 2√(r² − d²).</li>
+<li>Lengths × k → area × k², volume × k³.</li>
+<li>1 acre = 100 decimals = 43,560 sq ft; 1 decimal = 435.6 sq ft; 1 bigha = 20 katha ≈ 33 decimals.</li>
+<li>Cube diagonal a√3; cuboid diagonal √(l² + b² + h²); cylinder πr²h; cone ⅓πr²h; sphere (4/3)πr³, 4πr².</li>
+<li>Cone : hemisphere : cylinder (same r, h = r) = 1 : 2 : 3.</li>
+<li>sin 30° = 1/2, cos 60° = 1/2, tan 45° = 1, tan 60° = √3; sin²θ + cos²θ = 1.</li>
+<li>sin(90° − θ) = cos θ; π rad = 180°.</li>
+<li>Elevation 45° → height = distance; 60° → h = d√3; 30° → h = d/√3.</li>
+<li>Distance √(Δx² + Δy²); slope Δy/Δx; perpendicular slopes multiply to −1.</li>
+<li>Circle (x − h)² + (y − k)² = r²; x² + y² + 2gx + 2fy + c = 0 → centre (−g, −f).</li>
+</ul>
+<h3 id="number-system-series-probability-statistics"><a href="notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a></h3>
+<ul>
+<li>1 is neither prime nor composite; 2 is the only even prime; 25 primes up to 100.</li>
+<li>Test primality with primes up to √n; odd × odd = odd, odd + odd = even.</li>
+<li>Recurring decimal 0.ab̄ = ab/99; 0.ab̄ with only b repeating = (ab − a)/90.</li>
+<li>Divisibility: 3 and 9 → digit sum; 4 → last two digits; 8 → last three; 11 → alternating sum.</li>
+<li>HCF → &quot;largest that divides&quot;; LCM → &quot;smallest divisible by&quot;; HCF × LCM = product of two numbers.</li>
+<li>Same remainders r: HCF(a − r, b − r) or LCM + r; remainders k less than the divisors → LCM − k.</li>
+<li>Perfect squares end in 0, 1, 4, 5, 6, 9; make exponents even for the least square multiplier.</li>
+<li>65² = 4,225 (n5² = n(n + 1)|25); 98² = 9,604; 47 × 53 = 50² − 3².</li>
+<li>Unit digit cycles: 2 → 2, 4, 8, 6; 3 → 3, 9, 7, 1; 7 → 7, 9, 3, 1; 8 → 8, 4, 2, 6; use n mod 4.</li>
+<li>Divisors of pᵃqᵇ = (a + 1)(b + 1); trailing zeros in n! = ⌊n/5⌋ + ⌊n/25⌋ + …</li>
+<li>Series: check differences, ratios, squares/cubes, alternate terms, × a ± b.</li>
+<li>ⁿPᵣ = n!/(n − r)!; ⁿCᵣ = n!/[r!(n − r)!]; circular (n − 1)!; repeated letters n!/(p!q!).</li>
+<li>Handshakes ⁿC₂, triangles ⁿC₃, at least one item 2ⁿ − 1, knock-out matches n − 1.</li>
+<li>P(not E) = 1 − P(E); P(A or B) = P(A) + P(B) − P(A and B); at least one = 1 − P(none).</li>
+<li>Two dice: 36 outcomes, sum 7 has 6 ways; 52 cards: 12 face cards, 4 aces.</li>
+<li>Leap year: P(53 Sundays) = 2/7; ordinary year 1/7.</li>
+<li>Median: sort first; even n → average of the two middle values.</li>
+<li>Mode ≈ 3 Median − 2 Mean; under x → ax + b, the mean becomes a(mean) + b.</li>
+<li>Ranking: total = top rank + bottom rank − 1.</li>
+<li>Painted cube n³: 8 corners, 12(n − 2) edges, 6(n − 2)² faces, (n − 2)³ hidden.</li>
+</ul>
+<h2 id="general-knowledge">General Knowledge</h2>
+<h3 id="ict-in-bangladesh-bhtpa"><a href="notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a></h3>
+<ul>
+<li>BHTPA Act = <strong>Act No. 8 of 2010</strong>, 18 March 2010; BHTPA set up 28 June 2010; amended 2014.</li>
+<li>Parent: ICT Division, Ministry of Posts, Telecom &amp; IT. HQ: ICT Tower, Agargaon.</li>
+<li>MD: <strong>Md. Masud Alam</strong> (Dec 2026). Board of Governors chaired by the <strong>Prime Minister</strong>; Executive Committee chaired by the <strong>PT&amp;IT Minister</strong>.</li>
+<li>Board's member-secretary = ICT Division Secretary; Executive Committee's member-secretary = MD.</li>
+<li>One Stop Service — s.21 of the BHTPA Act. The separate One Stop Service Act 2018 was repealed in 2026 by the Invest Bangladesh Act.</li>
+<li>Kaliakoir Hi-Tech Park (Gazipur) — largest, 355 acres, ex-&quot;Bangabandhu Hi-Tech City&quot;.</li>
+<li>Sylhet Hi-Tech Park (Companiganj) — 171 acres; Rajshahi — 30.67 acres.</li>
+<li>Jashore STP (2017) — ex-&quot;Sheikh Hasina STP&quot;; Karwan Bazar STP — Janata Tower.</li>
+<li>PT&amp;IT Minister: Fakir Mahbub Anam; PM: Tarique Rahman; ICT Secretary: Md. Mamunur Rashid Bhuiyan.</li>
+<li>ICT Act 2006 (No. 39) → DSA 2018 (No. 46) → CSA 2023 → Cyber Protection Ordinance 2025 → <strong>Cyber Protection Act 2026 (No. 81)</strong>.</li>
+<li><strong>Personal Data Protection Act 2026 (No. 63)</strong> and <strong>National Data Management Act 2026 (No. 80)</strong> — both 10 April 2026.</li>
+<li>a2i became a statutory agency by the a2i Act 2023; 333 = national call centre.</li>
+<li>Satellite: Bangladesh Satellite-1, 12 May 2018, Falcon 9, Thales Alenia, 119.1° E, 40 transponders; Bangladesh = 57th country.</li>
+<li>Submarine cables: SMW4 Cox's Bazar (2006), SMW5 Kuakata (2017), SMW6 Cox's Bazar (expected 2027).</li>
+<li>Tier-IV National Data Centre at Kaliakoir (BDCCL). Starlink in Bangladesh since May 2025.</li>
+<li>UN EGDI 2026: 97th (2024: 100th); ITU GCI 2024: Tier 1.</li>
+</ul>
+<h3 id="current-affairs-20252026"><a href="notes/gk-current.html">Current Affairs 2025–2026</a></h3>
+<ul>
+<li>President Mirza Fakhrul Islam Alamgir (elected by Parliament 20 Aug 2026 — first contested presidential election since 1991); previous: Mohammed Shahabuddin (resigned 24 Jul 2026).</li>
+<li>PM Tarique Rahman sworn in 17 Feb 2026 (oath at the South Plaza of the Jatiya Sangsad); interim Chief Adviser before him: Prof. Muhammad Yunus (8 Aug 2024 – 17 Feb 2026).</li>
+<li>13th JS election + referendum on the July National Charter: 12 Feb 2026; turnout ≈ 59%.</li>
+<li>Speaker Hafiz Uddin Ahmed; Deputy Speaker Kayser Kamal; Leader of Opposition Dr Shafiqur Rahman.</li>
+<li>Chief Justice Zubayer Rahman Chowdhury (26th); CEC AMM Nasir Uddin; Army Chief Gen. Waker-Uz-Zaman.</li>
+<li>Budget FY27 Tk 9.38 lakh crore (Finance Minister Amir Khosru Mahmud Chowdhury); FY26 GDP growth 4.14% (3.68% in the October estimate); per-capita income US$3,020.</li>
+<li>LDC graduation: <strong>24 Nov 2029</strong> (put back three years by the UN General Assembly on 30 Oct 2026).</li>
+<li>Caretaker system revived by the Appellate Division (20 Nov 2025), applicable from the 14th election.</li>
+<li>Khalilur Rahman — President of the 81st UN General Assembly.</li>
+<li>FIFA World Cup 2026 winner: Spain (2nd title); runner-up Argentina; next World Cup 2030 (Spain, Portugal, Morocco).</li>
+<li>Nobel 2025 — Peace: María Corina Machado; Literature: László Krasznahorkai; Economics: Mokyr, Aghion &amp; Howitt; Physics: Clarke, Devoret &amp; Martinis; Chemistry: Kitagawa, Robson &amp; Yaghi (MOFs).</li>
+<li>Nobel 2026 — Peace: Navi Pillay; Literature: Anne Carson; Physics: Francis Halzen alone (IceCube, neutrinos); Medicine: Deisseroth, Hegemann &amp; Nagel (optogenetics); Chemistry: Kagan &amp; Soai; Economics: Hall &amp; Woodford.</li>
+<li>COP30 Belém (Brazil, 2025); COP31 Antalya (Türkiye, Nov 2026); COP32 Ethiopia (2027).</li>
+</ul>
+<h3 id="bangladesh-affairs"><a href="notes/gk-bangladesh.html">Bangladesh Affairs</a></h3>
+<ul>
+<li>Area 1,47,570 sq km; 8 divisions (newest Mymensingh 2015), 64 districts; Census 2022: ≈ 16.5 crore (preliminary), literacy 74.66%.</li>
+<li>Anthem: Amar Sonar Bangla (Tagore, first 10 lines); marching song: Chal Chal Chal (Nazrul); flag ratio 10:6, adopted 17 Jan 1972.</li>
+<li>Pundranagar/Mahasthangarh = oldest city site; Paharpur = Somapura Mahavihara (Dharmapala); Bagerhat = Sixty Dome Mosque.</li>
+<li>Shashanka = first independent king; Gopala founded the Pala dynasty; Bakhtiyar Khalji 1204; Ilyas Shah united Bengal 1352.</li>
+<li>Dhaka became the Mughal capital in 1610 (Islam Khan). Plassey 23 June 1757. Permanent Settlement 1793. Partition of Bengal 1905 (annulled 1911). Muslim League 1906 (Dhaka). Lahore Resolution 1940 (A.K. Fazlul Huq).</li>
+<li>21 Feb 1952 → International Mother Language Day (UNESCO, 1999). United Front won in 1954. Six Points in 1966. &quot;Bangabandhu&quot; title 23 Feb 1969.</li>
+<li>1970 election: AL won 160 of 162. 7 March speech (UNESCO 2017). Operation Searchlight 25 March.</li>
+<li>Mujibnagar Government: oath 17 April 1971 (Meherpur); PM Tajuddin Ahmad; C-in-C M.A.G. Osmani; 11 sectors; Z, K and S Forces.</li>
+<li>Surrender 16 Dec 1971: Niazi to Aurora; A.K. Khandaker for Bangladesh. 7 Bir Sreshtho; 676 gallantry awards.</li>
+<li>Constitution: adopted 4 Nov 1972, in force 16 Dec 1972; 11 parts, 153 articles, 7 schedules. Art. 7 = supremacy; Art. 8 = 4 principles; Arts. 26–47A = fundamental rights; Art. 102 = writs; Art. 142 = amendment.</li>
+<li>17 amendments: 12th (1991) parliamentary system; 13th (1996) caretaker; 15th (2011) abolished caretaker; 17th (2018) women's seats. Caretaker revived by court in Nov 2025.</li>
+<li>July uprising: 5 Aug 2024; interim government 8 Aug 2024 (Yunus); election and referendum 12 Feb 2026.</li>
+<li>Borders: India ≈ 4,156 km, Myanmar ≈ 271 km (Bandarban, Rangamati, Cox's Bazar). Enclaves exchanged 2015. Sea boundaries settled 2012 (Myanmar) and 2014 (India).</li>
+<li>57 transboundary rivers; Kaptai = man-made lake and the only hydro-power station; Tanguar Haor (Ramsar); Sundarbans (UNESCO 1997).</li>
+<li>Cox's Bazar = longest natural sea beach; St. Martin's = only coral island; Bhola = largest island; Maheshkhali = hilly island.</li>
+<li>First budget 1972-73: Tk 786 crore (Tajuddin). RMG ≈ 80% of exports. Padma Bridge 6.15 km (2022). Rooppur in Pabna (Rosatom).</li>
+<li>UNESCO heritage: Bagerhat, Paharpur (1985), Sundarbans (1997). Intangible: Baul, Jamdani, Shital Pati, rickshaw painting.</li>
+<li>Musa Ibrahim (first Everest climber, 2010); Bangladesh became the 10th Test nation (2000); Yunus/Grameen won the 2006 Nobel Peace Prize.</li>
+<li>SAARC founded in Dhaka (1985); BIMSTEC secretariat in Dhaka; UN member since 17 Sep 1974.</li>
+</ul>
+<h3 id="international-affairs"><a href="notes/gk-international.html">International Affairs</a></h3>
+<ul>
+<li>UN: founded 24 Oct 1945; Charter signed in San Francisco 26 June 1945; 193 members (South Sudan newest, 2011); 6 official languages.</li>
+<li>Security Council: 15 members, P5 with veto (USA, UK, France, Russia, China); non-permanent members serve 2 years.</li>
+<li>ICJ in The Hague (15 judges, 9 years). Trusteeship Council suspended in 1994.</li>
+<li>SGs: Trygve Lie → … → Kofi Annan → Ban Ki-moon → António Guterres (to 31 Dec 2026). U Thant was the first Asian SG.</li>
+<li>UNGA 81st session President: Khalilur Rahman (Bangladesh).</li>
+<li>HQs: FAO/WFP Rome; UNESCO Paris; WHO/ILO/ITU/WTO/UNHCR Geneva; UPU Bern; IAEA/OPEC Vienna; ICAO Montreal; IMO London; UNEP Nairobi; IMF/World Bank Washington.</li>
+<li>ITU (1865) is the oldest UN agency; ILO (1919) is older than the UN.</li>
+<li>SAARC: Kathmandu, founded in Dhaka 1985, 8 members. BIMSTEC: secretariat in Dhaka, 7 members.</li>
+<li>ASEAN 11 (Timor-Leste 2025); NATO 32; EU 27; OIC 57; Arab League 22; AU 55; Commonwealth 56.</li>
+<li>BRICS expanded in 2024 (Egypt, Ethiopia, Iran, UAE) and 2025 (Indonesia). The AU joined the G20 in 2023.</li>
+<li>World leaders 2026: Trump (USA), Modi (India), Xi (China), Putin (Russia), Burnham (UK PM), Takaichi (Japan, first woman PM), Merz (Germany), Carney (Canada), Pope Leo XIV.</li>
+<li>Nile = longest river; Amazon = most water; Everest 8,848.86 m; Mariana Trench deepest; Caspian = largest lake; Baikal = deepest lake.</li>
+<li>Suez Canal 1869, Panama Canal 1914; Radcliffe Line 1947; Durand Line (Afghanistan–Pakistan); McMahon Line (India–China).</li>
+<li>Myanmar's capital is Naypyidaw; Sri Lanka's is Sri Jayawardenepura Kotte; South Africa has 3 capitals.</li>
+<li>Parliaments: Jatiya Sangsad, Majlis-e-Shoora (Pakistan), Diet (Japan), Knesset (Israel), Duma (Russia), Congress (USA).</li>
+<li>WWI 1914–18; WWII 1939–45; USSR dissolved 26 Dec 1991; Paris Agreement 2015; Kyoto 1997; Montreal 1987.</li>
+</ul>
+<h3 id="general-science"><a href="notes/gk-science.html">General Science</a></h3>
+<ul>
+<li>7 SI base units; force = newton; energy = joule; power = watt; pressure = pascal; frequency = hertz. A light-year is a distance.</li>
+<li>−40 °C = −40 °F; K = °C + 273; body temperature 37 °C.</li>
+<li>g = 9.8 m/s²; Moon gravity ≈ 1/6; escape velocity 11.2 km/s.</li>
+<li>Light speed 3 × 10⁸ m/s; Sun to Earth ≈ 8 min 20 s; the sky is blue due to scattering; VIBGYOR.</li>
+<li>Myopia → concave lens; hypermetropia → convex lens.</li>
+<li>Sound can't travel in a vacuum; it is fastest in solids; human hearing is 20 Hz – 20 kHz.</li>
+<li>V = IR; Bangladesh mains 220 V, 50 Hz; a transformer works only on AC; silver is the best conductor.</li>
+<li>Fission → nuclear power (Rooppur); fusion → the Sun.</li>
+<li>Air: N₂ 78%, O₂ 21%. pH 7 is neutral; blood pH ≈ 7.4.</li>
+<li>NaCl = salt; NaHCO₃ = baking soda; N₂O = laughing gas; solid CO₂ = dry ice; natural gas is mostly methane.</li>
+<li>Brass = Cu + Zn; bronze = Cu + Sn; galvanisation = zinc coating.</li>
+<li>206 bones; femur is the largest; stapes is the smallest; skin is the largest organ; the liver is the largest gland.</li>
+<li>O− universal donor; AB+ universal recipient. Insulin comes from the pancreas.</li>
+<li>Vitamin A → night blindness; B1 → beriberi; C → scurvy; D → rickets; K → clotting; iodine → goitre; iron → anaemia. A, D, E, K are fat-soluble.</li>
+<li>Viruses: COVID-19, dengue, HIV, polio, measles. Bacteria: TB, cholera, typhoid. Malaria is a protozoan disease (Anopheles); dengue is spread by Aedes.</li>
+<li>Jenner → smallpox vaccine; Fleming → penicillin; antibiotics don't kill viruses.</li>
+<li>Ozone is in the stratosphere; CFCs destroy it; Montreal Protocol 1987. CO₂ and methane are greenhouse gases.</li>
+<li>8 planets; Jupiter is the largest; Venus is the hottest; Mars is the Red Planet; Pluto became a dwarf planet in 2006.</li>
+<li>Sputnik 1957; Gagarin 1961; Armstrong 1969; geostationary orbit ≈ 35,786 km.</li>
+</ul>
+</div>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-inner"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#cse-technical">CSE &amp; Technical</a></li><li class="lvl2"><a href="#বাংলা">বাংলা</a></li><li class="lvl2"><a href="#english">English</a></li><li class="lvl2"><a href="#mathematics">Mathematics</a></li><li class="lvl2"><a href="#general-knowledge">General Knowledge</a></li></ul></div></aside>
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="";</script>
+<script src="assets/data/search.js"></script>
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>

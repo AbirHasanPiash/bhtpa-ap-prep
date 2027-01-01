@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theory of Computation &amp; Compiler Design · BHTPA AP Prep</title>
+<meta name="description" content="Alphabets and languages, DFA/NFA, regular expressions and the pumping lemma, context-free grammars and PDAs, Turing machines, the Chomsky hierarchy and decidability — then compiler phases, tokens, parsing (LL/LR, FIRST/FOLLOW), intermediate code and optimisation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout has-toc">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="../index.html">This week</a>
+<a class="nav-link" href="../exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="../day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="../day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="../day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="../day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="../day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="../day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="../day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="../final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="../exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="../viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library" open><summary>Full library (optional)</summary>
+<a class="nav-link" href="../library.html">Library home</a>
+<a class="nav-link" href="../circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="../practice.html">Topic practice</a>
+<a class="nav-link" href="../pyq.html">Previous year questions</a>
+<a class="nav-link" href="../mock.html">MCQ mock tests</a>
+<a class="nav-link" href="../written.html">Written practice</a>
+<a class="nav-link" href="../review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="../notes.html">All notes</a>
+<a class="nav-link" href="../revision.html">Quick revision of all notes</a>
+<details class="nav-sub" open><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="../notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="../notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="../notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="../notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="../notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="../notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="../notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="../notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="../notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="../notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="../notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="../notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="../notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="../notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="../notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="../notes/cse-se.html">Software Engineering</a>
+<a class="nav-link active" href="../notes/cse-toc-compiler.html" aria-current="page">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="../notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="../notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="../notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="../notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="../notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="../notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="../notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="../notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="../notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="../notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="../notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="../notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="../notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="../notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="../notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="../notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="../notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="../notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="../exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="../syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="../study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="../resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+
+<article class="note" data-note="cse-toc-compiler">
+  <header class="page-head">
+    <div class="crumbs"><a href="../notes.html">Notes</a><span>/</span><span class="badge s-cse">CSE &amp; Technical</span></div>
+    <h1>Theory of Computation &amp; Compiler Design</h1>
+    <p class="lede">Alphabets and languages, DFA/NFA, regular expressions and the pumping lemma, context-free grammars and PDAs, Turing machines, the Chomsky hierarchy and decidability — then compiler phases, tokens, parsing (LL/LR, FIRST/FOLLOW), intermediate code and optimisation.</p>
+    <div class="note-actions">
+      <span class="muted">≈ 9 min read</span>
+      <button class="btn done-toggle" type="button" data-note="cse-toc-compiler" aria-pressed="false">Mark as studied</button>
+      <a class="btn btn-primary" href="../practice.html?topic=cse:toc,cse:compiler">Practice 57 MCQs</a>
+    </div>
+  </header>
+  <div class="prose">
+<h2 id="basic-definitions">Basic definitions</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alphabet (Σ)</strong></td>
+<td>A finite set of symbols, e.g. Σ = {0, 1}</td>
+</tr>
+<tr>
+<td><strong>String</strong></td>
+<td>A finite sequence of symbols; <strong>ε</strong> = the empty string (length 0)</td>
+</tr>
+<tr>
+<td><strong>Language</strong></td>
+<td>A set of strings over Σ</td>
+</tr>
+<tr>
+<td><strong>Σ*</strong> (Kleene star)</td>
+<td>All strings over Σ, <strong>including ε</strong>. <strong>Σ⁺</strong> = Σ* − {ε}</td>
+</tr>
+<tr>
+<td>Number of strings of length n over k symbols</td>
+<td><strong>kⁿ</strong> (binary strings of length 3: 2³ = 8)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="finite-automata">Finite automata</h2>
+<p>A <strong>DFA</strong> is a 5-tuple <strong>(Q, Σ, δ, q₀, F)</strong>: states, alphabet, transition function, start state, final (accepting) states. From each state, <strong>each input symbol leads to exactly one state</strong>.</p>
+<p>An <strong>NFA</strong> may have <strong>zero, one or many</strong> transitions for a symbol, plus <strong>ε-moves</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>DFA</th>
+<th>NFA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transitions per symbol</td>
+<td>Exactly one</td>
+<td>Zero, one or many; ε-moves allowed</td>
+</tr>
+<tr>
+<td>Power</td>
+<td><strong>Same</strong> — they accept exactly the regular languages</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Conversion</td>
+<td>—</td>
+<td><strong>Subset construction</strong>: an NFA with n states → a DFA with up to <strong>2ⁿ</strong> states</td>
+</tr>
+<tr>
+<td>Implementation</td>
+<td>Easy and fast</td>
+<td>Smaller and easier to design</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Classic DFAs:</strong></p>
+<ul>
+<li>Binary strings <strong>ending in &quot;01&quot;</strong>: 3 states.</li>
+<li>Strings with an <strong>even number of 0s</strong>: 2 states.</li>
+<li>Binary numbers <strong>divisible by 3</strong>: 3 states (remainder 0, 1, 2).</li>
+<li><strong>Minimisation</strong> (Myhill–Nerode, or the partition method) gives the unique smallest DFA.</li>
+</ul>
+<p><strong>Machines with output:</strong></p>
+<ul>
+<li><strong>Moore machine</strong>: output depends on the <strong>state</strong>.</li>
+<li><strong>Mealy machine</strong>: output depends on the <strong>state and input</strong> (on transitions).</li>
+<li>They are equivalent in power. A Moore machine produces one extra output for the initial state.</li>
+</ul>
+<h2 id="regular-expressions-and-regular-languages">Regular expressions and regular languages</h2>
+<p><strong>Operators:</strong> union (<code>+</code> or <code>|</code>), concatenation, Kleene star (<code>*</code>), in decreasing precedence <strong>star &gt; concatenation &gt; union</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Regular expression</th>
+<th>Language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(0+1)*</code></td>
+<td>All binary strings (including ε)</td>
+</tr>
+<tr>
+<td><code>(0+1)*01</code></td>
+<td>Strings ending in 01</td>
+</tr>
+<tr>
+<td><code>0*10*</code></td>
+<td>Exactly one 1</td>
+</tr>
+<tr>
+<td><code>(0+1)*1(0+1)*</code></td>
+<td>At least one 1</td>
+</tr>
+<tr>
+<td><code>(a+b)*abb</code></td>
+<td>Strings ending in abb</td>
+</tr>
+<tr>
+<td><code>(00)*</code></td>
+<td>Even number of 0s (only 0s)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Identities:</strong> ε* = ε; (a*)* = a*; a + a = a; ∅* = ε; aε = a; a∅ = ∅.</li>
+<li><strong>Kleene's theorem:</strong> regular expressions, DFAs and NFAs all describe exactly the <strong>regular languages</strong>.</li>
+<li>Regular languages are <strong>closed</strong> under union, intersection, complement, concatenation, Kleene star, reversal and difference.</li>
+<li><strong>Pumping lemma</strong> (used to prove a language is <strong>not</strong> regular): for a regular L, every long enough string s can be split as xyz with |xy| ≤ p and |y| ≥ 1 so that xyⁱz ∈ L for all i ≥ 0.</li>
+<li><strong>Not regular</strong> (they need counting or memory): <strong>{0ⁿ1ⁿ | n ≥ 0}</strong>, balanced parentheses, {ww^R}, {aⁿ | n is prime}.</li>
+</ul>
+<h2 id="context-free-grammars-and-pdas">Context-free grammars and PDAs</h2>
+<p>A <strong>CFG</strong> G = (V, T, P, S): variables, terminals, productions of the form <strong>A → α</strong> (a single variable on the left), and a start symbol.</p>
+<ul>
+<li><strong>Derivations:</strong> leftmost or rightmost. A <strong>parse tree</strong> shows the structure.</li>
+<li><strong>Ambiguous grammar:</strong> some string has <strong>more than one parse tree</strong> (or leftmost derivation). E.g. E → E + E | E * E | id is ambiguous for id + id * id. Ambiguity is removed by encoding precedence and associativity.</li>
+<li><strong>Normal forms:</strong>
+<ul>
+<li><strong>Chomsky Normal Form (CNF):</strong> A → BC or A → a. A string of length n has a derivation of exactly <strong>2n − 1</strong> steps.</li>
+<li><strong>Greibach Normal Form (GNF):</strong> A → aα.</li>
+</ul>
+</li>
+<li>A <strong>pushdown automaton (PDA)</strong> is a finite automaton plus a <strong>stack</strong>. PDAs accept exactly the <strong>context-free languages</strong>.
+<ul>
+<li><strong>Non-deterministic PDAs are more powerful than deterministic ones.</strong> For example, {ww^R} needs non-determinism.</li>
+<li>DCFLs are the basis of parsers.</li>
+</ul>
+</li>
+<li><strong>Examples:</strong> {0ⁿ1ⁿ} is context-free; <strong>{aⁿbⁿcⁿ} is not</strong> (it is context-sensitive).</li>
+<li><strong>Closure:</strong> CFLs are closed under <strong>union, concatenation and Kleene star</strong>, but <strong>not under intersection or complement</strong>. CFL ∩ regular is still a CFL.</li>
+<li><strong>CYK algorithm:</strong> membership testing for a CNF grammar in <strong>O(n³)</strong>.</li>
+</ul>
+<h2 id="turing-machines-and-the-chomsky-hierarchy">Turing machines and the Chomsky hierarchy</h2>
+<p>A <strong>Turing machine</strong> has an infinite tape, a read/write head and finite control. It can compute anything that is computable: the <strong>Church–Turing thesis</strong>.</p>
+<ul>
+<li>Multi-tape and non-deterministic TMs have the <strong>same power</strong> as the basic TM.</li>
+<li>A <strong>Universal Turing Machine</strong> can simulate any other TM. It is the theoretical basis of the stored-program computer.</li>
+<li>A <strong>linear bounded automaton (LBA)</strong> is a TM whose tape is limited to the input. It accepts context-sensitive languages.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Chomsky type</th>
+<th>Grammar</th>
+<th>Language</th>
+<th>Automaton</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type 0</strong></td>
+<td>Unrestricted</td>
+<td>Recursively enumerable</td>
+<td><strong>Turing machine</strong></td>
+</tr>
+<tr>
+<td><strong>Type 1</strong></td>
+<td>Context-sensitive (|α| ≤ |β|)</td>
+<td>Context-sensitive</td>
+<td><strong>Linear bounded automaton</strong></td>
+</tr>
+<tr>
+<td><strong>Type 2</strong></td>
+<td>Context-free (A → α)</td>
+<td>Context-free</td>
+<td><strong>Pushdown automaton</strong></td>
+</tr>
+<tr>
+<td><strong>Type 3</strong></td>
+<td>Regular (A → aB or A → a)</td>
+<td>Regular</td>
+<td><strong>Finite automaton</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Each class contains the ones below it: Regular ⊂ CFL ⊂ CSL ⊂ Recursive ⊂ Recursively enumerable.</p>
+<h3 id="decidability">Decidability</h3>
+<ul>
+<li><strong>Recursive (decidable)</strong> language: a TM always halts with yes/no. <strong>Recursively enumerable</strong>: a TM halts on &quot;yes&quot; but may run forever on &quot;no&quot;.</li>
+<li>The <strong>halting problem</strong> is <strong>undecidable</strong> (Turing, 1936). So is the <strong>Post Correspondence Problem</strong>. <strong>Rice's theorem:</strong> every non-trivial property of the language a TM recognises is undecidable.</li>
+<li><strong>For CFGs:</strong>
+<ul>
+<li>Membership and emptiness are <strong>decidable</strong>.</li>
+<li>Equivalence, ambiguity and universality are <strong>undecidable</strong>.</li>
+</ul>
+</li>
+<li><strong>For regular languages</strong>, almost everything is decidable: equivalence, emptiness, membership.</li>
+</ul>
+<h2 id="compilers-overview">Compilers — overview</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Translator</th>
+<th>Converts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Compiler</strong></td>
+<td>A whole high-level program → target (machine/object) code; reports errors after analysis</td>
+</tr>
+<tr>
+<td><strong>Interpreter</strong></td>
+<td>Executes the source statement by statement (no separate object file)</td>
+</tr>
+<tr>
+<td><strong>Assembler</strong></td>
+<td>Assembly language → machine code</td>
+</tr>
+<tr>
+<td>Preprocessor</td>
+<td>Expands macros and <code>#include</code> before compilation</td>
+</tr>
+<tr>
+<td><strong>Linker</strong></td>
+<td>Combines object files and libraries into one executable</td>
+</tr>
+<tr>
+<td><strong>Loader</strong></td>
+<td>Loads the executable into memory to run</td>
+</tr>
+<tr>
+<td>Cross-compiler</td>
+<td>Produces code for a <strong>different</strong> platform (e.g. compiling on a PC for ARM microcontrollers)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>JIT (just-in-time) compilation</strong> compiles bytecode to machine code at run time (Java HotSpot, .NET, V8). <strong>Bootstrapping</strong> means writing a compiler in its own language.</p>
+<h3 id="phases-of-a-compiler">Phases of a compiler</h3>
+<pre class="hl" data-lang="text"><code class="language-text">Source code
+  → 1. Lexical analysis (scanner)        → tokens
+  → 2. Syntax analysis (parser)          → parse tree / AST
+  → 3. Semantic analysis                 → annotated tree (type checking)
+  → 4. Intermediate code generation      → three-address code
+  → 5. Code optimisation                 → better IR
+  → 6. Code generation                   → target code
+        (Symbol table and error handler are used by all phases)
+</code></pre>
+<ul>
+<li><strong>Front end</strong> (phases 1–4) depends on the <strong>source language</strong>. <strong>Back end</strong> (5–6) depends on the <strong>target machine</strong>.</li>
+<li><strong>Single-pass vs multi-pass:</strong> how many times the compiler reads the source or IR.</li>
+</ul>
+<h2 id="lexical-analysis">Lexical analysis</h2>
+<ul>
+<li>The scanner groups characters into <strong>tokens</strong>, removes whitespace and comments, and enters identifiers into the <strong>symbol table</strong>.</li>
+<li><strong>Token</strong> = a category (identifier, keyword, number, operator). <strong>Lexeme</strong> = the actual text (&quot;count&quot;). <strong>Pattern</strong> = the rule (a regex) describing the lexemes.</li>
+<li>Built with <strong>regular expressions → NFA → DFA</strong>. Tools: <strong>Lex/Flex</strong>.</li>
+<li><strong>Counting tokens:</strong>
+<ul>
+<li><code>int a = b + 10;</code> → <code>int</code>, <code>a</code>, <code>=</code>, <code>b</code>, <code>+</code>, <code>10</code>, <code>;</code> = <strong>7 tokens</strong>.</li>
+<li><code>printf(&quot;%d&quot;, x);</code> → <code>printf</code>, <code>(</code>, <code>&quot;%d&quot;</code>, <code>,</code>, <code>x</code>, <code>)</code>, <code>;</code> = <strong>7 tokens</strong>. A string literal counts as one token.</li>
+</ul>
+</li>
+</ul>
+<h2 id="syntax-analysis-parsing">Syntax analysis (parsing)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Top-down parsers</th>
+<th>Bottom-up parsers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build the tree from the root, using <strong>leftmost</strong> derivation</td>
+<td>Build from the leaves, a <strong>rightmost derivation in reverse</strong></td>
+</tr>
+<tr>
+<td>Recursive descent, <strong>predictive LL(1)</strong></td>
+<td><strong>Shift-reduce</strong>: LR(0), <strong>SLR(1)</strong>, <strong>LALR(1)</strong>, <strong>CLR(1)/LR(1)</strong>, operator precedence</td>
+</tr>
+<tr>
+<td><strong>Can't handle left recursion</strong>; need left factoring</td>
+<td>Handle a larger class of grammars</td>
+</tr>
+<tr>
+<td>Easy to write by hand</td>
+<td>Usually generated by tools: <strong>YACC/Bison</strong> (LALR)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Parser power:</strong> LR(1) ⊃ LALR(1) ⊃ SLR(1) ⊃ LR(0). Every LL(1) grammar is LR(1).</li>
+<li><strong>Conflicts</strong> in LR parsing are <strong>shift–reduce</strong> and <strong>reduce–reduce</strong>. A <strong>handle</strong> is the substring that gets reduced.</li>
+<li><strong>Eliminating left recursion:</strong> A → Aα | β becomes <strong>A → βA′, A′ → αA′ | ε</strong>.</li>
+<li><strong>Left factoring:</strong> A → αβ₁ | αβ₂ becomes A → αA′, A′ → β₁ | β₂.</li>
+</ul>
+<p><strong>FIRST and FOLLOW — solved</strong> for the classic expression grammar:</p>
+<pre class="hl" data-lang="text"><code class="language-text">E  → T E'          E' → + T E' | ε
+T  → F T'          T' → * F T' | ε
+F  → ( E ) | id
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Non-terminal</th>
+<th>FIRST</th>
+<th>FOLLOW</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E, T, F</td>
+<td>{ (, id }</td>
+<td>E: { ), $ }; T: { +, ), $ }; F: { *, +, ), $ }</td>
+</tr>
+<tr>
+<td>E′</td>
+<td>{ +, ε }</td>
+<td>{ ), $ }</td>
+</tr>
+<tr>
+<td>T′</td>
+<td>{ *, ε }</td>
+<td>{ +, ), $ }</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="semantic-analysis-intermediate-code-and-optimisation">Semantic analysis, intermediate code and optimisation</h2>
+<ul>
+<li><strong>Semantic analysis:</strong> type checking, declaration-before-use, scope rules.</li>
+<li><strong>Syntax-directed translation:</strong>
+<ul>
+<li><strong>Synthesised attributes</strong> flow up from the children.</li>
+<li><strong>Inherited attributes</strong> flow down or sideways.</li>
+<li><strong>S-attributed</strong> definitions use only synthesised attributes; <strong>L-attributed</strong> definitions allow restricted inherited ones.</li>
+</ul>
+</li>
+<li><strong>Intermediate representations:</strong> syntax tree, <strong>DAG</strong> (shares common subexpressions), <strong>three-address code</strong> (at most one operator on the right), stored as <strong>quadruples</strong>, <strong>triples</strong> or indirect triples, and SSA form.</li>
+</ul>
+<pre class="hl" data-lang="text"><code class="language-text">a = b * -c + b * -c        three-address code:
+t1 = -c                    t4 = b * t3      (with a DAG, t3/t4 reuse t1/t2)
+t2 = b * t1                t5 = t2 + t4
+t3 = -c                    a  = t5
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Optimisation</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Constant folding</strong></td>
+<td><code>x = 2 * 3</code> → <code>x = 6</code></td>
+</tr>
+<tr>
+<td>Constant propagation</td>
+<td>Replace a variable known to be constant by its value</td>
+</tr>
+<tr>
+<td><strong>Common subexpression elimination</strong></td>
+<td>Compute <code>b * -c</code> once</td>
+</tr>
+<tr>
+<td><strong>Dead code elimination</strong></td>
+<td>Remove code whose result is never used or never reached</td>
+</tr>
+<tr>
+<td>Copy propagation</td>
+<td>After <code>y = x</code>, use x instead of y</td>
+</tr>
+<tr>
+<td><strong>Loop-invariant code motion</strong></td>
+<td>Move computations that don't change out of the loop</td>
+</tr>
+<tr>
+<td><strong>Strength reduction</strong></td>
+<td><code>x * 2</code> → <code>x + x</code> or <code>x &lt;&lt; 1</code></td>
+</tr>
+<tr>
+<td>Loop unrolling</td>
+<td>Repeat the body to cut loop overhead</td>
+</tr>
+<tr>
+<td><strong>Peephole optimisation</strong></td>
+<td>Examine a small window of instructions: redundant loads/stores, unreachable code, algebraic simplification</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Basic block:</strong> a straight-line sequence with one entry and one exit. Blocks form a <strong>control-flow graph</strong>.</li>
+<li><strong>Register allocation</strong> is done by <strong>graph colouring</strong>.</li>
+<li><strong>Runtime environment:</strong>
+<ul>
+<li><strong>Activation records</strong> (stack frames) hold parameters, locals and the return address.</li>
+<li><strong>Static vs dynamic scoping.</strong></li>
+<li><strong>Parameter passing:</strong> call by value, by reference, by value-result, by name.</li>
+</ul>
+</li>
+</ul>
+<h2 id="quick-revision">Quick revision</h2>
+<ul>
+<li>Σ* includes ε; there are kⁿ strings of length n over k symbols.</li>
+<li>DFA = one move per symbol; NFA = many or ε-moves; both accept the regular languages. NFA → DFA (subset construction) needs up to 2ⁿ states.</li>
+<li>Moore output depends on the state; Mealy on the state and input.</li>
+<li>Regex precedence: star &gt; concatenation &gt; union. (0+1)*01 = strings ending in 01.</li>
+<li>{0ⁿ1ⁿ} is not regular (pumping lemma) but is context-free; {aⁿbⁿcⁿ} is not context-free.</li>
+<li>Regular languages are closed under complement and intersection; CFLs are not.</li>
+<li>Chomsky: Type 3 regular (FA), Type 2 CFL (PDA), Type 1 CSL (LBA), Type 0 RE (TM).</li>
+<li>Ambiguous grammar = more than one parse tree for some string. CNF: A → BC | a.</li>
+<li>NPDA is more powerful than DPDA; NFA = DFA in power; non-deterministic TM = TM.</li>
+<li>The halting problem and PCP are undecidable; CFG membership is decidable (CYK, O(n³)).</li>
+<li>Compiler phases: lexical → syntax → semantic → intermediate code → optimisation → code generation; symbol table throughout.</li>
+<li>Token vs lexeme vs pattern; Lex/Flex builds scanners. <code>int a = b + 10;</code> has 7 tokens.</li>
+<li>Top-down (LL) can't handle left recursion; bottom-up (LR) handles more. LALR is used by YACC/Bison. LR(1) ⊃ LALR ⊃ SLR ⊃ LR(0).</li>
+<li>Remove left recursion: A → βA′, A′ → αA′ | ε.</li>
+<li>Three-address code has at most one operator; a DAG detects common subexpressions.</li>
+<li>Constant folding, CSE, dead-code elimination, code motion, strength reduction, peephole optimisation.</li>
+<li>Linker joins object files; loader loads into memory; cross-compiler targets another platform; JIT compiles at run time.</li>
+</ul>
+
+  </div>
+  <nav class="pager"><a class="pager-prev" href="cse-se.html"><span>Previous</span>Software Engineering</a><a class="pager-next" href="cse-ai-emerging.html"><span>Next</span>AI, Machine Learning, Cloud &amp; Emerging Tech</a></nav>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-inner"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#basic-definitions">Basic definitions</a></li><li class="lvl2"><a href="#finite-automata">Finite automata</a></li><li class="lvl2"><a href="#regular-expressions-and-regular-languages">Regular expressions and regular languages</a></li><li class="lvl2"><a href="#context-free-grammars-and-pdas">Context-free grammars and PDAs</a></li><li class="lvl2"><a href="#turing-machines-and-the-chomsky-hierarchy">Turing machines and the Chomsky hierarchy</a></li><li class="lvl3"><a href="#decidability">Decidability</a></li><li class="lvl2"><a href="#compilers-overview">Compilers — overview</a></li><li class="lvl3"><a href="#phases-of-a-compiler">Phases of a compiler</a></li><li class="lvl2"><a href="#lexical-analysis">Lexical analysis</a></li><li class="lvl2"><a href="#syntax-analysis-parsing">Syntax analysis (parsing)</a></li><li class="lvl2"><a href="#semantic-analysis-intermediate-code-and-optimisation">Semantic analysis, intermediate code and optimisation</a></li><li class="lvl2"><a href="#quick-revision">Quick revision</a></li></ul></div></aside>
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="../";</script>
+<script src="../assets/data/search.js"></script>
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

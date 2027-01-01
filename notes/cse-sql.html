@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL · BHTPA AP Prep</title>
+<meta name="description" content="SQL from CREATE TABLE to window functions — clause order, joins with result counts, GROUP BY/HAVING, subqueries, set operations, views, triggers, and 15 classic exam queries, all verified on a sample database.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout has-toc">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="../index.html">This week</a>
+<a class="nav-link" href="../exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="../day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="../day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="../day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="../day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="../day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="../day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="../day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="../final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="../exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="../viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library" open><summary>Full library (optional)</summary>
+<a class="nav-link" href="../library.html">Library home</a>
+<a class="nav-link" href="../circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="../practice.html">Topic practice</a>
+<a class="nav-link" href="../pyq.html">Previous year questions</a>
+<a class="nav-link" href="../mock.html">MCQ mock tests</a>
+<a class="nav-link" href="../written.html">Written practice</a>
+<a class="nav-link" href="../review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="../notes.html">All notes</a>
+<a class="nav-link" href="../revision.html">Quick revision of all notes</a>
+<details class="nav-sub" open><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="../notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="../notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="../notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="../notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="../notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="../notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="../notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="../notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="../notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="../notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link active" href="../notes/cse-sql.html" aria-current="page">SQL</a>
+<a class="nav-link" href="../notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="../notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="../notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="../notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="../notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="../notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="../notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="../notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="../notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="../notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="../notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="../notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="../notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="../notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="../notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="../notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="../notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="../notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="../notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="../notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="../notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="../notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="../notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="../notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="../exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="../syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="../study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="../resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+
+<article class="note" data-note="cse-sql">
+  <header class="page-head">
+    <div class="crumbs"><a href="../notes.html">Notes</a><span>/</span><span class="badge s-cse">CSE &amp; Technical</span></div>
+    <h1>SQL</h1>
+    <p class="lede">SQL from CREATE TABLE to window functions — clause order, joins with result counts, GROUP BY/HAVING, subqueries, set operations, views, triggers, and 15 classic exam queries, all verified on a sample database.</p>
+    <div class="note-actions">
+      <span class="muted">≈ 7 min read</span>
+      <button class="btn done-toggle" type="button" data-note="cse-sql" aria-pressed="false">Mark as studied</button>
+      <a class="btn btn-primary" href="../practice.html?topic=cse:sql">Practice 63 MCQs</a>
+    </div>
+  </header>
+  <div class="prose">
+<h2 id="sql-at-a-glance">SQL at a glance</h2>
+<p><strong>SQL (Structured Query Language)</strong> is the standard language for relational databases (ANSI/ISO standard since 1986/87). It is <strong>declarative</strong>: you say <em>what</em> you want, and the optimiser decides <em>how</em>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Commands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DDL</td>
+<td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code>, <code>RENAME</code></td>
+</tr>
+<tr>
+<td>DML</td>
+<td><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>MERGE</code></td>
+</tr>
+<tr>
+<td>DCL</td>
+<td><code>GRANT</code>, <code>REVOKE</code></td>
+</tr>
+<tr>
+<td>TCL</td>
+<td><code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Some books list <code>SELECT</code> separately as <strong>DQL</strong> (Data Query Language).</p>
+<h3 id="common-data-types">Common data types</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Use</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CHAR(n)</code></td>
+<td>Fixed-length text</td>
+<td>Padded with spaces to n characters</td>
+</tr>
+<tr>
+<td><code>VARCHAR(n)</code></td>
+<td>Variable-length text</td>
+<td>Stores only the actual length (+ length bytes)</td>
+</tr>
+<tr>
+<td><code>INT</code>, <code>BIGINT</code>, <code>SMALLINT</code></td>
+<td>Whole numbers</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>DECIMAL(p, s)</code> / <code>NUMERIC</code></td>
+<td>Exact numbers (money)</td>
+<td><code>DECIMAL(8,2)</code> → up to 999999.99</td>
+</tr>
+<tr>
+<td><code>FLOAT</code>, <code>REAL</code>, <code>DOUBLE</code></td>
+<td>Approximate numbers</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>DATE</code>, <code>TIME</code>, <code>DATETIME</code>/<code>TIMESTAMP</code></td>
+<td>Dates and times</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>BLOB</code>, <code>TEXT</code>/<code>CLOB</code></td>
+<td>Large binary / large text</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>BOOLEAN</code></td>
+<td>TRUE/FALSE</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="null-the-source-of-many-traps">NULL — the source of many traps</h3>
+<ul>
+<li><code>NULL</code> means <em>unknown/missing</em>. It is <strong>not zero and not an empty string</strong>.</li>
+<li>Any comparison with NULL (<code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>) gives <strong>UNKNOWN</strong>, so <code>WHERE col = NULL</code> returns <strong>no rows</strong>. Use <strong><code>IS NULL</code> / <code>IS NOT NULL</code></strong>.</li>
+<li><strong>Aggregate functions ignore NULLs</strong> (except <code>COUNT(*)</code>): <code>COUNT(col)</code> counts non-NULL values; <code>AVG(col)</code> averages non-NULL values.</li>
+<li><code>COALESCE(a, b, …)</code> returns the first non-NULL argument (<code>IFNULL</code>/<code>NVL</code> in MySQL/Oracle).</li>
+</ul>
+<h2 id="the-sample-database-used-below">The sample database used below</h2>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">Department</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">dept_id</span><span class="w">   </span><span class="nb">INT</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">dept_name</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+<span class="p">);</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">emp_id</span><span class="w">     </span><span class="nb">INT</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">name</span><span class="w">       </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">50</span><span class="p">),</span>
+<span class="w">    </span><span class="n">dept_id</span><span class="w">    </span><span class="nb">INT</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">Department</span><span class="p">(</span><span class="n">dept_id</span><span class="p">),</span>
+<span class="w">    </span><span class="n">salary</span><span class="w">     </span><span class="nb">INT</span><span class="p">,</span>
+<span class="w">    </span><span class="n">manager_id</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span>
+<span class="w">    </span><span class="n">hire_date</span><span class="w">  </span><span class="nb">DATE</span>
+<span class="p">);</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>emp_id</th>
+<th>name</th>
+<th>dept_id</th>
+<th>salary</th>
+<th>manager_id</th>
+<th>hire_date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Rahim</td>
+<td>10</td>
+<td>60000</td>
+<td>NULL</td>
+<td>2019-03-01</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Karim</td>
+<td>10</td>
+<td>45000</td>
+<td>1</td>
+<td>2020-07-15</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Salma</td>
+<td>20</td>
+<td>50000</td>
+<td>NULL</td>
+<td>2018-01-10</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Nadia</td>
+<td>20</td>
+<td>52000</td>
+<td>3</td>
+<td>2021-05-20</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Tanvir</td>
+<td>30</td>
+<td>70000</td>
+<td>NULL</td>
+<td>2017-11-11</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Arif</td>
+<td>10</td>
+<td>45000</td>
+<td>1</td>
+<td>2022-02-01</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Mitu</td>
+<td>NULL</td>
+<td>30000</td>
+<td>NULL</td>
+<td>2023-06-30</td>
+</tr>
+</tbody>
+</table></div>
+<p>Department: (10, ICT), (20, HR), (30, Finance), (40, Research). Note that <strong>Mitu has no department</strong> and <strong>Research has no employees</strong>. Every result quoted below was produced by actually running the query.</p>
+<h2 id="ddl-creating-and-changing-tables">DDL — creating and changing tables</h2>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">Student</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">roll</span><span class="w">      </span><span class="nb">INT</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">name</span><span class="w">      </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">email</span><span class="w">     </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span><span class="w"> </span><span class="k">UNIQUE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">cgpa</span><span class="w">      </span><span class="nb">DECIMAL</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">cgpa</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="mi">4</span><span class="p">),</span>
+<span class="w">    </span><span class="n">dept_id</span><span class="w">   </span><span class="nb">INT</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">    </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">dept_id</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">Department</span><span class="p">(</span><span class="n">dept_id</span><span class="p">)</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="k">NULL</span>
+<span class="p">);</span>
+
+<span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">Student</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="n">phone</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">15</span><span class="p">);</span><span class="w">          </span><span class="c1">-- add a column</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">Student</span><span class="w"> </span><span class="k">DROP</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">phone</span><span class="p">;</span><span class="w">              </span><span class="c1">-- remove a column</span>
+<span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">Student</span><span class="w"> </span><span class="k">RENAME</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">Learner</span><span class="p">;</span><span class="w">              </span><span class="c1">-- rename table (syntax varies)</span>
+<span class="k">DROP</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">Learner</span><span class="p">;</span><span class="w">                                 </span><span class="c1">-- remove table + data + structure</span>
+</code></pre>
+<p><strong>Constraints:</strong> <code>PRIMARY KEY</code> (unique + not null), <code>FOREIGN KEY … REFERENCES</code>, <code>UNIQUE</code>, <code>NOT NULL</code>, <code>CHECK</code>, <code>DEFAULT</code>. Referential actions: <code>ON DELETE CASCADE | SET NULL | RESTRICT | NO ACTION</code>.</p>
+<h3 id="delete-vs-truncate-vs-drop-asked-in-almost-every-exam">DELETE vs TRUNCATE vs DROP — asked in almost every exam</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>DELETE</code></th>
+<th><code>TRUNCATE</code></th>
+<th><code>DROP</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>DML</td>
+<td>DDL</td>
+<td>DDL</td>
+</tr>
+<tr>
+<td>Removes</td>
+<td>Selected rows (<code>WHERE</code> allowed)</td>
+<td>All rows</td>
+<td>Whole table (data + structure + indexes)</td>
+</tr>
+<tr>
+<td><code>WHERE</code> clause</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Rollback</td>
+<td>Yes (logged row by row)</td>
+<td>Usually no (minimal logging, auto-commit in most DBMSs)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Triggers fire</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Slower</td>
+<td>Faster</td>
+<td>Fastest</td>
+</tr>
+<tr>
+<td>Table structure</td>
+<td>Kept</td>
+<td>Kept</td>
+<td>Removed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="dml-inserting-updating-deleting">DML — inserting, updating, deleting</h2>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">Department</span><span class="w"> </span><span class="p">(</span><span class="n">dept_id</span><span class="p">,</span><span class="w"> </span><span class="n">dept_name</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="s1">'Audit'</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">Department</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="s1">'Legal'</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="mi">70</span><span class="p">,</span><span class="w"> </span><span class="s1">'Store'</span><span class="p">);</span><span class="w">   </span><span class="c1">-- multi-row insert</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">Archive</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">hire_date</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="s1">'2019-01-01'</span><span class="p">;</span>
+
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">salary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">salary</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1</span><span class="p">.</span><span class="mi">10</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">dept_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w">   </span><span class="c1">-- 10% raise for ICT</span>
+<span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">emp_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
+</code></pre>
+<div class="callout callout-warn"><div class="callout-title">Forgetting WHERE</div>
+<p><code>UPDATE Employee SET salary = 0;</code> or <code>DELETE FROM Employee;</code> without <code>WHERE</code> changes <strong>every row</strong>.</p>
+</div>
+<h2 id="select-clause-order-and-execution-order">SELECT — clause order and execution order</h2>
+<p><strong>Written order:</strong> <code>SELECT</code> → <code>FROM</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <code>ORDER BY</code> → <code>LIMIT</code></p>
+<p><strong>Logical execution order:</strong> <code>FROM</code> (and <code>JOIN</code>) → <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <code>SELECT</code> → <code>DISTINCT</code> → <code>ORDER BY</code> → <code>LIMIT/OFFSET</code></p>
+<p>That is why a column alias defined in <code>SELECT</code> <strong>can</strong> be used in <code>ORDER BY</code> but <strong>not</strong> in <code>WHERE</code>, and why aggregates can't appear in <code>WHERE</code> (use <code>HAVING</code>).</p>
+<h3 id="filtering">Filtering</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Example</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BETWEEN a AND b</code></td>
+<td><code>salary BETWEEN 45000 AND 52000</code></td>
+<td><strong>Inclusive</strong> on both ends → Arif, Karim, Nadia, Salma</td>
+</tr>
+<tr>
+<td><code>IN (…)</code></td>
+<td><code>dept_id IN (10, 20)</code></td>
+<td>Matches any value in the list</td>
+</tr>
+<tr>
+<td><code>LIKE</code></td>
+<td><code>name LIKE 'S%'</code></td>
+<td><code>%</code> = any number of characters, <code>_</code> = exactly one character</td>
+</tr>
+<tr>
+<td><code>LIKE '_a%'</code></td>
+<td>second letter is &quot;a&quot;</td>
+<td>Rahim, Karim, Salma, Nadia, Tanvir → <strong>5 rows</strong></td>
+</tr>
+<tr>
+<td><code>IS NULL</code></td>
+<td><code>dept_id IS NULL</code></td>
+<td>→ Mitu (while <code>dept_id = NULL</code> returns <strong>nothing</strong>)</td>
+</tr>
+<tr>
+<td><code>AND</code>, <code>OR</code>, <code>NOT</code></td>
+<td>—</td>
+<td><code>AND</code> binds tighter than <code>OR</code> (use brackets)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Other clauses: <code>DISTINCT</code> removes duplicate rows; <code>ORDER BY salary DESC, name ASC</code> (ASC is the default); limiting rows: <code>LIMIT 5</code> (MySQL/PostgreSQL/SQLite), <code>TOP 5</code> (SQL Server), <code>FETCH FIRST 5 ROWS ONLY</code> (standard/Oracle 12c+), <code>ROWNUM</code> (old Oracle).</p>
+<h2 id="aggregates-group-by-and-having">Aggregates, GROUP BY and HAVING</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Result on the sample table</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>COUNT(*)</code></td>
+<td><strong>7</strong> (all rows)</td>
+</tr>
+<tr>
+<td><code>COUNT(dept_id)</code></td>
+<td><strong>6</strong> (Mitu's NULL ignored)</td>
+</tr>
+<tr>
+<td><code>COUNT(manager_id)</code></td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td><code>COUNT(DISTINCT salary)</code></td>
+<td><strong>6</strong> (45000 appears twice)</td>
+</tr>
+<tr>
+<td><code>SUM(salary)</code></td>
+<td><strong>352000</strong></td>
+</tr>
+<tr>
+<td><code>AVG(salary)</code></td>
+<td><strong>50285.71</strong></td>
+</tr>
+<tr>
+<td><code>MAX(salary)</code> / <code>MIN(salary)</code></td>
+<td>70000 / 30000</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">SELECT</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">dept_name</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total</span><span class="p">,</span><span class="w"> </span><span class="k">AVG</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">salary</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">avg_sal</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">Department</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">dept_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">dept_id</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">dept_name</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>dept_name</th>
+<th>total</th>
+<th>avg_sal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ICT</td>
+<td>3</td>
+<td>50000</td>
+</tr>
+<tr>
+<td>HR</td>
+<td>2</td>
+<td>51000</td>
+</tr>
+<tr>
+<td>Finance</td>
+<td>1</td>
+<td>70000</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Every non-aggregated column in <code>SELECT</code> must appear in <code>GROUP BY</code>.</li>
+<li><strong><code>WHERE</code> filters rows before grouping; <code>HAVING</code> filters groups after grouping.</strong> <code>HAVING COUNT(*) &gt; 1</code> → HR and ICT.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>WHERE</th>
+<th>HAVING</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filters individual rows</td>
+<td>Filters groups</td>
+</tr>
+<tr>
+<td>Before <code>GROUP BY</code></td>
+<td>After <code>GROUP BY</code></td>
+</tr>
+<tr>
+<td>Cannot use aggregate functions</td>
+<td>Usually uses aggregate functions</td>
+</tr>
+<tr>
+<td>Works with SELECT, UPDATE, DELETE</td>
+<td>Used with SELECT (with GROUP BY)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-exam"><div class="callout-title">Aggregates on an empty set</div>
+<p><code>SELECT MAX(salary) FROM Employee WHERE dept_id = 99</code> returns <strong>one row containing NULL</strong>, while <code>SELECT COUNT(*) … WHERE dept_id = 99</code> returns <strong>0</strong>.</p>
+</div>
+<h2 id="joins">Joins</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Join</th>
+<th>Returns</th>
+<th>Rows on the sample data (Employee ⋈ Department on dept_id)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INNER JOIN</code></td>
+<td>Only matching pairs</td>
+<td><strong>6</strong> (Mitu and Research excluded)</td>
+</tr>
+<tr>
+<td><code>LEFT [OUTER] JOIN</code></td>
+<td>All rows of the left table + matches (NULLs where none)</td>
+<td><strong>7</strong> (Mitu with NULL dept_name)</td>
+</tr>
+<tr>
+<td><code>RIGHT [OUTER] JOIN</code></td>
+<td>All rows of the right table + matches</td>
+<td><strong>7</strong> (6 matches + Research with NULL employee)</td>
+</tr>
+<tr>
+<td><code>FULL [OUTER] JOIN</code></td>
+<td>All rows of both</td>
+<td><strong>8</strong></td>
+</tr>
+<tr>
+<td><code>CROSS JOIN</code></td>
+<td>Cartesian product</td>
+<td><strong>7 × 4 = 28</strong></td>
+</tr>
+<tr>
+<td><code>SELF JOIN</code></td>
+<td>A table joined with itself</td>
+<td>e.g. employee with manager</td>
+</tr>
+<tr>
+<td><code>NATURAL JOIN</code></td>
+<td>Join on all same-named columns automatically</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="c1">-- Employees with their department names (including Mitu, who has none)</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">dept_name</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="n">e</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">Department</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">dept_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">dept_id</span><span class="p">;</span>
+
+<span class="c1">-- Self join: employees earning more than their own manager  → Nadia</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">name</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="n">e</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">manager_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">emp_id</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">salary</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">m</span><span class="p">.</span><span class="n">salary</span><span class="p">;</span>
+</code></pre>
+<div class="callout callout-tip"><div class="callout-title">Visualising joins</div>
+<p>INNER = intersection of the two circles; LEFT = whole left circle; RIGHT = whole right circle; FULL = both circles. An equi-join uses <code>=</code>; a theta join uses any comparison; a non-equi join uses <code>&lt;</code>, <code>&gt;</code>, <code>BETWEEN</code>, etc.</p>
+</div>
+<h2 id="subqueries">Subqueries</h2>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="c1">-- Scalar subquery: second highest salary  → 60000</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="k">MAX</span><span class="p">(</span><span class="n">salary</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">second_highest</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">Employee</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">salary</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">MAX</span><span class="p">(</span><span class="n">salary</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Employee</span><span class="p">);</span>
+
+<span class="c1">-- Correlated subquery: earning more than their department's average  → Rahim, Nadia</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">name</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="n">e</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">salary</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">AVG</span><span class="p">(</span><span class="n">x</span><span class="p">.</span><span class="n">salary</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="n">dept_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">dept_id</span><span class="p">);</span>
+
+<span class="c1">-- NOT EXISTS: departments with no employees  → Research</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">dept_name</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">Department</span><span class="w"> </span><span class="n">d</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">dept_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">dept_id</span><span class="p">);</span>
+</code></pre>
+<ul>
+<li>A <strong>correlated</strong> subquery refers to the outer query and runs once per outer row; a non-correlated one runs once.</li>
+<li><code>IN</code> compares with a list; <code>EXISTS</code> only checks whether any row exists (often faster, and safe with NULLs — <strong><code>NOT IN</code> returns nothing if the subquery list contains a NULL</strong>).</li>
+<li><code>&gt; ALL (subquery)</code> = greater than every value; <code>&gt; ANY (subquery)</code> = greater than at least one.</li>
+<li>A subquery in <code>FROM</code> is a <em>derived table</em>; <code>WITH name AS (…)</code> defines a <strong>CTE</strong> (common table expression), and <code>WITH RECURSIVE</code> handles hierarchies.</li>
+</ul>
+<h2 id="set-operations">Set operations</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Result</th>
+<th>Duplicates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UNION</code></td>
+<td>Rows in either query</td>
+<td><strong>Removed</strong></td>
+</tr>
+<tr>
+<td><code>UNION ALL</code></td>
+<td>Rows in either query</td>
+<td><strong>Kept</strong> (faster)</td>
+</tr>
+<tr>
+<td><code>INTERSECT</code></td>
+<td>Rows in both</td>
+<td>Removed</td>
+</tr>
+<tr>
+<td><code>EXCEPT</code> / <code>MINUS</code> (Oracle)</td>
+<td>Rows in the first but not the second</td>
+<td>Removed</td>
+</tr>
+</tbody>
+</table></div>
+<p>The queries must have the <strong>same number of columns with compatible types</strong>. Example: ICT salaries (60000, 45000, 45000) <code>UNION</code> HR salaries (50000, 52000) → <strong>4 rows</strong>; with <code>UNION ALL</code> → <strong>5 rows</strong>.</p>
+<h2 id="window-analytic-functions">Window (analytic) functions</h2>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">salary</span><span class="p">,</span>
+<span class="w">       </span><span class="n">RANK</span><span class="p">()</span><span class="w">       </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">salary</span><span class="w"> </span><span class="k">DESC</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">rk</span><span class="p">,</span>
+<span class="w">       </span><span class="n">DENSE_RANK</span><span class="p">()</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">salary</span><span class="w"> </span><span class="k">DESC</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">drk</span><span class="p">,</span>
+<span class="w">       </span><span class="n">ROW_NUMBER</span><span class="p">()</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">salary</span><span class="w"> </span><span class="k">DESC</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">rn</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">Employee</span><span class="p">;</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>name</th>
+<th>salary</th>
+<th>RANK</th>
+<th>DENSE_RANK</th>
+<th>ROW_NUMBER</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tanvir</td>
+<td>70000</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Rahim</td>
+<td>60000</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Nadia</td>
+<td>52000</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Salma</td>
+<td>50000</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Karim</td>
+<td>45000</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Arif</td>
+<td>45000</td>
+<td>5</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Mitu</td>
+<td>30000</td>
+<td><strong>7</strong></td>
+<td><strong>6</strong></td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>RANK</code> leaves gaps after ties, <code>DENSE_RANK</code> does not, <code>ROW_NUMBER</code> is always unique. <code>PARTITION BY</code> restarts the numbering for each group (e.g. per department).</p>
+<h2 id="views-indexes-and-other-objects">Views, indexes and other objects</h2>
+<ul>
+<li><strong>View</strong> — a stored query that acts as a virtual table: <code>CREATE VIEW ict_staff AS SELECT name, salary FROM Employee WHERE dept_id = 10;</code>. Uses: security (hide columns), simplicity, logical independence. A view stores <strong>no data</strong> (except a <strong>materialised view</strong>, which stores the result and must be refreshed).</li>
+<li><strong>Index</strong> — <code>CREATE INDEX idx_emp_dept ON Employee(dept_id);</code> speeds up searching and joining but slows down INSERT/UPDATE/DELETE and uses space. <code>CREATE UNIQUE INDEX</code> also enforces uniqueness.</li>
+<li><strong>Stored procedure</strong> — precompiled named block of SQL that can take parameters (<code>CALL</code> / <code>EXEC</code>). <strong>Function</strong> — returns a value and can be used inside queries.</li>
+<li><strong>Trigger</strong> — code that runs automatically <code>BEFORE</code>/<code>AFTER</code> an <code>INSERT</code>, <code>UPDATE</code> or <code>DELETE</code> on a table (e.g. for audit logging).</li>
+<li><strong>Cursor</strong> — processes a result set row by row inside procedures.</li>
+<li><strong>Sequence / AUTO_INCREMENT / IDENTITY</strong> — generate key values automatically.</li>
+</ul>
+<h2 id="dcl-and-tcl">DCL and TCL</h2>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="p">,</span><span class="w"> </span><span class="k">INSERT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">clerk</span><span class="p">;</span>
+<span class="k">REVOKE</span><span class="w"> </span><span class="k">INSERT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">clerk</span><span class="p">;</span>
+
+<span class="k">START</span><span class="w"> </span><span class="k">TRANSACTION</span><span class="p">;</span><span class="w">                 </span><span class="c1">-- BEGIN in some systems</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">Account</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">bal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bal</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">500</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="n">SAVEPOINT</span><span class="w"> </span><span class="n">s1</span><span class="p">;</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">Account</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">bal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bal</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">500</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="k">ROLLBACK</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">s1</span><span class="p">;</span><span class="w">                    </span><span class="c1">-- undo back to the savepoint</span>
+<span class="k">COMMIT</span><span class="p">;</span><span class="w">                            </span><span class="c1">-- make changes permanent</span>
+</code></pre>
+<h2 id="15-classic-exam-queries">15 classic exam queries</h2>
+<ol>
+<li><strong>Second highest salary:</strong> <code>SELECT MAX(salary) FROM Employee WHERE salary &lt; (SELECT MAX(salary) FROM Employee);</code> → 60000.</li>
+<li><strong>N-th highest salary (here 3rd):</strong> <code>SELECT DISTINCT salary FROM Employee ORDER BY salary DESC LIMIT 1 OFFSET 2;</code> → 52000. (In general <code>OFFSET N-1</code>, or use <code>DENSE_RANK() = N</code>.)</li>
+<li><strong>Employees per department:</strong> <code>SELECT dept_id, COUNT(*) FROM Employee GROUP BY dept_id;</code></li>
+<li><strong>Departments with more than one employee:</strong> <code>… GROUP BY dept_id HAVING COUNT(*) &gt; 1;</code></li>
+<li><strong>Highest salary in each department:</strong> <code>SELECT dept_id, MAX(salary) FROM Employee GROUP BY dept_id;</code></li>
+<li><strong>Employees earning more than their manager:</strong> self join (see Joins) → Nadia.</li>
+<li><strong>Employees above their department average:</strong> correlated subquery → Rahim, Nadia.</li>
+<li><strong>Find duplicate values:</strong> <code>SELECT salary, COUNT(*) FROM Employee GROUP BY salary HAVING COUNT(*) &gt; 1;</code> → 45000 (2).</li>
+<li><strong>Delete duplicates but keep one:</strong> <code>DELETE FROM T WHERE id NOT IN (SELECT MIN(id) FROM T GROUP BY dup_col);</code></li>
+<li><strong>Departments without employees:</strong> <code>LEFT JOIN … WHERE e.emp_id IS NULL</code> or <code>NOT EXISTS</code> → Research.</li>
+<li><strong>Names starting with 'S' / with second letter 'a':</strong> <code>LIKE 'S%'</code> → Salma; <code>LIKE '_a%'</code> → 5 names.</li>
+<li><strong>Employees with no department:</strong> <code>WHERE dept_id IS NULL</code> → Mitu.</li>
+<li><strong>Top 2 earners in each department:</strong> <code>DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) &lt;= 2</code> in a subquery.</li>
+<li><strong>Raise ICT salaries by 10%:</strong> <code>UPDATE Employee SET salary = salary * 1.1 WHERE dept_id = (SELECT dept_id FROM Department WHERE dept_name = 'ICT');</code></li>
+<li><strong>Employees hired after 2020, newest first:</strong> <code>SELECT name, hire_date FROM Employee WHERE hire_date &gt; '2020-12-31' ORDER BY hire_date DESC;</code></li>
+</ol>
+<div class="callout callout-exam"><div class="callout-title">Written-exam advice</div>
+<p>For a written SQL question, first write the table schema you assume, then the query with keywords in capitals, aligned clause by clause. Mention which rows the result would contain if sample data is given — examiners reward that.</p>
+</div>
+<h2 id="quick-revision">Quick revision</h2>
+<ul>
+<li>SQL is declarative. DDL, DML, DCL, TCL; <code>TRUNCATE</code> is DDL, <code>DELETE</code> is DML.</li>
+<li>Written order: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY. Execution: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY.</li>
+<li><code>= NULL</code> never matches; use <code>IS NULL</code>. Aggregates ignore NULLs; <code>COUNT(*)</code> counts all rows.</li>
+<li><code>BETWEEN</code> is inclusive. <code>%</code> = many characters, <code>_</code> = one character in LIKE.</li>
+<li>WHERE filters rows; HAVING filters groups; aggregates are not allowed in WHERE.</li>
+<li>INNER = matches only; LEFT/RIGHT keep all of one side; FULL keeps both; CROSS = m × n rows.</li>
+<li>UNION removes duplicates; UNION ALL keeps them; column counts must match.</li>
+<li><code>NOT IN</code> with a NULL in the subquery returns no rows — prefer <code>NOT EXISTS</code>.</li>
+<li>RANK leaves gaps after ties; DENSE_RANK doesn't; ROW_NUMBER is unique.</li>
+<li>DELETE (rows, rollback possible, triggers fire) vs TRUNCATE (all rows, fast) vs DROP (whole table).</li>
+<li>PRIMARY KEY = UNIQUE + NOT NULL; one primary key per table, many UNIQUE constraints allowed.</li>
+<li>A view is a stored query (virtual table); a materialised view stores data.</li>
+<li>An index speeds up reads but slows down writes.</li>
+<li>Second highest salary: <code>MAX(salary) WHERE salary &lt; (SELECT MAX(salary) …)</code>.</li>
+<li><code>GRANT</code>/<code>REVOKE</code> manage privileges; <code>COMMIT</code>/<code>ROLLBACK</code>/<code>SAVEPOINT</code> manage transactions.</li>
+</ul>
+
+  </div>
+  <nav class="pager"><a class="pager-prev" href="cse-dbms.html"><span>Previous</span>Database Management Systems</a><a class="pager-next" href="cse-os.html"><span>Next</span>Operating Systems</a></nav>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-inner"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#sql-at-a-glance">SQL at a glance</a></li><li class="lvl3"><a href="#common-data-types">Common data types</a></li><li class="lvl3"><a href="#null-the-source-of-many-traps">NULL — the source of many traps</a></li><li class="lvl2"><a href="#the-sample-database-used-below">The sample database used below</a></li><li class="lvl2"><a href="#ddl-creating-and-changing-tables">DDL — creating and changing tables</a></li><li class="lvl3"><a href="#delete-vs-truncate-vs-drop-asked-in-almost-every-exam">DELETE vs TRUNCATE vs DROP — asked in almost every exam</a></li><li class="lvl2"><a href="#dml-inserting-updating-deleting">DML — inserting, updating, deleting</a></li><li class="lvl2"><a href="#select-clause-order-and-execution-order">SELECT — clause order and execution order</a></li><li class="lvl3"><a href="#filtering">Filtering</a></li><li class="lvl2"><a href="#aggregates-group-by-and-having">Aggregates, GROUP BY and HAVING</a></li><li class="lvl2"><a href="#joins">Joins</a></li><li class="lvl2"><a href="#subqueries">Subqueries</a></li><li class="lvl2"><a href="#set-operations">Set operations</a></li><li class="lvl2"><a href="#window-analytic-functions">Window (analytic) functions</a></li><li class="lvl2"><a href="#views-indexes-and-other-objects">Views, indexes and other objects</a></li><li class="lvl2"><a href="#dcl-and-tcl">DCL and TCL</a></li><li class="lvl2"><a href="#15-classic-exam-queries">15 classic exam queries</a></li><li class="lvl2"><a href="#quick-revision">Quick revision</a></li></ul></div></aside>
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="../";</script>
+<script src="../assets/data/search.js"></script>
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

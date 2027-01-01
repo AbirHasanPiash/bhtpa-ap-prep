@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 4: Data structures, OOP and English writing · BHTPA AP Prep</title>
+<meta name="description" content="By tonight you can convert infix to postfix, draw a search tree, explain OOP with one program, and fill an English essay from a skeleton that fits almost any topic.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-day">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="index.html">This week</a>
+<a class="nav-link" href="exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link active" href="day-4.html" aria-current="page" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library"><summary>Full library (optional)</summary>
+<a class="nav-link" href="library.html">Library home</a>
+<a class="nav-link" href="circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="practice.html">Topic practice</a>
+<a class="nav-link" href="pyq.html">Previous year questions</a>
+<a class="nav-link" href="mock.html">MCQ mock tests</a>
+<a class="nav-link" href="written.html">Written practice</a>
+<a class="nav-link" href="review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="notes.html">All notes</a>
+<a class="nav-link" href="revision.html">Quick revision of all notes</a>
+<details class="nav-sub"><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+<article class="day" data-day="4">
+<header class="page-head day-head">
+  <p class="day-kicker">Day 4 of 7 · Sun 27 Dec</p>
+  <h1>Data structures, OOP and English writing</h1>
+  <p class="lede">By tonight you can convert infix to postfix, draw a search tree, explain OOP with one program, and fill an English essay from a skeleton that fits almost any topic.</p>
+  <ol class="day-steps"><li data-step="learn"><a href="#b-learn">Learn</a></li><li data-step="write"><a href="#b-write">Write on paper</a></li><li data-step="english"><a href="#b-english">English</a></li><li data-step="gk"><a href="#b-gk">GK and quiz</a></li></ol>
+  <p class="muted small day-time">About 3 hours in 4 blocks. One block is open at a time; the rest can wait.</p>
+</header>
+<details class="blk" id="b-learn" data-block="learn" data-min="45">
+<summary><span class="blk-no">1</span><span class="blk-t"><span class="blk-label">Learn</span><span class="blk-title">Structures, sorting, trees and the four OOP ideas</span></span><span class="blk-min">45 min</span></summary>
+<div class="blk-body">
+<div class="blk-timer"><button type="button" class="btn btn-sm" data-timer>Start 45-minute timer</button><span class="blk-clock" aria-live="off"></span></div>
+<div class="prose"><h3 id="1-which-structure-and-what-it-is-for">1. Which structure, and what it is for</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>How it works</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stack</td>
+<td>last in, first out (LIFO)</td>
+<td>function calls and recursion, undo, checking brackets</td>
+</tr>
+<tr>
+<td>Queue</td>
+<td>first in, first out (FIFO)</td>
+<td>printer jobs, CPU scheduling, BFS</td>
+</tr>
+<tr>
+<td>Circular queue</td>
+<td>the end joins the start, so freed places are used again</td>
+<td>buffers, round robin</td>
+</tr>
+<tr>
+<td>Linked list</td>
+<td>nodes joined by pointers</td>
+<td>data that grows and shrinks often</td>
+</tr>
+<tr>
+<td>Heap</td>
+<td>the largest (or smallest) value stays at the root</td>
+<td>priority queue</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Array or linked list?</strong> An array gives any element at once, in O(1), but its size is fixed and inserting means shifting. A linked list grows freely and inserts by changing pointers, but you must walk to reach an element.</p>
+<p><strong>Singly or doubly?</strong> A singly linked node holds data and <code>next</code>. A doubly linked node also holds <code>prev</code>, so it moves both ways and deletes more easily, at the cost of more memory.</p>
+<h3 id="2-time-complexity">2. Time complexity</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Best</th>
+<th>Average</th>
+<th>Worst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear search</td>
+<td>O(1)</td>
+<td>O(n)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td><strong>Binary search</strong> (sorted data only)</td>
+<td>O(1)</td>
+<td>O(log n)</td>
+<td><strong>O(log n)</strong></td>
+</tr>
+<tr>
+<td>Bubble sort, insertion sort</td>
+<td>O(n)</td>
+<td>O(n²)</td>
+<td>O(n²)</td>
+</tr>
+<tr>
+<td>Selection sort</td>
+<td>O(n²)</td>
+<td>O(n²)</td>
+<td>O(n²)</td>
+</tr>
+<tr>
+<td><strong>Merge sort</strong></td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td><strong>O(n log n)</strong></td>
+</tr>
+<tr>
+<td><strong>Quick sort</strong></td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td><strong>O(n²)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Merge sort never gets worse than n log n, but it needs O(n) extra space. Quick sort becomes O(n²) when the pivot is always the smallest or largest value.</p>
+<h3 id="3-infix-to-postfix-with-a-stack">3. Infix to postfix, with a stack</h3>
+<ol>
+<li>A letter or number: write it down.</li>
+<li><code>(</code>: push it.</li>
+<li><code>)</code>: pop and write until you meet <code>(</code>.</li>
+<li>An operator: pop every operator of the <strong>same or higher</strong> priority, stopping at <code>(</code>. Then push the new one. (For <code>^</code> pop only higher priority, because it groups from the right.)</li>
+<li>At the end, pop everything that is left.</li>
+</ol>
+<p>Example: <code>A * (B + C) - D</code></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Read</th>
+<th>Stack</th>
+<th>Written so far</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td></td>
+<td>A</td>
+</tr>
+<tr>
+<td>*</td>
+<td>*</td>
+<td>A</td>
+</tr>
+<tr>
+<td>(</td>
+<td>* (</td>
+<td>A</td>
+</tr>
+<tr>
+<td>B</td>
+<td>* (</td>
+<td>A B</td>
+</tr>
+<tr>
+<td>+</td>
+<td>* ( +</td>
+<td>A B</td>
+</tr>
+<tr>
+<td>C</td>
+<td>* ( +</td>
+<td>A B C</td>
+</tr>
+<tr>
+<td>)</td>
+<td>*</td>
+<td>A B C +</td>
+</tr>
+<tr>
+<td>−</td>
+<td>−</td>
+<td>A B C + *</td>
+</tr>
+<tr>
+<td>D</td>
+<td>−</td>
+<td>A B C + * D</td>
+</tr>
+<tr>
+<td>end</td>
+<td></td>
+<td><strong>A B C + * D −</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>To work out a postfix expression:</strong> push numbers. At an operator, pop two values, apply it (the value popped second goes on the left), and push the result.</p>
+<h3 id="4-binary-search-tree">4. Binary search tree</h3>
+<p>Smaller goes left, larger goes right. Insert 50, 30, 70, 20, 40, 60, 80:</p>
+<pre class="hl" data-lang="text"><code class="language-text">         50
+       /    \
+     30      70
+    /  \    /  \
+  20   40  60   80
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Traversal</th>
+<th>Order</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inorder</td>
+<td>left, root, right</td>
+<td>20 30 40 50 60 70 80 (always sorted)</td>
+</tr>
+<tr>
+<td>Preorder</td>
+<td>root, left, right</td>
+<td>50 30 20 40 70 60 80</td>
+</tr>
+<tr>
+<td>Postorder</td>
+<td>left, right, root</td>
+<td>20 40 30 60 80 70 50</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="5-the-four-oop-ideas-in-one-java-program">5. The four OOP ideas in one Java program</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Meaning</th>
+<th>Where it is below</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encapsulation</td>
+<td>keep data and its methods together, and hide the data</td>
+<td><code>private double basic</code></td>
+</tr>
+<tr>
+<td>Inheritance</td>
+<td>a class takes over the members of another</td>
+<td><code>Programmer extends Employee</code></td>
+</tr>
+<tr>
+<td>Polymorphism</td>
+<td>one call, different behaviour for each object</td>
+<td><code>e.total()</code> runs the right <code>bonus()</code></td>
+</tr>
+<tr>
+<td>Abstraction</td>
+<td>show what it does, hide how</td>
+<td><code>abstract double bonus()</code></td>
+</tr>
+</tbody>
+</table></div>
+<pre class="hl" data-lang="java"><code class="language-java"><span class="kd">abstract</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Employee</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">basic</span><span class="p">;</span><span class="w">                         </span><span class="c1">// encapsulation</span>
+<span class="w">    </span><span class="n">Employee</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">basic</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">basic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">basic</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="nf">getBasic</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">basic</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">abstract</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">bonus</span><span class="p">();</span><span class="w">                      </span><span class="c1">// abstraction</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="nf">total</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">basic</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">bonus</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Programmer</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="p">{</span><span class="w">               </span><span class="c1">// inheritance</span>
+<span class="w">    </span><span class="n">Programmer</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">basic</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kd">super</span><span class="p">(</span><span class="n">basic</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="nf">bonus</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">getBasic</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.20</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">  </span><span class="c1">// overriding</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Officer</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Officer</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">basic</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kd">super</span><span class="p">(</span><span class="n">basic</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="nf">bonus</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">getBasic</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.10</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Employee</span><span class="o">[]</span><span class="w"> </span><span class="n">staff</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Programmer</span><span class="p">(</span><span class="mi">44000</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Officer</span><span class="p">(</span><span class="mi">44000</span><span class="p">)</span><span class="w"> </span><span class="p">};</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Employee</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">staff</span><span class="p">)</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="na">total</span><span class="p">());</span><span class="w">        </span><span class="c1">// polymorphism: the right bonus() runs</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<pre class="hl" data-lang="text"><code class="language-text">52800.0
+48400.0
+</code></pre>
+<h3 id="6-two-comparisons-that-repeat">6. Two comparisons that repeat</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Overloading</th>
+<th>Overriding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same name, <strong>different parameters</strong></td>
+<td>Same name, <strong>same parameters</strong></td>
+</tr>
+<tr>
+<td>Usually in one class</td>
+<td>In a parent class and its child</td>
+</tr>
+<tr>
+<td>Chosen by the compiler (compile time)</td>
+<td>Chosen by the object (run time)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Abstract class</th>
+<th>Interface</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Can have fields, constructors and finished methods</td>
+<td>Lists methods to be written (since Java 8 also <code>default</code> methods with a body); fields are constants</td>
+</tr>
+<tr>
+<td>A class can extend only <strong>one</strong></td>
+<td>A class can implement <strong>many</strong></td>
+</tr>
+<tr>
+<td>Says what something <strong>is</strong></td>
+<td>Says what something <strong>can do</strong></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="blk-foot"><button type="button" class="btn btn-primary" data-done="learn">Done, open the next block</button></div>
+</div>
+</details>
+<details class="blk" id="b-write" data-block="write" data-min="50">
+<summary><span class="blk-no">2</span><span class="blk-t"><span class="blk-label">Write on paper</span><span class="blk-title">Six answers: search, stack, tree, sort, OOP</span></span><span class="blk-min">50 min</span></summary>
+<div class="blk-body">
+<div class="blk-timer"><button type="button" class="btn btn-sm" data-timer>Start 50-minute timer</button><span class="blk-clock" aria-live="off"></span></div>
+<div class="written-item" id="s-d4-1" data-marks="10">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d4-1" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 1 <span class="badge">10 marks</span></div><p>Write a C program for binary search. What must be true of the array? How many comparisons are needed at most for 1,000,000 items? <strong>(11 minutes)</strong></p><p class="seen"><b>Seen in</b> BEPZA 2023, Teletalk 2023, Bangladesh Bank SO(IT) 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>Logic:</strong> the array must be <strong>sorted</strong>. Compare the key with the middle element. If it is smaller, search the left half; if larger, the right half.</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">binarySearch</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[],</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">high</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">low</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">high</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">low</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">high</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">low</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">mid</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="n">low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="n">high</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span><span class="w"> </span><span class="mi">34</span><span class="p">,</span><span class="w"> </span><span class="mi">47</span><span class="p">,</span><span class="w"> </span><span class="mi">59</span><span class="p">,</span><span class="w"> </span><span class="mi">66</span><span class="p">,</span><span class="w"> </span><span class="mi">72</span><span class="p">},</span><span class="w"> </span><span class="n">key</span><span class="p">;</span>
+<span class="w">    </span><span class="n">scanf</span><span class="p">(</span><span class="s">"%d"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">key</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">binarySearch</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pos</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">-1</span><span class="p">)</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"Not found</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"Found at index %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<pre class="hl" data-lang="text"><code class="language-text">Input: 59
+Found at index 6
+</code></pre>
+<p>Trace for 59: mid = 4 (34, too small), then mid = 6 (59, found).</p>
+<p>Each step halves the data, so the time is <strong>O(log n)</strong>. For 1,000,000 items at most <strong>20</strong> comparisons are needed, because 2²⁰ = 1,048,576.</p></div></details>
+</div>
+<div class="written-item" id="s-d4-2" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d4-2" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 2 <span class="badge">5 marks</span></div><p>(a) Convert <code>(A + B) * C − D / E</code> to postfix, showing the stack. (b) Work out the postfix expression <code>5 3 2 * + 4 −</code>. <strong>(7 minutes)</strong></p><p class="seen"><b>Seen in</b> BB AP 2016, Sonali-Janata Officer (IT) 2024</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>(a)</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Read</th>
+<th>Stack</th>
+<th>Written</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(</td>
+<td>(</td>
+<td></td>
+</tr>
+<tr>
+<td>A</td>
+<td>(</td>
+<td>A</td>
+</tr>
+<tr>
+<td>+</td>
+<td>( +</td>
+<td>A</td>
+</tr>
+<tr>
+<td>B</td>
+<td>( +</td>
+<td>A B</td>
+</tr>
+<tr>
+<td>)</td>
+<td></td>
+<td>A B +</td>
+</tr>
+<tr>
+<td>*</td>
+<td>*</td>
+<td>A B +</td>
+</tr>
+<tr>
+<td>C</td>
+<td>*</td>
+<td>A B + C</td>
+</tr>
+<tr>
+<td>−</td>
+<td>−</td>
+<td>A B + C *</td>
+</tr>
+<tr>
+<td>D</td>
+<td>−</td>
+<td>A B + C * D</td>
+</tr>
+<tr>
+<td>/</td>
+<td>− /</td>
+<td>A B + C * D</td>
+</tr>
+<tr>
+<td>E</td>
+<td>− /</td>
+<td>A B + C * D E</td>
+</tr>
+<tr>
+<td>end</td>
+<td></td>
+<td><strong>A B + C * D E / −</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>(b)</strong> Push 5, 3, 2. At <code>*</code>: 3 × 2 = 6. At <code>+</code>: 5 + 6 = 11. Push 4. At <code>−</code>: 11 − 4 = <strong>7</strong>.</p></div></details>
+</div>
+<div class="written-item" id="s-d4-3" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d4-3" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 3 <span class="badge">5 marks</span></div><p>Insert <strong>45, 20, 60, 10, 30, 70, 25</strong> into an empty binary search tree. Draw it and write the three traversals. <strong>(6 minutes)</strong></p><p class="seen"><b>Seen in</b> Combined Bank AP Oct 2026, Combined Bank SO(IT) MCQs</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><pre class="hl" data-lang="text"><code class="language-text">          45
+        /    \
+      20      60
+     /  \       \
+   10    30      70
+        /
+      25
+</code></pre>
+<ul>
+<li>Inorder: 10, 20, 25, 30, 45, 60, 70</li>
+<li>Preorder: 45, 20, 10, 30, 25, 60, 70</li>
+<li>Postorder: 10, 25, 30, 20, 70, 60, 45</li>
+</ul>
+<p><strong>Check yourself:</strong> the inorder result must come out sorted. If it doesn't, the tree is wrong.</p></div></details>
+</div>
+<div class="written-item" id="s-d4-4" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d4-4" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 4 <span class="badge">5 marks</span></div><p>Sort <strong>29, 10, 14, 37, 13</strong> with bubble sort. Show the list after every pass. <strong>(5 minutes)</strong></p><p class="seen"><b>Seen in</b> BPSC AP 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><ul>
+<li>Pass 1: 10, 14, 29, 13, <strong>37</strong></li>
+<li>Pass 2: 10, 14, 13, <strong>29, 37</strong></li>
+<li>Pass 3: 10, 13, <strong>14, 29, 37</strong></li>
+<li>Pass 4: 10, 13, 14, 29, 37 (no swap, so stop)</li>
+</ul>
+<p>After each pass the largest remaining value has reached its final place. Worst case O(n²). With the &quot;no swap&quot; check, an already sorted list takes only O(n).</p></div></details>
+</div>
+<div class="written-item" id="s-d4-5" data-marks="10">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d4-5" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 5 <span class="badge">10 marks</span></div><p>Explain the four main features of object-oriented programming, with an example of each. <strong>(12 minutes)</strong></p><p class="seen"><b>Seen in</b> TSS 2022, BB AP 2016, BPSC AP 2023, Combined Bank SO(IT) 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>Object-oriented programming builds software from <strong>objects</strong>. A class is the design; an object is one real item made from it.</p>
+<ol>
+<li><strong>Encapsulation:</strong> data and the methods that use it stay in one class, and the data is hidden with <code>private</code>. Example: <code>balance</code> in a <code>BankAccount</code> can change only through <code>deposit()</code> and <code>withdraw()</code>.</li>
+<li><strong>Inheritance:</strong> a new class takes over the members of an existing one, so code is reused. Example: <code>class Programmer extends Employee</code>.</li>
+<li><strong>Polymorphism:</strong> the same call behaves differently for different objects. Example: <code>area()</code> gives πr² for a <code>Circle</code> and l × w for a <code>Rectangle</code>. Overloading decides at compile time, overriding at run time.</li>
+<li><strong>Abstraction:</strong> only what is needed is shown; the details stay hidden. Example: you call <code>pay()</code> on a <code>PaymentMethod</code> without knowing whether it uses a card or a mobile wallet.</li>
+</ol>
+<pre class="hl" data-lang="java"><code class="language-java"><span class="kd">abstract</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Shape</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">abstract</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">area</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Circle</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Shape</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">r</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Circle</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="nf">area</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">Math</span><span class="p">.</span><span class="na">PI</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">r</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<p>This short program shows all four: <code>private r</code> (encapsulation), <code>extends</code> (inheritance), <code>area()</code> (polymorphism) and <code>abstract</code> (abstraction).</p></div></details>
+</div>
+<div class="written-item" id="s-d4-6" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d4-6" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 6 <span class="badge">5 marks</span></div><p>Differentiate method overloading and method overriding with an example. <strong>(6 minutes)</strong></p><p class="seen"><b>Seen in</b> TSS 2022, Sonali-Janata Officer (IT) 2024, RAKUB 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Overloading</th>
+<th>Overriding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same method name, different parameters</td>
+<td>Same name and same parameters</td>
+</tr>
+<tr>
+<td>Within one class (or a child class)</td>
+<td>In a child class, replacing the parent's method</td>
+</tr>
+<tr>
+<td>Decided at compile time</td>
+<td>Decided at run time</td>
+</tr>
+<tr>
+<td>Return type alone can't make the difference</td>
+<td>Return type must be the same, or a subtype</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="hl" data-lang="java"><code class="language-java"><span class="kd">class</span> <span class="nc">Calculator</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// overloading</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Animal</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="nf">sound</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"..."</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span> <span class="nc">Dog</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Animal</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="nf">sound</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"Bark"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">                  </span><span class="c1">// overriding</span>
+<span class="p">}</span>
+</code></pre></div></details>
+</div>
+<div class="blk-foot"><button type="button" class="btn btn-primary" data-done="write">Done, open the next block</button></div>
+</div>
+</details>
+<details class="blk" id="b-english" data-block="english" data-min="45">
+<summary><span class="blk-no">3</span><span class="blk-t"><span class="blk-label">English</span><span class="blk-title">One essay skeleton that fits almost any topic</span></span><span class="blk-min">45 min</span></summary>
+<div class="blk-body">
+<div class="blk-timer"><button type="button" class="btn btn-sm" data-timer>Start 45-minute timer</button><span class="blk-clock" aria-live="off"></span></div>
+<div class="prose"><p>Essay topics in these papers are nearly always about technology and society: e-governance, AI and jobs, social media, online banking, digital citizenship. So learn <strong>one skeleton</strong> and change the content.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Paragraph</th>
+<th>What it says</th>
+<th>Useful opening</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Introduction</td>
+<td>what the topic is, and why it matters in Bangladesh</td>
+<td><em>E-governance means …</em></td>
+</tr>
+<tr>
+<td>2. Present picture</td>
+<td>two or three real examples</td>
+<td><em>The most visible change is in …</em></td>
+</tr>
+<tr>
+<td>3. Benefits</td>
+<td>three points: First, Secondly, Thirdly</td>
+<td><em>It has brought three main benefits.</em></td>
+</tr>
+<tr>
+<td>4. Problems</td>
+<td>two or three points</td>
+<td><em>However, serious problems remain.</em></td>
+</tr>
+<tr>
+<td>5. Way forward</td>
+<td>one solution for each problem</td>
+<td><em>To solve these problems, the government should …</em></td>
+</tr>
+<tr>
+<td>6. Conclusion</td>
+<td>your opinion in two sentences</td>
+<td><em>In conclusion, …</em></td>
+</tr>
+</tbody>
+</table></div>
+<p>Aim for about 250 words in 20 minutes. Read this model once, slowly.</p>
+<div class="callout callout-info"><div class="callout-title">Model: The impact of e-governance in Bangladesh (Combined Bank SO(IT) 2026)</div>
+<p>E-governance means using information technology to deliver public services and to make the government more open to its people. In Bangladesh it has changed the way citizens deal with public offices.</p>
+<p>The most visible change is in everyday services. People now apply online for passports, birth certificates and land mutation, and submit income tax returns from home. Government purchases go through the e-GP portal. Those without a computer can use a Union Digital Centre, and anyone can call 333 for information.</p>
+<p>It has brought three main benefits. First, it saves time and money, because people do not have to visit an office again and again. Secondly, it reduces corruption, since an online application leaves a record and needs no middleman. Thirdly, it gives the government reliable data for planning. This progress is visible abroad too: in the UN E-Government Development Index 2026 Bangladesh ranked 97th among 194 countries, up from 100th in 2024.</p>
+<p>However, serious problems remain. Many people in villages have slow Internet or no suitable device. Older citizens often lack digital skills. Different offices still use separate systems that do not share data, and leaks of personal information damage public trust.</p>
+<p>To solve these problems, the government should take broadband to every union, train both citizens and officers, connect the separate databases, and strictly enforce the Personal Data Protection Act of 2026.</p>
+<p>In conclusion, e-governance has made public services faster and more transparent, but its benefits do not yet reach everyone. If access, skills and security improve together, it can become the strongest tool for good governance in Bangladesh.</p>
+</div>
+</div>
+<div class="written-item" id="s-d4-7" data-marks="15">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d4-7" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 7 <span class="badge">15 marks</span></div><p>Write an essay: <strong>Digital Citizenship on Social Media</strong>. Use the skeleton. <strong>(20 minutes)</strong></p><p class="seen"><b>Seen in</b> BPSC AP 2026, real topic</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>Digital citizenship means using the Internet, and especially social media, in a responsible, safe and respectful way. As millions of Bangladeshis now spend part of every day on Facebook, YouTube and messaging apps, it has become as important as good behaviour in the street.</p>
+<p>Social media has clear value. People learn new skills from free videos, small traders sell their products through pages, and families stay in touch across borders. In times of flood or accident, volunteers use it to collect blood, money and relief within hours.</p>
+<p>Good digital citizens help in three ways. First, they check a story before sharing it, so rumours do not spread. Secondly, they respect others and take no part in bullying or hate speech. Thirdly, they protect personal information, both their own and that of other people.</p>
+<p>However, serious problems remain. False news and edited pictures travel faster than the truth. Women and children are often harassed online. Fraudsters steal passwords through fake links, and many young people lose hours of study and sleep to endless scrolling.</p>
+<p>To solve these problems, schools should teach digital literacy along with other subjects. Parents should guide children by example. Platforms should remove harmful content quickly, and the Cyber Protection Act of 2026 should be used fairly against real offenders, without limiting free speech.</p>
+<p>In conclusion, social media is only a tool, and its effect depends on the people who use it. If each of us thinks before posting, the online world can become a safe and useful place for everyone.</p>
+<p><strong>Mark yourself:</strong> six paragraphs (3), three clear benefits and problems (6), a real example from Bangladesh (2), correct tense and articles (4).</p></div></details>
+</div>
+<div class="written-item" id="s-d4-8" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d4-8" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 8 <span class="badge">5 marks</span></div><p>Write a letter to the editor of a newspaper against widespread corruption. <strong>(8 minutes)</strong></p><p class="seen"><b>Seen in</b> BPSC AP 2026, real question</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>2 January 2027</p>
+<p>The Editor</p>
+<p>The Daily Star, Dhaka</p>
+<p><strong>Subject: Corruption must be checked now</strong></p>
+<p>Sir,</p>
+<p>Through your newspaper I would like to draw attention to the corruption that has spread into almost every part of our life.</p>
+<p>People often have to pay extra for services that should be free or cheap, for example in land offices, hospitals and licence offices. As a result honest people suffer, the poor go without service, and trust in the government falls.</p>
+<p>Three steps can help quickly. Every public service should be applied and paid for online, so that no middleman is needed. The Anti-Corruption Commission should act against offenders of every rank. The law should protect people who report corruption.</p>
+<p>I request you to publish this letter so that the authorities take proper steps.</p>
+<p>Yours faithfully,</p>
+<p>A citizen, Dhaka</p>
+<p><strong>Note:</strong> don't put your real name, address or roll number inside an answer. Write &quot;A citizen&quot; or the name the question gives.</p></div></details>
+</div>
+<div class="recall"><div class="recall-head"><b>Phrases from real papers: meaning, then make a sentence</b><span class="muted small">10 cards</span><button type="button" class="btn btn-sm" data-recall aria-pressed="false">Show all answers</button></div><details class="rc"><summary>all and sundry</summary><div class="rc-a">everyone. <em>His door is open to all and sundry.</em></div></details><details class="rc"><summary>to be taken aback</summary><div class="rc-a">to be surprised or shocked. <em>I was taken aback by the news.</em></div></details><details class="rc"><summary>to keep up with</summary><div class="rc-a">to move at the same speed as. <em>We must keep up with new technology.</em></div></details><details class="rc"><summary>to lose track of</summary><div class="rc-a">to stop knowing about. <em>I lost track of time while coding.</em></div></details><details class="rc"><summary>to die in harness</summary><div class="rc-a">to die while still working. <em>The old teacher died in harness.</em></div></details><details class="rc"><summary>by leaps and bounds</summary><div class="rc-a">very quickly. <em>The ICT sector is growing by leaps and bounds.</em></div></details><details class="rc"><summary>to give vent to</summary><div class="rc-a">to express a strong feeling. <em>She gave vent to her anger.</em></div></details><details class="rc"><summary>a kangaroo court</summary><div class="rc-a">an unfair, illegal trial. <em>The villagers held a kangaroo court.</em></div></details><details class="rc"><summary>an apple of discord</summary><div class="rc-a">a cause of quarrel. <em>The land was an apple of discord between the brothers.</em></div></details><details class="rc"><summary>sine die</summary><div class="rc-a">with no date fixed. <em>The meeting was adjourned sine die.</em></div></details></div>
+<div class="prose"><div class="callout callout-tip"><div class="callout-title">Two habits that save marks</div>
+<p>In an essay or letter write <em>do not</em> and <em>cannot</em>, never <em>don't</em> and <em>can't</em>.</p>
+<p>For comprehension, read the questions first, then the passage. Answer in your own words, one or two full sentences each. Copying a whole line from the passage loses marks.</p>
+</div>
+</div>
+<div class="blk-foot"><button type="button" class="btn btn-primary" data-done="english">Done, open the next block</button></div>
+</div>
+</details>
+<details class="blk" id="b-gk" data-block="gk" data-min="40">
+<summary><span class="blk-no">4</span><span class="blk-t"><span class="blk-label">GK and quiz</span><span class="blk-title">The world, then 25 questions</span></span><span class="blk-min">40 min</span></summary>
+<div class="blk-body">
+<div class="blk-timer"><button type="button" class="btn btn-sm" data-timer>Start 40-minute timer</button><span class="blk-clock" aria-live="off"></span></div>
+<div class="recall"><div class="recall-head"><b>জাতিসংঘ</b><span class="muted small">10 cards</span><button type="button" class="btn btn-sm" data-recall aria-pressed="false">Show all answers</button></div><details class="rc"><summary>জাতিসংঘ কবে প্রতিষ্ঠিত হয়? সদর দপ্তর কোথায়?</summary><div class="rc-a">২৪ অক্টোবর ১৯৪৫; নিউইয়র্ক</div></details><details class="rc"><summary>জাতিসংঘের সদস্য কয়টি? সর্বশেষ সদস্য কোনটি?</summary><div class="rc-a">১৯৩টি; দক্ষিণ সুদান (২০১১)</div></details><details class="rc"><summary>নিরাপত্তা পরিষদের স্থায়ী সদস্য কারা?</summary><div class="rc-a">যুক্তরাষ্ট্র, যুক্তরাজ্য, ফ্রান্স, রাশিয়া, চীন</div></details><details class="rc"><summary>জাতিসংঘের মহাসচিব কে?</summary><div class="rc-a">আন্তোনিও গুতেরেস, ৩১ ডিসেম্বর ২০২৬ পর্যন্ত। এরপর তত্ত্বাবধায়ক হিসেবে গায়ানার ক্যাথরিন পোলার্ডের নাম সুপারিশ করেছে নিরাপত্তা পরিষদ। <strong>১ জানুয়ারি খবর দেখে নিশ্চিত হোন।</strong></div></details><details class="rc"><summary>সাধারণ পরিষদের ৮১তম অধিবেশনের সভাপতি কে?</summary><div class="rc-a">ড. খলিলুর রহমান (বাংলাদেশ)</div></details><details class="rc"><summary>আন্তর্জাতিক বিচার আদালত (ICJ) কোথায়?</summary><div class="rc-a">দ্য হেগ, নেদারল্যান্ডস (১৫ জন বিচারক)</div></details><details class="rc"><summary>সর্বজনীন মানবাধিকার ঘোষণা কবে?</summary><div class="rc-a">১০ ডিসেম্বর ১৯৪৮</div></details><details class="rc"><summary>UNESCO, FAO, IAEA-এর সদর দপ্তর কোথায়?</summary><div class="rc-a">প্যারিস; রোম; ভিয়েনা</div></details><details class="rc"><summary>WHO, ILO, ITU, WTO-এর সদর দপ্তর কোথায়?</summary><div class="rc-a">চারটিই জেনেভা</div></details><details class="rc"><summary>IMF ও বিশ্বব্যাংকের সদর দপ্তর কোথায়?</summary><div class="rc-a">ওয়াশিংটন ডিসি (ব্রেটন উডস সম্মেলন, ১৯৪৪)</div></details></div>
+<div class="recall"><div class="recall-head"><b>সংস্থা ও ভূগোল</b><span class="muted small">10 cards</span><button type="button" class="btn btn-sm" data-recall aria-pressed="false">Show all answers</button></div><details class="rc"><summary>সার্ক কবে, কোথায় প্রতিষ্ঠিত হয়? সচিবালয় কোথায়?</summary><div class="rc-a">৮ ডিসেম্বর ১৯৮৫, ঢাকা; কাঠমান্ডু (সদস্য ৮)</div></details><details class="rc"><summary>বিমসটেকের সচিবালয় কোথায়? সদস্য কয়টি?</summary><div class="rc-a">ঢাকা; ৭টি</div></details><details class="rc"><summary>আসিয়ানের ১১তম সদস্য কোন দেশ?</summary><div class="rc-a">পূর্ব তিমুর (অক্টোবর ২০২৫)</div></details><details class="rc"><summary>ওআইসি, ন্যাটো, এডিবির সদর দপ্তর কোথায়?</summary><div class="rc-a">জেদ্দা; ব্রাসেলস; ম্যানিলা</div></details><details class="rc"><summary>ব্রিকস (BRICS) নামের পাঁচ দেশ কোনগুলো?</summary><div class="rc-a">ব্রাজিল, রাশিয়া, ভারত, চীন, দক্ষিণ আফ্রিকা</div></details><details class="rc"><summary>সুয়েজ খাল কোন দুই সাগরকে যুক্ত করে?</summary><div class="rc-a">ভূমধ্যসাগর ও লোহিত সাগর</div></details><details class="rc"><summary>পানামা খাল কোন দুই মহাসাগরকে যুক্ত করে?</summary><div class="rc-a">আটলান্টিক ও প্রশান্ত</div></details><details class="rc"><summary>কুরিল দ্বীপপুঞ্জ নিয়ে বিরোধ কাদের?</summary><div class="rc-a">জাপান ও রাশিয়া</div></details><details class="rc"><summary>এলিসি প্রাসাদ কার বাসভবন?</summary><div class="rc-a">ফ্রান্সের প্রেসিডেন্টের</div></details><details class="rc"><summary>কোন দেশের সংবিধানকে 'শান্তি সংবিধান' বলা হয়?</summary><div class="rc-a">জাপান</div></details></div>
+<div class="sprint-quiz" id="sprint-quiz"></div>
+<div class="blk-foot"><button type="button" class="btn btn-primary" data-done="gk">Finish the day</button></div>
+</div>
+</details>
+<div class="day-end" id="day-end" hidden><h2>Day 4 is done</h2>
+<p>Stop here. Sleep helps today's work stay in your memory, so don't start another topic tonight.</p>
+<div class="btn-row"><a class="btn btn-primary" href="index.html">Back to the week</a><a class="btn" href="day-5.html">Look at Day 5: OS, digital logic and Bangla writing</a></div></div>
+</article>
+  </main>
+  
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="";</script>
+<script src="assets/data/search.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/data/sprint.js"></script>
+<script src="assets/data/sprint-quiz.js"></script>
+<script src="assets/js/quiz.js"></script>
+<script src="assets/js/sprint.js"></script>
+</body>
+</html>

@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI, Machine Learning, Cloud &amp; Emerging Tech · BHTPA AP Prep</title>
+<meta name="description" content="AI foundations and search (A*, minimax), machine learning types, algorithms and metrics (solved confusion matrix), deep learning and LLMs, cloud computing (IaaS/PaaS/SaaS, virtualisation, containers), big data, IoT, blockchain, 5G, quantum computing and other 4IR technologies.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout has-toc">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="../index.html">This week</a>
+<a class="nav-link" href="../exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="../day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="../day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="../day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="../day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="../day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="../day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="../day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="../final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="../exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="../viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library" open><summary>Full library (optional)</summary>
+<a class="nav-link" href="../library.html">Library home</a>
+<a class="nav-link" href="../circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="../practice.html">Topic practice</a>
+<a class="nav-link" href="../pyq.html">Previous year questions</a>
+<a class="nav-link" href="../mock.html">MCQ mock tests</a>
+<a class="nav-link" href="../written.html">Written practice</a>
+<a class="nav-link" href="../review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="../notes.html">All notes</a>
+<a class="nav-link" href="../revision.html">Quick revision of all notes</a>
+<details class="nav-sub" open><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="../notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="../notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="../notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="../notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="../notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="../notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="../notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="../notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="../notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="../notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="../notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="../notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="../notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="../notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="../notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="../notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="../notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link active" href="../notes/cse-ai-emerging.html" aria-current="page">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="../notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="../notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="../notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="../notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="../notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="../notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="../notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="../notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="../notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="../notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="../notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="../notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="../notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="../notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="../notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="../notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="../notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="../exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="../syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="../study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="../resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+
+<article class="note" data-note="cse-ai-emerging">
+  <header class="page-head">
+    <div class="crumbs"><a href="../notes.html">Notes</a><span>/</span><span class="badge s-cse">CSE &amp; Technical</span></div>
+    <h1>AI, Machine Learning, Cloud &amp; Emerging Tech</h1>
+    <p class="lede">AI foundations and search (A*, minimax), machine learning types, algorithms and metrics (solved confusion matrix), deep learning and LLMs, cloud computing (IaaS/PaaS/SaaS, virtualisation, containers), big data, IoT, blockchain, 5G, quantum computing and other 4IR technologies.</p>
+    <div class="note-actions">
+      <span class="muted">≈ 10 min read</span>
+      <button class="btn done-toggle" type="button" data-note="cse-ai-emerging" aria-pressed="false">Mark as studied</button>
+      <a class="btn btn-primary" href="../practice.html?topic=cse:ai-ml,cse:cloud-emerging">Practice 81 MCQs</a>
+    </div>
+  </header>
+  <div class="prose">
+<h2 id="artificial-intelligence-foundations">Artificial intelligence — foundations</h2>
+<ul>
+<li><strong>Alan Turing</strong> proposed the <strong>Turing Test</strong> (1950). <strong>John McCarthy</strong> coined the term <strong>&quot;Artificial Intelligence&quot;</strong> at the <strong>Dartmouth conference (1956)</strong> and created <strong>LISP</strong>. <strong>Prolog</strong> is the other classic AI language (logic programming).</li>
+<li><strong>Narrow (weak) AI</strong> does specific tasks (chess, face recognition, chatbots); <strong>general (strong) AI</strong> would match human intelligence across tasks; <strong>super-intelligence</strong> would exceed it.</li>
+<li>An <strong>intelligent agent</strong> perceives its environment through sensors and acts through actuators. Agents are specified with <strong>PEAS</strong>: Performance measure, Environment, Actuators, Sensors.</li>
+</ul>
+<h3 id="search">Search</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Search type</th>
+<th>Algorithms</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Uninformed (blind)</strong></td>
+<td>BFS, DFS, uniform-cost, depth-limited, iterative deepening</td>
+<td>BFS is complete and optimal for equal step costs</td>
+</tr>
+<tr>
+<td><strong>Informed (heuristic)</strong></td>
+<td>Greedy best-first, <strong>A*</strong></td>
+<td><strong>A*</strong>: f(n) = g(n) + h(n) (cost so far + estimated cost to goal). It is <strong>optimal if h is admissible</strong> (never overestimates)</td>
+</tr>
+<tr>
+<td><strong>Adversarial (games)</strong></td>
+<td><strong>Minimax</strong>, <strong>alpha–beta pruning</strong></td>
+<td>Alpha–beta skips branches that can't change the decision</td>
+</tr>
+<tr>
+<td>Local search</td>
+<td><strong>Hill climbing</strong> (can get stuck at local maxima), simulated annealing, <strong>genetic algorithms</strong> (selection, crossover, mutation)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Knowledge and reasoning:</strong></p>
+<ul>
+<li>Representations: propositional and <strong>first-order logic</strong>, semantic networks, frames, production rules.</li>
+<li><strong>Expert systems:</strong> knowledge base + inference engine (MYCIN for medical diagnosis, DENDRAL for chemistry).</li>
+<li><strong>Forward chaining</strong> (data-driven) vs <strong>backward chaining</strong> (goal-driven).</li>
+<li><strong>Fuzzy logic</strong> (Lotfi Zadeh, 1965): truth values range over [0, 1] instead of just true/false. It is used in washing machines and air-conditioners.</li>
+</ul>
+<p><strong>Milestones:</strong></p>
+<ul>
+<li><strong>IBM Deep Blue</strong> beat chess champion Garry Kasparov (<strong>1997</strong>).</li>
+<li>IBM Watson won <em>Jeopardy!</em> (2011).</li>
+<li><strong>DeepMind's AlphaGo</strong> beat Lee Sedol at Go (<strong>2016</strong>).</li>
+<li><strong>AlphaFold</strong> predicted protein structures. Its creators shared the <strong>2024 Nobel Prize in Chemistry</strong>.</li>
+<li>The <strong>2024 Nobel Prize in Physics</strong> went to <strong>Hopfield and Hinton</strong> for the foundations of neural networks.</li>
+<li><strong>ChatGPT</strong> was released in <strong>November 2022</strong>.</li>
+</ul>
+<h2 id="machine-learning">Machine learning</h2>
+<p>Arthur Samuel (1959): ML gives computers the ability to learn <strong>without being explicitly programmed</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Learns from</th>
+<th>Tasks / examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Supervised</strong></td>
+<td><strong>Labelled</strong> data (input → known output)</td>
+<td><strong>Classification</strong> (spam/not spam), <strong>regression</strong> (house price)</td>
+</tr>
+<tr>
+<td><strong>Unsupervised</strong></td>
+<td><strong>Unlabelled</strong> data</td>
+<td><strong>Clustering</strong> (customer segments), dimensionality reduction, association rules (market basket)</td>
+</tr>
+<tr>
+<td>Semi-supervised</td>
+<td>A few labels + many unlabelled examples</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Reinforcement</strong></td>
+<td><strong>Rewards/penalties</strong> from interacting with an environment</td>
+<td>Game playing, robotics (Q-learning)</td>
+</tr>
+<tr>
+<td>Self-supervised</td>
+<td>Labels created from the data itself</td>
+<td>How LLMs are pre-trained (predict the next word)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Type</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear regression</td>
+<td>Supervised</td>
+<td>Predict a number</td>
+</tr>
+<tr>
+<td><strong>Logistic regression</strong></td>
+<td>Supervised</td>
+<td><strong>Classification</strong>, despite the name</td>
+</tr>
+<tr>
+<td>Decision tree, <strong>random forest</strong></td>
+<td>Supervised</td>
+<td>Classification/regression; a random forest is an ensemble of trees</td>
+</tr>
+<tr>
+<td><strong>SVM</strong> (support vector machine)</td>
+<td>Supervised</td>
+<td>Finds the maximum-margin boundary</td>
+</tr>
+<tr>
+<td><strong>k-NN</strong></td>
+<td>Supervised</td>
+<td>Class decided by the majority of the k nearest neighbours (&quot;lazy learner&quot;)</td>
+</tr>
+<tr>
+<td>Naive Bayes</td>
+<td>Supervised</td>
+<td>Probabilistic; spam filtering</td>
+</tr>
+<tr>
+<td><strong>k-means</strong></td>
+<td><strong>Unsupervised</strong></td>
+<td>Clustering into k groups</td>
+</tr>
+<tr>
+<td><strong>PCA</strong></td>
+<td>Unsupervised</td>
+<td>Dimensionality reduction</td>
+</tr>
+<tr>
+<td>Apriori</td>
+<td>Unsupervised</td>
+<td>Association rules</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Key concepts:</strong></p>
+<ul>
+<li><strong>Training / validation / test</strong> split; <strong>k-fold cross-validation</strong>.</li>
+<li><strong>Overfitting</strong>: memorises the training data, so it does poorly on new data (high <strong>variance</strong>). Fixes: more data, regularisation, simpler models, dropout.</li>
+<li><strong>Underfitting</strong>: too simple (high <strong>bias</strong>). The <strong>bias–variance trade-off</strong> balances the two.</li>
+<li><strong>Gradient descent</strong> minimises the loss step by step; the <strong>learning rate</strong> sets the step size. An <strong>epoch</strong> is one full pass over the training data.</li>
+<li><strong>Feature engineering</strong>, normalisation, and handling missing data.</li>
+</ul>
+<h3 id="evaluation-metrics-solved">Evaluation metrics — solved</h3>
+<p>Confusion matrix for 100 test emails: <strong>TP = 40, FP = 10, FN = 20, TN = 30</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Formula</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Accuracy</strong></td>
+<td>(TP + TN) / total</td>
+<td>70 / 100 = <strong>0.70</strong></td>
+</tr>
+<tr>
+<td><strong>Precision</strong></td>
+<td>TP / (TP + FP)</td>
+<td>40 / 50 = <strong>0.80</strong></td>
+</tr>
+<tr>
+<td><strong>Recall (sensitivity)</strong></td>
+<td>TP / (TP + FN)</td>
+<td>40 / 60 = <strong>0.667</strong></td>
+</tr>
+<tr>
+<td><strong>F1-score</strong></td>
+<td>2PR / (P + R)</td>
+<td><strong>0.727</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Precision</strong> matters when false positives are costly (e.g. flagging good email as spam). <strong>Recall</strong> matters when false negatives are costly (e.g. missing a disease).</li>
+<li>Regression metrics: MAE, MSE, <strong>RMSE</strong>, R². Classifiers are also compared with the <strong>ROC curve / AUC</strong>.</li>
+</ul>
+<h2 id="deep-learning-nlp-and-generative-ai">Deep learning, NLP and generative AI</h2>
+<ul>
+<li><strong>Perceptron</strong> (Rosenblatt, 1958) → multi-layer neural networks trained by <strong>backpropagation</strong>.</li>
+<li><strong>Activation functions:</strong> sigmoid, tanh, <strong>ReLU</strong> (the most common in hidden layers), <strong>softmax</strong> (multi-class output).</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Architecture</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CNN</strong> (convolutional)</td>
+<td><strong>Images</strong>: convolution + pooling layers</td>
+</tr>
+<tr>
+<td><strong>RNN / LSTM</strong></td>
+<td><strong>Sequences</strong>: text, speech, time series</td>
+</tr>
+<tr>
+<td><strong>Transformer</strong></td>
+<td>Language and more — <strong>self-attention</strong> (&quot;Attention Is All You Need&quot;, Google, <strong>2017</strong>); the basis of LLMs</td>
+</tr>
+<tr>
+<td><strong>GAN</strong> (Goodfellow, 2014)</td>
+<td>Generating realistic images: a generator vs a discriminator</td>
+</tr>
+<tr>
+<td>Autoencoder</td>
+<td>Compression, anomaly detection</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Frameworks:</strong> <strong>TensorFlow</strong> (Google), <strong>PyTorch</strong> (Meta), Keras, scikit-learn (classic ML). Training runs on <strong>GPUs</strong> (NVIDIA CUDA) and TPUs (Google).</li>
+<li><strong>NLP tasks:</strong> tokenisation, word embeddings, sentiment analysis, named-entity recognition, machine translation, chatbots, speech recognition.</li>
+<li><strong>Large language models (LLMs)</strong> — GPT, Claude, Gemini, Llama — are transformers pre-trained on huge text corpora, then fine-tuned. Related terms:
+<ul>
+<li><strong>Generative AI</strong>: creates text, images, code.</li>
+<li><strong>Prompt engineering</strong>.</li>
+<li><strong>Hallucination</strong>: confident but false output.</li>
+<li><strong>RAG (retrieval-augmented generation)</strong>: grounds answers in retrieved documents.</li>
+</ul>
+</li>
+<li><strong>Computer vision:</strong> object detection, face recognition, OCR, medical imaging.</li>
+<li><strong>AI ethics and regulation:</strong> bias and fairness, explainability, privacy, deepfakes. The <strong>EU AI Act</strong> is the world's first comprehensive AI law; it entered into force in <strong>August 2024</strong> with phased application.</li>
+</ul>
+<h2 id="cloud-computing">Cloud computing</h2>
+<p>NIST definition — <strong>5 essential characteristics</strong>:</p>
+<ol>
+<li>On-demand self-service</li>
+<li>Broad network access</li>
+<li>Resource pooling</li>
+<li><strong>Rapid elasticity</strong></li>
+<li><strong>Measured service</strong> (pay-as-you-go)</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Service model</th>
+<th>You manage</th>
+<th>Provider manages</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IaaS</strong></td>
+<td>OS, runtime, apps, data</td>
+<td>Hardware, virtualisation, network</td>
+<td><strong>AWS EC2</strong>, Azure VMs, Google Compute Engine</td>
+</tr>
+<tr>
+<td><strong>PaaS</strong></td>
+<td>Your apps and data</td>
+<td>+ OS, runtime, middleware</td>
+<td><strong>Google App Engine</strong>, Heroku, Azure App Service</td>
+</tr>
+<tr>
+<td><strong>SaaS</strong></td>
+<td>Just use it</td>
+<td>Everything</td>
+<td><strong>Gmail</strong>, Microsoft 365, Salesforce, Zoom</td>
+</tr>
+<tr>
+<td>FaaS / serverless</td>
+<td>Functions only</td>
+<td>Everything else; billed per execution</td>
+<td>AWS Lambda, Azure Functions</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Deployment models:</strong>
+<ul>
+<li><strong>Public</strong> (AWS, Azure, GCP).</li>
+<li><strong>Private</strong> (one organisation; e.g. the Bangladesh government cloud at the national data centre).</li>
+<li><strong>Hybrid</strong> (public + private).</li>
+<li><strong>Community</strong> (shared by organisations with common needs).</li>
+<li>Multi-cloud.</li>
+</ul>
+</li>
+<li><strong>Virtualisation</strong> runs multiple virtual machines on one physical server through a <strong>hypervisor</strong>:
+<ul>
+<li><strong>Type 1 (bare-metal)</strong>: VMware ESXi, Microsoft Hyper-V, KVM, Xen.</li>
+<li><strong>Type 2 (hosted)</strong>: VirtualBox, VMware Workstation.</li>
+</ul>
+</li>
+<li><strong>Containers</strong> (<strong>Docker</strong>) share the host OS kernel, so they are lighter than VMs. <strong>Kubernetes</strong> (open-sourced by Google, 2014) orchestrates containers. <strong>Microservices</strong> architecture deploys small independent services.</li>
+<li><strong>Market leaders:</strong> <strong>AWS</strong> (the largest), Microsoft Azure, Google Cloud.</li>
+<li><strong>Shared responsibility model:</strong> the provider secures the cloud itself; the customer secures what they put in it.</li>
+<li><strong>Edge / fog computing</strong> processes data near its source for low latency (IoT, autonomous vehicles).</li>
+</ul>
+<h2 id="big-data">Big data</h2>
+<ul>
+<li>The <strong>5 Vs</strong>: <strong>Volume, Velocity, Variety, Veracity, Value</strong>.</li>
+<li><strong>Hadoop</strong> (Apache; Doug Cutting) = <strong>HDFS</strong> (distributed storage) + <strong>MapReduce</strong> (batch processing). <strong>Spark</strong> processes data <strong>in memory</strong> and is much faster for iterative work. Data is often stored in NoSQL databases.</li>
+<li>A <strong>data lake</strong> stores raw data of any format. A <strong>data warehouse</strong> stores cleaned, structured data for analysis.</li>
+</ul>
+<h2 id="internet-of-things-iot">Internet of Things (IoT)</h2>
+<ul>
+<li>The term was coined by <strong>Kevin Ashton</strong> (1999). Everyday objects carry <strong>sensors and actuators</strong> and connect to the Internet.</li>
+<li><strong>Connectivity:</strong> Wi-Fi, Bluetooth Low Energy, <strong>Zigbee</strong>, LoRaWAN, NB-IoT, 4G/5G. <strong>Protocols:</strong> <strong>MQTT</strong> (lightweight publish–subscribe), CoAP.</li>
+<li><strong>Applications:</strong> smart homes, <strong>smart agriculture</strong> (soil-moisture sensors), smart cities, healthcare wearables, Industrial IoT / <strong>Industry 4.0</strong>.</li>
+</ul>
+<h2 id="blockchain-and-cryptocurrency">Blockchain and cryptocurrency</h2>
+<ul>
+<li>A <strong>blockchain</strong> is a <strong>distributed, append-only ledger</strong>. Each block contains the <strong>hash of the previous block</strong>, so tampering is evident (<strong>immutability</strong>). There is no central authority.</li>
+<li><strong>Consensus mechanisms:</strong> <strong>proof of work</strong> (Bitcoin mining) and <strong>proof of stake</strong> (Ethereum since 2022).</li>
+<li><strong>Bitcoin:</strong> &quot;Satoshi Nakamoto&quot; (white paper 2008; first block 2009). <strong>Ethereum</strong> (Vitalik Buterin, 2015) introduced <strong>smart contracts</strong>.</li>
+<li><strong>Uses:</strong> land records, supply chains, digital identity, remittances, <strong>CBDCs</strong> (central bank digital currencies), NFTs.</li>
+<li><strong>Bangladesh:</strong> Bangladesh Bank has repeatedly warned that trading in cryptocurrencies such as Bitcoin is <strong>not legal</strong>.</li>
+</ul>
+<h2 id="other-emerging-technologies-the-fourth-industrial-revolution">Other emerging technologies (the Fourth Industrial Revolution)</h2>
+<p>The term <strong>4IR</strong> was popularised by <strong>Klaus Schwab</strong> (World Economic Forum, 2016): the fusion of physical, digital and biological systems.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Technology</th>
+<th>Key facts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>5G</strong></td>
+<td>Three service types: <strong>eMBB</strong> (enhanced broadband), <strong>URLLC</strong> (≈ 1 ms latency), <strong>mMTC</strong> (massive IoT). Bangladesh's Teletalk ran a 5G trial in Dec 2021. 6G is in research</td>
+</tr>
+<tr>
+<td><strong>Quantum computing</strong></td>
+<td><strong>Qubits</strong> use <strong>superposition</strong> and <strong>entanglement</strong>. <strong>Shor's algorithm</strong> could break RSA, so NIST published <strong>post-quantum cryptography</strong> standards in <strong>2024</strong></td>
+</tr>
+<tr>
+<td><strong>AR / VR / MR</strong></td>
+<td>AR overlays digital content on the real world (Pokémon Go). VR gives full immersion (Meta Quest). The &quot;metaverse&quot; builds on these</td>
+</tr>
+<tr>
+<td><strong>Robotics</strong></td>
+<td><strong>Sophia</strong> (Hanson Robotics) was granted citizenship by Saudi Arabia (2017). Industrial robots, cobots</td>
+</tr>
+<tr>
+<td><strong>3D printing</strong></td>
+<td>Additive manufacturing layer by layer</td>
+</tr>
+<tr>
+<td><strong>Drones / UAVs</strong></td>
+<td>Mapping, delivery, agriculture</td>
+</tr>
+<tr>
+<td><strong>Digital twin</strong></td>
+<td>A virtual replica of a physical system for simulation</td>
+</tr>
+<tr>
+<td><strong>Autonomous vehicles</strong></td>
+<td>Rely on AI, LiDAR and sensor fusion</td>
+</tr>
+<tr>
+<td><strong>LEO satellite Internet</strong></td>
+<td><strong>Starlink</strong> (SpaceX) — available in Bangladesh since May 2025</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="quick-revision">Quick revision</h2>
+<ul>
+<li>&quot;AI&quot; was coined by John McCarthy (Dartmouth, 1956); Turing Test 1950; LISP and Prolog are the AI languages.</li>
+<li>A*: f = g + h; optimal with an admissible heuristic. Minimax plus alpha–beta pruning for games. Hill climbing gets stuck at local maxima.</li>
+<li>Fuzzy logic (Zadeh) uses truth values in [0, 1]. Expert systems = knowledge base + inference engine.</li>
+<li>Deep Blue 1997; AlphaGo 2016; ChatGPT Nov 2022; 2024 Nobels (Hinton/Hopfield physics; AlphaFold chemistry).</li>
+<li>Supervised = labelled data (classification/regression); unsupervised = clustering (k-means), PCA; reinforcement = rewards.</li>
+<li>Logistic regression is a classifier; k-NN is a lazy learner; random forest = an ensemble of decision trees.</li>
+<li>Overfitting = high variance; underfitting = high bias.</li>
+<li>Precision = TP/(TP+FP); recall = TP/(TP+FN); F1 = harmonic mean of the two.</li>
+<li>CNN for images, RNN/LSTM for sequences, Transformer (2017, attention) for LLMs; GAN = generator vs discriminator; ReLU is the most common activation.</li>
+<li>TensorFlow is Google's; PyTorch is Meta's. LLM hallucination; RAG; EU AI Act 2024.</li>
+<li>Cloud: IaaS (EC2), PaaS (App Engine), SaaS (Gmail), FaaS (Lambda). Public, private, hybrid, community.</li>
+<li>Type 1 hypervisor = bare metal (ESXi, Hyper-V); Type 2 = hosted (VirtualBox). Docker containers; Kubernetes orchestration.</li>
+<li>Big data 5 Vs; Hadoop = HDFS + MapReduce; Spark is in-memory.</li>
+<li>IoT coined by Kevin Ashton (1999); MQTT protocol; Zigbee and LoRa connectivity.</li>
+<li>Blockchain: hash-linked blocks, PoW/PoS; Bitcoin 2008/09 (Nakamoto); Ethereum smart contracts.</li>
+<li>5G: eMBB, URLLC (1 ms), mMTC. Qubits, superposition, entanglement; Shor's algorithm threatens RSA.</li>
+<li>4IR: Klaus Schwab (WEF). Sophia robot got Saudi citizenship in 2017.</li>
+</ul>
+
+  </div>
+  <nav class="pager"><a class="pager-prev" href="cse-toc-compiler.html"><span>Previous</span>Theory of Computation &amp; Compiler Design</a><a class="pager-next" href="cse-graphics-misc.html"><span>Next</span>Computer Graphics, Multimedia &amp; Other Gap Topics</a></nav>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-inner"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#artificial-intelligence-foundations">Artificial intelligence — foundations</a></li><li class="lvl3"><a href="#search">Search</a></li><li class="lvl2"><a href="#machine-learning">Machine learning</a></li><li class="lvl3"><a href="#evaluation-metrics-solved">Evaluation metrics — solved</a></li><li class="lvl2"><a href="#deep-learning-nlp-and-generative-ai">Deep learning, NLP and generative AI</a></li><li class="lvl2"><a href="#cloud-computing">Cloud computing</a></li><li class="lvl2"><a href="#big-data">Big data</a></li><li class="lvl2"><a href="#internet-of-things-iot">Internet of Things (IoT)</a></li><li class="lvl2"><a href="#blockchain-and-cryptocurrency">Blockchain and cryptocurrency</a></li><li class="lvl2"><a href="#other-emerging-technologies-the-fourth-industrial-revolution">Other emerging technologies (the Fourth Industrial Revolution)</a></li><li class="lvl2"><a href="#quick-revision">Quick revision</a></li></ul></div></aside>
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="../";</script>
+<script src="../assets/data/search.js"></script>
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

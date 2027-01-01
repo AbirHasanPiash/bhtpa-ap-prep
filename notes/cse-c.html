@@ -1,0 +1,1946 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C Programming · BHTPA AP Prep</title>
+<meta name="description" content="Build process, keywords, data types, operators and precedence, control flow, functions and recursion, arrays, strings, pointers, structures and unions, storage classes, dynamic memory, preprocessor, files — plus 20 verified output traps.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout has-toc">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="../index.html">This week</a>
+<a class="nav-link" href="../exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="../day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="../day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="../day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="../day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="../day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="../day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="../day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="../final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="../exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="../viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library" open><summary>Full library (optional)</summary>
+<a class="nav-link" href="../library.html">Library home</a>
+<a class="nav-link" href="../circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="../practice.html">Topic practice</a>
+<a class="nav-link" href="../pyq.html">Previous year questions</a>
+<a class="nav-link" href="../mock.html">MCQ mock tests</a>
+<a class="nav-link" href="../written.html">Written practice</a>
+<a class="nav-link" href="../review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="../notes.html">All notes</a>
+<a class="nav-link" href="../revision.html">Quick revision of all notes</a>
+<details class="nav-sub" open><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="../notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="../notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="../notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link active" href="../notes/cse-c.html" aria-current="page">C Programming</a>
+<a class="nav-link" href="../notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="../notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="../notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="../notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="../notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="../notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="../notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="../notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="../notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="../notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="../notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="../notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="../notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="../notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="../notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="../notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="../notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="../notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="../notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="../notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="../notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="../notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="../notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="../notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="../notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="../notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="../notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="../notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="../notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="../notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="../notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="../exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="../syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="../study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="../resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+
+<article class="note" data-note="cse-c">
+  <header class="page-head">
+    <div class="crumbs"><a href="../notes.html">Notes</a><span>/</span><span class="badge s-cse">CSE &amp; Technical</span></div>
+    <h1>C Programming</h1>
+    <p class="lede">Build process, keywords, data types, operators and precedence, control flow, functions and recursion, arrays, strings, pointers, structures and unions, storage classes, dynamic memory, preprocessor, files — plus 20 verified output traps.</p>
+    <div class="note-actions">
+      <span class="muted">≈ 30 min read</span>
+      <button class="btn done-toggle" type="button" data-note="cse-c" aria-pressed="false">Mark as studied</button>
+      <a class="btn btn-primary" href="../practice.html?topic=cse:prog-c">Practice 157 MCQs</a>
+    </div>
+  </header>
+  <div class="prose">
+<h2 id="c-at-a-glance">C at a glance</h2>
+<ul>
+<li>Developed by <strong>Dennis Ritchie</strong> at <strong>Bell Labs</strong> in <strong>1972</strong> to rewrite the <strong>UNIX</strong> operating system. Ancestry: <strong>BCPL</strong> (Martin Richards) → <strong>B</strong> (Ken Thompson) → <strong>C</strong>.</li>
+<li>Standards: <strong>K&amp;R C</strong> (1978 book by Kernighan &amp; Ritchie) → <strong>ANSI C / C89</strong> (= ISO C90) → <strong>C99</strong> → <strong>C11</strong> → <strong>C17</strong> → <strong>C23</strong> (latest).</li>
+<li>Procedural (structured), compiled, statically typed, <strong>case-sensitive</strong>, highly portable. It combines high-level constructs with low-level access (pointers, bit operations), so Bangladeshi exam keys call it a <strong>middle-level language</strong>.</li>
+<li>Every program needs exactly one <code>main()</code>; execution starts there. Statements end with <code>;</code>.</li>
+<li>File types: source <code>.c</code>, header <code>.h</code>, object <code>.o</code> (Linux) / <code>.obj</code> (Windows), executable <code>a.out</code> / <code>.exe</code>.</li>
+</ul>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span><span class="w">               </span><span class="cm">/* preprocessor directive: declares printf */</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w">                   </span><span class="cm">/* execution starts here */</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Hello, BHTPA!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span><span class="w">   </span><span class="cm">/* library function call */</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">                    </span><span class="cm">/* 0 = success, returned to the OS */</span>
+<span class="p">}</span>
+</code></pre>
+<h3 id="from-source-code-to-executable">From source code to executable</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Tool</th>
+<th>Input → output</th>
+<th>What happens</th>
+<th>GCC flag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Preprocessing</td>
+<td>Preprocessor (<code>cpp</code>)</td>
+<td><code>.c</code> → <code>.i</code></td>
+<td>Removes comments, expands <code>#include</code> and macros, handles <code>#if</code></td>
+<td><code>gcc -E</code></td>
+</tr>
+<tr>
+<td>2. Compilation</td>
+<td>Compiler proper</td>
+<td><code>.i</code> → <code>.s</code></td>
+<td>Checks syntax and types, translates to <strong>assembly</strong></td>
+<td><code>gcc -S</code></td>
+</tr>
+<tr>
+<td>3. Assembly</td>
+<td>Assembler (<code>as</code>)</td>
+<td><code>.s</code> → <code>.o</code></td>
+<td>Converts assembly into <strong>machine code</strong> (object file)</td>
+<td><code>gcc -c</code></td>
+</tr>
+<tr>
+<td>4. Linking</td>
+<td>Linker (<code>ld</code>)</td>
+<td><code>.o</code> + libraries → <code>a.out</code></td>
+<td>Resolves external symbols (e.g. <code>printf</code> from the C library) and builds the executable</td>
+<td><code>gcc x.o -o x</code></td>
+</tr>
+<tr>
+<td>Run time</td>
+<td><strong>Loader</strong> (part of the OS)</td>
+<td>executable → memory</td>
+<td>Loads the program into RAM and starts it</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-exam"><div class="callout-title">Frequently asked</div>
+<ul>
+<li>A missing semicolon is a <strong>compile-time (syntax) error</strong>; a function that is declared but never defined gives a <strong>linker error</strong> (&quot;undefined reference&quot;); integer division by zero is a <strong>run-time error</strong>.</li>
+<li>Macros are expanded <strong>before</strong> compilation, so they get <strong>no type checking</strong>.</li>
+<li>A <strong>compiler</strong> translates the whole program at once into machine code; an <strong>interpreter</strong> translates and executes line by line. C is a compiled language.</li>
+</ul>
+</div>
+<h3 id="tokens-identifiers-and-keywords">Tokens, identifiers and keywords</h3>
+<p>A <strong>token</strong> is the smallest meaningful unit of a program: keywords, identifiers, constants, string literals, operators and punctuators (special symbols such as <code>{ } ; ,</code>).</p>
+<p><strong>Identifier rules:</strong> only letters, digits and underscore; cannot start with a digit; no spaces or special characters (<code>#</code>, <code>-</code>, <code>@</code>); case-sensitive (<code>Sum</code> and <code>sum</code> differ); cannot be a keyword. C89 guarantees <strong>31 significant characters</strong> for internal names (C99 raised it to 63).</p>
+<ul>
+<li>Valid: <code>_count</code>, <code>sum2</code>, <code>total_marks</code>, <code>Main</code>, <code>INT</code></li>
+<li>Invalid: <code>2nd</code>, <code>roll-no</code>, <code>my var</code>, <code>int</code>, <code>No#</code></li>
+</ul>
+<p><strong>C89 has 32 keywords</strong> (all lowercase):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Keywords</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data types (12)</td>
+<td><code>char</code>, <code>int</code>, <code>float</code>, <code>double</code>, <code>void</code>, <code>short</code>, <code>long</code>, <code>signed</code>, <code>unsigned</code>, <code>struct</code>, <code>union</code>, <code>enum</code></td>
+</tr>
+<tr>
+<td>Control flow (12)</td>
+<td><code>if</code>, <code>else</code>, <code>switch</code>, <code>case</code>, <code>default</code>, <code>for</code>, <code>while</code>, <code>do</code>, <code>break</code>, <code>continue</code>, <code>goto</code>, <code>return</code></td>
+</tr>
+<tr>
+<td>Storage classes (5)</td>
+<td><code>auto</code>, <code>register</code>, <code>static</code>, <code>extern</code>, <code>typedef</code></td>
+</tr>
+<tr>
+<td>Type qualifiers (2)</td>
+<td><code>const</code>, <code>volatile</code></td>
+</tr>
+<tr>
+<td>Operator (1)</td>
+<td><code>sizeof</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>C99 added 5 (<code>inline</code>, <code>restrict</code>, <code>_Bool</code>, <code>_Complex</code>, <code>_Imaginary</code>) → 37. C11 added 7 more (<code>_Alignas</code>, <code>_Alignof</code>, <code>_Atomic</code>, <code>_Generic</code>, <code>_Noreturn</code>, <code>_Static_assert</code>, <code>_Thread_local</code>) → 44. C23 made <code>bool</code>, <code>true</code>, <code>false</code>, <code>nullptr</code>, <code>static_assert</code> and others keywords.</p>
+<div class="callout callout-warn"><div class="callout-title">Not keywords</div>
+<p><code>main</code>, <code>printf</code>, <code>scanf</code> (identifiers / library functions), <code>include</code>, <code>define</code> (preprocessor directive names), <code>NULL</code> (a macro), <code>string</code>, <code>new</code>, <code>class</code>, <code>then</code>, and <code>true</code>/<code>false</code> before C23. But <code>sizeof</code> <strong>is</strong> a keyword (it is an operator, not a function).</p>
+</div>
+<h2 id="data-types">Data types</h2>
+<h3 id="basic-types-and-sizes">Basic types and sizes</h3>
+<p>The standard fixes only minimum ranges and <code>1 = sizeof(char) ≤ sizeof(short) ≤ sizeof(int) ≤ sizeof(long) ≤ sizeof(long long)</code>. Exam answers assume <strong>GCC on a 64-bit Linux/macOS system (LP64 model)</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Size</th>
+<th>Range</th>
+<th><code>printf</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>char</code> / <code>signed char</code></td>
+<td>1 B</td>
+<td>−128 to 127</td>
+<td><code>%c</code> (as character), <code>%d</code> (as number)</td>
+</tr>
+<tr>
+<td><code>unsigned char</code></td>
+<td>1 B</td>
+<td>0 to 255</td>
+<td><code>%c</code>, <code>%hhu</code></td>
+</tr>
+<tr>
+<td><code>short</code></td>
+<td>2 B</td>
+<td>−32,768 to 32,767</td>
+<td><code>%hd</code></td>
+</tr>
+<tr>
+<td><code>unsigned short</code></td>
+<td>2 B</td>
+<td>0 to 65,535</td>
+<td><code>%hu</code></td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td>4 B</td>
+<td>−2,147,483,648 to 2,147,483,647</td>
+<td><code>%d</code> or <code>%i</code></td>
+</tr>
+<tr>
+<td><code>unsigned int</code></td>
+<td>4 B</td>
+<td>0 to 4,294,967,295</td>
+<td><code>%u</code></td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td>8 B (4 B on 64-bit Windows)</td>
+<td>about ±9.22 × 10¹⁸</td>
+<td><code>%ld</code></td>
+</tr>
+<tr>
+<td><code>long long</code></td>
+<td>8 B</td>
+<td>−2⁶³ to 2⁶³ − 1</td>
+<td><code>%lld</code></td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>4 B</td>
+<td>about ±3.4 × 10³⁸, 6–7 significant digits</td>
+<td><code>%f</code>, <code>%e</code>, <code>%g</code></td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>8 B</td>
+<td>about ±1.7 × 10³⁰⁸, 15–16 significant digits</td>
+<td><code>%f</code> in printf, <strong><code>%lf</code> in scanf</strong></td>
+</tr>
+<tr>
+<td><code>long double</code></td>
+<td>16 B on x86-64 Linux (8 B with MSVC or on ARM Macs)</td>
+<td>at least that of double</td>
+<td><code>%Lf</code></td>
+</tr>
+<tr>
+<td>any pointer</td>
+<td>8 B (4 B on 32-bit systems)</td>
+<td>—</td>
+<td><code>%p</code></td>
+</tr>
+<tr>
+<td><code>void</code></td>
+<td>no size (incomplete type)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>An n-bit signed integer (two's complement) holds <strong>−2ⁿ⁻¹ to 2ⁿ⁻¹ − 1</strong>; an unsigned one holds <strong>0 to 2ⁿ − 1</strong>. Whether plain <code>char</code> is signed is implementation-defined (signed on x86 GCC).</p>
+<div class="callout callout-warn"><div class="callout-title">Old 16-bit answer keys</div>
+<p>Turbo C (16-bit DOS) had <code>int</code> = <strong>2 bytes</strong> (range −32,768 to 32,767). Some old question banks still assume it. Unless a question says &quot;16-bit compiler&quot;, answer for a modern compiler: <code>int</code> = <strong>4 bytes</strong>.</p>
+</div>
+<h3 id="format-specifiers-and-modifiers">Format specifiers and modifiers</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Specifier</th>
+<th>Meaning</th>
+<th>Specifier</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%d</code>, <code>%i</code></td>
+<td>signed decimal integer</td>
+<td><code>%x</code> / <code>%X</code></td>
+<td>hexadecimal (lower/upper case)</td>
+</tr>
+<tr>
+<td><code>%u</code></td>
+<td>unsigned integer</td>
+<td><code>%o</code></td>
+<td>octal</td>
+</tr>
+<tr>
+<td><code>%c</code></td>
+<td>character</td>
+<td><code>%e</code></td>
+<td>scientific notation (<code>1.500000e+00</code>)</td>
+</tr>
+<tr>
+<td><code>%s</code></td>
+<td>string (up to <code>'\0'</code>)</td>
+<td><code>%g</code></td>
+<td>shorter of <code>%f</code> and <code>%e</code></td>
+</tr>
+<tr>
+<td><code>%f</code></td>
+<td>float/double, 6 decimals</td>
+<td><code>%p</code></td>
+<td>pointer (address)</td>
+</tr>
+<tr>
+<td><code>%zu</code></td>
+<td><code>size_t</code> (result of <code>sizeof</code>)</td>
+<td><code>%%</code></td>
+<td>a literal <code>%</code> sign</td>
+</tr>
+</tbody>
+</table></div>
+<p>Width and precision: <code>%5d</code> (right-justified in 5 columns), <code>%-5d</code> (left-justified), <code>%05d</code> (zero-padded), <code>%.2f</code> (2 decimals), <code>%8.3f</code>, <code>%.3s</code> (first 3 characters), <code>%*d</code> (width taken from an argument).</p>
+<p><code>printf(&quot;[%5.2f][%-5d][%05d][%x][%o][%.3s]&quot;, 3.14159, 42, 42, 255, 8, &quot;Bangladesh&quot;);</code> prints <code>[ 3.14][42   ][00042][ff][10][Ban]</code>.</p>
+<p><code>scanf</code> needs <strong>addresses</strong>: <code>scanf(&quot;%d&quot;, &amp;n);</code> but <code>scanf(&quot;%s&quot;, name);</code> (an array name is already an address). <code>scanf</code> returns the number of items successfully read; <code>printf</code> returns the number of characters printed.</p>
+<h3 id="constants-and-escape-sequences">Constants and escape sequences</h3>
+<ul>
+<li>Integer literals: <code>25</code> (decimal), <code>025</code> (<strong>octal</strong> = 21), <code>0x25</code> (hex = 37); suffixes <code>U</code>, <code>L</code>, <code>LL</code> (<code>10UL</code>). <code>0b101</code> is a GCC extension (standard only from C23).</li>
+<li>Floating literals are <strong><code>double</code></strong> by default: <code>3.14</code> is a double, <code>3.14f</code> is a float.</li>
+<li>A character constant such as <code>'A'</code> has type <strong><code>int</code></strong> in C (value 65), so <code>sizeof('A')</code> is <strong>4 in C</strong> (but 1 in C++).</li>
+<li>A string literal <code>&quot;abc&quot;</code> is a <code>char</code> array of <strong>4</strong> bytes: <code>'a' 'b' 'c' '\0'</code>.</li>
+<li>Escape sequences: <code>\n</code> newline, <code>\t</code> tab, <code>\0</code> null character, <code>\\</code> backslash, <code>\'</code>, <code>\&quot;</code>, <code>\a</code> alert (bell), <code>\b</code> backspace, <code>\r</code> carriage return, <code>\ooo</code> octal code, <code>\xhh</code> hex code.</li>
+<li>Symbolic constants: <code>#define PI 3.14159</code> (text substitution, no type, no memory) versus <code>const double pi = 3.14159;</code> (typed, read-only variable).</li>
+</ul>
+<div class="callout callout-tip"><div class="callout-title">ASCII values to remember</div>
+<p><code>'0'</code> = 48, <code>'A'</code> = 65, <code>'a'</code> = 97, space = 32, <code>'\n'</code> = 10, <code>'\0'</code> = 0. Lower case = upper case + 32. A digit character's value is <code>c - '0'</code> (so <code>'7' - '0'</code> = 7).</p>
+</div>
+<h3 id="type-conversion-and-promotion">Type conversion and promotion</h3>
+<p><strong>Implicit (automatic) conversion</strong> happens in mixed expressions:</p>
+<ol>
+<li><strong>Integer promotion:</strong> <code>char</code>, <code>short</code>, bit-fields and <code>_Bool</code> are converted to <code>int</code> before arithmetic.</li>
+<li><strong>Usual arithmetic conversions:</strong> the operand of the &quot;lower&quot; type is converted to the &quot;higher&quot; type.</li>
+</ol>
+<pre class="hl" data-lang="text"><code class="language-text">int → unsigned int → long → unsigned long → long long → unsigned long long → float → double → long double
+</code></pre>
+<p><strong>Explicit conversion (type casting):</strong> <code>(float)7 / 2</code> = 3.5, but <code>(float)(7 / 2)</code> = 3.0.</p>
+<ul>
+<li>Float → int conversion <strong>truncates toward zero</strong>: <code>(int)3.9</code> = 3, <code>(int)-3.9</code> = −3.</li>
+<li>Storing an out-of-range value: unsigned types wrap <strong>modulo 2ⁿ</strong> (<code>unsigned char c = 300;</code> gives 44); for signed types the result is implementation-defined (GCC wraps: <code>signed char s = 200;</code> gives −56).</li>
+<li>Because of promotion, <code>char a = 30, b = 40, c = 10; char d = (a * b) / c;</code> gives 120: <code>a * b</code> = 1200 is computed in <code>int</code>, so nothing overflows. Also <code>sizeof(a + b)</code> is 4, because <code>a + b</code> is an <code>int</code>.</li>
+</ul>
+<div class="callout callout-warn"><div class="callout-title">Signed/unsigned and floating-point traps</div>
+<ul>
+<li><code>if (-1 &lt; 1u)</code> is <strong>false</strong>: −1 is converted to <code>unsigned int</code> (4,294,967,295).</li>
+<li><code>if (sizeof(int) &gt; -1)</code> is <strong>false</strong>: −1 becomes a huge <code>size_t</code>.</li>
+<li><code>unsigned a = 5, b = 7;</code> then <code>a - b</code> is 4,294,967,294, not −2, so <code>a - b &gt; 0</code> is true.</li>
+<li><code>float f = 0.1; if (f == 0.1)</code> is <strong>false</strong>: the literal <code>0.1</code> is a double and the float copy is less precise. <code>0.5</code> and <code>0.25</code> are exact in binary, so <code>f == 0.5</code> would be true.</li>
+<li><code>float f = 5 / 2;</code> stores <strong>2.0</strong> — the integer division happens before the conversion.</li>
+</ul>
+</div>
+<h3 id="integer-division-and-overflow">Integer division and overflow</h3>
+<ul>
+<li>Integer <code>/</code> truncates toward zero (since C99): <code>7 / 2</code> = 3, <code>-7 / 2</code> = −3.</li>
+<li><code>%</code> takes the <strong>sign of the dividend</strong> (left operand): <code>-7 % 2</code> = −1, <code>7 % -2</code> = 1, <code>-5 % 3</code> = −2. The identity <code>(a / b) * b + a % b == a</code> always holds.</li>
+<li><code>%</code> works only with integers: <code>5.5 % 2</code> is a compile error (use <code>fmod()</code> from <code>&lt;math.h&gt;</code>).</li>
+<li><strong>Unsigned overflow wraps around</strong> (well defined): <code>UINT_MAX + 1</code> = 0; <code>unsigned char c = 255; c++;</code> gives 0.</li>
+<li><strong>Signed overflow is undefined behaviour</strong>: <code>INT_MAX + 1</code> often appears to give <code>INT_MIN</code>, but the standard guarantees nothing.</li>
+<li>Negative numbers are stored in <strong>two's complement</strong>: <code>-x == ~x + 1</code>, so <code>~0</code> = −1 and <code>~5</code> = −6.</li>
+</ul>
+<h2 id="operators">Operators</h2>
+<h3 id="precedence-and-associativity-highest-first">Precedence and associativity (highest first)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Operators</th>
+<th>Associativity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>()</code> <code>[]</code> <code>-&gt;</code> <code>.</code> postfix <code>++</code> <code>--</code></td>
+<td>Left → right</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Unary: prefix <code>++</code> <code>--</code>, unary <code>+</code> <code>-</code>, <code>!</code> <code>~</code> <code>(type)</code> <code>*</code> (dereference) <code>&amp;</code> (address-of) <code>sizeof</code></td>
+<td><strong>Right → left</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>*</code> <code>/</code> <code>%</code></td>
+<td>Left → right</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>+</code> <code>-</code></td>
+<td>Left → right</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>&lt;&lt;</code> <code>&gt;&gt;</code></td>
+<td>Left → right</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></td>
+<td>Left → right</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>==</code> <code>!=</code></td>
+<td>Left → right</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>&amp;</code> (bitwise AND)</td>
+<td>Left → right</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>^</code> (bitwise XOR)</td>
+<td>Left → right</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>|</code> (bitwise OR)</td>
+<td>Left → right</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>&amp;&amp;</code></td>
+<td>Left → right</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>||</code></td>
+<td>Left → right</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>?:</code> (conditional)</td>
+<td><strong>Right → left</strong></td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>=</code> <code>+=</code> <code>-=</code> <code>*=</code> <code>/=</code> <code>%=</code> <code>&amp;=</code> <code>^=</code> <code>|=</code> <code>&lt;&lt;=</code> <code>&gt;&gt;=</code></td>
+<td><strong>Right → left</strong></td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>,</code> (comma)</td>
+<td>Left → right</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-tip"><div class="callout-title">Mnemonic: &quot;PUMA&#x27;S REBL TAC&quot;</div>
+<p><strong>P</strong>ostfix, <strong>U</strong>nary, <strong>M</strong>ultiplicative, <strong>A</strong>dditive, <strong>S</strong>hift, <strong>R</strong>elational, <strong>E</strong>quality, <strong>B</strong>itwise (<code>&amp;</code> <code>^</code> <code>|</code>), <strong>L</strong>ogical (<code>&amp;&amp;</code> <code>||</code>), <strong>T</strong>ernary, <strong>A</strong>ssignment, <strong>C</strong>omma. Only unary, ternary and assignment operators group right to left.</p>
+</div>
+<p>Worked examples (verified with GCC):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Parsed as</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2 + 3 * 4 % 5</code></td>
+<td><code>2 + ((3 * 4) % 5)</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>10 - 4 - 3</code></td>
+<td><code>(10 - 4) - 3</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>100 / 10 / 2</code></td>
+<td><code>(100 / 10) / 2</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>1 &lt;&lt; 2 + 1</code></td>
+<td><code>1 &lt;&lt; (2 + 1)</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>a &amp; b == c</code> with a = 6, b = c = 2</td>
+<td><code>a &amp; (b == c)</code> → <code>6 &amp; 1</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>3 &lt; 2 &lt; 1</code></td>
+<td><code>(3 &lt; 2) &lt; 1</code> → <code>0 &lt; 1</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>x = y = z = 7</code></td>
+<td><code>x = (y = (z = 7))</code></td>
+<td>all 7</td>
+</tr>
+<tr>
+<td><code>5 &gt; 3 ? 1 : 0 ? 2 : 3</code></td>
+<td><code>5 &gt; 3 ? 1 : (0 ? 2 : 3)</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>*p++</code></td>
+<td><code>*(p++)</code></td>
+<td>value at p, then p moves on</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="increment-and-decrement">Increment and decrement</h3>
+<ul>
+<li><strong>Prefix</strong> <code>++x</code>: increment first, then use the new value. <strong>Postfix</strong> <code>x++</code>: use the old value, then increment.</li>
+<li>They need a modifiable variable (an lvalue): <code>5++</code> and <code>(a + b)++</code> are compile errors.</li>
+</ul>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="o">++</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w">   </span><span class="cm">/* b = 15, a = 6 */</span>
+<span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">++</span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w">   </span><span class="cm">/* b = 16, a = 6 */</span>
+</code></pre>
+<h3 id="relational-and-logical-operators-short-circuit-evaluation">Relational and logical operators; short-circuit evaluation</h3>
+<ul>
+<li>Relational and logical operators yield the <code>int</code> <strong>1 (true) or 0 (false)</strong>. Any non-zero value counts as true: <code>5 &amp;&amp; 3</code> = 1, <code>0 || -2</code> = 1, <code>!7</code> = 0, <code>!!5</code> = 1.</li>
+<li><strong>Short-circuit evaluation:</strong> <code>&amp;&amp;</code> stops at the first false operand and <code>||</code> stops at the first true one. The right operand is then <strong>not evaluated</strong>, so its side effects do not happen.</li>
+</ul>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="o">++</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w">          </span><span class="cm">/* i++ yields 0 (false), so j++ never runs */</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"inside "</span><span class="p">);</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d %d"</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">);</span><span class="w">   </span><span class="cm">/* 1 0 */</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+<span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">++</span><span class="n">b</span><span class="p">;</span><span class="w">            </span><span class="cm">/* a is true, ++b is skipped: c = 1, b = 0 */</span>
+</code></pre>
+<h3 id="conditional-and-comma-operators">Conditional and comma operators</h3>
+<ul>
+<li><code>cond ? x : y</code> is C's only ternary operator: <code>max = a &gt; b ? a : b;</code>. It groups right to left: <code>a ? b : c ? d : e</code> means <code>a ? b : (c ? d : e)</code>.</li>
+<li>The <strong>comma operator</strong> evaluates its operands left to right and yields the <strong>rightmost</strong> value. It has the <strong>lowest</strong> precedence, even below <code>=</code>:</li>
+</ul>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">);</span><span class="w">   </span><span class="cm">/* x = 15 */</span>
+<span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">;</span><span class="w">     </span><span class="cm">/* parsed as (y = 5), 10, 15  →  y = 5 */</span>
+</code></pre>
+<p>Commas that separate function arguments or declarators (<code>int a, b;</code>) are <strong>separators</strong>, not the comma operator.</p>
+<h3 id="sequence-points-and-undefined-behaviour">Sequence points and undefined behaviour</h3>
+<p>A <strong>sequence point</strong> is a point at which all earlier side effects are complete: the end of a full expression (<code>;</code>), after the left operand of <code>&amp;&amp;</code>, <code>||</code>, <code>?:</code> and the comma operator, and just before a function is entered (after its arguments are evaluated). C11 states the same rules as &quot;sequenced before&quot;.</p>
+<p><strong>Modifying a variable twice — or modifying it and also reading it for another purpose — without an intervening sequence point is undefined behaviour (UB).</strong> The compiler may produce any result:</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">;</span><span class="w">                     </span><span class="cm">/* UB */</span>
+<span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">;</span><span class="w">               </span><span class="cm">/* UB */</span>
+<span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">;</span><span class="w">                  </span><span class="cm">/* UB */</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d %d"</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">);</span><span class="w">   </span><span class="cm">/* UB */</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Meaning</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Undefined</td>
+<td>The standard imposes no requirement — anything may happen</td>
+<td><code>i = i++</code>, signed overflow, array out of bounds, dereferencing NULL or dangling pointers, modifying a string literal, reading an uninitialised local, shifting by ≥ the bit width</td>
+</tr>
+<tr>
+<td>Unspecified</td>
+<td>Several valid outcomes; the compiler need not document which</td>
+<td>Order of evaluation of function arguments, of <code>f() + g()</code></td>
+</tr>
+<tr>
+<td>Implementation-defined</td>
+<td>The compiler chooses and documents it</td>
+<td><code>sizeof(int)</code>, signedness of plain <code>char</code>, right shift of a negative number</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-exam"><div class="callout-title">How to answer UB questions</div>
+<p>If an MCQ prints something like <code>i++ + ++i</code> or <code>printf(&quot;%d %d&quot;, ++i, i++)</code>, the technically correct answer is <strong>&quot;undefined behaviour / compiler dependent&quot;</strong>. Some old keys give one compiler's output — do not trust it.</p>
+</div>
+<h3 id="bitwise-operators">Bitwise operators</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Name</th>
+<th>Example with a = 12 (<code>1100</code>), b = 10 (<code>1010</code>)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&amp;</code></td>
+<td>AND</td>
+<td><code>a &amp; b</code> → <code>1000</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>|</code></td>
+<td>OR</td>
+<td><code>a | b</code> → <code>1110</code></td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>^</code></td>
+<td>XOR</td>
+<td><code>a ^ b</code> → <code>0110</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>NOT (one's complement)</td>
+<td><code>~a</code> = −a − 1</td>
+<td>−13</td>
+</tr>
+<tr>
+<td><code>&lt;&lt;</code></td>
+<td>Left shift</td>
+<td><code>a &lt;&lt; 2</code> = a × 2²</td>
+<td>48</td>
+</tr>
+<tr>
+<td><code>&gt;&gt;</code></td>
+<td>Right shift</td>
+<td><code>a &gt;&gt; 2</code> = a / 2²</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tricks used in MCQs:</p>
+<ul>
+<li><code>x &amp; 1</code> is 1 for odd x. <code>x &amp; (x - 1)</code> clears the lowest set bit (40 → 32). <code>x &amp;&amp; !(x &amp; (x - 1))</code> is true exactly when x is a <strong>power of 2</strong>.</li>
+<li>Count the set bits (Kernighan's method): <code>while (n) { n &amp;= n - 1; count++; }</code> — for 29 (<code>11101</code>) the count is 4.</li>
+<li>Swap without a temporary: <code>a ^= b; b ^= a; a ^= b;</code> (breaks if a and b are the same object).</li>
+<li><code>x ^ x</code> = 0, <code>x ^ 0</code> = x, <code>~0</code> = −1.</li>
+<li>Right-shifting a negative number is implementation-defined (GCC shifts arithmetically: <code>-16 &gt;&gt; 2</code> = −4). Shifting by a negative amount, or by at least the width of the type, is UB.</li>
+</ul>
+<h3 id="the-sizeof-operator">The <code>sizeof</code> operator</h3>
+<ul>
+<li>A compile-time <strong>operator</strong> (not a function) that gives a size in bytes as a <code>size_t</code> (print it with <code>%zu</code>). Parentheses are needed only around type names: <code>sizeof x</code>, <code>sizeof(int)</code>.</li>
+<li>Its operand is <strong>not evaluated</strong> (except for variable-length arrays): after <code>int i = 5; sizeof(i++);</code>, i is still 5.</li>
+<li><code>sizeof('a')</code> = 4 (a character constant is an <code>int</code> in C), <code>sizeof(&quot;abc&quot;)</code> = 4, <code>sizeof(3.14)</code> = 8, <code>sizeof(3.14f)</code> = 4.</li>
+<li>Number of elements of an array: <code>sizeof(arr) / sizeof(arr[0])</code> — only where <code>arr</code> is a real array, not inside a function that received it as a parameter.</li>
+</ul>
+<h2 id="control-flow">Control flow</h2>
+<h3 id="if-else-and-the-dangling-else"><code>if</code>, <code>else</code> and the dangling else</h3>
+<ul>
+<li>An <code>else</code> pairs with the <strong>nearest unmatched <code>if</code></strong>, whatever the indentation says.</li>
+<li><code>if (x = 5)</code> <strong>assigns</strong> 5 and is always true; <code>if (x = 0)</code> is always false. Compare with <code>==</code>.</li>
+<li>A stray semicolon ends the statement: after <code>if (x &gt; 0);</code> the next block runs unconditionally.</li>
+</ul>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"X"</span><span class="p">);</span>
+<span class="k">else</span><span class="w">                    </span><span class="cm">/* belongs to if (b), not to if (a) */</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Y"</span><span class="p">);</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"Z"</span><span class="p">);</span><span class="w">            </span><span class="cm">/* output: Z */</span>
+</code></pre>
+<h3 id="switch"><code>switch</code></h3>
+<ul>
+<li>The controlling expression must have an <strong>integer type</strong> (<code>int</code>, <code>char</code>, <code>enum</code>, <code>long</code> …) — <strong>not</strong> <code>float</code>, <code>double</code> or a string.</li>
+<li><code>case</code> labels must be unique <strong>integer constant expressions</strong> (no variables; ranges like <code>case 1 ... 5:</code> are only a GCC extension).</li>
+<li>Without <code>break</code>, execution <strong>falls through</strong> into the following cases. <code>default</code> is optional, may appear anywhere, and runs only when no case matches.</li>
+</ul>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"one "</span><span class="p">);</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">2</span><span class="p">:</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"two "</span><span class="p">);</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">3</span><span class="p">:</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"three "</span><span class="p">);</span>
+<span class="w">    </span><span class="k">default</span><span class="o">:</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"default"</span><span class="p">);</span>
+<span class="p">}</span><span class="w">                       </span><span class="cm">/* output: two three default */</span>
+</code></pre>
+<h3 id="loops-break-continue-goto">Loops, <code>break</code>, <code>continue</code>, <code>goto</code></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Loop</th>
+<th>Type</th>
+<th>Body runs at least once?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>for (init; condition; update)</code></td>
+<td>Entry-controlled</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>while (condition)</code></td>
+<td>Entry-controlled</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>do { … } while (condition);</code> (note the <code>;</code>)</td>
+<td><strong>Exit-controlled</strong></td>
+<td><strong>Yes</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>for (;;)</code> and <code>while (1)</code> are infinite loops; an empty condition in <code>for</code> counts as true.</li>
+<li><code>break</code> leaves the innermost loop or <code>switch</code>. <code>continue</code> skips to the next iteration — in a <code>for</code> loop it jumps to the <strong>update</strong> expression.</li>
+<li><code>goto label;</code> jumps within the same function; its one respectable use is leaving deeply nested loops or jumping to clean-up code.</li>
+<li><code>return</code> ends the current function; <code>exit(0)</code> from <code>&lt;stdlib.h&gt;</code> ends the whole program.</li>
+<li>Counting iterations: <code>for (i = 10; i &gt; 0; i -= 3)</code> runs for i = 10, 7, 4, 1 → <strong>4 times</strong>, leaving i = −2.</li>
+</ul>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">);</span><span class="w">      </span><span class="cm">/* the ';' is an empty body */</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">);</span><span class="w">            </span><span class="cm">/* 5 */</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="o">--</span><span class="p">)</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d "</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">);</span><span class="w">         </span><span class="cm">/* 2 1 0 — and afterwards k = -1 */</span>
+</code></pre>
+<h2 id="functions">Functions</h2>
+<ul>
+<li><strong>Declaration (prototype)</strong> <code>int max(int, int);</code> tells the compiler the return and parameter types; the <strong>definition</strong> holds the body; a <strong>call</strong> is <code>max(a, b)</code>.</li>
+<li><strong>Actual parameters (arguments)</strong> appear in the call; <strong>formal parameters</strong> appear in the definition.</li>
+<li>C89 assumed <code>int</code> when no return type was written (&quot;implicit int&quot;); C99 removed this. <code>void f(void)</code> takes no arguments; before C23, <code>void f()</code> meant &quot;unspecified arguments&quot;.</li>
+<li>A function returns at most one value directly; return more through pointer parameters or a struct.</li>
+<li>Library return values: <code>printf</code> returns the number of characters printed (so <code>printf(&quot;%d&quot;, printf(&quot;Hello&quot;))</code> prints <code>Hello5</code>); <code>scanf</code> returns the number of items read; <code>getchar</code> returns an <code>int</code> so it can represent <code>EOF</code> (−1).</li>
+</ul>
+<h3 id="call-by-value-vs-call-by-address">Call by value vs call by address</h3>
+<p>C passes <strong>every argument by value</strong> — the function receives a copy. To let a function change the caller's variable, pass its <strong>address</strong> (C++ adds true references).</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">void</span><span class="w"> </span><span class="nf">swapv</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w">   </span><span class="p">{</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">     </span><span class="cm">/* swaps copies only */</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">swapp</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="p">;</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="cm">/* swaps the originals */</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="n">swapv</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">);</span><span class="w">      </span><span class="cm">/* x = 1, y = 2: unchanged */</span>
+<span class="n">swapp</span><span class="p">(</span><span class="o">&amp;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">y</span><span class="p">);</span><span class="w">    </span><span class="cm">/* x = 2, y = 1 */</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Call by value</th>
+<th>Call by address (pointer)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A copy of the value is passed</td>
+<td>The address of the variable is passed</td>
+</tr>
+<tr>
+<td>Changes inside do not affect the caller</td>
+<td>Changes through <code>*p</code> affect the caller</td>
+</tr>
+<tr>
+<td>Safe, but copies large structs</td>
+<td>Efficient for large data; arrays are always passed this way</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="recursion">Recursion</h3>
+<p>A recursive function calls itself. It needs a <strong>base case</strong> and a step that moves towards it. Every call gets its own <strong>stack frame</strong>; with no base case the recursion never ends and causes a <strong>stack overflow</strong>.</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d "</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span><span class="w">   </span><span class="cm">/* printed on the way down */</span>
+<span class="w">    </span><span class="n">f</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d "</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span><span class="w">   </span><span class="cm">/* printed on the way back up */</span>
+<span class="p">}</span>
+<span class="cm">/* f(3) prints: 3 2 1 1 2 3 */</span>
+</code></pre>
+<p>Trace of <code>f(3)</code>:</p>
+<pre class="hl" data-lang="text"><code class="language-text">f(3): print 3 → f(2): print 2 → f(1): print 1 → f(0): return
+                                    f(1): print 1, return
+                  f(2): print 2, return
+f(3): print 3, return
+</code></pre>
+<ul>
+<li><code>fact(n) = n * fact(n - 1)</code> with <code>fact(0) = 1</code>, so <code>fact(5)</code> = 120.</li>
+<li>Naive Fibonacci <code>fib(n) = fib(n - 1) + fib(n - 2)</code> takes exponential time: <code>fib(5)</code> = 5 needs <strong>15 calls</strong> (calls C(n) = C(n − 1) + C(n − 2) + 1, with C(0) = C(1) = 1).</li>
+<li><strong>Tail recursion</strong>: the recursive call is the last action, so a compiler can turn it into a loop.</li>
+</ul>
+<h3 id="static-local-variables">Static local variables</h3>
+<p>A <code>static</code> local variable is initialised <strong>once</strong> and keeps its value between calls:</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="nf">counter</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">   </span><span class="cm">/* initialised only once */</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">          </span><span class="cm">/* re-created on every call */</span>
+<span class="w">    </span><span class="n">c</span><span class="o">++</span><span class="p">;</span><span class="w"> </span><span class="n">a</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="cm">/* calling counter() three times gives 11 21 31 */</span>
+</code></pre>
+<h2 id="arrays">Arrays</h2>
+<ul>
+<li><code>int a[5];</code> reserves 5 contiguous <code>int</code>s with indices <strong>0 to 4</strong>. C89 needs a constant size; C99 allows variable-length arrays.</li>
+<li>Initialisation: <code>int a[5] = {1, 2};</code> gives <code>{1, 2, 0, 0, 0}</code> (missing elements become 0); <code>int a[] = {1, 2, 3};</code> has size 3; <code>int a[5] = {0};</code> is all zeros. An uninitialised <strong>local</strong> array holds garbage; a <strong>global or static</strong> one is all zeros.</li>
+<li><strong>No bounds checking</strong>: <code>a[5]</code> or <code>a[-1]</code> compiles but is UB.</li>
+<li>Arrays cannot be assigned or compared as a whole (<code>a = b;</code> is an error, <code>a == b</code> compares addresses). Copy with a loop or <code>memcpy</code>.</li>
+<li>The array name converts to a pointer to the first element: <code>a</code> ≡ <code>&amp;a[0]</code>, and <strong><code>a[i]</code> ≡ <code>*(a + i)</code> ≡ <code>*(i + a)</code> ≡ <code>i[a]</code></strong>.</li>
+<li><code>&amp;a</code> is the address of the <strong>whole array</strong> (type <code>int (*)[5]</code>), so <code>&amp;a + 1</code> moves <code>sizeof(a)</code> bytes forward.</li>
+<li>An array parameter is really a pointer: inside <code>void f(int arr[])</code>, <code>sizeof(arr)</code> is 8 on a 64-bit system, so pass the length as a separate argument.</li>
+</ul>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">};</span>
+<span class="k">sizeof</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w">                  </span><span class="cm">/* 16 bytes */</span>
+<span class="k">sizeof</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="w">   </span><span class="cm">/* 4 elements */</span>
+<span class="n">b</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">[</span><span class="n">b</span><span class="p">]</span><span class="w">       </span><span class="cm">/* all 30 */</span>
+<span class="o">&amp;</span><span class="n">b</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="o">&amp;</span><span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">              </span><span class="cm">/* 3 (elements, not bytes) */</span>
+</code></pre>
+<h3 id="two-dimensional-arrays-and-address-calculation">Two-dimensional arrays and address calculation</h3>
+<p><code>int m[3][4];</code> is 3 rows × 4 columns stored <strong>row by row (row-major order)</strong> in C and C++ (Fortran and MATLAB use column-major order).</p>
+<p>For an array <code>A[R][C]</code> with base address <code>B</code>, element size <code>w</code> bytes and indices starting at 0:</p>
+<ul>
+<li><strong>Row-major:</strong> address of <code>A[i][j]</code> = <code>B + (i × C + j) × w</code></li>
+<li><strong>Column-major:</strong> address of <code>A[i][j]</code> = <code>B + (j × R + i) × w</code></li>
+<li>If indices start at lower bounds L<sub>r</sub> and L<sub>c</sub>, use (i − L<sub>r</sub>) and (j − L<sub>c</sub>). One-dimensional: address of <code>A[i]</code> = <code>B + (i − L) × w</code>.</li>
+</ul>
+<p><strong>Worked example:</strong> <code>int A[10][20]</code>, base address 1000, <code>w</code> = 4. Row-major: <code>A[5][6]</code> = 1000 + (5 × 20 + 6) × 4 = <strong>1424</strong>. Column-major: 1000 + (6 × 10 + 5) × 4 = <strong>1260</strong>.</p>
+<ul>
+<li><code>int x[2][3] = {{1, 2, 3}, {4, 5, 6}};</code> — only the first dimension may be omitted (<code>int x[][3] = …</code>).</li>
+<li><code>x[i][j]</code> ≡ <code>*(*(x + i) + j)</code>. With <code>int *p = &amp;x[0][0];</code>, <code>p[4]</code> is 5 (row-major order). <code>sizeof(x)</code> = 24 and <code>sizeof(x[0])</code> = 12.</li>
+<li>When passing a 2-D array to a function, every dimension except the first must be given: <code>void print(int m[][4], int rows);</code>.</li>
+</ul>
+<h2 id="strings">Strings</h2>
+<p>A string is a <code>char</code> array terminated by the null character <code>'\0'</code>.</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">char</span><span class="w"> </span><span class="n">s</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Hello"</span><span class="p">;</span><span class="w">      </span><span class="cm">/* array of 6 chars; modifiable */</span>
+<span class="kt">char</span><span class="w"> </span><span class="n">t</span><span class="p">[</span><span class="mi">10</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Hi"</span><span class="p">;</span><span class="w">       </span><span class="cm">/* 10 bytes; the rest are '\0' */</span>
+<span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Hello"</span><span class="p">;</span><span class="w">       </span><span class="cm">/* pointer to a string literal; read-only */</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Expression</th>
+<th><code>sizeof</code></th>
+<th><code>strlen</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>char s[] = &quot;Hello&quot;</code></td>
+<td>6 (includes <code>'\0'</code>)</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>char t[10] = &quot;Hi&quot;</code></td>
+<td>10 (whole array)</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>char *p = &quot;Hello&quot;</code></td>
+<td>8 (size of a pointer)</td>
+<td>5</td>
+</tr>
+<tr>
+<td>literal <code>&quot;ab\0cd&quot;</code></td>
+<td>6</td>
+<td>2 (stops at the first <code>'\0'</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-warn"><div class="callout-title">String traps</div>
+<ul>
+<li><strong><code>sizeof</code> is compile-time and counts the whole array; <code>strlen</code> counts the characters before <code>'\0'</code>.</strong></li>
+<li>Modifying a string literal through a pointer (<code>p[0] = 'J';</code>) is UB and usually crashes. Use an array if you need to change the text.</li>
+<li><code>char s[5] = &quot;Hello&quot;;</code> is legal in C but leaves <strong>no room for <code>'\0'</code></strong>, so <code>s</code> is not a valid string (C++ rejects it).</li>
+<li>Compare strings with <code>strcmp</code>, not <code>==</code> (which compares addresses); copy them with <code>strcpy</code>, not <code>=</code>.</li>
+</ul>
+</div>
+<h3 id="stringh-functions"><code>&lt;string.h&gt;</code> functions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Does</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>strlen(s)</code></td>
+<td>Length, excluding <code>'\0'</code></td>
+<td><code>size_t</code></td>
+</tr>
+<tr>
+<td><code>strcpy(d, s)</code></td>
+<td>Copies s (with its <code>'\0'</code>) into d</td>
+<td>d</td>
+</tr>
+<tr>
+<td><code>strncpy(d, s, n)</code></td>
+<td>Copies at most n chars — may leave d <strong>without</strong> <code>'\0'</code></td>
+<td>d</td>
+</tr>
+<tr>
+<td><code>strcat(d, s)</code></td>
+<td>Appends s to the end of d</td>
+<td>d</td>
+</tr>
+<tr>
+<td><code>strncat(d, s, n)</code></td>
+<td>Appends at most n chars and always adds <code>'\0'</code></td>
+<td>d</td>
+</tr>
+<tr>
+<td><code>strcmp(a, b)</code></td>
+<td>Compares character codes lexicographically</td>
+<td><strong>0</strong> if equal, <strong>negative</strong> if a &lt; b, <strong>positive</strong> if a &gt; b</td>
+</tr>
+<tr>
+<td><code>strncmp(a, b, n)</code></td>
+<td>Compares the first n chars</td>
+<td>as above</td>
+</tr>
+<tr>
+<td><code>strchr(s, c)</code>, <code>strrchr(s, c)</code></td>
+<td>First / last occurrence of c</td>
+<td>pointer or <code>NULL</code></td>
+</tr>
+<tr>
+<td><code>strstr(s, sub)</code></td>
+<td>First occurrence of a substring</td>
+<td>pointer or <code>NULL</code></td>
+</tr>
+<tr>
+<td><code>strtok(s, delims)</code></td>
+<td>Splits s into tokens (modifies s)</td>
+<td>next token or <code>NULL</code></td>
+</tr>
+<tr>
+<td><code>memcpy</code>, <code>memmove</code>, <code>memset</code>, <code>memcmp</code></td>
+<td>Raw byte operations (<code>memmove</code> allows overlap)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>strcmp(&quot;abc&quot;, &quot;abd&quot;) &lt; 0</code> and <code>strcmp(&quot;Apple&quot;, &quot;apple&quot;) &lt; 0</code> because 'A' (65) &lt; 'a' (97). Only the <strong>sign</strong> of the result is guaranteed, not its exact value.</li>
+<li><code>strrev</code>, <code>strupr</code> and <code>strlwr</code> are <strong>not standard C</strong> (Turbo C / MSVC extras).</li>
+<li><code>strcpy</code> and <code>strcat</code> do no bounds checking — the destination must be large enough, or you get a buffer overflow.</li>
+<li>Input: <code>scanf(&quot;%s&quot;, s)</code> stops at the first whitespace; <code>fgets(s, n, stdin)</code> reads a whole line (at most n − 1 chars, keeping the <code>'\n'</code>). <strong><code>gets()</code> was removed in C11</strong> because it cannot limit the input length.</li>
+<li><code>&lt;ctype.h&gt;</code>: <code>isalpha</code>, <code>isdigit</code>, <code>isalnum</code>, <code>isspace</code>, <code>isupper</code>, <code>islower</code>, <code>toupper</code>, <code>tolower</code>. <code>&lt;stdlib.h&gt;</code>: <code>atoi(&quot;42&quot;)</code> → 42, <code>atof</code>, <code>strtol</code>. <code>sprintf</code> writes formatted text into a string.</li>
+</ul>
+<h2 id="pointers">Pointers</h2>
+<p>A <strong>pointer</strong> is a variable that stores the address of another object.</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="p">;</span><span class="w">      </span><span class="cm">/* &amp; = address-of */</span>
+<span class="kt">int</span><span class="w"> </span><span class="o">**</span><span class="n">pp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">p</span><span class="p">;</span><span class="w">    </span><span class="cm">/* pointer to pointer */</span>
+<span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span><span class="w">          </span><span class="cm">/* * = dereference (indirection): x becomes 20 */</span>
+<span class="o">**</span><span class="n">pp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span><span class="w">        </span><span class="cm">/* x becomes 30; x, *p and **pp are all 30 */</span>
+</code></pre>
+<ul>
+<li>Every object pointer is <strong>8 bytes on a 64-bit system</strong> (4 on 32-bit), whatever it points to: <code>sizeof(char *)</code> = <code>sizeof(double *)</code> = 8.</li>
+<li>Print addresses with <code>%p</code>. The pointed-to type tells the compiler how many bytes to read and how far <code>p + 1</code> moves.</li>
+</ul>
+<h3 id="pointer-arithmetic">Pointer arithmetic</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Allowed?</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>p + n</code>, <code>p - n</code>, <code>p++</code>, <code>p--</code></td>
+<td>Yes</td>
+<td>Moves n <strong>elements</strong> (n × <code>sizeof(*p)</code> bytes)</td>
+</tr>
+<tr>
+<td><code>p - q</code> (same array)</td>
+<td>Yes</td>
+<td>Number of <strong>elements</strong> between them (type <code>ptrdiff_t</code>)</td>
+</tr>
+<tr>
+<td><code>p &lt; q</code>, <code>p == q</code></td>
+<td>Yes (relational only within one array)</td>
+<td>Compare positions</td>
+</tr>
+<tr>
+<td><code>p + q</code>, <code>p * 2</code>, <code>p / 2</code></td>
+<td><strong>No</strong></td>
+<td>Compile error</td>
+</tr>
+</tbody>
+</table></div>
+<p>If an <code>int *p</code> holds address 1000, <code>p + 1</code> is <strong>1004</strong>; for a <code>double *</code> it is 1008; for a <code>char *</code> it is 1001.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*p++</code></td>
+<td><code>*(p++)</code>: use <code>*p</code>, then move p</td>
+</tr>
+<tr>
+<td><code>*++p</code></td>
+<td>move p first, then use <code>*p</code></td>
+</tr>
+<tr>
+<td><code>++*p</code></td>
+<td>increment the value <code>*p</code> (p does not move)</td>
+</tr>
+<tr>
+<td><code>(*p)++</code></td>
+<td>use <code>*p</code>, then increment the value</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">};</span>
+<span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d "</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="o">++</span><span class="p">);</span><span class="w">    </span><span class="cm">/* 10  (p now at a[1]) */</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d "</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="p">);</span><span class="w">      </span><span class="cm">/* 20 */</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d "</span><span class="p">,</span><span class="w"> </span><span class="o">*++</span><span class="n">p</span><span class="p">);</span><span class="w">    </span><span class="cm">/* 30  (p now at a[2]) */</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d "</span><span class="p">,</span><span class="w"> </span><span class="o">++*</span><span class="n">p</span><span class="p">);</span><span class="w">    </span><span class="cm">/* 31  (a[2] = 31) */</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d "</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">p</span><span class="p">)</span><span class="o">++</span><span class="p">);</span><span class="w">  </span><span class="cm">/* 31  (a[2] becomes 32) */</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="p">);</span><span class="w">     </span><span class="cm">/* 32 */</span>
+</code></pre>
+<h3 id="pointers-vs-arrays">Pointers vs arrays</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Array <code>int a[4]</code></th>
+<th>Pointer <code>int *p = a</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sizeof</code></td>
+<td>16 (whole array)</td>
+<td>8 (a pointer)</td>
+</tr>
+<tr>
+<td>Can be changed?</td>
+<td>No — <code>a = …</code> and <code>a++</code> are errors</td>
+<td>Yes — <code>p++</code> is fine</td>
+</tr>
+<tr>
+<td><code>&amp;</code> gives</td>
+<td><code>int (*)[4]</code> (address of the whole array)</td>
+<td><code>int **</code></td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>The elements themselves</td>
+<td>Only an address</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="reading-complex-declarations">Reading complex declarations</h3>
+<p>Use the <strong>right-left rule</strong>: start at the name, read right while you can (<code>[]</code>, <code>()</code>), then left (<code>*</code>), respecting parentheses.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Declaration</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int *p[10]</code></td>
+<td>array of 10 pointers to int</td>
+</tr>
+<tr>
+<td><code>int (*p)[10]</code></td>
+<td>pointer to an array of 10 ints</td>
+</tr>
+<tr>
+<td><code>int *f(void)</code></td>
+<td>function returning a pointer to int</td>
+</tr>
+<tr>
+<td><code>int (*f)(void)</code></td>
+<td>pointer to a function returning int</td>
+</tr>
+<tr>
+<td><code>int (*f[5])(int)</code></td>
+<td>array of 5 pointers to functions taking an int and returning an int</td>
+</tr>
+<tr>
+<td><code>char **argv</code></td>
+<td>pointer to pointer to char</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="const-with-pointers"><code>const</code> with pointers</h3>
+<p>Read right to left: <code>const</code> applies to what is immediately on its left (or on its right if nothing is on its left).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Declaration</th>
+<th>Change <code>*p</code>?</th>
+<th>Change <code>p</code>?</th>
+<th>Read as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>const int *p</code></td>
+<td>No</td>
+<td>Yes</td>
+<td>pointer to const int</td>
+</tr>
+<tr>
+<td><code>int const *p</code></td>
+<td>No</td>
+<td>Yes</td>
+<td>same as above</td>
+</tr>
+<tr>
+<td><code>int *const p = &amp;x</code></td>
+<td>Yes</td>
+<td>No (must be initialised)</td>
+<td>const pointer to int</td>
+</tr>
+<tr>
+<td><code>const int *const p = &amp;x</code></td>
+<td>No</td>
+<td>No</td>
+<td>const pointer to const int</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="special-pointers">Special pointers</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pointer</th>
+<th>What it is</th>
+<th>Danger / use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NULL pointer</strong></td>
+<td>Points to nothing (<code>NULL</code>, value 0)</td>
+<td>Dereferencing it crashes (segmentation fault); check <code>malloc</code> results against it</td>
+</tr>
+<tr>
+<td><strong>void pointer</strong> (<code>void *</code>)</td>
+<td>Generic pointer that can hold the address of any object</td>
+<td>Must be cast before dereferencing; no arithmetic in standard C (GCC treats the size as 1); <code>malloc</code> returns <code>void *</code></td>
+</tr>
+<tr>
+<td><strong>Wild pointer</strong></td>
+<td>An uninitialised pointer holding a garbage address</td>
+<td>Always initialise pointers (to NULL if nothing else)</td>
+</tr>
+<tr>
+<td><strong>Dangling pointer</strong></td>
+<td>Points to memory that was freed, or to a local variable that no longer exists</td>
+<td>Set pointers to NULL after <code>free</code>; never return the address of a local</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="nf">bad</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">local</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">&amp;</span><span class="n">local</span><span class="p">;</span><span class="w">      </span><span class="cm">/* dangling: local dies when bad() returns */</span>
+<span class="p">}</span>
+</code></pre>
+<h3 id="function-pointers">Function pointers</h3>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">mul</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">fp</span><span class="p">)(</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">add</span><span class="p">;</span><span class="w">      </span><span class="cm">/* a function name decays to its address */</span>
+<span class="n">fp</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span><span class="w">                       </span><span class="cm">/* 5 */</span>
+<span class="n">fp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mul</span><span class="p">;</span>
+<span class="p">(</span><span class="o">*</span><span class="n">fp</span><span class="p">)(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span><span class="w">                    </span><span class="cm">/* 6: both call syntaxes work */</span>
+<span class="kt">int</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">ops</span><span class="p">[</span><span class="mi">2</span><span class="p">])(</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">add</span><span class="p">,</span><span class="w"> </span><span class="n">mul</span><span class="p">};</span>
+<span class="n">ops</span><span class="p">[</span><span class="mi">1</span><span class="p">](</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span><span class="w">                   </span><span class="cm">/* 20 */</span>
+</code></pre>
+<p>Function pointers are used for <strong>callbacks</strong> (such as the comparison function passed to <code>qsort</code>), jump tables and menus, and to imitate polymorphism in C.</p>
+<h2 id="structures-unions-enums-and-typedef">Structures, unions, enums and typedef</h2>
+<h3 id="structures">Structures</h3>
+<p>A <code>struct</code> groups members of <strong>different types</strong> under one name.</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="k">struct</span><span class="w"> </span><span class="nc">Student</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">name</span><span class="p">[</span><span class="mi">20</span><span class="p">];</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">roll</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">cgpa</span><span class="p">;</span>
+<span class="p">};</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Student</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">"Rafi"</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mf">3.88f</span><span class="p">};</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Student</span><span class="w"> </span><span class="o">*</span><span class="n">ps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">s</span><span class="p">;</span>
+<span class="n">s</span><span class="p">.</span><span class="n">roll</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span><span class="w">          </span><span class="cm">/* dot operator with a structure variable */</span>
+<span class="n">ps</span><span class="o">-&gt;</span><span class="n">roll</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span><span class="w">        </span><span class="cm">/* arrow operator with a pointer: same as (*ps).roll */</span>
+</code></pre>
+<ul>
+<li>Structure variables can be <strong>assigned</strong> (<code>b = a;</code> copies every member, even arrays inside) and passed or returned by value, but <strong>cannot be compared</strong> with <code>==</code>.</li>
+<li>A structure may contain a pointer to its own type (<strong>self-referential structure</strong>, the basis of linked lists) but not a member of its own type.</li>
+</ul>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="k">struct</span><span class="w"> </span><span class="nc">Node</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">data</span><span class="p">;</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Node</span><span class="w"> </span><span class="o">*</span><span class="n">next</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre>
+<h3 id="padding-and-alignment">Padding and alignment</h3>
+<p>The compiler inserts <strong>padding</strong> so that each member starts at a multiple of its alignment (for basic types, usually its size) and rounds the total size up to a multiple of the <strong>largest member's alignment</strong>. Results on 64-bit GCC (verified):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Layout in bytes</th>
+<th><code>sizeof</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>struct { char c; int i; }</code></td>
+<td>c 1 + pad 3 + i 4</td>
+<td><strong>8</strong></td>
+</tr>
+<tr>
+<td><code>struct { char c; int i; char d; }</code></td>
+<td>1 + 3 + 4 + 1 + pad 3</td>
+<td><strong>12</strong></td>
+</tr>
+<tr>
+<td><code>struct { int i; char c; char d; }</code></td>
+<td>4 + 1 + 1 + pad 2</td>
+<td><strong>8</strong></td>
+</tr>
+<tr>
+<td><code>struct { char c; short s; int i; }</code></td>
+<td>1 + 1 + 2 + 4</td>
+<td><strong>8</strong></td>
+</tr>
+<tr>
+<td><code>struct { char c; double d; int i; }</code></td>
+<td>1 + 7 + 8 + 4 + pad 4</td>
+<td><strong>24</strong></td>
+</tr>
+<tr>
+<td><code>struct { double d; int i; char c; }</code></td>
+<td>8 + 4 + 1 + pad 3</td>
+<td><strong>16</strong></td>
+</tr>
+<tr>
+<td><code>struct { char c; char *p; }</code></td>
+<td>1 + 7 + 8</td>
+<td><strong>16</strong></td>
+</tr>
+<tr>
+<td><code>struct { char a[3]; }</code></td>
+<td>3</td>
+<td><strong>3</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-tip"><div class="callout-title">Minimise padding</div>
+<p>Declare members from the largest to the smallest. <code>#pragma pack(1)</code> or GCC's <code>__attribute__((packed))</code> removes padding (<code>struct { char c; int i; }</code> becomes 5 bytes) at the cost of slower unaligned access.</p>
+</div>
+<h3 id="unions">Unions</h3>
+<p>All members of a <code>union</code> share the <strong>same memory</strong>, so only one of them holds a meaningful value at a time. Its size is that of the <strong>largest member</strong>, rounded up to a multiple of the strictest member alignment.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Structure</th>
+<th>Union</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memory</td>
+<td>Separate storage for every member</td>
+<td>One shared block</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>≥ sum of the members (plus padding)</td>
+<td>Size of the largest member (plus padding)</td>
+</tr>
+<tr>
+<td>Members usable</td>
+<td>All at the same time</td>
+<td>One at a time (the last one written)</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Records</td>
+<td>Saving memory, variant data, inspecting bytes</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>union { int i; char c; }</code> → 4; <code>union { int i; double d; char s[10]; }</code> → <strong>16</strong> (largest member is 10 bytes, rounded up to a multiple of 8); <code>union { char s[5]; int i; }</code> → 8.</li>
+<li>Byte-order test: after <code>union { int i; unsigned char b[4]; } u; u.i = 0x01020304;</code>, a <strong>little-endian</strong> machine (x86, ARM) has <code>u.b[0]</code> = 4.</li>
+</ul>
+<h3 id="enumerations">Enumerations</h3>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="k">enum</span><span class="w"> </span><span class="n">Color</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">RED</span><span class="p">,</span><span class="w"> </span><span class="n">GREEN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">BLUE</span><span class="p">,</span><span class="w"> </span><span class="n">WHITE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">BLACK</span><span class="w"> </span><span class="p">};</span>
+<span class="cm">/* RED = 0, GREEN = 5, BLUE = 6, WHITE = 2, BLACK = 3 */</span>
+</code></pre>
+<p>The first constant is <strong>0</strong> unless given a value, and each later one is <strong>previous + 1</strong>; values may repeat. Enumeration constants are <code>int</code>s (<code>sizeof(enum Color)</code> is 4 with GCC).</p>
+<h3 id="typedef"><code>typedef</code></h3>
+<p><code>typedef</code> gives a new name to an existing type: <code>typedef unsigned long ulong;</code>, <code>typedef struct Node Node;</code>, <code>typedef int (*Op)(int, int);</code>.</p>
+<div class="callout callout-warn"><div class="callout-title">typedef vs #define</div>
+<p><code>typedef char *PTR;</code> then <code>PTR a, b;</code> → <strong>both</strong> a and b are <code>char *</code>.
+<code>#define PTR char *</code> then <code>PTR a, b;</code> → expands to <code>char *a, b;</code> → only a is a pointer; b is a plain <code>char</code>. <code>typedef</code> is understood by the compiler; <code>#define</code> is blind text replacement.</p>
+</div>
+<h3 id="bit-fields">Bit-fields</h3>
+<p>Structure members with an explicit width in bits pack flags and small numbers tightly:</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="k">struct</span><span class="w"> </span><span class="nc">Date</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w">    </span><span class="cm">/* 1..31 fits in 5 bits */</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w">    </span><span class="cm">/* 1..12 fits in 4 bits */</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">12</span><span class="p">;</span><span class="w">   </span><span class="cm">/* up to 4095 */</span>
+<span class="p">};</span><span class="w">                     </span><span class="cm">/* sizeof(struct Date) = 4 */</span>
+</code></pre>
+<ul>
+<li>An unsigned field of n bits holds 0 to 2ⁿ − 1. Storing 9 in a 3-bit unsigned field keeps 9 mod 8 = <strong>1</strong>.</li>
+<li>You <strong>cannot take the address</strong> of a bit-field (<code>&amp;dt.d</code> is an error) or make an array of bit-fields. Portable field types are <code>int</code>, <code>signed int</code>, <code>unsigned int</code> and <code>_Bool</code>.</li>
+</ul>
+<h2 id="storage-classes-scope-and-lifetime">Storage classes, scope and lifetime</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Storage class</th>
+<th>Stored in</th>
+<th>Default value</th>
+<th>Scope</th>
+<th>Lifetime</th>
+<th>Linkage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>auto</code> (default for locals)</td>
+<td>Stack</td>
+<td><strong>Garbage</strong></td>
+<td>Block</td>
+<td>Until the block ends</td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>register</code></td>
+<td>CPU register (only a request)</td>
+<td>Garbage</td>
+<td>Block</td>
+<td>Until the block ends</td>
+<td>None — <strong>its address cannot be taken</strong></td>
+</tr>
+<tr>
+<td><code>static</code> local</td>
+<td>Data/BSS segment</td>
+<td><strong>0</strong></td>
+<td>Block</td>
+<td><strong>Whole program run</strong></td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>static</code> global or function</td>
+<td>Data/BSS segment</td>
+<td>0</td>
+<td><strong>This file only</strong></td>
+<td>Whole program run</td>
+<td>Internal</td>
+</tr>
+<tr>
+<td><code>extern</code> / ordinary global</td>
+<td>Data/BSS segment</td>
+<td>0</td>
+<td>Whole program (all files)</td>
+<td>Whole program run</td>
+<td>External</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>extern int count;</code> only <strong>declares</strong> a variable defined elsewhere (no memory is allocated); <code>int count = 0;</code> at file level <strong>defines</strong> it.</li>
+<li>A <code>static</code> global variable or function is private to its source file (information hiding).</li>
+<li>An inner variable <strong>shadows</strong> an outer one with the same name:</li>
+</ul>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">                  </span><span class="cm">/* global */</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d "</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span><span class="w">   </span><span class="cm">/* 3 */</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d"</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span><span class="w">        </span><span class="cm">/* 2 */</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<p><strong>Memory layout of a running C program:</strong> text/code (read-only) · initialised data · <strong>BSS</strong> (uninitialised globals and statics, zero-filled) · <strong>heap</strong> (grows upward; <code>malloc</code>) · <strong>stack</strong> (grows downward; locals and function calls).</p>
+<h2 id="dynamic-memory-allocation">Dynamic memory allocation</h2>
+<p>All four functions are declared in <strong><code>&lt;stdlib.h&gt;</code></strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Example</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>malloc</code></td>
+<td><code>p = malloc(n * sizeof(int));</code></td>
+<td>One block, <strong>not initialised (garbage)</strong></td>
+</tr>
+<tr>
+<td><code>calloc</code></td>
+<td><code>p = calloc(n, sizeof(int));</code></td>
+<td>Two arguments; memory <strong>set to zero</strong></td>
+</tr>
+<tr>
+<td><code>realloc</code></td>
+<td><code>p = realloc(p, new_size);</code></td>
+<td>Resizes; may <strong>move</strong> the block, keeping old contents; <code>realloc(NULL, n)</code> acts like <code>malloc(n)</code></td>
+</tr>
+<tr>
+<td><code>free</code></td>
+<td><code>free(p);</code></td>
+<td>Releases the block; <code>free(NULL)</code> does nothing</td>
+</tr>
+</tbody>
+</table></div>
+<p>They return <code>void *</code> (a cast is optional in C but required in C++) and return <strong>NULL on failure</strong>, so always check.</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">malloc</span><span class="p">(</span><span class="mi">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">int</span><span class="p">));</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* handle out-of-memory */</span><span class="w"> </span><span class="p">}</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">realloc</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">int</span><span class="p">));</span><span class="w">   </span><span class="cm">/* still holds 1 2 3, now with room for 5 */</span>
+<span class="n">free</span><span class="p">(</span><span class="n">a</span><span class="p">);</span>
+<span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span><span class="w">                          </span><span class="cm">/* avoid a dangling pointer */</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bug</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Memory leak</strong></td>
+<td>Memory is never freed and the last pointer to it is lost (e.g. <code>p = malloc(…); p = malloc(…);</code>)</td>
+</tr>
+<tr>
+<td>Use after free (dangling pointer)</td>
+<td>Using memory after <code>free</code></td>
+</tr>
+<tr>
+<td>Double free</td>
+<td>Calling <code>free</code> twice on the same block — UB</td>
+</tr>
+<tr>
+<td>Freeing non-heap memory</td>
+<td><code>free</code> on a stack array or a string literal — UB</td>
+</tr>
+</tbody>
+</table></div>
+<p>Heap memory obtained with <code>malloc</code> stays allocated until <code>free</code> is called; it is <strong>not</strong> released when the function returns. Tools such as <strong>Valgrind</strong> detect leaks.</p>
+<h2 id="the-preprocessor">The preprocessor</h2>
+<p>Lines beginning with <code>#</code> are handled <strong>before compilation</strong> by plain text substitution.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Directive</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#include &lt;stdio.h&gt;</code></td>
+<td>Insert a header, searched in the <strong>system</strong> include directories</td>
+</tr>
+<tr>
+<td><code>#include &quot;myfile.h&quot;</code></td>
+<td>Search the <strong>current file's directory first</strong>, then the system directories</td>
+</tr>
+<tr>
+<td><code>#define N 100</code></td>
+<td>Object-like macro (symbolic constant)</td>
+</tr>
+<tr>
+<td><code>#define SQ(x) ((x) * (x))</code></td>
+<td>Function-like macro</td>
+</tr>
+<tr>
+<td><code>#undef N</code></td>
+<td>Remove a macro definition</td>
+</tr>
+<tr>
+<td><code>#if</code>, <code>#elif</code>, <code>#else</code>, <code>#endif</code>, <code>#ifdef</code>, <code>#ifndef</code></td>
+<td>Conditional compilation</td>
+</tr>
+<tr>
+<td><code>#error message</code></td>
+<td>Stop compilation with a message</td>
+</tr>
+<tr>
+<td><code>#pragma</code></td>
+<td>Compiler-specific instruction (<code>#pragma once</code>, <code>#pragma pack</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="macro-pitfalls">Macro pitfalls</h3>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="cp">#define SQ(x)  x * x</span>
+<span class="cp">#define SQ2(x) ((x) * (x))</span>
+<span class="cp">#define SQ3(x) (x) * (x)</span>
+
+<span class="n">SQ</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w">      </span><span class="cm">/* 2 + 3 * 2 + 3 = 11, not 25 */</span>
+<span class="n">SQ2</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w">     </span><span class="cm">/* 25 */</span>
+<span class="mi">100</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">SQ</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w">    </span><span class="cm">/* 100 / 5 * 5 = 100 */</span>
+<span class="mi">100</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">SQ3</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w">   </span><span class="cm">/* 100 / (5) * (5) = 100 */</span>
+<span class="mi">100</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">SQ2</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w">   </span><span class="cm">/* 100 / ((5) * (5)) = 4 */</span>
+</code></pre>
+<ul>
+<li>Parenthesise <strong>every parameter and the whole body</strong>.</li>
+<li>An argument with side effects may be evaluated twice: <code>SQ2(i++)</code> becomes <code>((i++) * (i++))</code>, which is UB. An <code>inline</code> function avoids the problem.</li>
+<li><code>#</code> turns an argument into a string (<code>#define STR(x) #x</code> makes <code>STR(hello)</code> → <code>&quot;hello&quot;</code>); <code>##</code> pastes tokens (<code>#define CAT(a, b) a##b</code> makes <code>CAT(x, y)</code> → <code>xy</code>).</li>
+<li>Predefined macros: <code>__FILE__</code>, <code>__LINE__</code>, <code>__DATE__</code>, <code>__TIME__</code>, <code>__STDC__</code>, <code>__STDC_VERSION__</code>.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Macro</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Expanded by the preprocessor (text)</td>
+<td>Called at run time</td>
+</tr>
+<tr>
+<td>No type checking</td>
+<td>Arguments are type-checked</td>
+</tr>
+<tr>
+<td>No call overhead, but the code grows</td>
+<td>Smaller code, small call overhead</td>
+</tr>
+<tr>
+<td>An argument may be evaluated several times</td>
+<td>Each argument is evaluated once</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="conditional-compilation-and-include-guards">Conditional compilation and include guards</h3>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="cp">#ifndef MYLIB_H          </span><span class="cm">/* include guard: prevents double inclusion */</span>
+<span class="cp">#define MYLIB_H</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
+<span class="cp">#endif</span>
+</code></pre>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="cp">#define DEBUG 1</span>
+<span class="cp">#if DEBUG</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"debug on</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="cp">#endif</span>
+<span class="cp">#ifdef VERSION           </span><span class="cm">/* true only if VERSION has been #defined */</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"has version</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="cp">#endif</span>
+</code></pre>
+<h2 id="file-handling">File handling</h2>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">FILE</span><span class="w"> </span><span class="o">*</span><span class="n">fp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fopen</span><span class="p">(</span><span class="s">"data.txt"</span><span class="p">,</span><span class="w"> </span><span class="s">"w"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">perror</span><span class="p">(</span><span class="s">"fopen"</span><span class="p">);</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">fprintf</span><span class="p">(</span><span class="n">fp</span><span class="p">,</span><span class="w"> </span><span class="s">"Dhaka %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="mi">2026</span><span class="p">);</span>
+<span class="w">    </span><span class="n">fputs</span><span class="p">(</span><span class="s">"Kaliakoir</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">fp</span><span class="p">);</span>
+<span class="w">    </span><span class="n">fclose</span><span class="p">(</span><span class="n">fp</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">line</span><span class="p">[</span><span class="mi">50</span><span class="p">];</span>
+<span class="w">    </span><span class="n">fp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fopen</span><span class="p">(</span><span class="s">"data.txt"</span><span class="p">,</span><span class="w"> </span><span class="s">"r"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">fgets</span><span class="p">(</span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="n">fp</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"read: %s"</span><span class="p">,</span><span class="w"> </span><span class="n">line</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">fseek</span><span class="p">(</span><span class="n">fp</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">SEEK_END</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"size = %ld bytes</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">ftell</span><span class="p">(</span><span class="n">fp</span><span class="p">));</span>
+<span class="w">    </span><span class="n">rewind</span><span class="p">(</span><span class="n">fp</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"first char = %c</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">fgetc</span><span class="p">(</span><span class="n">fp</span><span class="p">));</span>
+<span class="w">    </span><span class="n">fclose</span><span class="p">(</span><span class="n">fp</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<p>Output:</p>
+<pre class="hl" data-lang="text"><code class="language-text">read: Dhaka 2026
+read: Kaliakoir
+size = 21 bytes
+first char = D
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Meaning</th>
+<th>If the file exists</th>
+<th>If it does not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&quot;r&quot;</code></td>
+<td>Read</td>
+<td>Opens at the start</td>
+<td><strong>Returns NULL</strong></td>
+</tr>
+<tr>
+<td><code>&quot;w&quot;</code></td>
+<td>Write</td>
+<td><strong>Truncates (erases) it</strong></td>
+<td>Creates it</td>
+</tr>
+<tr>
+<td><code>&quot;a&quot;</code></td>
+<td>Append</td>
+<td>Every write goes to the end</td>
+<td>Creates it</td>
+</tr>
+<tr>
+<td><code>&quot;r+&quot;</code></td>
+<td>Read and write</td>
+<td>Opens at the start</td>
+<td>Returns NULL</td>
+</tr>
+<tr>
+<td><code>&quot;w+&quot;</code></td>
+<td>Read and write</td>
+<td>Truncates it</td>
+<td>Creates it</td>
+</tr>
+<tr>
+<td><code>&quot;a+&quot;</code></td>
+<td>Read and append</td>
+<td>Reads anywhere, writes at the end</td>
+<td>Creates it</td>
+</tr>
+</tbody>
+</table></div>
+<p>Add <code>b</code> for binary files: <code>&quot;rb&quot;</code>, <code>&quot;wb&quot;</code>, <code>&quot;ab+&quot;</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fgetc</code>/<code>getc</code>, <code>fputc</code>/<code>putc</code></td>
+<td>Read / write one character</td>
+</tr>
+<tr>
+<td><code>fgets(buf, n, fp)</code></td>
+<td>Read a line: at most <strong>n − 1</strong> chars, stops after <code>'\n'</code> (which is kept), adds <code>'\0'</code>, returns NULL at end of file</td>
+</tr>
+<tr>
+<td><code>fputs(s, fp)</code></td>
+<td>Write a string (no newline added)</td>
+</tr>
+<tr>
+<td><code>fprintf</code>, <code>fscanf</code></td>
+<td>Formatted write / read</td>
+</tr>
+<tr>
+<td><code>fread(ptr, size, count, fp)</code>, <code>fwrite</code></td>
+<td>Binary block I/O; return the number of items transferred</td>
+</tr>
+<tr>
+<td><code>fseek(fp, offset, whence)</code></td>
+<td>Move the file position; whence is <code>SEEK_SET</code> (start), <code>SEEK_CUR</code> or <code>SEEK_END</code></td>
+</tr>
+<tr>
+<td><code>ftell(fp)</code></td>
+<td>Current position in bytes from the start</td>
+</tr>
+<tr>
+<td><code>rewind(fp)</code></td>
+<td>Go back to the start</td>
+</tr>
+<tr>
+<td><code>feof(fp)</code>, <code>ferror(fp)</code></td>
+<td>Test the end-of-file / error flags</td>
+</tr>
+<tr>
+<td><code>fclose(fp)</code></td>
+<td>Flush and close; returns 0 on success</td>
+</tr>
+<tr>
+<td><code>remove(name)</code>, <code>rename(old, new)</code></td>
+<td>Delete / rename a file</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>EOF</code> is a macro (normally −1). Store the result of <code>getc</code> in an <strong><code>int</code></strong>, not a <code>char</code>, or the EOF test can fail.</li>
+<li>Three streams are opened automatically: <code>stdin</code>, <code>stdout</code> and <code>stderr</code> (unbuffered, for error messages).</li>
+</ul>
+<h2 id="command-line-arguments">Command-line arguments</h2>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"argc = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">argc</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">argc</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"argv[%d] = %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"sum = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">atoi</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">atoi</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">]));</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<p>Running <code>./prog 10 20</code> prints <code>argc = 3</code>, <code>argv[0] = ./prog</code>, <code>argv[1] = 10</code>, <code>argv[2] = 20</code> and <code>sum = 30</code>.</p>
+<ul>
+<li><code>argc</code> (argument count) <strong>includes the program name</strong>; <code>argv[0]</code> is the program name and <code>argv[argc]</code> is NULL.</li>
+<li>Arguments arrive as <strong>strings</strong> — convert them with <code>atoi</code>, <code>atof</code> or <code>strtol</code>.</li>
+</ul>
+<h2 id="predict-the-output-20-classic-traps">Predict the output: 20 classic traps</h2>
+<p>Every fragment below was compiled with 64-bit GCC inside a complete program (with <code>&lt;stdio.h&gt;</code>, and <code>&lt;string.h&gt;</code> where needed) and run; the outputs are exact.</p>
+<p><strong>1. <code>printf</code> returns the number of characters it printed</strong></p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="n">printf</span><span class="p">(</span><span class="s">"%d"</span><span class="p">,</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"Hello"</span><span class="p">));</span>
+</code></pre>
+<p>Output: <code>Hello5</code> — the inner call prints <code>Hello</code> and returns 5.</p>
+<p><strong>2. A leading zero means octal</strong></p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mo">010</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x10</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d %d %d"</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
+</code></pre>
+<p>Output: <code>8 16 10</code>.</p>
+<p><strong>3. Assignment inside <code>if</code></strong></p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"five %d"</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span>
+<span class="k">else</span><span class="w">       </span><span class="n">printf</span><span class="p">(</span><span class="s">"zero %d"</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span>
+</code></pre>
+<p>Output: <code>five 5</code> — <code>x = 5</code> stores 5, and 5 is true.</p>
+<p><strong>4. Integer division happens before conversion</strong></p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">float</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2.0</span><span class="p">;</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%f %.1f"</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">);</span>
+</code></pre>
+<p>Output: <code>2.000000 2.5</code>.</p>
+<p><strong>5. Dangling else</strong> — the <code>else</code> belongs to the inner <code>if</code></p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"X"</span><span class="p">);</span>
+<span class="k">else</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Y"</span><span class="p">);</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"Z"</span><span class="p">);</span>
+</code></pre>
+<p>Output: <code>Z</code> — the outer <code>if (a)</code> is false, so its whole body (inner <code>if</code> plus its <code>else</code>) is skipped.</p>
+<p><strong>6. Short-circuit <code>&amp;&amp;</code></strong></p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="o">++</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"inside "</span><span class="p">);</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d %d"</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">);</span>
+</code></pre>
+<p>Output: <code>1 0</code> — <code>i++</code> yields 0, so <code>j++</code> never runs.</p>
+<p><strong>7. Comma operator vs assignment</strong></p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">);</span>
+<span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">;</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d %d"</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">);</span>
+</code></pre>
+<p>Output: <code>15 5</code>.</p>
+<p><strong>8. <code>default</code> written first still runs only when nothing matches — and then falls through</strong></p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">default</span><span class="o">:</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"D "</span><span class="p">);</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"1 "</span><span class="p">);</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">2</span><span class="p">:</span><span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"2 "</span><span class="p">);</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">3</span><span class="p">:</span><span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"3 "</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre>
+<p>Output: <code>D 1 2</code>.</p>
+<p><strong>9. Counting loop iterations</strong></p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+<span class="w">    </span><span class="n">count</span><span class="o">++</span><span class="p">;</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d %d"</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">);</span>
+</code></pre>
+<p>Output: <code>4 -2</code>.</p>
+<p><strong>10. Post-decrement in a <code>while</code> condition</strong></p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="o">--</span><span class="p">)</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d "</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">);</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d"</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">);</span>
+</code></pre>
+<p>Output: <code>2 1 0 -1</code> — the test uses the old value, the body sees the new one.</p>
+<p><strong>11. Unsigned arithmetic never goes negative</strong></p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"positive"</span><span class="p">);</span>
+<span class="k">else</span><span class="w">           </span><span class="n">printf</span><span class="p">(</span><span class="s">"not positive"</span><span class="p">);</span>
+</code></pre>
+<p>Output: <code>positive</code> — <code>a - b</code> wraps around to 4294967294.</p>
+<p><strong>12. float vs double comparison</strong></p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">float</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">f</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.1</span><span class="p">)</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"equal"</span><span class="p">);</span>
+<span class="k">else</span><span class="w">          </span><span class="n">printf</span><span class="p">(</span><span class="s">"not equal"</span><span class="p">);</span>
+</code></pre>
+<p>Output: <code>not equal</code>.</p>
+<p><strong>13. <code>sizeof</code> does not evaluate its operand</strong></p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="kt">size_t</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">i</span><span class="o">++</span><span class="p">);</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d %zu"</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">);</span>
+</code></pre>
+<p>Output: <code>5 4</code>.</p>
+<p><strong>14. Macro without parentheses</strong></p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="cp">#define SQ(x) x * x</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d %d"</span><span class="p">,</span><span class="w"> </span><span class="n">SQ</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">SQ</span><span class="p">(</span><span class="mi">5</span><span class="p">));</span>
+</code></pre>
+<p>Output: <code>11 100</code>.</p>
+<p><strong>15. <code>strlen</code> vs <code>sizeof</code> after <code>strcat</code></strong></p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">char</span><span class="w"> </span><span class="n">s</span><span class="p">[</span><span class="mi">20</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"abc"</span><span class="p">;</span>
+<span class="n">strcat</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="s">"de"</span><span class="p">);</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%zu %zu %s"</span><span class="p">,</span><span class="w"> </span><span class="n">strlen</span><span class="p">(</span><span class="n">s</span><span class="p">),</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">s</span><span class="p">),</span><span class="w"> </span><span class="n">s</span><span class="p">);</span>
+</code></pre>
+<p>Output: <code>5 20 abcde</code>.</p>
+<p><strong>16. Pointer subtraction counts elements</strong></p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">};</span>
+<span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d %d %d"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)(</span><span class="n">q</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p</span><span class="p">),</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="o">*</span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">));</span>
+</code></pre>
+<p>Output: <code>3 70 40</code>.</p>
+<p><strong>17. Static local keeps its value</strong></p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d "</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+<span class="w">    </span><span class="n">n</span><span class="w"> </span><span class="o">*=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="cm">/* main: f(); f(); f(); */</span>
+</code></pre>
+<p>Output: <code>1 2 4</code>.</p>
+<p><strong>18. Modulo and division with negative operands</strong></p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="n">printf</span><span class="p">(</span><span class="s">"%d %d %d"</span><span class="p">,</span><span class="w"> </span><span class="mi">-5</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">-3</span><span class="p">,</span><span class="w"> </span><span class="mi">-5</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span>
+</code></pre>
+<p>Output: <code>-2 2 -1</code> — the remainder takes the sign of the dividend; division truncates toward zero.</p>
+<p><strong>19. <code>+</code> binds tighter than <code>&lt;&lt;</code></strong></p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d %d"</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</code></pre>
+<p>Output: <code>8 5</code>.</p>
+<p><strong>20. Unsigned char wraps around</strong></p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">255</span><span class="p">;</span>
+<span class="n">c</span><span class="o">++</span><span class="p">;</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d"</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
+</code></pre>
+<p>Output: <code>0</code>.</p>
+<div class="callout callout-tip"><div class="callout-title">How to attack output questions</div>
+<ol>
+<li>Check for <strong>UB first</strong> (two modifications of one variable in an expression, uninitialised locals, out-of-bounds access).</li>
+<li>Apply <strong>precedence</strong> and <strong>integer promotion/division</strong> carefully.</li>
+<li>Remember that <code>printf</code>/<code>scanf</code> return counts, <code>&amp;&amp;</code>/<code>||</code> short-circuit, <code>switch</code> falls through, and <code>sizeof</code> does not evaluate.</li>
+<li>Trace loops with a small table of variable values per iteration.</li>
+</ol>
+</div>
+<h2 id="quick-revision">Quick revision</h2>
+<ul>
+<li>C: Dennis Ritchie, Bell Labs, <strong>1972</strong>, for UNIX; B → C; standards C89, C99, C11, C17, C23.</li>
+<li>Build: <strong>preprocess → compile → assemble → link</strong>; the loader puts the program in memory.</li>
+<li><strong>32 keywords</strong> in C89; <code>main</code>, <code>printf</code>, <code>NULL</code>, <code>include</code> are not keywords; <code>sizeof</code> is.</li>
+<li>Identifiers: letters, digits, <code>_</code>; cannot start with a digit; case-sensitive.</li>
+<li>LP64 sizes: char 1, short 2, int 4, long 8, long long 8, float 4, double 8, pointer 8. Old Turbo C int = 2.</li>
+<li><code>'A'</code> is an int in C (<code>sizeof('A')</code> = 4); <code>&quot;abc&quot;</code> occupies 4 bytes; <code>3.14</code> is a double.</li>
+<li><code>010</code> is octal 8; <code>0x10</code> is 16. <code>%</code> takes the sign of the dividend; <code>/</code> truncates toward zero.</li>
+<li>Signed overflow = UB; unsigned overflow wraps modulo 2ⁿ. <code>-1 &lt; 1u</code> is false.</li>
+<li>Precedence: postfix &gt; unary &gt; <code>* / %</code> &gt; <code>+ -</code> &gt; shifts &gt; relational &gt; equality &gt; <code>&amp;</code> &gt; <code>^</code> &gt; <code>|</code> &gt; <code>&amp;&amp;</code> &gt; <code>||</code> &gt; <code>?:</code> &gt; assignment &gt; comma.</li>
+<li>Unary, <code>?:</code> and assignment associate <strong>right to left</strong>.</li>
+<li><code>&amp;&amp;</code> and <code>||</code> short-circuit; logical results are 1 or 0. Comma operator yields its rightmost operand.</li>
+<li>Modifying a variable twice between sequence points (<code>i = i++</code>) is <strong>undefined behaviour</strong>.</li>
+<li><code>switch</code> needs an integer expression and constant case labels; without <code>break</code> it falls through.</li>
+<li><code>do-while</code> runs at least once (exit-controlled). <code>continue</code> in a <code>for</code> loop jumps to the update.</li>
+<li>C always passes arguments <strong>by value</strong>; pass addresses to modify the caller's variables.</li>
+<li><code>a[i]</code> ≡ <code>*(a + i)</code> ≡ <code>i[a]</code>; an array parameter decays to a pointer (<code>sizeof</code> = 8).</li>
+<li>Row-major address: <code>B + (i × C + j) × w</code>; column-major: <code>B + (j × R + i) × w</code>.</li>
+<li><code>sizeof</code> includes <code>'\0'</code> and counts the whole array; <code>strlen</code> does not. <code>strcmp</code> returns 0 for equal strings.</li>
+<li><code>const int *p</code>: value is read-only; <code>int *const p</code>: pointer is read-only.</li>
+<li>Dangling = points to freed/dead memory; wild = uninitialised; NULL = points nowhere; <code>void *</code> = generic.</li>
+<li>Struct size includes padding (<code>{char; int}</code> = 8); union size = largest member rounded up.</li>
+<li>enum starts at 0 and counts up by 1; <code>typedef char *P; P a, b;</code> makes two pointers, <code>#define</code> doesn't.</li>
+<li><code>static</code> local: initialised once, keeps its value, default 0; <code>auto</code> locals hold garbage; <code>register</code> has no address.</li>
+<li><code>malloc</code> → garbage, <code>calloc</code> → zeros, <code>realloc</code> → resize, <code>free</code> → release; all in <code>&lt;stdlib.h&gt;</code>; NULL on failure.</li>
+<li><code>#define SQ(x) x*x</code> → <code>SQ(2+3)</code> = 11. <code>#include &quot;f.h&quot;</code> searches the current directory first.</li>
+<li><code>fopen</code> modes: <code>&quot;r&quot;</code> fails if missing, <code>&quot;w&quot;</code> truncates, <code>&quot;a&quot;</code> appends. <code>fgets</code> keeps the <code>'\n'</code>. <code>fseek</code> + <code>ftell</code> gives a file's size.</li>
+<li><code>argc</code> counts the program name; <code>argv[0]</code> is the program name; arguments are strings.</li>
+</ul>
+
+  </div>
+  <nav class="pager"><a class="pager-prev" href="cse-arch.html"><span>Previous</span>Computer Architecture &amp; Organisation</a><a class="pager-next" href="cse-cpp-java.html"><span>Next</span>C++ and Java Essentials</a></nav>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-inner"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#c-at-a-glance">C at a glance</a></li><li class="lvl3"><a href="#from-source-code-to-executable">From source code to executable</a></li><li class="lvl3"><a href="#tokens-identifiers-and-keywords">Tokens, identifiers and keywords</a></li><li class="lvl2"><a href="#data-types">Data types</a></li><li class="lvl3"><a href="#basic-types-and-sizes">Basic types and sizes</a></li><li class="lvl3"><a href="#format-specifiers-and-modifiers">Format specifiers and modifiers</a></li><li class="lvl3"><a href="#constants-and-escape-sequences">Constants and escape sequences</a></li><li class="lvl3"><a href="#type-conversion-and-promotion">Type conversion and promotion</a></li><li class="lvl3"><a href="#integer-division-and-overflow">Integer division and overflow</a></li><li class="lvl2"><a href="#operators">Operators</a></li><li class="lvl3"><a href="#precedence-and-associativity-highest-first">Precedence and associativity (highest first)</a></li><li class="lvl3"><a href="#increment-and-decrement">Increment and decrement</a></li><li class="lvl3"><a href="#relational-and-logical-operators-short-circuit-evaluation">Relational and logical operators; short-circuit evaluation</a></li><li class="lvl3"><a href="#conditional-and-comma-operators">Conditional and comma operators</a></li><li class="lvl3"><a href="#sequence-points-and-undefined-behaviour">Sequence points and undefined behaviour</a></li><li class="lvl3"><a href="#bitwise-operators">Bitwise operators</a></li><li class="lvl3"><a href="#the-sizeof-operator">The sizeof operator</a></li><li class="lvl2"><a href="#control-flow">Control flow</a></li><li class="lvl3"><a href="#if-else-and-the-dangling-else">if, else and the dangling else</a></li><li class="lvl3"><a href="#switch">switch</a></li><li class="lvl3"><a href="#loops-break-continue-goto">Loops, break, continue, goto</a></li><li class="lvl2"><a href="#functions">Functions</a></li><li class="lvl3"><a href="#call-by-value-vs-call-by-address">Call by value vs call by address</a></li><li class="lvl3"><a href="#recursion">Recursion</a></li><li class="lvl3"><a href="#static-local-variables">Static local variables</a></li><li class="lvl2"><a href="#arrays">Arrays</a></li><li class="lvl3"><a href="#two-dimensional-arrays-and-address-calculation">Two-dimensional arrays and address calculation</a></li><li class="lvl2"><a href="#strings">Strings</a></li><li class="lvl3"><a href="#stringh-functions">&lt;string.h&gt; functions</a></li><li class="lvl2"><a href="#pointers">Pointers</a></li><li class="lvl3"><a href="#pointer-arithmetic">Pointer arithmetic</a></li><li class="lvl3"><a href="#pointers-vs-arrays">Pointers vs arrays</a></li><li class="lvl3"><a href="#reading-complex-declarations">Reading complex declarations</a></li><li class="lvl3"><a href="#const-with-pointers">const with pointers</a></li><li class="lvl3"><a href="#special-pointers">Special pointers</a></li><li class="lvl3"><a href="#function-pointers">Function pointers</a></li><li class="lvl2"><a href="#structures-unions-enums-and-typedef">Structures, unions, enums and typedef</a></li><li class="lvl3"><a href="#structures">Structures</a></li><li class="lvl3"><a href="#padding-and-alignment">Padding and alignment</a></li><li class="lvl3"><a href="#unions">Unions</a></li><li class="lvl3"><a href="#enumerations">Enumerations</a></li><li class="lvl3"><a href="#typedef">typedef</a></li><li class="lvl3"><a href="#bit-fields">Bit-fields</a></li><li class="lvl2"><a href="#storage-classes-scope-and-lifetime">Storage classes, scope and lifetime</a></li><li class="lvl2"><a href="#dynamic-memory-allocation">Dynamic memory allocation</a></li><li class="lvl2"><a href="#the-preprocessor">The preprocessor</a></li><li class="lvl3"><a href="#macro-pitfalls">Macro pitfalls</a></li><li class="lvl3"><a href="#conditional-compilation-and-include-guards">Conditional compilation and include guards</a></li><li class="lvl2"><a href="#file-handling">File handling</a></li><li class="lvl2"><a href="#command-line-arguments">Command-line arguments</a></li><li class="lvl2"><a href="#predict-the-output-20-classic-traps">Predict the output: 20 classic traps</a></li><li class="lvl2"><a href="#quick-revision">Quick revision</a></li></ul></div></aside>
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="../";</script>
+<script src="../assets/data/search.js"></script>
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

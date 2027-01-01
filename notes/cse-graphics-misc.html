@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Graphics, Multimedia &amp; Other Gap Topics · BHTPA AP Prep</title>
+<meta name="description" content="Raster vs vector graphics, resolution and frame-buffer maths, colour models (RGB, CMY/CMYK, HSV, YUV), DDA/Bresenham, clipping and transformations, image/audio/video formats with size calculations, network delays (transmission vs propagation), computing paradigms (centralised, distributed, cluster, grid, cloud, fog, edge), clock speed and CPU time, microprocessor vs microcontroller, and 8086 addressing modes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout has-toc">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="../index.html">This week</a>
+<a class="nav-link" href="../exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="../day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="../day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="../day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="../day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="../day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="../day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="../day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="../final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="../exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="../viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library" open><summary>Full library (optional)</summary>
+<a class="nav-link" href="../library.html">Library home</a>
+<a class="nav-link" href="../circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="../practice.html">Topic practice</a>
+<a class="nav-link" href="../pyq.html">Previous year questions</a>
+<a class="nav-link" href="../mock.html">MCQ mock tests</a>
+<a class="nav-link" href="../written.html">Written practice</a>
+<a class="nav-link" href="../review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="../notes.html">All notes</a>
+<a class="nav-link" href="../revision.html">Quick revision of all notes</a>
+<details class="nav-sub" open><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="../notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="../notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="../notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="../notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="../notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="../notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="../notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="../notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="../notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="../notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="../notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="../notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="../notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="../notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="../notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="../notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="../notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="../notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link active" href="../notes/cse-graphics-misc.html" aria-current="page">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="../notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="../notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="../notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="../notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="../notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="../notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="../notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="../notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="../notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="../notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="../notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="../notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="../notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="../notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="../notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="../notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="../exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="../syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="../study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="../resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+
+<article class="note" data-note="cse-graphics-misc">
+  <header class="page-head">
+    <div class="crumbs"><a href="../notes.html">Notes</a><span>/</span><span class="badge s-cse">CSE &amp; Technical</span></div>
+    <h1>Computer Graphics, Multimedia &amp; Other Gap Topics</h1>
+    <p class="lede">Raster vs vector graphics, resolution and frame-buffer maths, colour models (RGB, CMY/CMYK, HSV, YUV), DDA/Bresenham, clipping and transformations, image/audio/video formats with size calculations, network delays (transmission vs propagation), computing paradigms (centralised, distributed, cluster, grid, cloud, fog, edge), clock speed and CPU time, microprocessor vs microcontroller, and 8086 addressing modes.</p>
+    <div class="note-actions">
+      <span class="muted">≈ 18 min read</span>
+      <button class="btn done-toggle" type="button" data-note="cse-graphics-misc" aria-pressed="false">Mark as studied</button>
+      <a class="btn btn-primary" href="../practice.html?topic=cse:graphics">Practice 28 MCQs</a>
+    </div>
+  </header>
+  <div class="prose">
+<h2 id="why-this-note-exists">Why this note exists</h2>
+<p>The <strong>BPSC Assistant Programmer written exam of 19 July 2026</strong> (Ministry of Home Affairs) asked questions that the core CSE notes cover only lightly:</p>
+<ul>
+<li>vector vs raster graphics, colour models and the use of CMY;</li>
+<li>transmission vs propagation delay, and bandwidth vs throughput;</li>
+<li>distributed vs centralised computing, and edge computing;</li>
+<li>clock cycles and processor speed, microprocessor vs microcontroller;</li>
+<li>8086 addressing (<code>MOV AX, A534H</code> vs <code>MOV AX, [A534H]</code>).</li>
+</ul>
+<p>This note fills those gaps. The full paper, with model answers, is in <a href="../written.html">Written practice</a>.</p>
+<h2 id="raster-vs-vector-graphics">Raster vs vector graphics</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Raster (bitmap)</th>
+<th>Vector</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Made of</td>
+<td>A grid of <strong>pixels</strong>, each storing a colour</td>
+<td><strong>Mathematical objects</strong>: points, lines, curves, polygons</td>
+</tr>
+<tr>
+<td>Enlarging</td>
+<td>Loses quality (blocky &quot;pixelation&quot;, jagged edges)</td>
+<td>Scales to any size <strong>without loss</strong></td>
+</tr>
+<tr>
+<td>File size depends on</td>
+<td>Resolution × colour depth</td>
+<td>Number and complexity of objects</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Photographs, scanned images, rich colour gradients</td>
+<td>Logos, icons, fonts, diagrams, maps, CAD drawings</td>
+</tr>
+<tr>
+<td>Formats</td>
+<td>JPEG, PNG, GIF, BMP, TIFF, WebP</td>
+<td>SVG, EPS, AI, WMF (PDF can hold both)</td>
+</tr>
+<tr>
+<td>Typical editors</td>
+<td>Photoshop, GIMP, MS Paint</td>
+<td>Illustrator, Inkscape, CorelDRAW</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rasterisation</strong> converts vector shapes into pixels so they can be shown on a screen or printed.</p>
+<h3 id="pixels-resolution-and-colour-depth">Pixels, resolution and colour depth</h3>
+<ul>
+<li><strong>Pixel</strong> (picture element): the smallest addressable point of an image or screen.</li>
+<li><strong>Resolution</strong>: pixels across × pixels down. 1280 × 720 = HD, 1920 × 1080 = Full HD, 3840 × 2160 = 4K UHD.</li>
+<li><strong>Aspect ratio</strong>: width : height, e.g. 16 : 9 or 4 : 3.</li>
+<li><strong>PPI / DPI</strong>: pixels per inch on screens, dots per inch on printers. Higher means sharper.</li>
+<li><strong>Colour depth</strong> (bits per pixel, bpp): n bits give 2ⁿ colours.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>bpp</th>
+<th>Colours</th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>Monochrome</td>
+</tr>
+<tr>
+<td>8</td>
+<td>256</td>
+<td>Indexed / palette colour (GIF)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>65,536</td>
+<td>High colour</td>
+</tr>
+<tr>
+<td>24</td>
+<td>16,777,216 (≈ 16.7 million)</td>
+<td><strong>True colour</strong> (8 bits each for R, G, B)</td>
+</tr>
+<tr>
+<td>32</td>
+<td>16.7 million + 8-bit <strong>alpha</strong> (transparency)</td>
+<td>True colour with alpha</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>
+<p><strong>Frame buffer</strong> (video memory): stores the colour of every pixel of one screen image.</p>
+<p><strong>Frame-buffer size (bytes) = width × height × bits per pixel ÷ 8</strong></p>
+</li>
+<li>
+<p><strong>Refresh rate</strong> (Hz): how many times per second the screen is redrawn (60, 120, 144 Hz). For video, the equivalent is the <strong>frame rate</strong> (fps).</p>
+</li>
+</ul>
+<div class="callout callout-exam"><div class="callout-title">Worked examples</div>
+<ol>
+<li>A 1024 × 768 display with 24-bit colour needs 1024 × 768 × 3 = <strong>2,359,296 bytes = 2.25 MB</strong> (MiB) of frame buffer.</li>
+<li>1920 × 1080 at 32 bpp: 1920 × 1080 × 4 = 8,294,400 bytes ≈ <strong>7.91 MiB</strong>.</li>
+<li>800 × 600 with 256 colours (8 bpp): 800 × 600 × 1 = 480,000 bytes ≈ <strong>469 KiB</strong>.</li>
+<li>How many colours can 12 bits per pixel show? 2¹² = <strong>4,096</strong>.</li>
+</ol>
+</div>
+<h3 id="raster-scan-vs-random-scan-displays">Raster-scan vs random-scan displays</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Raster scan</th>
+<th>Random scan (vector display)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The beam sweeps every row (scan line), top to bottom, refreshing the whole screen</td>
+<td>The beam draws only the lines that make up the picture</td>
+</tr>
+<tr>
+<td>Uses a <strong>frame buffer</strong> of pixel values</td>
+<td>Uses a <strong>display file</strong> of line-drawing commands</td>
+</tr>
+<tr>
+<td>Shows realistic, filled, shaded colour images</td>
+<td>Shows sharp lines only; used by early CAD systems</td>
+</tr>
+<tr>
+<td>Diagonal lines can look jagged (aliasing)</td>
+<td>Lines are smooth</td>
+</tr>
+<tr>
+<td>TVs and all modern LCD/LED monitors</td>
+<td>Old vector terminals, oscilloscope-style displays</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Interlaced</strong> scanning (the &quot;i&quot; in 1080i) draws odd lines, then even lines. <strong>Progressive</strong> scanning (the &quot;p&quot; in 1080p) draws every line in order.</p>
+<h2 id="colour-models">Colour models</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Type</th>
+<th>Components</th>
+<th>Where it is used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RGB</strong></td>
+<td><strong>Additive</strong> (mixing light)</td>
+<td>Red, Green, Blue. All three at full = <strong>white</strong>; none = black</td>
+<td>Monitors, TVs, cameras, scanners, web colours</td>
+</tr>
+<tr>
+<td><strong>CMY</strong></td>
+<td><strong>Subtractive</strong> (inks absorb light)</td>
+<td>Cyan, Magenta, Yellow. All three = (muddy) black; none = white paper</td>
+<td><strong>Printing</strong></td>
+</tr>
+<tr>
+<td><strong>CMYK</strong></td>
+<td>Subtractive + <strong>K = black (key)</strong></td>
+<td>CMY plus black ink</td>
+<td>Colour printers, offset press, magazines</td>
+</tr>
+<tr>
+<td><strong>HSV / HSB, HSL</strong></td>
+<td>Perceptual (user-oriented)</td>
+<td><strong>Hue</strong> (angle 0–360°), <strong>Saturation</strong>, <strong>Value</strong>/Brightness or Lightness</td>
+<td>Colour pickers in design software</td>
+</tr>
+<tr>
+<td><strong>YUV / YCbCr / YIQ</strong></td>
+<td>Luminance + chrominance</td>
+<td><strong>Y</strong> = brightness; U, V (Cb, Cr) = colour difference</td>
+<td>TV broadcasting (YIQ: NTSC; YUV: PAL), JPEG and MPEG compression</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>RGB ↔ CMY</strong> (values from 0 to 1): <strong>C = 1 − R, M = 1 − G, Y = 1 − B</strong>. Cyan is the complement of red, magenta of green, yellow of blue.</li>
+<li><strong>Additive mixing:</strong> R + G = yellow, G + B = cyan, R + B = magenta, R + G + B = white.</li>
+<li><strong>Subtractive mixing:</strong> C + M = blue, M + Y = red, C + Y = green, C + M + Y = black.</li>
+<li><strong>Why printers add K:</strong> CMY together gives a muddy brown rather than true black. It also wastes three inks, makes paper wet and slow to dry, and can't print crisp black text.</li>
+<li><strong>Web hex colours</strong> are RGB: <code>#RRGGBB</code>. For example <code>#FF0000</code> is red, <code>#0000FF</code> is blue, <code>#FFFFFF</code> is white and <code>#000000</code> is black.</li>
+</ul>
+<div class="callout callout-tip"><div class="callout-title">The exam answer to &quot;What is CMY used for?&quot;</div>
+<p>CMY (in practice <strong>CMYK</strong>) is the colour model of <strong>printing</strong>. Ink on white paper works by <em>absorbing</em> (subtracting) parts of white light, so printers mix cyan, magenta and yellow, plus black, to reproduce colours. Screens instead <em>emit</em> light, so they use additive RGB.</p>
+</div>
+<h2 id="graphics-algorithms-names-and-ideas">Graphics algorithms (names and ideas)</h2>
+<ul>
+<li><strong>Scan conversion:</strong> choosing which pixels best represent a line, circle or polygon.</li>
+<li><strong>DDA (Digital Differential Analyser) line algorithm:</strong> step one unit along the faster-changing axis and add the slope to the other coordinate. It uses floating-point additions and rounding.</li>
+<li><strong>Bresenham's line algorithm:</strong> uses <strong>integer arithmetic only</strong>, with a decision parameter (initially p₀ = 2Δy − Δx for |slope| &lt; 1). It is faster and more accurate than DDA.</li>
+<li><strong>Midpoint (Bresenham) circle algorithm:</strong> computes one octant and mirrors it using <strong>8-way symmetry</strong>.</li>
+<li><strong>Line clipping:</strong>
+<ul>
+<li><strong>Cohen–Sutherland</strong> gives each endpoint a 4-bit region code (top, bottom, right, left; 9 regions). Lines entirely inside are accepted and lines entirely on one outside side are rejected quickly.</li>
+<li><strong>Liang–Barsky</strong> is parametric and usually faster.</li>
+</ul>
+</li>
+<li><strong>Polygon clipping:</strong> Sutherland–Hodgman (clips against one edge at a time); Weiler–Atherton (concave polygons).</li>
+<li><strong>Window-to-viewport transformation:</strong> maps world coordinates to screen (device) coordinates.</li>
+<li><strong>Visible-surface detection:</strong>
+<ul>
+<li><strong>Z-buffer (depth buffer)</strong> keeps the depth of the nearest surface for every pixel.</li>
+<li>The <strong>painter's algorithm</strong> draws from back to front.</li>
+<li><strong>Back-face culling</strong> skips faces turned away from the viewer.</li>
+</ul>
+</li>
+<li><strong>Shading:</strong>
+<ul>
+<li>Flat shading uses one colour per polygon.</li>
+<li><strong>Gouraud</strong> interpolates vertex intensities.</li>
+<li><strong>Phong</strong> interpolates normals and gives better highlights.</li>
+</ul>
+</li>
+<li><strong>Anti-aliasing</strong> smooths jagged edges, e.g. by supersampling.</li>
+<li><strong>Animation:</strong> key frames plus <strong>tweening</strong> (generating in-between frames), and morphing.</li>
+<li>The <strong>GPU</strong> has thousands of small cores for parallel pixel and vertex work. Programs reach it through APIs such as <strong>OpenGL, DirectX and Vulkan</strong>.</li>
+</ul>
+<h3 id="2d-transformations">2D transformations</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Transformation</th>
+<th>Equations</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Translation by (tx, ty)</td>
+<td>x′ = x + tx, y′ = y + ty</td>
+<td>(2, 3) moved by (4, −1) → <strong>(6, 2)</strong></td>
+</tr>
+<tr>
+<td>Scaling by (sx, sy) about the origin</td>
+<td>x′ = sx·x, y′ = sy·y</td>
+<td>(2, 3) scaled by 2 → <strong>(4, 6)</strong></td>
+</tr>
+<tr>
+<td>Rotation by θ (anticlockwise) about the origin</td>
+<td>x′ = x cos θ − y sin θ, y′ = x sin θ + y cos θ</td>
+<td>(1, 0) rotated by 90° → <strong>(0, 1)</strong></td>
+</tr>
+<tr>
+<td>Reflection about the x-axis</td>
+<td>x′ = x, y′ = −y</td>
+<td>(3, 4) → (3, −4)</td>
+</tr>
+<tr>
+<td>Shear in x</td>
+<td>x′ = x + sh·y, y′ = y</td>
+<td>squares become parallelograms</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Homogeneous coordinates</strong> write a point as (x, y, 1), so translation, scaling and rotation all become <strong>3 × 3 matrix multiplications</strong>. A sequence of transformations can then be combined into one matrix (a <strong>composite transformation</strong>). Matrix multiplication is not commutative, so the <strong>order matters</strong>.</p>
+<h3 id="3d-to-2d-projections">3D to 2D: projections</h3>
+<ul>
+<li><strong>Parallel projection</strong> (orthographic, oblique): projection lines are parallel. Parallel lines stay parallel and true sizes are kept, which suits engineering drawings.</li>
+<li><strong>Perspective projection:</strong> lines converge at a centre of projection. Distant objects look smaller, and parallel lines meet at vanishing points (1-, 2- or 3-point perspective). This gives realistic images.</li>
+</ul>
+<h2 id="multimedia-formats-and-compression">Multimedia: formats and compression</h2>
+<ul>
+<li><strong>Lossless compression:</strong> the original can be rebuilt exactly. Examples: ZIP, PNG, GIF, FLAC, TIFF-LZW. Techniques include run-length encoding (RLE), Huffman coding and LZW.</li>
+<li><strong>Lossy compression:</strong> permanently discards detail that people barely notice, giving much smaller files. Examples: JPEG, MP3, AAC, H.264/H.265 video.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Format</th>
+<th>Key facts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Image</td>
+<td><strong>JPEG / JPG</strong></td>
+<td>Lossy, 24-bit, best for photos; no transparency. <code>.jpg</code> and <code>.jpeg</code> are the <strong>same</strong> format</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>PNG</strong></td>
+<td><strong>Lossless</strong>, supports an <strong>alpha channel (transparency)</strong>; screenshots, logos, web graphics</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>GIF</strong></td>
+<td>Lossless (LZW) but only <strong>256 colours</strong>; supports simple <strong>animation</strong> and 1-bit transparency</td>
+</tr>
+<tr>
+<td></td>
+<td>BMP</td>
+<td>Usually uncompressed bitmap (Windows)</td>
+</tr>
+<tr>
+<td></td>
+<td>TIFF</td>
+<td>High quality, used in scanning and printing; lossless options</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>SVG</strong></td>
+<td><strong>Vector</strong>, XML-based; icons and logos on the web</td>
+</tr>
+<tr>
+<td></td>
+<td>WebP / HEIC</td>
+<td>Modern, smaller files (WebP from Google; HEIC used by iPhones)</td>
+</tr>
+<tr>
+<td>Audio</td>
+<td><strong>WAV</strong> / AIFF</td>
+<td>Uncompressed PCM audio</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>MP3</strong></td>
+<td>MPEG-1 Audio Layer III, <strong>lossy</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>AAC</td>
+<td>Lossy, better quality than MP3 at the same bitrate</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>FLAC</strong></td>
+<td><strong>Lossless</strong> compressed audio</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>MIDI</strong></td>
+<td>Not recorded sound: stores <em>instructions</em> (notes, instruments), so files are tiny</td>
+</tr>
+<tr>
+<td>Video</td>
+<td><strong>MP4</strong> (MPEG-4 Part 14), MKV, MOV (Apple QuickTime), AVI (Microsoft), WebM</td>
+<td>These are <strong>containers</strong> holding video, audio and subtitle streams</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>H.264/AVC, H.265/HEVC</strong>, VP9, AV1</td>
+<td>These are <strong>codecs</strong> (the actual compression methods)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Video compression uses <strong>intra-frame</strong> coding (I-frames, compressed like a JPEG) and <strong>inter-frame</strong> coding (P- and B-frames store only the changes from neighbouring frames). Common frame rates are 24 fps (cinema), 25 fps (PAL) and about 30 fps (NTSC).</p>
+<div class="callout callout-exam"><div class="callout-title">Size calculations</div>
+<ul>
+<li><strong>Uncompressed audio (bytes) = sampling rate × bit depth × channels × seconds ÷ 8.</strong></li>
+<li><strong>CD audio:</strong> 44,100 Hz × 16 bits × 2 channels = 1,411,200 bit/s (<strong>≈ 1,411 kbps</strong>). One minute takes 176,400 × 60 = 10,584,000 bytes ≈ <strong>10.1 MiB</strong>.</li>
+<li><strong>Nyquist theorem:</strong> the sampling rate must be at least <strong>twice the highest frequency</strong>. Human hearing reaches about 20 kHz, which is why CDs use 44.1 kHz.</li>
+<li><strong>MP3 at 128 kbps:</strong> one minute = 128,000 × 60 ÷ 8 = <strong>960,000 bytes ≈ 0.96 MB</strong>, about 1/11 of the CD size.</li>
+<li><strong>Uncompressed video:</strong> 1920 × 1080 pixels × 3 bytes × 30 fps = 186,624,000 bytes per second (≈ 178 MiB/s). This is why codecs are essential.</li>
+</ul>
+</div>
+<h2 id="network-delays-transmission-vs-propagation">Network delays: transmission vs propagation</h2>
+<p><strong>Total (nodal) delay = processing delay + queuing delay + transmission delay + propagation delay.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Delay</th>
+<th>Formula</th>
+<th>Depends on</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Transmission</strong></td>
+<td><strong>L ÷ R</strong> (packet length in bits ÷ link rate in bit/s)</td>
+<td>Packet size and <strong>bandwidth</strong>, <em>not</em> distance</td>
+<td>Time to push all the packet's bits onto the link</td>
+</tr>
+<tr>
+<td><strong>Propagation</strong></td>
+<td><strong>d ÷ s</strong> (distance ÷ signal speed)</td>
+<td><strong>Distance and medium</strong>, <em>not</em> packet size</td>
+<td>Time for one bit to travel from one end of the link to the other</td>
+</tr>
+<tr>
+<td>Queuing</td>
+<td>—</td>
+<td>Traffic load</td>
+<td>Time waiting in a router's buffer</td>
+</tr>
+<tr>
+<td>Processing</td>
+<td>—</td>
+<td>Router speed</td>
+<td>Checking headers and looking up the route (microseconds)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Signal speed is about <strong>2 × 10⁸ m/s</strong> in copper and optical fibre, and about 3 × 10⁸ m/s through air or space.</p>
+<div class="callout callout-exam"><div class="callout-title">Worked example</div>
+<p>A 1,500-byte packet is sent over a 10 Mbit/s link 2,000 km long (fibre).</p>
+<ul>
+<li>Transmission delay = (1,500 × 8) ÷ 10⁷ = 12,000 ÷ 10,000,000 s = <strong>1.2 ms</strong>.</li>
+<li>Propagation delay = 2 × 10⁶ m ÷ 2 × 10⁸ m/s = <strong>10 ms</strong>.</li>
+<li>Total, ignoring queuing and processing, = <strong>11.2 ms</strong>.</li>
+</ul>
+</div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bandwidth</strong></td>
+<td>The <strong>maximum</strong> data rate a link can carry (bit/s)</td>
+</tr>
+<tr>
+<td><strong>Throughput</strong></td>
+<td>The data rate <strong>actually achieved</strong> (always ≤ bandwidth). It is limited by the slowest (bottleneck) link, congestion and protocol overhead</td>
+</tr>
+<tr>
+<td>Goodput</td>
+<td>Useful application data per second (excludes headers and retransmissions)</td>
+</tr>
+<tr>
+<td><strong>Latency</strong></td>
+<td>The delay for data to arrive; often measured as round-trip time (RTT) with <code>ping</code></td>
+</tr>
+<tr>
+<td><strong>Jitter</strong></td>
+<td>Variation in delay. It hurts voice and video calls</td>
+</tr>
+<tr>
+<td>Bandwidth–delay product</td>
+<td>Bandwidth × delay = the number of bits &quot;in flight&quot; on the link</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="computing-paradigms">Computing paradigms</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Paradigm</th>
+<th>Idea</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Centralised</strong></td>
+<td>One central computer (mainframe or server) does all the processing and storage. Users' terminals only send input and display output</td>
+<td>Old mainframe banking with &quot;dumb&quot; terminals; a single central database server</td>
+</tr>
+<tr>
+<td><strong>Distributed</strong></td>
+<td>Many independent computers, linked by a network, work together and appear to users as one system. They share no memory and communicate by messages</td>
+<td>The Internet, DNS, Google Search, blockchain, replicated banking servers</td>
+</tr>
+<tr>
+<td><strong>Parallel</strong></td>
+<td>Many processors or cores work at the same time on parts of one task, usually sharing memory in one machine</td>
+<td>Multicore CPUs, GPUs, supercomputers</td>
+</tr>
+<tr>
+<td><strong>Cluster</strong></td>
+<td>Tightly coupled, similar computers on a fast LAN, managed as one system</td>
+<td>Hadoop/Spark clusters, HPC clusters</td>
+</tr>
+<tr>
+<td><strong>Grid</strong></td>
+<td>Loosely coupled, geographically spread, different computers from several organisations share resources for big jobs</td>
+<td>CERN's LHC Computing Grid, volunteer computing (SETI@home)</td>
+</tr>
+<tr>
+<td><strong>Cloud</strong></td>
+<td>On-demand, pay-as-you-go computing resources from a provider's pooled data centres over the Internet (IaaS, PaaS, SaaS)</td>
+<td>AWS, Microsoft Azure, Google Cloud</td>
+</tr>
+<tr>
+<td><strong>Fog</strong></td>
+<td>Processing in local network nodes (gateways, routers) between the devices and the cloud</td>
+<td>Smart-city traffic gateways</td>
+</tr>
+<tr>
+<td><strong>Edge</strong></td>
+<td>Processing <strong>at or near the source of the data</strong> (on the device or a nearby edge server) instead of a distant data centre</td>
+<td>Self-driving cars, CCTV analytics on the camera, factory sensors, 5G edge servers</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Centralised</th>
+<th>Distributed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control</td>
+<td>Single point of control</td>
+<td>Spread across many nodes</td>
+</tr>
+<tr>
+<td>Failure</td>
+<td><strong>Single point of failure</strong></td>
+<td><strong>Fault tolerant</strong>: other nodes keep working</td>
+</tr>
+<tr>
+<td>Scaling</td>
+<td>Limited (buy a bigger machine: vertical scaling)</td>
+<td>Easy (add more machines: horizontal scaling)</td>
+</tr>
+<tr>
+<td>Management</td>
+<td>Simple; data is always consistent</td>
+<td>Complex: synchronisation, consistency (CAP theorem)</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>One place to protect</td>
+<td>Larger attack surface</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-tip"><div class="callout-title">Edge computing in one paragraph (a likely short question)</div>
+<p>Edge computing processes data <strong>close to where it is produced</strong>, on the device itself or on a nearby edge server, instead of sending everything to a distant cloud data centre. This gives <strong>lower latency</strong> (vital for self-driving cars and industrial control), <strong>saves bandwidth</strong> (only results or summaries go to the cloud), keeps working when the Internet link is down, and improves <strong>privacy</strong>. It complements the cloud rather than replacing it. 5G networks and IoT are its main drivers.</p>
+</div>
+<h2 id="processor-speed-and-cpu-time">Processor speed and CPU time</h2>
+<ul>
+<li>The CPU's <strong>clock</strong> is a crystal oscillator that produces regular pulses. One pulse is one <strong>clock cycle</strong> (tick), and every instruction takes one or more cycles.</li>
+<li><strong>Clock speed</strong> is the number of cycles per second. <strong>3.5 GHz = 3.5 × 10⁹ cycles per second.</strong> The clock period is 1 ÷ (3.5 × 10⁹) ≈ <strong>0.286 ns</strong>.</li>
+<li>A higher clock speed means more cycles per second. Real performance also depends on cycles per instruction (CPI), the number of cores, cache size and pipelining, so a 3.5 GHz CPU is not automatically faster than a 3.0 GHz one.</li>
+<li><strong>CPU time = instruction count × CPI ÷ clock rate.</strong> For example, 2 × 10⁹ instructions with CPI 1.5 on a 3 GHz CPU take 2 × 10⁹ × 1.5 ÷ (3 × 10⁹) = <strong>1 second</strong>.</li>
+<li><strong>MIPS = clock rate ÷ (CPI × 10⁶).</strong> A 3 GHz CPU with CPI 1.5 gives <strong>2,000 MIPS</strong>.</li>
+</ul>
+<h3 id="microprocessor-vs-microcontroller">Microprocessor vs microcontroller</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Microprocessor (MPU)</th>
+<th>Microcontroller (MCU)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What it is</td>
+<td>A CPU on a single chip</td>
+<td>A <strong>complete small computer on one chip</strong>: CPU + RAM + ROM/flash + I/O ports + timers (+ ADC)</td>
+</tr>
+<tr>
+<td>Memory and I/O</td>
+<td>Separate external chips needed</td>
+<td><strong>Built in</strong></td>
+</tr>
+<tr>
+<td>Used in</td>
+<td>General-purpose computers: PCs, laptops, servers</td>
+<td><strong>Embedded systems</strong>: washing machines, microwave ovens, remote controls, car ECUs, IoT devices</td>
+</tr>
+<tr>
+<td>Speed, cost, power</td>
+<td>High speed (GHz), costlier, more power</td>
+<td>Modest speed (MHz), cheap, low power</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>Intel Core i7, AMD Ryzen, <strong>Intel 8086</strong></td>
+<td><strong>Intel 8051</strong>, AVR ATmega328 (Arduino Uno), PIC, ARM Cortex-M, ESP32</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8086-addressing-modes">8086 addressing modes</h2>
+<p>The Intel <strong>8086</strong> (1978) is a <strong>16-bit</strong> processor with a <strong>20-bit address bus</strong>, so it can address <strong>1 MB</strong>. Its main registers are:</p>
+<ul>
+<li>general purpose: AX, BX, CX, DX;</li>
+<li>segment: CS, DS, SS, ES;</li>
+<li>pointer and index: SP, BP, SI, DI;</li>
+<li>the instruction pointer IP;</li>
+<li>a flags register with 9 flags (6 status, 3 control).</li>
+</ul>
+<p><strong>Physical address = segment × 10H + offset.</strong> For example, DS = 2000H and offset A534H give 20000H + A534H = <strong>2A534H</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Example</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Immediate</strong></td>
+<td><code>MOV AX, A534H</code></td>
+<td>AX ← the <strong>number</strong> A534H itself, which is part of the instruction. No memory is read</td>
+</tr>
+<tr>
+<td><strong>Register</strong></td>
+<td><code>MOV AX, BX</code></td>
+<td>AX ← the contents of BX</td>
+</tr>
+<tr>
+<td><strong>Direct</strong></td>
+<td><code>MOV AX, [A534H]</code></td>
+<td>AX ← the <strong>16-bit word stored in memory</strong> at offset A534H of the data segment (physical address DS × 10H + A534H)</td>
+</tr>
+<tr>
+<td>Register indirect</td>
+<td><code>MOV AX, [BX]</code></td>
+<td>AX ← memory at the offset held in BX (or SI, DI)</td>
+</tr>
+<tr>
+<td>Based</td>
+<td><code>MOV AX, [BX+4]</code></td>
+<td>Offset = BX (or BP) + displacement</td>
+</tr>
+<tr>
+<td>Indexed</td>
+<td><code>MOV AX, [SI+8]</code></td>
+<td>Offset = SI (or DI) + displacement</td>
+</tr>
+<tr>
+<td>Based-indexed</td>
+<td><code>MOV AX, [BX+SI+2]</code></td>
+<td>Offset = base + index + displacement</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-exam"><div class="callout-title">The BPSC 2026 question: `MOV AX, A534H` vs `MOV AX, [A534H]`</div>
+<ul>
+<li>The first uses <strong>immediate</strong> addressing: the value A534H is copied straight into AX.</li>
+<li>The second uses <strong>direct</strong> addressing: the square brackets mean &quot;the contents of memory at address A534H&quot;. The CPU reads the bytes at DS:A534H (low byte) and DS:A535H (high byte), little-endian, and loads that word into AX. It therefore needs a memory read.</li>
+</ul>
+<p>A real assembler writes the constant as <code>0A534H</code>. A leading zero is needed when a hex number starts with a letter.</p>
+</div>
+<h2 id="quick-revision">Quick revision</h2>
+<ul>
+<li><strong>Raster</strong> = pixels, loses quality when enlarged (photos: JPEG, PNG, GIF, BMP). <strong>Vector</strong> = mathematical shapes, scales without loss (SVG, EPS, AI).</li>
+<li>Frame buffer = width × height × bpp ÷ 8. 1024 × 768 × 24-bit = <strong>2.25 MB</strong>. 24-bit = <strong>true colour</strong> (16.7 million colours); 32-bit adds alpha.</li>
+<li><strong>RGB is additive</strong> (screens; R + G + B = white). <strong>CMY/CMYK is subtractive</strong> (printing; K = black). C = 1 − R, M = 1 − G, Y = 1 − B. <strong>HSV</strong> is for colour pickers; <strong>YUV/YIQ</strong> is for TV and compression.</li>
+<li><strong>Bresenham</strong> uses integer-only line drawing; <strong>DDA</strong> uses floating point. <strong>Cohen–Sutherland</strong> clips lines with 4-bit codes. <strong>Z-buffer</strong> removes hidden surfaces. <strong>Homogeneous coordinates</strong> turn all 2D transformations into 3 × 3 matrices.</li>
+<li><strong>Lossless:</strong> PNG, GIF, FLAC, ZIP. <strong>Lossy:</strong> JPEG, MP3, AAC, H.264. GIF = 256 colours + animation; PNG = transparency; MIDI = instructions, not sound.</li>
+<li>CD audio = 44.1 kHz × 16-bit × 2 channels ≈ <strong>1,411 kbps</strong> (≈ 10 MB per minute). <strong>Nyquist:</strong> sample at least twice the highest frequency.</li>
+<li><strong>Transmission delay = L ÷ R</strong> (size and bandwidth). <strong>Propagation delay = d ÷ s</strong> (distance; s ≈ 2 × 10⁸ m/s). <strong>Throughput ≤ bandwidth.</strong></li>
+<li><strong>Centralised</strong> has a single point of failure. <strong>Distributed</strong> is fault tolerant and scalable but complex. <strong>Edge</strong> processes near the data source for low latency.</li>
+<li><strong>3.5 GHz = 3.5 × 10⁹ cycles/s</strong>. CPU time = IC × CPI ÷ clock rate. MIPS = clock ÷ (CPI × 10⁶).</li>
+<li><strong>Microcontroller</strong> = CPU + memory + I/O on one chip, for embedded systems (8051, Arduino). <strong>Microprocessor</strong> = CPU only (8086, Core i7).</li>
+<li>8086: 16-bit, 20-bit address (1 MB). Physical address = segment × 10H + offset. <code>MOV AX, 1234H</code> is <strong>immediate</strong>; <code>MOV AX, [1234H]</code> is <strong>direct</strong> (reads memory).</li>
+</ul>
+
+  </div>
+  <nav class="pager"><a class="pager-prev" href="cse-ai-emerging.html"><span>Previous</span>AI, Machine Learning, Cloud &amp; Emerging Tech</a><a class="pager-next" href="cse-discrete.html"><span>Next</span>Discrete Mathematics</a></nav>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-inner"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#why-this-note-exists">Why this note exists</a></li><li class="lvl2"><a href="#raster-vs-vector-graphics">Raster vs vector graphics</a></li><li class="lvl3"><a href="#pixels-resolution-and-colour-depth">Pixels, resolution and colour depth</a></li><li class="lvl3"><a href="#raster-scan-vs-random-scan-displays">Raster-scan vs random-scan displays</a></li><li class="lvl2"><a href="#colour-models">Colour models</a></li><li class="lvl2"><a href="#graphics-algorithms-names-and-ideas">Graphics algorithms (names and ideas)</a></li><li class="lvl3"><a href="#2d-transformations">2D transformations</a></li><li class="lvl3"><a href="#3d-to-2d-projections">3D to 2D: projections</a></li><li class="lvl2"><a href="#multimedia-formats-and-compression">Multimedia: formats and compression</a></li><li class="lvl2"><a href="#network-delays-transmission-vs-propagation">Network delays: transmission vs propagation</a></li><li class="lvl2"><a href="#computing-paradigms">Computing paradigms</a></li><li class="lvl2"><a href="#processor-speed-and-cpu-time">Processor speed and CPU time</a></li><li class="lvl3"><a href="#microprocessor-vs-microcontroller">Microprocessor vs microcontroller</a></li><li class="lvl2"><a href="#8086-addressing-modes">8086 addressing modes</a></li><li class="lvl2"><a href="#quick-revision">Quick revision</a></li></ul></div></aside>
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="../";</script>
+<script src="../assets/data/search.js"></script>
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

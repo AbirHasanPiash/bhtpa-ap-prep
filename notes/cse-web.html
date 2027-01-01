@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Technologies · BHTPA AP Prep</title>
+<meta name="description" content="How the web works, HTML5, CSS (selectors, specificity, box model, flexbox, grid), JavaScript essentials and verified output traps, the DOM, HTTP methods &amp; status codes, cookies &amp; sessions, REST/JSON, PHP &amp; server-side basics, web servers, and OWASP security.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout has-toc">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="../index.html">This week</a>
+<a class="nav-link" href="../exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="../day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="../day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="../day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="../day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="../day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="../day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="../day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="../final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="../exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="../viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library" open><summary>Full library (optional)</summary>
+<a class="nav-link" href="../library.html">Library home</a>
+<a class="nav-link" href="../circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="../practice.html">Topic practice</a>
+<a class="nav-link" href="../pyq.html">Previous year questions</a>
+<a class="nav-link" href="../mock.html">MCQ mock tests</a>
+<a class="nav-link" href="../written.html">Written practice</a>
+<a class="nav-link" href="../review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="../notes.html">All notes</a>
+<a class="nav-link" href="../revision.html">Quick revision of all notes</a>
+<details class="nav-sub" open><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="../notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="../notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="../notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="../notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="../notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="../notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="../notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="../notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="../notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="../notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="../notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="../notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="../notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="../notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link active" href="../notes/cse-web.html" aria-current="page">Web Technologies</a>
+<a class="nav-link" href="../notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="../notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="../notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="../notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="../notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="../notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="../notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="../notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="../notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="../notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="../notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="../notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="../notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="../notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="../notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="../notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="../notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="../notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="../notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="../notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="../exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="../syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="../study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="../resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+
+<article class="note" data-note="cse-web">
+  <header class="page-head">
+    <div class="crumbs"><a href="../notes.html">Notes</a><span>/</span><span class="badge s-cse">CSE &amp; Technical</span></div>
+    <h1>Web Technologies</h1>
+    <p class="lede">How the web works, HTML5, CSS (selectors, specificity, box model, flexbox, grid), JavaScript essentials and verified output traps, the DOM, HTTP methods &amp; status codes, cookies &amp; sessions, REST/JSON, PHP &amp; server-side basics, web servers, and OWASP security.</p>
+    <div class="note-actions">
+      <span class="muted">≈ 14 min read</span>
+      <button class="btn done-toggle" type="button" data-note="cse-web" aria-pressed="false">Mark as studied</button>
+      <a class="btn btn-primary" href="../practice.html?topic=cse:web">Practice 75 MCQs</a>
+    </div>
+  </header>
+  <div class="prose">
+<h2 id="how-the-web-works">How the web works</h2>
+<ul>
+<li>The <strong>World Wide Web</strong> (Tim Berners-Lee, CERN, 1989) runs on top of the Internet. It uses <strong>URLs</strong> to identify resources, <strong>HTTP</strong> to transfer them and <strong>HTML</strong> to describe them.</li>
+<li><strong>Client–server:</strong> the browser (client) sends an HTTP request; the web server returns a response (HTML, CSS, JS, images, JSON).</li>
+<li><strong>Static page:</strong> the same file for everyone. <strong>Dynamic page:</strong> generated per request by server-side code (PHP, Python, Node.js, Java) and usually a database.</li>
+<li><strong>Front-end</strong> = what runs in the browser (HTML, CSS, JavaScript). <strong>Back-end</strong> = server, application logic and database. <strong>Full-stack</strong> = both.</li>
+<li><strong>Web 1.0</strong> = read-only pages; <strong>Web 2.0</strong> = interactive and social (user-generated content); <strong>Web 3.0</strong> = the semantic web, or more recently decentralised/blockchain-based ideas.</li>
+<li>Standards bodies: <strong>W3C</strong> (founded by Berners-Lee in 1994), <strong>WHATWG</strong> (maintains the HTML Living Standard), <strong>ECMA</strong> (JavaScript/ECMAScript), <strong>IETF</strong> (HTTP and other protocols).</li>
+</ul>
+<h2 id="html">HTML</h2>
+<p><strong>HTML (HyperText Markup Language)</strong> describes the <em>structure</em> of a page. It is a <strong>markup</strong> language, not a programming language. <strong>HTML5</strong> became a W3C Recommendation in 2014.</p>
+<pre class="hl" data-lang="html"><code class="language-html"><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">"en"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">"utf-8"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">"viewport"</span> <span class="na">content</span><span class="o">=</span><span class="s">"width=device-width, initial-scale=1"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>BHTPA<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">href</span><span class="o">=</span><span class="s">"style.css"</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Hi-Tech Parks<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Visit <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"https://bhtpa.gov.bd"</span> <span class="na">target</span><span class="o">=</span><span class="s">"_blank"</span><span class="p">&gt;</span>BHTPA<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">"park.jpg"</span> <span class="na">alt</span><span class="o">=</span><span class="s">"Kaliakoir Hi-Tech Park"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"app.js"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Tags / facts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Headings</td>
+<td><code>&lt;h1&gt;</code> (largest) … <code>&lt;h6&gt;</code> (smallest)</td>
+</tr>
+<tr>
+<td>Text</td>
+<td><code>&lt;p&gt;</code>, <code>&lt;br&gt;</code> (line break, <strong>empty element</strong> — no closing tag), <code>&lt;hr&gt;</code>, <code>&lt;strong&gt;</code>/<code>&lt;b&gt;</code>, <code>&lt;em&gt;</code>/<code>&lt;i&gt;</code>, <code>&lt;sup&gt;</code>, <code>&lt;sub&gt;</code>, <code>&lt;pre&gt;</code>, <code>&lt;code&gt;</code></td>
+</tr>
+<tr>
+<td>Links &amp; media</td>
+<td><code>&lt;a href&gt;</code> (anchor; <code>href=&quot;mailto:…&quot;</code> for e-mail, <code>target=&quot;_blank&quot;</code> for a new tab), <code>&lt;img src alt&gt;</code>, <code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;iframe&gt;</code></td>
+</tr>
+<tr>
+<td>Lists</td>
+<td><code>&lt;ul&gt;</code> (unordered), <code>&lt;ol&gt;</code> (ordered), <code>&lt;li&gt;</code> (item), <code>&lt;dl&gt;</code>/<code>&lt;dt&gt;</code>/<code>&lt;dd&gt;</code> (description list)</td>
+</tr>
+<tr>
+<td>Tables</td>
+<td><code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code> (row), <code>&lt;th&gt;</code> (header cell), <code>&lt;td&gt;</code> (data cell); <code>colspan</code>, <code>rowspan</code></td>
+</tr>
+<tr>
+<td>Forms</td>
+<td><code>&lt;form action method&gt;</code>, <code>&lt;input type=&quot;text/password/email/number/date/checkbox/radio/file/submit/range/color&quot;&gt;</code>, <code>&lt;select&gt;</code>/<code>&lt;option&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;label&gt;</code>, <code>&lt;button&gt;</code></td>
+</tr>
+<tr>
+<td><strong>Semantic (HTML5)</strong></td>
+<td><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;figure&gt;</code>/<code>&lt;figcaption&gt;</code>, <code>&lt;time&gt;</code>, <code>&lt;mark&gt;</code></td>
+</tr>
+<tr>
+<td>Graphics</td>
+<td><code>&lt;canvas&gt;</code> (pixel/raster drawing via JS), <code>&lt;svg&gt;</code> (vector graphics)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Block elements</strong> start on a new line and take the full width (<code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;table&gt;</code>). <strong>Inline elements</strong> flow within text (<code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;strong&gt;</code>).</li>
+<li><code>id</code> must be <strong>unique</strong> in the page; <code>class</code> can be shared by many elements. <code>data-*</code> attributes store custom data.</li>
+<li>Character entities: <code>&amp;lt;</code> (&lt;), <code>&amp;gt;</code> (&gt;), <code>&amp;amp;</code> (&amp;), <code>&amp;nbsp;</code> (non-breaking space), <code>&amp;copy;</code> (©).</li>
+<li><strong>HTML5 APIs:</strong> localStorage/sessionStorage, Geolocation, drag-and-drop, Web Workers (background threads), WebSockets, Canvas, offline storage.</li>
+</ul>
+<h2 id="css">CSS</h2>
+<p><strong>CSS (Cascading Style Sheets)</strong> controls <em>presentation</em>. It was proposed by Håkon Wium Lie (1994) and first standardised in 1996.</p>
+<p><strong>Three ways to add CSS:</strong> inline (<code>style=&quot;…&quot;</code>), internal (<code>&lt;style&gt;</code> in the head), external (<code>&lt;link rel=&quot;stylesheet&quot; href=&quot;…&quot;&gt;</code>, the best for reuse). When rules conflict, the more <strong>specific</strong> selector wins. At equal specificity the <strong>later</strong> rule wins. <code>!important</code> overrides normal rules.</p>
+<h3 id="selectors">Selectors</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Selector</th>
+<th>Example</th>
+<th>Selects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Element</td>
+<td><code>p</code></td>
+<td>All <code>&lt;p&gt;</code></td>
+</tr>
+<tr>
+<td>Class</td>
+<td><code>.note</code></td>
+<td>Elements with class &quot;note&quot;</td>
+</tr>
+<tr>
+<td>ID</td>
+<td><code>#menu</code></td>
+<td>The element with id &quot;menu&quot;</td>
+</tr>
+<tr>
+<td>Universal</td>
+<td><code>*</code></td>
+<td>Everything</td>
+</tr>
+<tr>
+<td>Descendant</td>
+<td><code>nav a</code></td>
+<td><code>&lt;a&gt;</code> anywhere inside <code>&lt;nav&gt;</code></td>
+</tr>
+<tr>
+<td>Child</td>
+<td><code>ul &gt; li</code></td>
+<td>Direct children only</td>
+</tr>
+<tr>
+<td>Adjacent sibling</td>
+<td><code>h2 + p</code></td>
+<td>The <code>&lt;p&gt;</code> immediately after an <code>&lt;h2&gt;</code></td>
+</tr>
+<tr>
+<td>General sibling</td>
+<td><code>h2 ~ p</code></td>
+<td>All <code>&lt;p&gt;</code> siblings after an <code>&lt;h2&gt;</code></td>
+</tr>
+<tr>
+<td>Attribute</td>
+<td><code>input[type=&quot;email&quot;]</code></td>
+<td>Matching attribute</td>
+</tr>
+<tr>
+<td>Pseudo-class</td>
+<td><code>a:hover</code>, <code>li:first-child</code>, <code>tr:nth-child(2n)</code></td>
+<td>A state or position</td>
+</tr>
+<tr>
+<td>Pseudo-element</td>
+<td><code>p::first-line</code>, <code>.x::before</code></td>
+<td>Part of an element / generated content</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Specificity</strong> (highest wins): inline style <strong>(1,0,0,0)</strong> &gt; ID <strong>(0,1,0,0)</strong> &gt; class/attribute/pseudo-class <strong>(0,0,1,0)</strong> &gt; element/pseudo-element <strong>(0,0,0,1)</strong>. Example: <code>#nav .item a</code> = (0,1,1,1).</p>
+<h3 id="the-box-model">The box model</h3>
+<p>Every element is a box: <strong>content → padding → border → margin</strong> (from inside out).</p>
+<ul>
+<li>With the default <code>box-sizing: content-box</code>, <code>width</code> sets only the content. <code>width: 200px; padding: 10px; border: 5px solid</code> gives a rendered width of 200 + 2×10 + 2×5 = <strong>230 px</strong>, plus margins outside.</li>
+<li>With <code>box-sizing: border-box</code>, <code>width</code> includes padding and border, so it stays exactly <strong>200 px</strong>.</li>
+<li>Vertical margins between blocks <strong>collapse</strong>: the larger of the two margins is used.</li>
+</ul>
+<h3 id="layout">Layout</h3>
+<ul>
+<li><code>display</code>: <code>block</code>, <code>inline</code>, <code>inline-block</code>, <code>none</code> (removed from the layout), <code>flex</code>, <code>grid</code>. <strong><code>display: none</code> removes the element entirely; <code>visibility: hidden</code> hides it but keeps its space.</strong></li>
+<li><code>position</code>: <code>static</code> (default), <code>relative</code> (offset from its normal place), <code>absolute</code> (relative to the nearest positioned ancestor), <code>fixed</code> (relative to the viewport), <code>sticky</code>. <code>z-index</code> sets stacking order (for positioned elements).</li>
+<li><strong>Flexbox</strong> is <strong>one-dimensional</strong> (a row <em>or</em> a column). Container properties: <code>flex-direction</code>, <code>justify-content</code> (main axis), <code>align-items</code> (cross axis), <code>flex-wrap</code>, <code>gap</code>. Item properties: <code>flex-grow</code>, <code>flex-shrink</code>, <code>flex-basis</code>, <code>order</code>.</li>
+<li><strong>Grid</strong> is <strong>two-dimensional</strong> (rows <em>and</em> columns), e.g. <code>grid-template-columns: repeat(3, 1fr); gap: 16px;</code>.</li>
+<li><strong>Units:</strong> <code>px</code> (absolute), <code>%</code>, <code>em</code> (relative to the parent font size), <code>rem</code> (relative to the root font size), <code>vw</code>/<code>vh</code> (1% of viewport width/height).</li>
+<li><strong>Colours:</strong> <code>#0f766e</code> (hex), <code>rgb(15,118,110)</code>, <code>rgba(…, 0.5)</code> (with transparency), <code>hsl()</code>.</li>
+<li><strong>Responsive design:</strong> viewport meta tag + fluid layouts + <strong>media queries</strong> (<code>@media (max-width: 600px) { … }</code>), usually mobile-first. <strong>Bootstrap</strong> uses a <strong>12-column grid</strong>; Tailwind is utility-first.</li>
+<li>Preprocessors <strong>Sass/SCSS</strong> and <strong>Less</strong> add variables, nesting and mixins.</li>
+</ul>
+<h2 id="javascript">JavaScript</h2>
+<p>Created by <strong>Brendan Eich</strong> at Netscape in <strong>1995</strong> (originally &quot;Mocha&quot; and &quot;LiveScript&quot;) and standardised as <strong>ECMAScript (ECMA-262)</strong>. <strong>ES6 = ES2015</strong> added <code>let</code>/<code>const</code>, arrow functions, classes, template literals, promises, modules and destructuring. JavaScript is <strong>dynamically typed</strong>, <strong>single-threaded</strong> with an <strong>event loop</strong>, and runs in browsers and on servers (<strong>Node.js</strong>, Ryan Dahl 2009, built on Google's V8 engine). <em>Java and JavaScript are unrelated languages.</em></p>
+<ul>
+<li><strong>Types:</strong> primitives (<code>string</code>, <code>number</code>, <code>bigint</code>, <code>boolean</code>, <code>undefined</code>, <code>null</code>, <code>symbol</code>) and <code>object</code> (including arrays and functions).</li>
+<li><code>var</code> is <strong>function-scoped</strong> and hoisted (initialised to <code>undefined</code>). <code>let</code>/<code>const</code> are <strong>block-scoped</strong>, and accessing them before declaration is an error (temporal dead zone). <code>const</code> prevents reassignment, but an object it holds can still be modified.</li>
+<li><strong><code>==</code> (loose equality, with type coercion) vs <code>===</code> (strict: value and type)</strong>. Always prefer <code>===</code>.</li>
+<li>Functions: declarations (hoisted), expressions, <strong>arrow functions</strong> (no own <code>this</code>), <strong>closures</strong> (inner functions remember outer variables), and higher-order array methods <code>map</code>, <code>filter</code>, <code>reduce</code>.</li>
+</ul>
+<h3 id="verified-output-traps">Verified output traps</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>typeof null</code></td>
+<td><code>object</code> (a historic bug)</td>
+</tr>
+<tr>
+<td><code>typeof []</code> / <code>typeof function(){}</code> / <code>typeof NaN</code></td>
+<td><code>object</code> / <code>function</code> / <code>number</code></td>
+</tr>
+<tr>
+<td><code>0.1 + 0.2 === 0.3</code></td>
+<td><code>false</code> (it's 0.30000000000000004)</td>
+</tr>
+<tr>
+<td><code>&quot;5&quot; + 3</code> / <code>&quot;5&quot; - 3</code> / <code>&quot;5&quot; * &quot;2&quot;</code></td>
+<td><code>53</code> / <code>2</code> / <code>10</code></td>
+</tr>
+<tr>
+<td><code>true + 1</code> / <code>[] + []</code> / <code>[1,2,3] + [4]</code></td>
+<td><code>2</code> / <code>&quot;&quot;</code> (empty) / <code>1,2,34</code></td>
+</tr>
+<tr>
+<td><code>1 &lt; 2 &lt; 3</code> / <code>3 &gt; 2 &gt; 1</code></td>
+<td><code>true</code> / <code>false</code> (<code>true &gt; 1</code> is false)</td>
+</tr>
+<tr>
+<td><code>0 == &quot;0&quot;</code> / <code>0 == &quot;&quot;</code> / <code>null == undefined</code></td>
+<td><code>true</code> / <code>true</code> / <code>true</code></td>
+</tr>
+<tr>
+<td><code>null === undefined</code> / <code>NaN == NaN</code></td>
+<td><code>false</code> / <code>false</code></td>
+</tr>
+<tr>
+<td><code>console.log(a); var a = 5;</code></td>
+<td><code>undefined</code> (hoisting)</td>
+</tr>
+<tr>
+<td><code>let x = 10; { let x = 20; } console.log(x)</code></td>
+<td><code>10</code> (block scope)</td>
+</tr>
+<tr>
+<td><code>[10, 1, 3].sort()</code></td>
+<td><code>[1, 10, 3]</code> (sorts as <strong>strings</strong>; use <code>sort((p, q) =&gt; p - q)</code>)</td>
+</tr>
+<tr>
+<td><code>Boolean(&quot;0&quot;)</code> / <code>Boolean(&quot;&quot;)</code> / <code>Boolean([])</code></td>
+<td><code>true</code> / <code>false</code> / <code>true</code></td>
+</tr>
+<tr>
+<td><code>parseInt(&quot;42px&quot;)</code> / <code>Number(&quot;42px&quot;)</code> / <code>&quot;abc&quot; * 2</code></td>
+<td><code>42</code> / <code>NaN</code> / <code>NaN</code></td>
+</tr>
+<tr>
+<td><code>for (var i=0;i&lt;3;i++) setTimeout(()=&gt;log(i))</code></td>
+<td><code>3 3 3</code> — with <code>let i</code> it prints <code>0 1 2</code></td>
+</tr>
+<tr>
+<td><code>[1,2,3].reduce((s,n)=&gt;s+n, 0)</code></td>
+<td><code>6</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-dom-and-events">The DOM and events</h3>
+<p>The <strong>DOM (Document Object Model)</strong> is the browser's tree of objects representing the page.</p>
+<pre class="hl" data-lang="javascript"><code class="language-javascript"><span class="kd">const</span><span class="w"> </span><span class="nx">btn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s2">"#apply"</span><span class="p">);</span><span class="w">          </span><span class="c1">// or getElementById("apply")</span>
+<span class="nx">btn</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">event</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">event</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">();</span><span class="w">                              </span><span class="c1">// stop the default action (e.g. form submit)</span>
+<span class="w">  </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"msg"</span><span class="p">).</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Submitted!"</span><span class="p">;</span>
+<span class="p">});</span>
+</code></pre>
+<ul>
+<li><code>innerHTML</code> parses its value as HTML (risk of XSS with user input); <code>textContent</code> inserts plain text (safe).</li>
+<li>Events <strong>bubble</strong> from the target element up to its ancestors (default). The capturing phase goes top-down first. <code>event.stopPropagation()</code> stops propagation.</li>
+</ul>
+<h3 id="asynchronous-javascript">Asynchronous JavaScript</h3>
+<p>Callbacks → <strong>Promises</strong> (<code>.then().catch()</code>) → <strong>async/await</strong>. <strong>AJAX</strong> (Asynchronous JavaScript and XML) means updating part of a page without reloading. It is done today with <code>fetch()</code>:</p>
+<pre class="hl" data-lang="javascript"><code class="language-javascript"><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">loadParks</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s2">"/api/parks"</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">parks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">parks</span><span class="p">.</span><span class="nx">length</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre>
+<p><strong>Browser storage:</strong></p>
+<ul>
+<li><strong>Cookies:</strong> ~4 KB, sent to the server with every request, can expire.</li>
+<li><strong>localStorage:</strong> ~5 MB, persists until cleared.</li>
+<li><strong>sessionStorage:</strong> per tab, cleared when the tab closes.</li>
+</ul>
+<p><strong>Libraries and frameworks:</strong></p>
+<ul>
+<li><strong>React</strong> (Meta): a library; component-based; virtual DOM; JSX.</li>
+<li><strong>Angular</strong> (Google): a full framework written in TypeScript.</li>
+<li><strong>Vue</strong>, and <strong>jQuery</strong> (legacy DOM helper).</li>
+<li><strong>TypeScript</strong> (Microsoft) is JavaScript with static types.</li>
+</ul>
+<h2 id="http">HTTP</h2>
+<p>HTTP is a <strong>stateless</strong>, text-based request–response protocol.</p>
+<ul>
+<li>HTTP/1.1 (1997) added persistent connections and the <code>Host</code> header.</li>
+<li><strong>HTTP/2</strong> (2015) is binary, multiplexed and compresses headers.</li>
+<li><strong>HTTP/3</strong> (2022) runs on <strong>QUIC over UDP</strong>.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+<th>Idempotent?</th>
+<th>Body?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GET</strong></td>
+<td>Retrieve a resource</td>
+<td>Yes</td>
+<td>No (parameters in the URL)</td>
+</tr>
+<tr>
+<td><strong>POST</strong></td>
+<td>Create/submit data</td>
+<td><strong>No</strong></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td>Replace a resource</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td>Partially update</td>
+<td>Not necessarily</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td>Remove</td>
+<td>Yes</td>
+<td>Usually no</td>
+</tr>
+<tr>
+<td>HEAD</td>
+<td>Like GET but headers only</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>OPTIONS</td>
+<td>Which methods are allowed (CORS pre-flight)</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>GET</th>
+<th>POST</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data in the URL (visible, bookmarkable, cached)</td>
+<td>Data in the request body</td>
+</tr>
+<tr>
+<td>Length-limited by URLs</td>
+<td>No practical limit</td>
+</tr>
+<tr>
+<td>Should not change data</td>
+<td>Used for creating/changing data</td>
+</tr>
+<tr>
+<td>Not for passwords</td>
+<td>Used for forms with sensitive data (over HTTPS)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="status-codes">Status codes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Common codes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1xx</strong> Informational</td>
+<td>100 Continue, 101 Switching Protocols</td>
+</tr>
+<tr>
+<td><strong>2xx</strong> Success</td>
+<td><strong>200 OK</strong>, <strong>201 Created</strong>, 204 No Content</td>
+</tr>
+<tr>
+<td><strong>3xx</strong> Redirection</td>
+<td><strong>301 Moved Permanently</strong>, 302 Found (temporary), <strong>304 Not Modified</strong></td>
+</tr>
+<tr>
+<td><strong>4xx</strong> Client error</td>
+<td><strong>400 Bad Request</strong>, <strong>401 Unauthorized</strong> (not authenticated), <strong>403 Forbidden</strong> (authenticated but not allowed), <strong>404 Not Found</strong>, 405 Method Not Allowed, 429 Too Many Requests</td>
+</tr>
+<tr>
+<td><strong>5xx</strong> Server error</td>
+<td><strong>500 Internal Server Error</strong>, 502 Bad Gateway, <strong>503 Service Unavailable</strong>, 504 Gateway Timeout</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="cookies-vs-sessions">Cookies vs sessions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cookie</th>
+<th>Session</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stored in the <strong>browser</strong></td>
+<td>Stored on the <strong>server</strong></td>
+</tr>
+<tr>
+<td>Limited (~4 KB)</td>
+<td>Can hold more data</td>
+</tr>
+<tr>
+<td>Can persist after the browser closes</td>
+<td>Usually ends on logout or time-out</td>
+</tr>
+<tr>
+<td>Less secure (visible/modifiable by the client)</td>
+<td>More secure — the client holds only a session ID (in a cookie)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Secure cookie attributes:</p>
+<ul>
+<li><code>HttpOnly</code>: not readable by JavaScript.</li>
+<li><code>Secure</code>: sent over HTTPS only.</li>
+<li><code>SameSite</code>: limits cross-site sending.</li>
+</ul>
+<p><strong>Same-origin policy:</strong> scripts may only read responses from the same scheme, host and port, unless the server allows otherwise via <strong>CORS</strong> headers.</p>
+<h2 id="apis-and-data-formats">APIs and data formats</h2>
+<p><strong>REST</strong> (Roy Fielding, 2000) is an architectural style. Its constraints: client–server, <strong>stateless</strong>, cacheable, uniform interface, layered system (code-on-demand is optional). Resources are nouns in URLs, and the HTTP verbs are the actions:</p>
+<pre class="hl" data-lang="text"><code class="language-text">GET    /api/companies        → list companies
+GET    /api/companies/7      → get company 7
+POST   /api/companies        → create a company
+PUT    /api/companies/7      → replace company 7
+DELETE /api/companies/7      → delete company 7
+</code></pre>
+<ul>
+<li><strong>SOAP</strong>: an XML-based protocol with a strict contract (<strong>WSDL</strong>), used in enterprise and banking. <strong>REST</strong> is lighter and usually uses JSON. <strong>GraphQL</strong> (Meta) has a single endpoint where the client asks for exactly the fields it needs.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>JSON</th>
+<th>XML</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{&quot;name&quot;: &quot;BHTPA&quot;, &quot;parks&quot;: 92}</code></td>
+<td><code>&lt;org&gt;&lt;name&gt;BHTPA&lt;/name&gt;&lt;parks&gt;92&lt;/parks&gt;&lt;/org&gt;</code></td>
+</tr>
+<tr>
+<td>Lightweight, easy for JavaScript</td>
+<td>Verbose, supports attributes, namespaces and schemas (XSD)</td>
+</tr>
+<tr>
+<td>Types: string, number, boolean, null, object, array</td>
+<td>Everything is text</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>API authentication:</strong></p>
+<ul>
+<li>Session cookies.</li>
+<li><strong>API keys</strong>.</li>
+<li><strong>JWT</strong>: a signed token of the form <code>header.payload.signature</code>.</li>
+<li><strong>OAuth 2.0</strong>: delegated authorisation, e.g. &quot;Sign in with Google&quot;.</li>
+</ul>
+<p><strong>WebSockets</strong> give a persistent <strong>full-duplex</strong> connection, used for chat and live dashboards.</p>
+<h2 id="server-side-programming-and-php">Server-side programming and PHP</h2>
+<ul>
+<li>Server-side languages and frameworks:
+<ul>
+<li><strong>PHP</strong> (Laravel, WordPress)</li>
+<li><strong>Python</strong> (Django, Flask)</li>
+<li><strong>Java</strong> (Spring)</li>
+<li><strong>JavaScript</strong> (Node.js/Express)</li>
+<li><strong>C#</strong> (ASP.NET)</li>
+<li><strong>Ruby</strong> (Rails)</li>
+</ul>
+</li>
+<li><strong>PHP</strong> was created by Rasmus Lerdorf (1994). It now stands for <strong>&quot;PHP: Hypertext Preprocessor&quot;</strong> (a recursive acronym). Code sits inside <code>&lt;?php … ?&gt;</code>; variables start with <code>$</code>; <code>.</code> concatenates strings; <code>echo</code>/<code>print</code> output text.</li>
+<li><strong>Superglobals:</strong> <code>$_GET</code>, <code>$_POST</code>, <code>$_REQUEST</code>, <code>$_SESSION</code>, <code>$_COOKIE</code>, <code>$_SERVER</code>, <code>$_FILES</code>, <code>$GLOBALS</code>. Call <code>session_start()</code> before using <code>$_SESSION</code>.</li>
+<li><code>include</code> gives a <strong>warning</strong> if the file is missing (the script continues). <code>require</code> gives a <strong>fatal error</strong> (the script stops).</li>
+<li>Connect to MySQL with <strong>PDO</strong> or <strong>mysqli</strong>, always using <strong>prepared statements</strong>.</li>
+</ul>
+<p><strong>Verified PHP outputs:</strong> <code>echo &quot;5&quot; + &quot;5&quot;;</code> → <code>10</code> · <code>echo &quot;5&quot; . &quot;5&quot;;</code> → <code>55</code> · <code>&quot;10&quot; == 10</code> → <code>true</code> but <code>&quot;10&quot; === 10</code> → <code>false</code> · <code>strlen(&quot;BHTPA&quot;)</code> → <code>5</code> · <code>10 / 4</code> → <code>2.5</code>, <code>intdiv(10, 4)</code> → <code>2</code>, <code>10 % 4</code> → <code>2</code>.</p>
+<p><strong>Stacks:</strong></p>
+<ul>
+<li><strong>LAMP</strong> = Linux, Apache, MySQL, PHP (WAMP/XAMPP are bundles for Windows and cross-platform).</li>
+<li><strong>MERN</strong> = MongoDB, Express, React, Node.</li>
+<li><strong>MEAN</strong> uses Angular instead of React.</li>
+</ul>
+<p><strong>Web servers:</strong> Apache HTTP Server, <strong>Nginx</strong> (also a reverse proxy and load balancer), Microsoft IIS, LiteSpeed. Java apps run on <strong>Tomcat</strong>.</p>
+<p><strong>Hosting</strong> can be shared, VPS, dedicated or cloud. You also need a <strong>domain name</strong> with DNS records (A, CNAME, MX), an <strong>SSL/TLS certificate</strong> (free from Let's Encrypt), and optionally a <strong>CDN</strong> (e.g. Cloudflare) to cache content near users.</p>
+<p><strong>CMS:</strong> <strong>WordPress</strong> (PHP + MySQL; powers a large share of all websites), Joomla, Drupal.</p>
+<h2 id="web-security-owasp">Web security (OWASP)</h2>
+<p>The <strong>OWASP Top 10 (2021)</strong>:</p>
+<ol>
+<li>Broken Access Control</li>
+<li>Cryptographic Failures</li>
+<li><strong>Injection</strong> (including SQL injection and XSS)</li>
+<li>Insecure Design</li>
+<li>Security Misconfiguration</li>
+<li>Vulnerable &amp; Outdated Components</li>
+<li>Identification &amp; Authentication Failures</li>
+<li>Software &amp; Data Integrity Failures</li>
+<li>Logging &amp; Monitoring Failures</li>
+<li><strong>SSRF</strong> (server-side request forgery)</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attack</th>
+<th>What happens</th>
+<th>Defence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SQL injection</strong></td>
+<td>Input alters an SQL query</td>
+<td>Prepared statements, input validation, least privilege</td>
+</tr>
+<tr>
+<td><strong>XSS</strong> (cross-site scripting) — stored, reflected, DOM</td>
+<td>Attacker's script runs in other users' browsers</td>
+<td>Encode output, <code>textContent</code>, Content-Security-Policy, HttpOnly cookies</td>
+</tr>
+<tr>
+<td><strong>CSRF</strong> (cross-site request forgery)</td>
+<td>A malicious site makes the victim's browser send an authenticated request</td>
+<td>Anti-CSRF tokens, SameSite cookies, re-authentication</td>
+</tr>
+<tr>
+<td>Clickjacking</td>
+<td>A page is framed invisibly to trick clicks</td>
+<td><code>X-Frame-Options</code> / CSP <code>frame-ancestors</code></td>
+</tr>
+<tr>
+<td>Session hijacking</td>
+<td>Stolen session ID</td>
+<td>HTTPS, Secure + HttpOnly cookies, regenerate the ID at login</td>
+</tr>
+</tbody>
+</table></div>
+<p>Also: store passwords with <strong>bcrypt/Argon2</strong> (never plain or MD5), force <strong>HTTPS</strong> (with <strong>HSTS</strong>), keep software patched, and log security events.</p>
+<h2 id="quick-revision">Quick revision</h2>
+<ul>
+<li>HTML = structure, CSS = presentation, JavaScript = behaviour. HTML is a markup language.</li>
+<li><code>&lt;h1&gt;</code> is the largest heading; <code>&lt;br&gt;</code> and <code>&lt;img&gt;</code> have no closing tag; <code>&lt;a href&gt;</code> makes a link; <code>&lt;th&gt;</code> is a table header cell.</li>
+<li>HTML5 semantic tags: header, nav, main, section, article, aside, footer. Canvas = raster, SVG = vector.</li>
+<li>CSS priority: inline &gt; ID &gt; class &gt; element; <code>!important</code> overrides. External CSS uses <code>&lt;link&gt;</code>.</li>
+<li>Box model: content, padding, border, margin; content-box width excludes padding &amp; border.</li>
+<li><code>display: none</code> removes the element; <code>visibility: hidden</code> keeps its space. Flexbox = 1-D, Grid = 2-D; Bootstrap = 12 columns.</li>
+<li>JavaScript: Brendan Eich 1995; ES6 = 2015; <code>===</code> is strict equality; <code>typeof null</code> is &quot;object&quot;.</li>
+<li><code>var</code> is function-scoped and hoisted; <code>let</code>/<code>const</code> are block-scoped.</li>
+<li>AJAX updates part of a page without reloading; <code>fetch</code> + async/await.</li>
+<li>HTTP is stateless. GET retrieves (data in URL); POST submits (data in body); PUT/DELETE are idempotent.</li>
+<li>200 OK, 201 Created, 301 permanent redirect, 304 Not Modified, 401 unauthenticated, 403 forbidden, 404 not found, 500 server error, 503 unavailable.</li>
+<li>Cookies live in the browser; sessions live on the server.</li>
+<li>REST = stateless, resources + HTTP verbs, usually JSON; SOAP = XML + WSDL.</li>
+<li>PHP: <code>$</code> variables, <code>.</code> concatenation, superglobals <code>$_GET</code>/<code>$_POST</code>/<code>$_SESSION</code>; <code>require</code> fails fatally, <code>include</code> only warns.</li>
+<li>LAMP = Linux + Apache + MySQL + PHP. Nginx and Apache are web servers.</li>
+<li>OWASP Top 10: injection, broken access control, XSS (via injection), CSRF defences = tokens + SameSite.</li>
+</ul>
+
+  </div>
+  <nav class="pager"><a class="pager-prev" href="cse-security.html"><span>Previous</span>Cyber Security &amp; Cryptography</a><a class="pager-next" href="cse-se.html"><span>Next</span>Software Engineering</a></nav>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-inner"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#how-the-web-works">How the web works</a></li><li class="lvl2"><a href="#html">HTML</a></li><li class="lvl2"><a href="#css">CSS</a></li><li class="lvl3"><a href="#selectors">Selectors</a></li><li class="lvl3"><a href="#the-box-model">The box model</a></li><li class="lvl3"><a href="#layout">Layout</a></li><li class="lvl2"><a href="#javascript">JavaScript</a></li><li class="lvl3"><a href="#verified-output-traps">Verified output traps</a></li><li class="lvl3"><a href="#the-dom-and-events">The DOM and events</a></li><li class="lvl3"><a href="#asynchronous-javascript">Asynchronous JavaScript</a></li><li class="lvl2"><a href="#http">HTTP</a></li><li class="lvl3"><a href="#status-codes">Status codes</a></li><li class="lvl3"><a href="#cookies-vs-sessions">Cookies vs sessions</a></li><li class="lvl2"><a href="#apis-and-data-formats">APIs and data formats</a></li><li class="lvl2"><a href="#server-side-programming-and-php">Server-side programming and PHP</a></li><li class="lvl2"><a href="#web-security-owasp">Web security (OWASP)</a></li><li class="lvl2"><a href="#quick-revision">Quick revision</a></li></ul></div></aside>
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="../";</script>
+<script src="../assets/data/search.js"></script>
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

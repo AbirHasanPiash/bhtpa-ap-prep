@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The technical format · BHTPA AP Prep</title>
+<meta name="description" content="The same 170 marks, but most of them on technical questions. Suggested time: technical 78, maths 7, languages 19, general knowledge 8, reading and checking 8 minutes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-paper">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="index.html">This week</a>
+<a class="nav-link" href="exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link active" href="day-7.html" aria-current="page" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library"><summary>Full library (optional)</summary>
+<a class="nav-link" href="library.html">Library home</a>
+<a class="nav-link" href="circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="practice.html">Topic practice</a>
+<a class="nav-link" href="pyq.html">Previous year questions</a>
+<a class="nav-link" href="mock.html">MCQ mock tests</a>
+<a class="nav-link" href="written.html">Written practice</a>
+<a class="nav-link" href="review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="notes.html">All notes</a>
+<a class="nav-link" href="revision.html">Quick revision of all notes</a>
+<details class="nav-sub"><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+<article class="paper" data-paper="2" data-minutes="120" data-marks="170">
+<header class="page-head">
+  <p class="day-kicker">Mock paper 2 of 2</p>
+  <h1>The technical format</h1>
+  <p class="lede">The same 170 marks, but most of them on technical questions. Suggested time: technical 78, maths 7, languages 19, general knowledge 8, reading and checking 8 minutes.</p>
+  <div class="paper-facts"><span>Time: 2 hours</span><span>Full marks: 170</span><span>Pass mark: 85</span><button type="button" class="link-btn no-print" onclick="window.print()">Print this paper</button></div>
+</header>
+<div class="paper-bar" id="paper-bar"><div class="timer" id="paper-timer">120:00</div>
+<div class="btn-row"><button type="button" class="btn btn-primary" id="paper-start">Start the timer</button>
+<button type="button" class="btn" id="paper-reveal" aria-pressed="false">I've finished: show model answers</button></div></div>
+<section class="paper-sec" id="sec-program"><h2>A. Programming, data structures and OOP <span class="badge">35 marks</span></h2>
+<div class="written-item" id="s-p2-1" data-marks="10">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-1" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 1 <span class="badge">10 marks</span></div><p>Write a C program that reads n integers and removes the duplicates, keeping the first copy of each number in its original order. Show the output for 4 2 4 7 2 9 7 4.</p><p class="seen"><b>Seen in</b> BEPZA Programmer 2023</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>Logic:</strong> build a list of kept numbers at the front of the array. For each new number, look through the kept ones. If it isn't there, keep it.</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">100</span><span class="p">],</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">            </span><span class="cm">/* m = how many are kept */</span>
+
+<span class="w">    </span><span class="n">scanf</span><span class="p">(</span><span class="s">"%d"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">n</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">        </span><span class="n">scanf</span><span class="p">(</span><span class="s">"%d"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">m</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="k">break</span><span class="p">;</span><span class="w">       </span><span class="cm">/* already kept */</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                      </span><span class="cm">/* not found: keep it */</span>
+<span class="w">            </span><span class="n">a</span><span class="p">[</span><span class="n">m</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">            </span><span class="n">m</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">m</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<pre class="hl" data-lang="text"><code class="language-text">Input: 8 4 2 4 7 2 9 7 4
+4 2 7 9 
+</code></pre>
+<p><strong>Mark yourself:</strong> reading the array (2), inner search loop (4), keeping only new numbers (2), output (2).</p></div></details>
+</div>
+<div class="written-item" id="s-p2-2" data-marks="10">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-2" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 2 <span class="badge">10 marks</span></div><p>(a) Write a recursive C function for the factorial of n, and show how <code>fact(4)</code> is worked out. (b) Write a function that prints the first n Fibonacci numbers with a loop. Write <code>main</code> to call both.</p><p class="seen"><b>Seen in</b> Factorial: BPSC AP 2023, BITAC AP 2023; Fibonacci: Bangladesh Bank AP 2016, BPSC AP 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><pre class="hl" data-lang="c"><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">fact</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">                  </span><span class="cm">/* base case */</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">fact</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">fib</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">next</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%lld "</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
+<span class="w">        </span><span class="n">next</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">        </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">        </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">next</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%lld</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">fact</span><span class="p">(</span><span class="mi">4</span><span class="p">));</span>
+<span class="w">    </span><span class="n">fib</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<pre class="hl" data-lang="text"><code class="language-text">24
+0 1 1 2 3 5 8 13 21 34 
+</code></pre>
+<p><code>fact(4)</code> = 4 × fact(3) = 4 × 3 × fact(2) = 4 × 3 × 2 × fact(1) = 4 × 3 × 2 × 1 = <strong>24</strong></p>
+<p>Without the base case the function would call itself for ever and the stack would overflow.</p></div></details>
+</div>
+<div class="written-item" id="s-p2-3" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-3" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 3 <span class="badge">5 marks</span></div><p>Write the output of each piece of code.</p>
+<p>(a)</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">;</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d"</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">" "</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre>
+<p>(b)</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="p">;</span>
+<span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">p</span><span class="p">)</span><span class="o">++</span><span class="p">;</span>
+<span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="n">printf</span><span class="p">(</span><span class="s">"%d %d"</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">);</span>
+</code></pre>
+<p>(c)</p>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">next</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">c</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">next</span><span class="p">();</span><span class="w"> </span><span class="n">next</span><span class="p">();</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d"</span><span class="p">,</span><span class="w"> </span><span class="n">next</span><span class="p">());</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre><p class="seen"><b>Seen in</b> Output questions: NSDA 2022, TSS 2022, BREB 2023 and 2025</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>(a)</strong> <code>1 12 123</code> (1 mark)</p>
+<p><strong>(b)</strong> <code>9 5</code> (2 marks). <code>(*p)++</code> gives y the old value 5 and makes x = 6. Then <code>*p + 3</code> makes x = 9.</p>
+<p><strong>(c)</strong> <code>25</code> (2 marks). A <code>static</code> variable is created once and keeps its value between calls: 15, 20, 25.</p></div></details>
+</div>
+<div class="written-item" id="s-p2-4" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-4" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 4 <span class="badge">5 marks</span></div><p>Convert <code>A + (B − C) * D / E</code> to postfix. Show the stack at each step.</p><p class="seen"><b>Seen in</b> Bangladesh Bank AP 2016, Sonali-Janata Officer (IT) 2024</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Read</th>
+<th>Stack</th>
+<th>Written</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td></td>
+<td>A</td>
+</tr>
+<tr>
+<td>+</td>
+<td>+</td>
+<td>A</td>
+</tr>
+<tr>
+<td>(</td>
+<td>+ (</td>
+<td>A</td>
+</tr>
+<tr>
+<td>B</td>
+<td>+ (</td>
+<td>A B</td>
+</tr>
+<tr>
+<td>−</td>
+<td>+ ( −</td>
+<td>A B</td>
+</tr>
+<tr>
+<td>C</td>
+<td>+ ( −</td>
+<td>A B C</td>
+</tr>
+<tr>
+<td>)</td>
+<td>+</td>
+<td>A B C −</td>
+</tr>
+<tr>
+<td>*</td>
+<td>+ *</td>
+<td>A B C −</td>
+</tr>
+<tr>
+<td>D</td>
+<td>+ *</td>
+<td>A B C − D</td>
+</tr>
+<tr>
+<td>/</td>
+<td>+ /</td>
+<td>A B C − D *</td>
+</tr>
+<tr>
+<td>E</td>
+<td>+ /</td>
+<td>A B C − D * E</td>
+</tr>
+<tr>
+<td>end</td>
+<td></td>
+<td><strong>A B C − D * E / +</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>At <code>/</code> the <code>*</code> comes out first, because it has the same priority and arrived earlier.</p></div></details>
+</div>
+<div class="written-item" id="s-p2-5" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-5" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 5 <span class="badge">5 marks</span></div><p>What is a constructor? Write a class <code>Rectangle</code> in Java or C++ with a constructor and a method that returns the area.</p><p class="seen"><b>Seen in</b> CAAB AP 2022 (constructor); a class with a constructor in ICB Securities AP 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>A <strong>constructor</strong> is a special method that runs automatically when an object is created and gives its fields their first values. It has the <strong>same name as the class</strong> and <strong>no return type</strong>.</p>
+<pre class="hl" data-lang="java"><code class="language-java"><span class="kd">class</span> <span class="nc">Rectangle</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">Rectangle</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">width</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// constructor</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">length</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">width</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="nf">area</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">length</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">width</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Rectangle</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Rectangle</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="na">area</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<pre class="hl" data-lang="text"><code class="language-text">20.0
+</code></pre></div></details>
+</div></section>
+<section class="paper-sec" id="sec-database"><h2>B. Database <span class="badge">20 marks</span></h2>
+<div class="written-item" id="s-p2-6" data-marks="10">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-6" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 6 <span class="badge">10 marks</span></div><p>Two tables are given: <code>Investor(InvestorID, Name, Country)</code> and <code>Plot(PlotID, ParkName, Area, InvestorID)</code>. A plot that nobody has rented has no InvestorID. Write SQL for each. (5 × 2)</p>
+<p>(a) Create the table <code>Plot</code> with its primary key and foreign key.</p>
+<p>(b) List every plot with the name of its investor, including plots that nobody has rented.</p>
+<p>(c) Show each country with its number of plots and its total area, only where the total area is above 5.</p>
+<p>(d) Find the second largest plot area.</p>
+<p>(e) Show the investors who have no plot.</p><p class="seen"><b>Seen in</b> Joins, GROUP BY and second highest: BREB 2025, BB AP 2016, BB SO(IT) 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>(a)</strong></p>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">Plot</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">PlotID</span><span class="w">     </span><span class="nb">INT</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ParkName</span><span class="w">   </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Area</span><span class="w">       </span><span class="nb">DECIMAL</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span>
+<span class="w">    </span><span class="n">InvestorID</span><span class="w"> </span><span class="nb">INT</span><span class="p">,</span>
+<span class="w">    </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">InvestorID</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">Investor</span><span class="p">(</span><span class="n">InvestorID</span><span class="p">)</span>
+<span class="p">);</span>
+</code></pre>
+<p><strong>(b)</strong></p>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">SELECT</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">PlotID</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">ParkName</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">Name</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">Plot</span><span class="w"> </span><span class="n">p</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">Investor</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">InvestorID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">InvestorID</span><span class="p">;</span>
+</code></pre>
+<p><strong>(c)</strong></p>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">SELECT</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">Country</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">Plots</span><span class="p">,</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">Area</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">TotalArea</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">Investor</span><span class="w"> </span><span class="n">i</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">Plot</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">InvestorID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">InvestorID</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">Country</span>
+<span class="k">HAVING</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">Area</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+</code></pre>
+<p><strong>(d)</strong></p>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">SELECT</span><span class="w"> </span><span class="k">MAX</span><span class="p">(</span><span class="n">Area</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">SecondLargest</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">Plot</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">Area</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">MAX</span><span class="p">(</span><span class="n">Area</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Plot</span><span class="p">);</span>
+</code></pre>
+<p><strong>(e)</strong></p>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">SELECT</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">Name</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">Investor</span><span class="w"> </span><span class="n">i</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">Plot</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">InvestorID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">.</span><span class="n">InvestorID</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">PlotID</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</code></pre></div></details>
+</div>
+<div class="written-item" id="s-p2-7" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-7" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 7 <span class="badge">5 marks</span></div><p>Show the result of an INNER JOIN and of a LEFT JOIN (Employee on the left) for these tables. What would a FULL JOIN add?</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Employee</th>
+<th>DeptID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rina</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Sajid</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Tanu</td>
+<td>NULL</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>DeptID</th>
+<th>Department</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ICT</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Admin</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Audit</td>
+</tr>
+</tbody>
+</table></div><p class="seen"><b>Seen in</b> BREB AP 2025, Combined Bank SO(IT) 2024</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>INNER JOIN:</strong> only the rows that match on both sides.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Employee</th>
+<th>Department</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rina</td>
+<td>ICT</td>
+</tr>
+<tr>
+<td>Sajid</td>
+<td>Admin</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>LEFT JOIN:</strong> every row of the left table; NULL where nothing matches.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Employee</th>
+<th>Department</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rina</td>
+<td>ICT</td>
+</tr>
+<tr>
+<td>Sajid</td>
+<td>Admin</td>
+</tr>
+<tr>
+<td>Tanu</td>
+<td>NULL</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>FULL JOIN</strong> also adds the department that has no employee: <code>NULL, Audit</code>.</p></div></details>
+</div>
+<div class="written-item" id="s-p2-8" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-8" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 8 <span class="badge">5 marks</span></div><p>What is an index in a database? Does indexing always make an application faster?</p><p class="seen"><b>Seen in</b> Combined Bank SO(IT) 2024, real question</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>An <strong>index</strong> is a separate, sorted structure (usually a B+ tree) that holds the values of a column and the place of each row. It works like the index of a book: the database finds the row without reading the whole table. A primary key is indexed automatically.</p>
+<p><strong>No, not always.</strong></p>
+<ul>
+<li>It helps when we <strong>search, join or sort</strong> a large table by that column.</li>
+<li>It makes <code>INSERT</code>, <code>UPDATE</code> and <code>DELETE</code> <strong>slower</strong>, because the index must be changed too.</li>
+<li>It takes extra storage.</li>
+<li>It gives little help on a small table, or on a column with few different values such as gender.</li>
+</ul></div></details>
+</div></section>
+<section class="paper-sec" id="sec-network"><h2>C. Networks and security <span class="badge">30 marks</span></h2>
+<div class="written-item" id="s-p2-9" data-marks="10">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-9" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 9 <span class="badge">10 marks</span></div><p>From the block <strong>192.168.20.0/24</strong> make three subnets: IT needs 100 hosts, Accounts 50 and HR 25. Give the network address, mask, host range and broadcast address of each. Take the largest first.</p><p class="seen"><b>Seen in</b> ICB AP 2026 and Bangladesh Bank SO(IT) 2026, same type</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>A subnet with h host bits has 2ʰ − 2 usable addresses.</p>
+<ul>
+<li>100 hosts: 2⁷ − 2 = 126, so 7 host bits, <strong>/25</strong></li>
+<li>50 hosts: 2⁶ − 2 = 62, so 6 host bits, <strong>/26</strong></li>
+<li>25 hosts: 2⁵ − 2 = 30, so 5 host bits, <strong>/27</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Subnet</th>
+<th>Network</th>
+<th>Mask</th>
+<th>Hosts</th>
+<th>Broadcast</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IT</td>
+<td>192.168.20.0/25</td>
+<td>255.255.255.128</td>
+<td>.1 to .126</td>
+<td>.127</td>
+</tr>
+<tr>
+<td>Accounts</td>
+<td>192.168.20.128/26</td>
+<td>255.255.255.192</td>
+<td>.129 to .190</td>
+<td>.191</td>
+</tr>
+<tr>
+<td>HR</td>
+<td>192.168.20.192/27</td>
+<td>255.255.255.224</td>
+<td>.193 to .222</td>
+<td>.223</td>
+</tr>
+</tbody>
+</table></div>
+<p>The addresses .224 to .255 stay free for later use.</p></div></details>
+</div>
+<div class="written-item" id="s-p2-10" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-10" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 10 <span class="badge">5 marks</span></div><p>What is NAT, and why is it used? Write the private IPv4 address ranges.</p><p class="seen"><b>Seen in</b> TSS AP 2022, BREB AP 2023, NSDA AP 2024</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>NAT (Network Address Translation)</strong> changes the private IP address in a packet to a public one when the packet leaves the network through the router, and changes it back for the reply.</p>
+<p><strong>Why:</strong> many computers can share one public address, which saves IPv4 addresses. It also hides the inside addresses from outside.</p>
+<p><strong>Private ranges</strong></p>
+<ul>
+<li>Class A: <strong>10.0.0.0 to 10.255.255.255</strong> (/8)</li>
+<li>Class B: <strong>172.16.0.0 to 172.31.255.255</strong> (/12)</li>
+<li>Class C: <strong>192.168.0.0 to 192.168.255.255</strong> (/16)</li>
+</ul></div></details>
+</div>
+<div class="written-item" id="s-p2-11" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-11" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 11 <span class="badge">5 marks</span></div><p>Differentiate an IP address and a MAC address. Which one does a switch use, and which one a router?</p><p class="seen"><b>Seen in</b> BPSC AP 2023 and 2026, Islami Bank 2017</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>IP address</th>
+<th>MAC address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logical address, given by the network (by DHCP or by hand)</td>
+<td>Physical address, set by the maker of the network card</td>
+</tr>
+<tr>
+<td>32 bits (IPv4) or 128 bits (IPv6)</td>
+<td>48 bits, written in hexadecimal</td>
+</tr>
+<tr>
+<td>Changes when the device joins another network</td>
+<td>Normally stays the same</td>
+</tr>
+<tr>
+<td>Network layer (layer 3)</td>
+<td>Data link layer (layer 2)</td>
+</tr>
+<tr>
+<td>192.168.1.10</td>
+<td>3C:5A:B4:12:9F:01</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>switch</strong> forwards frames by <strong>MAC</strong> address. A <strong>router</strong> forwards packets by <strong>IP</strong> address. ARP finds the MAC address that belongs to an IP address.</p></div></details>
+</div>
+<div class="written-item" id="s-p2-12" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-12" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 12 <span class="badge">5 marks</span></div><p>Differentiate hashing and encryption. How should a website store its users' passwords?</p><p class="seen"><b>Seen in</b> Bangladesh Bank SO(IT) 2026, Sonali-Janata 2026, Combined Bank AP Oct 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Hashing</th>
+<th>Encryption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One way: the original can't be recovered</td>
+<td>Two way: the right key recovers it</td>
+</tr>
+<tr>
+<td>Output always has the same length</td>
+<td>Output grows with the data</td>
+</tr>
+<tr>
+<td>Used to check integrity and store passwords</td>
+<td>Used to keep data secret</td>
+</tr>
+<tr>
+<td>SHA-256, bcrypt</td>
+<td>AES, RSA</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Passwords:</strong> never as plain text and not with reversible encryption. Store a <strong>salted hash</strong> made by a slow function such as bcrypt or Argon2. The <strong>salt</strong> is a random value added to each password, so two users with the same password get different hashes. At login the site hashes the typed password in the same way and compares the two hashes.</p></div></details>
+</div>
+<div class="written-item" id="s-p2-13" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-13" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 13 <span class="badge">5 marks</span></div><p>What is SQL injection? Give an example and three ways to prevent it.</p><p class="seen"><b>Seen in</b> Combined Bank AP Oct 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>SQL injection</strong> happens when an attacker types a piece of SQL into an input box and the program joins it to its own query, so the database runs it.</p>
+<p>Example: in the password box the attacker types <code>' OR '1'='1</code>. The query becomes:</p>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Users</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'admin'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">Password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="s1">'1'</span><span class="o">=</span><span class="s1">'1'</span><span class="p">;</span>
+</code></pre>
+<p>The last condition is always true, so the login succeeds without a password.</p>
+<p><strong>Prevention</strong></p>
+<ol>
+<li>Use <strong>prepared statements</strong> (parameterised queries), so input is always treated as data. This is the main defence.</li>
+<li>Check and limit every input on the server.</li>
+<li>Give the application's database user only the rights it needs, and don't show database errors to visitors.</li>
+</ol></div></details>
+</div></section>
+<section class="paper-sec" id="sec-systems"><h2>D. Operating systems, digital logic, software engineering and AI <span class="badge">30 marks</span></h2>
+<div class="written-item" id="s-p2-14" data-marks="10">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-14" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 14 <span class="badge">10 marks</span></div><p>Four processes arrive at time 0 in the order P1, P2, P3, P4. Draw the Gantt charts for (a) FCFS and (b) round robin with a time quantum of 2 ms, and find the average waiting time of each.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Process</th>
+<th>P1</th>
+<th>P2</th>
+<th>P3</th>
+<th>P4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Burst time (ms)</td>
+<td>5</td>
+<td>4</td>
+<td>2</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div><p class="seen"><b>Seen in</b> BPSC AP 2026, Teletalk 2023; round robin in Sonali, Janata and Rupali Bank AHE 2020</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><pre class="hl" data-lang="text"><code class="language-text">FCFS   | P1 | P2 | P3 | P4 |
+       0    5    9    11   17
+
+RR (2) | P1 | P2 | P3 | P4 | P1 | P2 | P4 | P1 | P4 |
+       0    2    4    6    8    10   12   14   15   17
+</code></pre>
+<p>Waiting time = completion time − burst time, because every process arrives at 0.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Burst</th>
+<th>FCFS waiting</th>
+<th>RR completes at</th>
+<th>RR waiting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>5</td>
+<td>0</td>
+<td>15</td>
+<td>10</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>4</td>
+<td>5</td>
+<td>12</td>
+<td>8</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>2</td>
+<td>9</td>
+<td>6</td>
+<td>4</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>6</td>
+<td>11</td>
+<td>17</td>
+<td>11</td>
+</tr>
+<tr>
+<td><strong>Average</strong></td>
+<td></td>
+<td><strong>6.25 ms</strong></td>
+<td></td>
+<td><strong>8.25 ms</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>FCFS has the smaller average here. Round robin still suits interactive systems better, because every process gets its first turn within 6 ms.</p></div></details>
+</div>
+<div class="written-item" id="s-p2-15" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-15" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 15 <span class="badge">5 marks</span></div><p>(a) Convert (25.625)₁₀ to binary. (b) Draw the truth table of an alarm that rings if (motion is detected <strong>and</strong> it is night) <strong>or</strong> the panic button is pressed.</p><p class="seen"><b>Seen in</b> Truth table: Sonali &amp; Janata Bank Officer (IT) 2026, real question</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>(a)</strong> 25 = 16 + 8 + 1 = 11001. For the fraction, multiply by 2 and take the whole part: 0.625 × 2 = <strong>1</strong>.25, 0.25 × 2 = <strong>0</strong>.5, 0.5 × 2 = <strong>1</strong>.0. So (25.625)₁₀ = <strong>(11001.101)₂</strong>.</p>
+<p><strong>(b)</strong> Alarm = (M · N) + P</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>M</th>
+<th>N</th>
+<th>P</th>
+<th>Alarm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div></div></details>
+</div>
+<div class="written-item" id="s-p2-16" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-16" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 16 <span class="badge">5 marks</span></div><p>Compare the Waterfall and Agile models. A client wants a first version quickly and will change the requirements often. Which model would you choose, and why?</p><p class="seen"><b>Seen in</b> Sonali &amp; Janata Bank Officer (IT) 2026, Combined Bank SO(IT) 2024</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Waterfall</th>
+<th>Agile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phases run one after another</td>
+<td>Short cycles (sprints) of 2 to 4 weeks</td>
+</tr>
+<tr>
+<td>Requirements are fixed at the start</td>
+<td>Requirements can change in every cycle</td>
+</tr>
+<tr>
+<td>Working software comes at the end</td>
+<td>A working part comes after every sprint</td>
+</tr>
+<tr>
+<td>Much documentation, little contact with the client</td>
+<td>Regular feedback from the client</td>
+</tr>
+</tbody>
+</table></div>
+<p>I would choose <strong>Agile</strong>. The client gets a usable first version early, and each new request goes into the next sprint. In Waterfall a late change means going back through finished phases, which costs time and money.</p></div></details>
+</div>
+<div class="written-item" id="s-p2-17" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-17" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 17 <span class="badge">5 marks</span></div><p>A start-up wants only to write and deploy its code. It does not want to manage servers, the operating system or the runtime. Which cloud service model fits? Explain all three models with an example of each.</p><p class="seen"><b>Seen in</b> Bangladesh Bank SO(IT) 2026, real situation</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>PaaS (Platform as a Service)</strong> fits, because the provider manages the hardware, the operating system and the runtime.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>What the customer manages</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IaaS</td>
+<td>operating system, runtime, application and data</td>
+<td>Amazon EC2</td>
+</tr>
+<tr>
+<td><strong>PaaS</strong></td>
+<td>only the application and data</td>
+<td>Google App Engine, Heroku</td>
+</tr>
+<tr>
+<td>SaaS</td>
+<td>nothing, only uses the software</td>
+<td>Gmail, Google Docs</td>
+</tr>
+</tbody>
+</table></div></div></details>
+</div>
+<div class="written-item" id="s-p2-18" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-18" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 18 <span class="badge">5 marks</span></div><p>What is machine learning? Differentiate supervised, unsupervised and reinforcement learning.</p><p class="seen"><b>Seen in</b> Combined Bank SO(IT) 2024, real question</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>Machine learning</strong> is a branch of AI in which a system learns patterns from data and improves with experience, instead of following fixed rules written by a programmer.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Learns from</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Supervised</td>
+<td>data <strong>with labels</strong> (the right answers are given)</td>
+<td>spam filter, loan default prediction</td>
+</tr>
+<tr>
+<td>Unsupervised</td>
+<td>data <strong>without labels</strong>; it finds groups itself</td>
+<td>grouping customers (clustering)</td>
+</tr>
+<tr>
+<td>Reinforcement</td>
+<td><strong>reward and penalty</strong> for its actions</td>
+<td>game playing, robot control</td>
+</tr>
+</tbody>
+</table></div></div></details>
+</div></section>
+<section class="paper-sec" id="sec-maths"><h2>E. Maths <span class="badge">10 marks</span></h2>
+<div class="written-item" id="s-p2-19" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-19" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 19 <span class="badge">5 marks</span></div><p>Rony types 32 pages in 6 hours and Jony types 40 pages in 5 hours. Working together on two computers, how long will they take to type 110 pages?</p><p class="seen"><b>Seen in</b> Bangladesh Bank Assistant Director 2021, real question</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>Rony's rate = 32 ÷ 6 = 16/3 pages an hour</p>
+<p>Jony's rate = 40 ÷ 5 = 8 pages an hour</p>
+<p>Together = 16/3 + 24/3 = 40/3 pages an hour</p>
+<p>Time = 110 ÷ (40/3) = 110 × 3/40 = 8.25 hours = <strong>8 hours 15 minutes</strong></p></div></details>
+</div>
+<div class="written-item" id="s-p2-20" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-20" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 20 <span class="badge">5 marks</span></div><p>Two fair dice are thrown together. What is the probability that the sum is 7? What is the probability that the sum is at least 10?</p><p class="seen"><b>Seen in</b> Sonali &amp; Janata Bank Officer (IT) 2024, real question</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>There are 6 × 6 = 36 equally likely results.</p>
+<p><strong>Sum 7:</strong> (1,6), (2,5), (3,4), (4,3), (5,2), (6,1), which is 6 results. P = 6/36 = <strong>1/6</strong>.</p>
+<p><strong>Sum at least 10:</strong> sum 10 has 3 results, sum 11 has 2 and sum 12 has 1, which makes 6. P = 6/36 = <strong>1/6</strong>.</p>
+<p>(The second part was added for practice.)</p></div></details>
+</div></section>
+<section class="paper-sec" id="sec-language"><h2>F. Bangla and English <span class="badge">25 marks</span></h2>
+<div class="written-item" id="s-p2-21" data-marks="10">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-21" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 21 <span class="badge">10 marks</span></div><p>Write about 150 words on the environmental and economic impact of renewable energy.</p><p class="seen"><b>Seen in</b> ICB AP 2026, real question</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>Renewable energy comes from sources that nature refills, such as sunlight, wind, flowing water and biomass.</p>
+<p>Its environmental impact is mostly positive. Solar panels and wind turbines produce electricity without smoke or carbon dioxide, so the air stays cleaner and climate change slows down. Some harm remains, because large solar farms need land and old batteries must be recycled safely.</p>
+<p>Its economic impact is also strong. Bangladesh spends a large amount of foreign currency on imported fuel. Rooftop solar and wind power can reduce this cost, and they are cheap to run because sunlight and wind are free. New jobs appear in installation and repair, and remote villages get electricity without long transmission lines. The main problem is the high cost at the beginning.</p>
+<p>In short, with easy loans and a clear policy, renewable energy can give the country both a cleaner environment and a stronger economy.</p>
+<p><strong>Mark yourself:</strong> environmental impact (3), economic impact (3), an example from Bangladesh (1), language (3).</p></div></details>
+</div>
+<div class="written-item" id="s-p2-22" data-marks="10">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-22" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 22 <span class="badge">10 marks</span></div><p>Translate into Bangla.</p>
+<p>From the Aman paddy season to the current winter vegetable cultivation, farmers in many districts have been unable to purchase fertilisers at government-fixed prices. Farmers and government officials allege that dishonest traders are exploiting an &quot;artificial crisis,&quot; particularly for non-urea fertilisers, making extra profit. Potato farmers in northern districts are among the worst affected. In many districts, farmers reported paying Tk 200–Tk 600 more per 50 kg sack than the government rates for non-urea fertilisers. In response, the local administration seized around 12,000 sacks of illegally stockpiled fertiliser.</p><p class="seen"><b>Seen in</b> Sonali &amp; Janata Bank Officer (IT) 2026, real question</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>আমন ধানের মৌসুম থেকে শুরু করে চলতি শীতকালীন সবজি চাষ পর্যন্ত বহু জেলার কৃষকেরা সরকার-নির্ধারিত দামে সার কিনতে পারছেন না। কৃষক ও সরকারি কর্মকর্তাদের অভিযোগ, অসাধু ব্যবসায়ীরা বিশেষ করে নন-ইউরিয়া সারের একটি 'কৃত্রিম সংকট' কাজে লাগিয়ে বাড়তি মুনাফা করছে। সবচেয়ে বেশি ক্ষতিগ্রস্তদের মধ্যে রয়েছেন উত্তরাঞ্চলের আলুচাষিরা। অনেক জেলায় কৃষকেরা জানিয়েছেন, নন-ইউরিয়া সারের প্রতি ৫০ কেজির বস্তায় তাঁদের সরকারি দামের চেয়ে ২০০ থেকে ৬০০ টাকা বেশি দিতে হচ্ছে। এর পরিপ্রেক্ষিতে স্থানীয় প্রশাসন অবৈধভাবে মজুত করা প্রায় ১২ হাজার বস্তা সার জব্দ করেছে।</p>
+<p><strong>Mark yourself:</strong> 2 marks for each of the five sentences.</p></div></details>
+</div>
+<div class="written-item" id="s-p2-23" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-23" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 23 <span class="badge">5 marks</span></div><p>Do as directed. (5 × 1)</p>
+<ol>
+<li>সন্ধি বিচ্ছেদ: দিগন্ত</li>
+<li>ব্যাসবাক্যসহ সমাস: উপকূল</li>
+<li>এক কথায়: যা পূর্বে ছিল, এখন নেই</li>
+<li>Neither of the two answers are right. (correct)</li>
+<li>She takes ___ her mother. (preposition; she is like her mother)</li>
+</ol></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><ol>
+<li>দিক্ + অন্ত</li>
+<li>কূলের সমীপে; অব্যয়ীভাব</li>
+<li>ভূতপূর্ব</li>
+<li>Neither of the two answers <strong>is</strong> right.</li>
+<li>after</li>
+</ol></div></details>
+</div></section>
+<section class="paper-sec" id="sec-gk"><h2>G. General knowledge <span class="badge">20 marks</span></h2>
+<div class="prose"><p>Write only the answer. Each one is worth 1 mark.</p>
+</div>
+<div class="written-item" id="s-p2-24" data-marks="10">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-24" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 24 <span class="badge">10 marks</span></div><p><strong>বাংলাদেশ</strong></p>
+<ol>
+<li>ভাষা আন্দোলনে প্রথম নেতৃত্ব দেয় কোন সংগঠন?</li>
+<li>দেশের প্রথম ভূকম্পন পর্যবেক্ষণ কেন্দ্র কোথায় স্থাপিত হয়?</li>
+<li>'টেরাকোটা' শব্দের অর্থ কী?</li>
+<li>বাংলাদেশ ব্যাংকের প্রথম গভর্নর কে ছিলেন?</li>
+<li>বাংলাদেশ ব্যাংকের বর্তমান গভর্নর কে?</li>
+<li>মৌলিক অধিকার সংবিধানের কোন ভাগে আছে?</li>
+<li>প্রধান নির্বাচন কমিশনার কে?</li>
+<li>প্রাচীন সমতট জনপদ কোন অঞ্চলে ছিল?</li>
+<li>বাংলাদেশ ক্রিকেট দল পাকিস্তানের বিপক্ষে প্রথম টেস্ট সিরিজ জেতে কোন সালে?</li>
+<li>ডাক, টেলিযোগাযোগ ও তথ্যপ্রযুক্তি মন্ত্রী কে?</li>
+</ol><p class="seen"><b>Seen in</b> 2 and 3: Sonali &amp; Janata Bank Officer (IT) 2026; 4: Combined Bank SO(IT) 2024; 8 and 9: Combined Bank SO(IT) 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><ol>
+<li>তমদ্দুন মজলিস</li>
+<li>চট্টগ্রাম</li>
+<li>পোড়ামাটি</li>
+<li>এ এন এম হামিদুল্লাহ</li>
+<li>মো. মোস্তাকুর রহমান</li>
+<li>তৃতীয় ভাগে</li>
+<li>এ এম এম নাসির উদ্দীন</li>
+<li>বৃহত্তর কুমিল্লা ও নোয়াখালী</li>
+<li>২০২৪</li>
+<li>ফকির মাহবুব আনাম</li>
+</ol></div></details>
+</div>
+<div class="written-item" id="s-p2-25" data-marks="10">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-p2-25" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 25 <span class="badge">10 marks</span></div><p><strong>আন্তর্জাতিক ও তথ্যপ্রযুক্তি</strong></p>
+<ol>
+<li>জাতিসংঘের সর্বশেষ সদস্য কোন দেশ?</li>
+<li>আইএমএফের সদর দপ্তর কোথায়?</li>
+<li>কপ-৩১ কোথায় অনুষ্ঠিত হয়?</li>
+<li>২০২৭ সালে জি-২০-এর সভাপতি কোন দেশ?</li>
+<li>রোহিঙ্গা গণহত্যার মামলা আন্তর্জাতিক বিচার আদালতে করে কোন দেশ?</li>
+<li>২০২৬ সালে সাহিত্যে নোবেল পান কে?</li>
+<li>বাংলাদেশের টিয়ার-৪ জাতীয় ডেটা সেন্টার কোথায়?</li>
+<li>ব্যক্তিগত তথ্য রক্ষার নতুন আইনটির নাম কী?</li>
+<li>তথ্য ও যোগাযোগ প্রযুক্তি আইন কত সালের?</li>
+<li>COVID-এর পূর্ণরূপ কী?</li>
+</ol><p class="seen"><b>Seen in</b> 10: Ministry of Food AP 2021</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><ol>
+<li>দক্ষিণ সুদান (২০১১)</li>
+<li>ওয়াশিংটন ডিসি</li>
+<li>আনতালিয়া, তুরস্ক</li>
+<li>যুক্তরাজ্য</li>
+<li>গাম্বিয়া</li>
+<li>অ্যান কারসন (কানাডা)</li>
+<li>কালিয়াকৈর, গাজীপুর</li>
+<li>ব্যক্তিগত উপাত্ত সুরক্ষা আইন, ২০২৬</li>
+<li>২০০৬</li>
+<li>Coronavirus Disease</li>
+</ol></div></details>
+</div></section>
+<section class="paper-sec card" id="marking"><h2>Mark your paper</h2>
+<p>Be strict: give yourself a mark only for what is actually written on the page.</p>
+<table class="simple mark-table"><thead><tr><th>Part</th><th class="num">Out of</th><th class="num">You got</th></tr></thead><tbody><tr><td>Programming, data structures and OOP</td><td class="num">35</td><td class="num"><input type="number" min="0" max="35" step="0.5" data-sec="program" aria-label="Your marks for Programming, data structures and OOP"></td></tr><tr><td>Database</td><td class="num">20</td><td class="num"><input type="number" min="0" max="20" step="0.5" data-sec="database" aria-label="Your marks for Database"></td></tr><tr><td>Networks and security</td><td class="num">30</td><td class="num"><input type="number" min="0" max="30" step="0.5" data-sec="network" aria-label="Your marks for Networks and security"></td></tr><tr><td>Operating systems, digital logic, software engineering and AI</td><td class="num">30</td><td class="num"><input type="number" min="0" max="30" step="0.5" data-sec="systems" aria-label="Your marks for Operating systems, digital logic, software engineering and AI"></td></tr><tr><td>Maths</td><td class="num">10</td><td class="num"><input type="number" min="0" max="10" step="0.5" data-sec="maths" aria-label="Your marks for Maths"></td></tr><tr><td>Bangla and English</td><td class="num">25</td><td class="num"><input type="number" min="0" max="25" step="0.5" data-sec="language" aria-label="Your marks for Bangla and English"></td></tr><tr><td>General knowledge</td><td class="num">20</td><td class="num"><input type="number" min="0" max="20" step="0.5" data-sec="gk" aria-label="Your marks for General knowledge"></td></tr></tbody>
+<tfoot><tr><th>Total</th><th class="num">170</th><th class="num" id="paper-total">–</th></tr></tfoot></table>
+<p id="paper-verdict" class="paper-verdict"></p></section>
+</article>
+  </main>
+  
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="";</script>
+<script src="assets/data/search.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/data/sprint.js"></script>
+<script src="assets/js/sprint.js"></script>
+</body>
+</html>

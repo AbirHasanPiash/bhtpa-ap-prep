@@ -1,0 +1,1171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Fundamentals &amp; ICT Basics · BHTPA AP Prep</title>
+<meta name="description" content="History and pioneers, generations and types of computers, hardware (memory, storage, I/O devices, ports), software and licences, programming-language firsts, operating systems and booting, MS Office/Windows shortcuts, file extensions, Internet &amp; e-mail basics and 100+ abbreviations — the &quot;computer GK&quot; that every govt paper asks.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout has-toc">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="../index.html">This week</a>
+<a class="nav-link" href="../exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="../day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="../day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="../day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="../day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="../day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="../day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="../day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="../final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="../exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="../viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library" open><summary>Full library (optional)</summary>
+<a class="nav-link" href="../library.html">Library home</a>
+<a class="nav-link" href="../circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="../practice.html">Topic practice</a>
+<a class="nav-link" href="../pyq.html">Previous year questions</a>
+<a class="nav-link" href="../mock.html">MCQ mock tests</a>
+<a class="nav-link" href="../written.html">Written practice</a>
+<a class="nav-link" href="../review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="../notes.html">All notes</a>
+<a class="nav-link" href="../revision.html">Quick revision of all notes</a>
+<details class="nav-sub" open><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link active" href="../notes/cse-fundamentals.html" aria-current="page">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="../notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="../notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="../notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="../notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="../notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="../notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="../notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="../notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="../notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="../notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="../notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="../notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="../notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="../notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="../notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="../notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="../notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="../notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="../notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="../notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="../notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="../notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="../notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="../notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="../notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="../notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="../notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="../notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="../notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="../notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="../notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="../notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="../notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="../notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="../exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="../syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="../study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="../resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+
+<article class="note" data-note="cse-fundamentals">
+  <header class="page-head">
+    <div class="crumbs"><a href="../notes.html">Notes</a><span>/</span><span class="badge s-cse">CSE &amp; Technical</span></div>
+    <h1>Computer Fundamentals &amp; ICT Basics</h1>
+    <p class="lede">History and pioneers, generations and types of computers, hardware (memory, storage, I/O devices, ports), software and licences, programming-language firsts, operating systems and booting, MS Office/Windows shortcuts, file extensions, Internet &amp; e-mail basics and 100+ abbreviations — the &quot;computer GK&quot; that every govt paper asks.</p>
+    <div class="note-actions">
+      <span class="muted">≈ 16 min read</span>
+      <button class="btn done-toggle" type="button" data-note="cse-fundamentals" aria-pressed="false">Mark as studied</button>
+      <a class="btn btn-primary" href="../practice.html?topic=cse:fundamentals">Practice 90 MCQs</a>
+    </div>
+  </header>
+  <div class="prose">
+<h2 id="history-and-pioneers">History and pioneers</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Invention / person</th>
+<th>Why it's famous</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>~2400 BC</td>
+<td><strong>Abacus</strong></td>
+<td>The earliest calculating device</td>
+</tr>
+<tr>
+<td>1617</td>
+<td>Napier's bones (John Napier)</td>
+<td>Multiplication aid; Napier also invented logarithms</td>
+</tr>
+<tr>
+<td>1642</td>
+<td><strong>Pascaline</strong> (Blaise Pascal)</td>
+<td>The first mechanical adding machine</td>
+</tr>
+<tr>
+<td>1673</td>
+<td>Stepped Reckoner (Leibniz)</td>
+<td>Could multiply and divide</td>
+</tr>
+<tr>
+<td>1804</td>
+<td>Jacquard loom</td>
+<td><strong>Punched cards</strong> controlled weaving patterns</td>
+</tr>
+<tr>
+<td>1822 / 1837</td>
+<td><strong>Charles Babbage</strong>: Difference Engine / Analytical Engine</td>
+<td><strong>&quot;Father of the computer&quot;</strong>; the Analytical Engine had a &quot;mill&quot; (CPU) and a &quot;store&quot; (memory)</td>
+</tr>
+<tr>
+<td>1843</td>
+<td><strong>Ada Lovelace</strong></td>
+<td><strong>The first computer programmer</strong> (an algorithm for the Analytical Engine)</td>
+</tr>
+<tr>
+<td>1890</td>
+<td><strong>Herman Hollerith</strong>: tabulating machine</td>
+<td>Punched cards for the US census; his company later became <strong>IBM</strong></td>
+</tr>
+<tr>
+<td>1936</td>
+<td><strong>Alan Turing</strong>: Turing machine</td>
+<td>Father of theoretical computer science and AI; the <strong>Turing test</strong> (1950)</td>
+</tr>
+<tr>
+<td>1941</td>
+<td>Konrad Zuse: <strong>Z3</strong></td>
+<td>First programmable, fully automatic digital computer</td>
+</tr>
+<tr>
+<td>1942</td>
+<td>Atanasoff–Berry Computer (ABC)</td>
+<td>First electronic digital computer (not programmable)</td>
+</tr>
+<tr>
+<td>1944</td>
+<td><strong>Harvard Mark I</strong> (Howard Aiken, IBM)</td>
+<td>Electromechanical computer</td>
+</tr>
+<tr>
+<td>1946</td>
+<td><strong>ENIAC</strong> (Mauchly &amp; Eckert)</td>
+<td><strong>First general-purpose electronic digital computer</strong>: ~18,000 vacuum tubes</td>
+</tr>
+<tr>
+<td>1949</td>
+<td>EDSAC (Maurice Wilkes)</td>
+<td>First practical stored-program computer</td>
+</tr>
+<tr>
+<td>1951</td>
+<td><strong>UNIVAC I</strong></td>
+<td>First commercial computer in the USA</td>
+</tr>
+<tr>
+<td>1947</td>
+<td><strong>Transistor</strong> (Bardeen, Brattain, Shockley, Bell Labs)</td>
+<td>Replaced vacuum tubes</td>
+</tr>
+<tr>
+<td>1958–59</td>
+<td><strong>Integrated circuit</strong> (Jack Kilby, TI; Robert Noyce, Fairchild)</td>
+<td>Many components on one chip</td>
+</tr>
+<tr>
+<td>1971</td>
+<td><strong>Intel 4004</strong></td>
+<td>First microprocessor</td>
+</tr>
+<tr>
+<td>1968</td>
+<td><strong>Mouse</strong> demonstrated by <strong>Douglas Engelbart</strong></td>
+<td>&quot;The mother of all demos&quot;</td>
+</tr>
+<tr>
+<td>1976 / 1981 / 1984</td>
+<td>Apple I / <strong>IBM PC</strong> / Apple Macintosh</td>
+<td>The PC era; the Macintosh popularised the GUI and mouse</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-exam"><div class="callout-title">Bangladesh&#x27;s first computer</div>
+<p><strong>IBM 1620</strong>, installed at the <strong>Atomic Energy Centre, Dhaka</strong> in <strong>1964</strong>. It was a second-generation (transistor) computer.</p>
+</div>
+<h2 id="generations-of-computers">Generations of computers</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Generation</th>
+<th>Period</th>
+<th>Technology</th>
+<th>Language / features</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1st</td>
+<td>1940–1956</td>
+<td><strong>Vacuum tubes</strong></td>
+<td>Machine language, punched cards; huge, hot, unreliable</td>
+<td>ENIAC, UNIVAC I</td>
+</tr>
+<tr>
+<td>2nd</td>
+<td>1956–1963</td>
+<td><strong>Transistors</strong></td>
+<td>Assembly, early high-level languages (FORTRAN, COBOL); magnetic-core memory</td>
+<td>IBM 1401, <strong>IBM 1620</strong></td>
+</tr>
+<tr>
+<td>3rd</td>
+<td>1964–1971</td>
+<td><strong>Integrated circuits (IC)</strong></td>
+<td>Operating systems, multiprogramming, keyboards and monitors</td>
+<td>IBM System/360</td>
+</tr>
+<tr>
+<td>4th</td>
+<td>1971–present</td>
+<td><strong>Microprocessors (VLSI)</strong></td>
+<td>PCs, GUIs, networks, the Internet</td>
+<td>IBM PC, Apple Mac, smartphones</td>
+</tr>
+<tr>
+<td>5th</td>
+<td>Present &amp; future</td>
+<td><strong>ULSI, AI, parallel processing</strong></td>
+<td>Natural language, machine learning, quantum computing</td>
+<td>AI systems, robotics</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="types-of-computers">Types of computers</h2>
+<ul>
+<li><strong>By data handled:</strong>
+<ul>
+<li><strong>Analog</strong> works on continuous data (speedometer, thermometer).</li>
+<li><strong>Digital</strong> works on discrete data (0/1).</li>
+<li><strong>Hybrid</strong> works on both (ICU patient monitors, ECG machines).</li>
+</ul>
+</li>
+<li><strong>By size and power:</strong>
+<ul>
+<li><strong>Supercomputer:</strong> the fastest, measured in FLOPS. Used for weather forecasting and simulations; <em>El Capitan</em> (USA) topped the TOP500 list from November 2024.</li>
+<li><strong>Mainframe:</strong> handles huge numbers of transactions for banks and airlines.</li>
+<li><strong>Minicomputer</strong> (mid-range).</li>
+<li><strong>Microcomputer:</strong> PC, laptop, tablet, smartphone.</li>
+<li><strong>Embedded computer:</strong> inside washing machines, cars and ATMs.</li>
+</ul>
+</li>
+<li><strong>Server</strong> = provides services to other computers. <strong>Workstation</strong> = a powerful single-user computer for design and engineering.</li>
+</ul>
+<h2 id="hardware">Hardware</h2>
+<p><strong>The CPU is the &quot;brain&quot; of the computer</strong> (see <a href="cse-arch.html">Computer architecture</a>). Common processor families:</p>
+<ul>
+<li>
+<p>Intel Core and Core Ultra</p>
+</li>
+<li>
+<p>AMD Ryzen</p>
+</li>
+<li>
+<p><strong>Apple M-series (ARM)</strong></p>
+</li>
+<li>
+<p>Qualcomm Snapdragon (phones)</p>
+</li>
+<li>
+<p><strong>Motherboard:</strong> the main circuit board. <strong>BIOS/UEFI</strong> firmware is stored on a chip. A <strong>CMOS battery</strong> keeps the BIOS settings and the clock. <strong>SMPS</strong> = the switched-mode power supply. A <strong>UPS</strong> gives backup power.</p>
+</li>
+</ul>
+<h3 id="memory-and-storage">Memory and storage</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Primary memory</th>
+<th>Secondary storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RAM</strong>: volatile (data lost when power is off), read/write, working memory</td>
+<td>Non-volatile, permanent</td>
+</tr>
+<tr>
+<td><strong>ROM</strong>: non-volatile, holds firmware (BIOS)</td>
+<td>HDD, <strong>SSD</strong>, pen drive, memory card, optical discs</td>
+</tr>
+<tr>
+<td>Cache, registers (fastest)</td>
+<td>Slower but much larger and cheaper</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Optical discs:</strong> <strong>CD ≈ 700 MB</strong>, <strong>DVD ≈ 4.7 GB</strong> (single layer), <strong>Blu-ray ≈ 25 GB</strong> per layer.</li>
+<li><strong>Virtual memory</strong> uses disk space as an extension of RAM.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bit</td>
+<td>0 or 1 (binary digit)</td>
+</tr>
+<tr>
+<td><strong>Nibble</strong></td>
+<td><strong>4 bits</strong></td>
+</tr>
+<tr>
+<td><strong>Byte</strong></td>
+<td><strong>8 bits</strong> (one character in ASCII)</td>
+</tr>
+<tr>
+<td>KB (kilobyte)</td>
+<td>1024 bytes = 2¹⁰</td>
+</tr>
+<tr>
+<td>MB</td>
+<td>1024 KB = 2²⁰ bytes</td>
+</tr>
+<tr>
+<td>GB</td>
+<td>1024 MB = 2³⁰ bytes</td>
+</tr>
+<tr>
+<td>TB</td>
+<td>1024 GB = 2⁴⁰ bytes</td>
+</tr>
+<tr>
+<td>PB → EB → ZB → <strong>YB</strong></td>
+<td>2⁵⁰ → 2⁶⁰ → 2⁷⁰ → 2⁸⁰ bytes (<strong>yottabyte</strong> is the largest common unit)</td>
+</tr>
+</tbody>
+</table></div>
+<p>In strict SI usage, 1 kB = 1000 bytes and 1 KiB = 1024 bytes. Exam questions usually mean 1 KB = 1024 bytes.</p>
+<h3 id="input-and-output-devices">Input and output devices</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input devices</th>
+<th>Output devices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keyboard (<strong>QWERTY</strong> layout, Christopher Sholes, 1873), mouse, scanner, joystick, light pen, microphone, webcam, digitiser/graphics tablet, barcode reader</td>
+<td>Monitor (CRT, LCD, <strong>LED</strong>, <strong>OLED</strong>), printer, plotter, speaker, projector</td>
+</tr>
+<tr>
+<td><strong>OMR</strong> (Optical <strong>Mark</strong> Reader) — reads bubbles on <strong>exam answer sheets</strong></td>
+<td><strong>Plotter</strong> — large engineering drawings and maps</td>
+</tr>
+<tr>
+<td><strong>OCR</strong> (Optical <strong>Character</strong> Recognition) — converts printed text images to editable text</td>
+<td>Headphones, haptic devices</td>
+</tr>
+<tr>
+<td><strong>MICR</strong> (Magnetic Ink Character Recognition) — reads <strong>bank cheques</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Biometric scanner (fingerprint, face)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Touchscreens</strong> are both input and output devices, as are modems and network cards in a sense.</li>
+<li><strong>Printers:</strong>
+<ul>
+<li><strong>Impact printers:</strong> dot matrix (speed in <strong>CPS</strong>, characters per second), daisy wheel, line printers (<strong>LPM</strong>, lines per minute).</li>
+<li><strong>Non-impact printers:</strong> <strong>inkjet</strong>, <strong>laser</strong> (speed in <strong>PPM</strong>, pages per minute), thermal.</li>
+<li>Print quality is measured in <strong>DPI</strong> (dots per inch).</li>
+</ul>
+</li>
+<li>Monitor quality: <strong>resolution</strong> (pixels, e.g. 1920 × 1080), <strong>refresh rate</strong> (Hz).</li>
+</ul>
+<h3 id="ports-and-connectors">Ports and connectors</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>USB</strong> (Type-A, Type-C)</td>
+<td>Almost all peripherals; USB-C also carries power and video</td>
+</tr>
+<tr>
+<td><strong>HDMI</strong></td>
+<td>Digital audio + video (TV, projector)</td>
+</tr>
+<tr>
+<td>VGA</td>
+<td>Older <strong>analog</strong> video</td>
+</tr>
+<tr>
+<td>DVI, DisplayPort</td>
+<td>Digital video</td>
+</tr>
+<tr>
+<td><strong>RJ-45</strong></td>
+<td>Ethernet (network) cable</td>
+</tr>
+<tr>
+<td>RJ-11</td>
+<td>Telephone line</td>
+</tr>
+<tr>
+<td>PS/2</td>
+<td>Old keyboard/mouse (purple/green)</td>
+</tr>
+<tr>
+<td>Serial (COM) / Parallel (LPT)</td>
+<td>Legacy devices; LPT was used for printers</td>
+</tr>
+<tr>
+<td>3.5 mm audio jack</td>
+<td>Headphones/microphone</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="software">Software</h2>
+<ul>
+<li><strong>System software</strong> manages the computer:
+<ul>
+<li>The <strong>operating system</strong>.</li>
+<li><strong>Device drivers</strong>.</li>
+<li><strong>Utility programs</strong>: antivirus, disk clean-up, compression, backup.</li>
+<li><strong>Language translators</strong>.</li>
+</ul>
+</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Translator</th>
+<th>Translates</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Compiler</strong></td>
+<td>The whole program at once into machine/object code</td>
+<td>Errors reported after compilation; fast execution (C, C++)</td>
+</tr>
+<tr>
+<td><strong>Interpreter</strong></td>
+<td>Line by line, executing as it goes</td>
+<td>Stops at the first error; slower (Python, classic BASIC)</td>
+</tr>
+<tr>
+<td><strong>Assembler</strong></td>
+<td><strong>Assembly language</strong> → machine code</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Linker / loader</td>
+<td>Combines object files and libraries / loads the program into memory</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Application software</strong> lets users do tasks: word processors, spreadsheets, browsers, games, accounting software, ERP.</li>
+<li><strong>Software licences:</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proprietary / commercial</td>
+<td>Paid; source code closed</td>
+<td>MS Office, Windows</td>
+</tr>
+<tr>
+<td><strong>Freeware</strong></td>
+<td>Free to use, but source code closed</td>
+<td>Adobe Acrobat Reader</td>
+</tr>
+<tr>
+<td><strong>Shareware</strong></td>
+<td>Free trial, then pay</td>
+<td>WinRAR (classic example)</td>
+</tr>
+<tr>
+<td><strong>Open source</strong></td>
+<td>Source code available; can be modified and shared</td>
+<td>Linux, Firefox, LibreOffice</td>
+</tr>
+<tr>
+<td>GPL (copyleft)</td>
+<td>Derivatives must stay open</td>
+<td>Linux kernel</td>
+</tr>
+<tr>
+<td>Public domain</td>
+<td>No copyright restrictions</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="programming-language-generations-and-firsts">Programming language generations and firsts</h3>
+<ul>
+<li><strong>1GL</strong> machine language → <strong>2GL</strong> assembly → <strong>3GL</strong> high-level (C, Java) → <strong>4GL</strong> (SQL, report generators) → <strong>5GL</strong> (Prolog, AI/logic).</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Creator / year</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FORTRAN</strong></td>
+<td>John Backus (IBM), 1957</td>
+<td><strong>First high-level language</strong>, scientific use</td>
+</tr>
+<tr>
+<td><strong>COBOL</strong></td>
+<td>1959 (Grace Hopper's influence)</td>
+<td>Business data processing</td>
+</tr>
+<tr>
+<td>BASIC</td>
+<td>Kemeny &amp; Kurtz, 1964</td>
+<td>Beginners</td>
+</tr>
+<tr>
+<td>Pascal</td>
+<td>Niklaus Wirth, 1970</td>
+<td>Teaching</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td><strong>Dennis Ritchie</strong> (Bell Labs), <strong>1972</strong></td>
+<td>Systems programming; Unix</td>
+</tr>
+<tr>
+<td><strong>C++</strong></td>
+<td><strong>Bjarne Stroustrup</strong>, 1983/85</td>
+<td>C with classes</td>
+</tr>
+<tr>
+<td><strong>Python</strong></td>
+<td><strong>Guido van Rossum</strong>, 1991</td>
+<td>Simple and readable; AI and data</td>
+</tr>
+<tr>
+<td><strong>Java</strong></td>
+<td><strong>James Gosling</strong> (Sun), 1995</td>
+<td>&quot;Write once, run anywhere&quot;</td>
+</tr>
+<tr>
+<td><strong>JavaScript</strong></td>
+<td><strong>Brendan Eich</strong> (Netscape), 1995</td>
+<td>Language of the web</td>
+</tr>
+<tr>
+<td>PHP</td>
+<td>Rasmus Lerdorf, 1994</td>
+<td>Server-side web</td>
+</tr>
+<tr>
+<td>C#</td>
+<td>Microsoft (Anders Hejlsberg), 2000</td>
+<td>.NET</td>
+</tr>
+<tr>
+<td>Go / Rust / Swift / Kotlin</td>
+<td>Google 2009 / Mozilla 2010 / Apple 2014 / JetBrains 2011</td>
+<td>Modern languages; Kotlin is preferred for Android</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>&quot;Bug&quot; and &quot;debugging&quot;:</strong> Grace Hopper's team found a real <strong>moth</strong> in the Harvard Mark II relay (1947).</p>
+<h3 id="operating-systems">Operating systems</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>OS</th>
+<th>Facts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MS-DOS</strong></td>
+<td>Microsoft's command-line OS for the IBM PC (1981)</td>
+</tr>
+<tr>
+<td><strong>Windows</strong></td>
+<td>Microsoft; Windows 1.0 (1985), Windows 11 (2021)</td>
+</tr>
+<tr>
+<td><strong>Unix</strong></td>
+<td>Bell Labs, 1969 (Ken Thompson &amp; Dennis Ritchie)</td>
+</tr>
+<tr>
+<td><strong>Linux</strong></td>
+<td><strong>Linus Torvalds, 1991</strong>; open-source kernel; distributions: Ubuntu, Debian, Fedora, Red Hat</td>
+</tr>
+<tr>
+<td><strong>macOS / iOS</strong></td>
+<td>Apple; iOS launched with the iPhone in 2007</td>
+</tr>
+<tr>
+<td><strong>Android</strong></td>
+<td><strong>Linux-based</strong>, by Google (acquired Android Inc. in 2005; first phone 2008); the most-used mobile OS</td>
+</tr>
+<tr>
+<td>ChromeOS</td>
+<td>Google; Linux-based, for Chromebooks</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>GUI</strong> (graphical, icons and windows) vs <strong>CLI</strong> (typed commands).</li>
+<li>OS types: single-user, multi-user, multitasking, real-time.</li>
+<li><strong>Booting:</strong>
+<ul>
+<li><strong>Cold boot</strong> = starting from power-off. <strong>Warm boot</strong> = restarting (Ctrl+Alt+Del).</li>
+<li>The BIOS/UEFI first runs <strong>POST</strong> (Power-On Self-Test), then the bootloader loads the OS.</li>
+<li><strong>Safe mode</strong> loads minimal drivers for troubleshooting.</li>
+</ul>
+</li>
+</ul>
+<h2 id="shortcuts-ms-office-and-windows">Shortcuts — MS Office and Windows</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl + C / X / V</td>
+<td>Copy / cut / paste</td>
+<td>Ctrl + Z / Y</td>
+<td>Undo / redo</td>
+</tr>
+<tr>
+<td>Ctrl + A</td>
+<td>Select all</td>
+<td>Ctrl + S</td>
+<td>Save</td>
+</tr>
+<tr>
+<td><strong>F12</strong></td>
+<td>Save As (Office)</td>
+<td>Ctrl + N / O / P</td>
+<td>New / open / print</td>
+</tr>
+<tr>
+<td>Ctrl + F / H</td>
+<td>Find / replace</td>
+<td>Ctrl + B / I / U</td>
+<td>Bold / italic / underline</td>
+</tr>
+<tr>
+<td>Ctrl + E / L / R / J</td>
+<td>Centre / left / right / justify</td>
+<td>Ctrl + K</td>
+<td>Insert hyperlink</td>
+</tr>
+<tr>
+<td><strong>F7</strong></td>
+<td>Spelling &amp; grammar check (Word)</td>
+<td>Shift + F3</td>
+<td>Change case (Word)</td>
+</tr>
+<tr>
+<td>Ctrl + Enter</td>
+<td>Page break (Word)</td>
+<td>Ctrl + Home / End</td>
+<td>Start / end of document</td>
+</tr>
+<tr>
+<td>Ctrl + ] / [</td>
+<td>Increase / decrease font size</td>
+<td><strong>F5</strong></td>
+<td>Start slideshow from the beginning (PowerPoint)</td>
+</tr>
+<tr>
+<td>Shift + F5</td>
+<td>Slideshow from current slide</td>
+<td>Ctrl + M</td>
+<td>New slide (PowerPoint)</td>
+</tr>
+<tr>
+<td>Alt + F4</td>
+<td>Close window</td>
+<td>Alt + Tab</td>
+<td>Switch between apps</td>
+</tr>
+<tr>
+<td>Win + D</td>
+<td>Show desktop</td>
+<td>Win + E</td>
+<td>File Explorer</td>
+</tr>
+<tr>
+<td>Win + L</td>
+<td>Lock PC</td>
+<td>Win + R</td>
+<td>Run dialog</td>
+</tr>
+<tr>
+<td>Ctrl + Shift + Esc</td>
+<td>Task Manager</td>
+<td>F2</td>
+<td>Rename (Explorer) / edit cell (Excel)</td>
+</tr>
+<tr>
+<td>Shift + Delete</td>
+<td>Delete permanently (skip Recycle Bin)</td>
+<td>F5</td>
+<td>Refresh (browser/Explorer)</td>
+</tr>
+<tr>
+<td>PrtSc</td>
+<td>Screenshot</td>
+<td>Win + Shift + S</td>
+<td>Snipping tool</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="excel-essentials">Excel essentials</h3>
+<ul>
+<li>A worksheet has <strong>1,048,576 rows × 16,384 columns</strong> (A … <strong>XFD</strong>) since Excel 2007. Rows are numbered; columns are lettered; <strong>A1</strong> is a cell reference.</li>
+<li><strong>Relative</strong> reference <code>A1</code> changes when copied; <strong>absolute</strong> <code>$A$1</code> doesn't; <strong>mixed</strong> <code>$A1</code> or <code>A$1</code> fixes one part. <strong>F4</strong> cycles through them.</li>
+<li>Formulas start with <code>=</code>. Key functions:
+<ul>
+<li><code>SUM</code>, <code>AVERAGE</code>, <code>MAX</code>, <code>MIN</code>, <code>ROUND</code>.</li>
+<li><code>COUNT</code> counts numbers; <strong><code>COUNTA</code></strong> counts non-empty cells; <code>COUNTIF</code>.</li>
+<li><code>IF</code>, <strong><code>VLOOKUP</code></strong> / <code>HLOOKUP</code> / <code>XLOOKUP</code>.</li>
+<li><code>CONCAT</code>, <code>LEN</code>, <code>TODAY()</code>, <code>NOW()</code>.</li>
+</ul>
+</li>
+<li>Errors:
+<ul>
+<li><code>#DIV/0!</code> — division by zero.</li>
+<li><code>#N/A</code> — value not available (lookup failed).</li>
+<li><code>#NAME?</code> — unknown function name.</li>
+<li><code>#REF!</code> — invalid cell reference.</li>
+<li><code>#VALUE!</code> — wrong data type.</li>
+<li><code>####</code> — column too narrow.</li>
+</ul>
+</li>
+<li><strong>Alt + =</strong> inserts AutoSum. <strong>Pivot tables</strong> summarise data; <strong>charts</strong> visualise it.</li>
+</ul>
+<h3 id="word-and-powerpoint-facts">Word and PowerPoint facts</h3>
+<ul>
+<li><strong>Mail merge</strong> produces personalised bulk letters or labels from a data source.</li>
+<li>Font size is measured in <strong>points</strong> (72 pt = 1 inch). Page orientation: <strong>portrait</strong> or <strong>landscape</strong>.</li>
+<li><strong>Header/footer</strong>, styles, table of contents, <strong>Track Changes</strong> (for review).</li>
+<li><strong>Animation</strong> = effects on objects within a slide; <strong>transition</strong> = the effect between slides. The <strong>slide master</strong> controls the design of all slides.</li>
+<li>Default extensions: Word <strong>.docx</strong>, Excel <strong>.xlsx</strong>, PowerPoint <strong>.pptx</strong>, Access <strong>.accdb</strong>. Older formats: .doc, .xls, .ppt.</li>
+</ul>
+<h2 id="file-extensions">File extensions</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Extensions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Documents</td>
+<td>.docx, .xlsx, .pptx, <strong>.pdf</strong> (Portable Document Format, Adobe), .txt, .rtf, .odt</td>
+</tr>
+<tr>
+<td>Images</td>
+<td><strong>.jpg/.jpeg</strong> (lossy, photos), <strong>.png</strong> (lossless, transparency), <strong>.gif</strong> (animation, 256 colours), .bmp, .tiff, <strong>.svg</strong> (vector), .webp, .ico</td>
+</tr>
+<tr>
+<td>Audio</td>
+<td>.mp3, .wav, .aac, .flac, .m4a, .wma</td>
+</tr>
+<tr>
+<td>Video</td>
+<td>.mp4, .mkv, .avi, .mov, .wmv, .flv</td>
+</tr>
+<tr>
+<td>Compressed</td>
+<td>.zip, .rar, .7z, .tar.gz</td>
+</tr>
+<tr>
+<td>Executables / installers</td>
+<td><strong>.exe</strong>, .msi (Windows), <strong>.apk</strong> (Android), .dmg (macOS), .bat (batch script), .sh (shell script), .jar (Java archive)</td>
+</tr>
+<tr>
+<td>Source code</td>
+<td>.c, .cpp, .java, <strong>.class</strong> (Java bytecode), .py, .js, .html, .css, .php, .sql</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>.csv, .json, .xml</td>
+</tr>
+<tr>
+<td>System</td>
+<td><strong>.dll</strong> (dynamic link library), .sys, .ini, .log, <strong>.iso</strong> (disc image), .tmp, .bak</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="internet-and-e-mail-basics">Internet and e-mail basics</h2>
+<ul>
+<li><strong>Browsers:</strong> Chrome, Firefox, Safari, Edge, Opera. <strong>Mosaic</strong> (1993) was the first popular graphical browser.</li>
+<li><strong>Search engines:</strong> Google (1998), Bing, Yahoo, DuckDuckGo.</li>
+<li><strong>Domain names:</strong>
+<ul>
+<li>Generic TLDs: <code>.com</code>, <code>.org</code>, <code>.net</code>, <code>.edu</code>, <code>.gov</code>.</li>
+<li>Country codes: <strong><code>.bd</code> (Bangladesh)</strong>, <code>.in</code>, <code>.uk</code>, <code>.jp</code>.</li>
+<li>Bangladesh second-level domains: <code>.gov.bd</code>, <code>.ac.bd</code>, <code>.edu.bd</code>, <code>.com.bd</code>, <code>.org.bd</code>.</li>
+</ul>
+</li>
+<li><strong>E-mail</strong> was invented by <strong>Ray Tomlinson</strong> (1971), who chose the <code>@</code> sign. Address format: <code>user@domain</code>.
+<ul>
+<li><strong>CC</strong> = carbon copy (visible to all). <strong>BCC</strong> = blind carbon copy (hidden recipients).</li>
+<li>Protocols: SMTP (send), POP3/IMAP (receive).</li>
+</ul>
+</li>
+<li><strong>Speed units:</strong> <strong>Mbps</strong> = megabits per second (connection speed); <strong>MB/s</strong> = megabytes per second (1 MB/s = 8 Mbps).</li>
+<li><strong>E-commerce models:</strong>
+<ul>
+<li><strong>B2B</strong>: business to business.</li>
+<li><strong>B2C</strong>: e.g. online shops.</li>
+<li><strong>C2C</strong>: e.g. classified ads.</li>
+<li><strong>G2C</strong>: government to citizen, e.g. e-services and online applications.</li>
+</ul>
+</li>
+<li><strong>Social media firsts:</strong>
+<ul>
+<li>Facebook: 2004, Mark Zuckerberg.</li>
+<li>YouTube: 2005.</li>
+<li>Twitter/X: 2006.</li>
+<li>WhatsApp: 2009.</li>
+</ul>
+</li>
+<li><strong>Company founders:</strong>
+<ul>
+<li>Microsoft: Bill Gates &amp; Paul Allen, 1975.</li>
+<li>Apple: Steve Jobs, Steve Wozniak &amp; Ronald Wayne, 1976.</li>
+<li>Google: Larry Page &amp; Sergey Brin, 1998.</li>
+</ul>
+</li>
+<li><strong>Cloud storage:</strong> Google Drive, OneDrive, Dropbox. A <strong>cookie</strong> is a small file a website stores in your browser. <strong>Incognito/private mode</strong> doesn't save your history locally.</li>
+</ul>
+<h2 id="abbreviations-most-asked">Abbreviations (most asked)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Abbr.</th>
+<th>Full form</th>
+<th>Abbr.</th>
+<th>Full form</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>Central Processing Unit</td>
+<td>ALU</td>
+<td>Arithmetic Logic Unit</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>Random Access Memory</td>
+<td>ROM</td>
+<td>Read-Only Memory</td>
+</tr>
+<tr>
+<td>PROM / EPROM / EEPROM</td>
+<td>Programmable / Erasable PROM / Electrically EPROM</td>
+<td>BIOS</td>
+<td>Basic Input/Output System</td>
+</tr>
+<tr>
+<td>UEFI</td>
+<td>Unified Extensible Firmware Interface</td>
+<td>CMOS</td>
+<td>Complementary Metal-Oxide Semiconductor</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>Power-On Self-Test</td>
+<td>HDD / SSD</td>
+<td>Hard Disk Drive / Solid-State Drive</td>
+</tr>
+<tr>
+<td>USB</td>
+<td>Universal Serial Bus</td>
+<td>UPS</td>
+<td>Uninterruptible Power Supply</td>
+</tr>
+<tr>
+<td>SMPS</td>
+<td>Switched-Mode Power Supply</td>
+<td>LED / LCD / OLED</td>
+<td>Light-Emitting Diode / Liquid-Crystal Display / Organic LED</td>
+</tr>
+<tr>
+<td>CRT</td>
+<td>Cathode Ray Tube</td>
+<td>DPI / PPM / CPS</td>
+<td>Dots Per Inch / Pages Per Minute / Characters Per Second</td>
+</tr>
+<tr>
+<td>OCR / OMR / MICR</td>
+<td>Optical Character Recognition / Optical Mark Reader / Magnetic Ink Character Recognition</td>
+<td>GUI / CLI</td>
+<td>Graphical User Interface / Command-Line Interface</td>
+</tr>
+<tr>
+<td>OS / DOS</td>
+<td>Operating System / Disk Operating System</td>
+<td>IDE</td>
+<td>Integrated Development Environment</td>
+</tr>
+<tr>
+<td>LAN / MAN / WAN / PAN</td>
+<td>Local / Metropolitan / Wide / Personal Area Network</td>
+<td>VPN</td>
+<td>Virtual Private Network</td>
+</tr>
+<tr>
+<td>ISP</td>
+<td>Internet Service Provider</td>
+<td>IP</td>
+<td>Internet Protocol</td>
+</tr>
+<tr>
+<td>TCP / UDP</td>
+<td>Transmission Control / User Datagram Protocol</td>
+<td>HTTP(S)</td>
+<td>HyperText Transfer Protocol (Secure)</td>
+</tr>
+<tr>
+<td>FTP</td>
+<td>File Transfer Protocol</td>
+<td>SMTP</td>
+<td>Simple Mail Transfer Protocol</td>
+</tr>
+<tr>
+<td>POP / IMAP</td>
+<td>Post Office Protocol / Internet Message Access Protocol</td>
+<td>DNS</td>
+<td>Domain Name System</td>
+</tr>
+<tr>
+<td>URL</td>
+<td>Uniform Resource Locator</td>
+<td>WWW</td>
+<td>World Wide Web</td>
+</tr>
+<tr>
+<td>HTML</td>
+<td>HyperText Markup Language</td>
+<td>XML</td>
+<td>eXtensible Markup Language</td>
+</tr>
+<tr>
+<td>CSS</td>
+<td>Cascading Style Sheets</td>
+<td>PDF</td>
+<td>Portable Document Format</td>
+</tr>
+<tr>
+<td>JPEG</td>
+<td>Joint Photographic Experts Group</td>
+<td>GIF / PNG</td>
+<td>Graphics Interchange Format / Portable Network Graphics</td>
+</tr>
+<tr>
+<td>MP3 / MP4</td>
+<td>MPEG Audio Layer-3 / MPEG-4 Part 14</td>
+<td>ASCII</td>
+<td>American Standard Code for Information Interchange</td>
+</tr>
+<tr>
+<td>SIM</td>
+<td>Subscriber Identity Module</td>
+<td>GSM</td>
+<td>Global System for Mobile Communications</td>
+</tr>
+<tr>
+<td>CDMA</td>
+<td>Code Division Multiple Access</td>
+<td>LTE</td>
+<td>Long-Term Evolution (4G)</td>
+</tr>
+<tr>
+<td>GPS</td>
+<td>Global Positioning System</td>
+<td>GIS</td>
+<td>Geographic Information System</td>
+</tr>
+<tr>
+<td>NFC / RFID</td>
+<td>Near-Field Communication / Radio-Frequency Identification</td>
+<td>QR code</td>
+<td>Quick Response code</td>
+</tr>
+<tr>
+<td>IoT</td>
+<td>Internet of Things</td>
+<td>AI / ML</td>
+<td>Artificial Intelligence / Machine Learning</td>
+</tr>
+<tr>
+<td>NLP / LLM</td>
+<td>Natural Language Processing / Large Language Model</td>
+<td>AR / VR</td>
+<td>Augmented / Virtual Reality</td>
+</tr>
+<tr>
+<td>ICT</td>
+<td>Information and Communication Technology</td>
+<td>ITES</td>
+<td>IT-Enabled Services</td>
+</tr>
+<tr>
+<td>BPO</td>
+<td>Business Process Outsourcing</td>
+<td>ERP / CRM</td>
+<td>Enterprise Resource Planning / Customer Relationship Management</td>
+</tr>
+<tr>
+<td>SaaS / PaaS / IaaS</td>
+<td>Software / Platform / Infrastructure as a Service</td>
+<td>API / SDK</td>
+<td>Application Programming Interface / Software Development Kit</td>
+</tr>
+<tr>
+<td>SQL</td>
+<td>Structured Query Language</td>
+<td>(R)DBMS</td>
+<td>(Relational) Database Management System</td>
+</tr>
+<tr>
+<td>MIPS / FLOPS</td>
+<td>Million Instructions Per Second / Floating-point Operations Per Second</td>
+<td>CAPTCHA</td>
+<td>Completely Automated Public Turing test to tell Computers and Humans Apart</td>
+</tr>
+<tr>
+<td>ATM</td>
+<td>Automated Teller Machine (also Asynchronous Transfer Mode)</td>
+<td>PIN / OTP</td>
+<td>Personal Identification Number / One-Time Password</td>
+</tr>
+<tr>
+<td>Wi-Fi</td>
+<td>A trademark for IEEE 802.11 wireless LAN (&quot;Wireless Fidelity&quot; is a later marketing backronym)</td>
+<td>Bluetooth</td>
+<td>Named after the Danish King Harald &quot;Bluetooth&quot;</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-warn"><div class="callout-title">Fake &quot;full forms&quot;</div>
+<p>Some guide books print backronyms such as COMPUTER = &quot;Commonly Operated Machine Particularly Used for Technical and Educational Research&quot; or VIRUS = &quot;Vital Information Resources Under Siege&quot;. <strong>These are not real expansions.</strong> Know them only so you can recognise the option if it appears.</p>
+</div>
+<h2 id="quick-revision">Quick revision</h2>
+<ul>
+<li>Father of the computer: <strong>Charles Babbage</strong>; first programmer: <strong>Ada Lovelace</strong>; WWW: <strong>Tim Berners-Lee</strong>; e-mail: <strong>Ray Tomlinson</strong>; mouse: <strong>Douglas Engelbart</strong>; Linux: <strong>Linus Torvalds</strong>.</li>
+<li>ENIAC (1946): first general-purpose electronic computer; UNIVAC I: first commercial computer (USA).</li>
+<li>Bangladesh's first computer: IBM 1620 at the Atomic Energy Centre, Dhaka (1964).</li>
+<li>Generations: vacuum tubes → transistors → ICs → microprocessors → AI.</li>
+<li>Analog = continuous, digital = discrete, hybrid = both. Supercomputers are the fastest (FLOPS).</li>
+<li>RAM is volatile; ROM holds the BIOS; the CMOS battery keeps BIOS settings.</li>
+<li>1 nibble = 4 bits; 1 byte = 8 bits; 1 KB = 1024 bytes; YB is the largest common unit.</li>
+<li>OMR = exam answer sheets; OCR = text recognition; MICR = bank cheques; plotter = large drawings.</li>
+<li>Laser printer speed in PPM; dot-matrix in CPS; quality in DPI.</li>
+<li>Compiler translates the whole program; interpreter goes line by line; assembler converts assembly.</li>
+<li>Freeware = free but closed; shareware = trial; open source = source available.</li>
+<li>FORTRAN (1957) = first high-level language; C = Dennis Ritchie (1972); Java = James Gosling (1995); Python = Guido van Rossum (1991).</li>
+<li>Ctrl+Z undo, Ctrl+Y redo, F7 spell check, F12 Save As, F5 slideshow, Shift+Delete = permanent delete, Win+L lock.</li>
+<li>Excel: 1,048,576 rows × 16,384 columns (XFD); $A$1 absolute; COUNTA counts non-empty cells; #DIV/0! = division by zero.</li>
+<li>.docx Word, .xlsx Excel, .pptx PowerPoint, .apk Android, .exe Windows, .dll library, .class Java bytecode.</li>
+<li>CC is visible, BCC is hidden. Mbps = bits; MB/s = bytes (×8).</li>
+</ul>
+
+  </div>
+  <nav class="pager"><span></span><a class="pager-next" href="cse-digital.html"><span>Next</span>Number Systems &amp; Digital Logic</a></nav>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-inner"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#history-and-pioneers">History and pioneers</a></li><li class="lvl2"><a href="#generations-of-computers">Generations of computers</a></li><li class="lvl2"><a href="#types-of-computers">Types of computers</a></li><li class="lvl2"><a href="#hardware">Hardware</a></li><li class="lvl3"><a href="#memory-and-storage">Memory and storage</a></li><li class="lvl3"><a href="#input-and-output-devices">Input and output devices</a></li><li class="lvl3"><a href="#ports-and-connectors">Ports and connectors</a></li><li class="lvl2"><a href="#software">Software</a></li><li class="lvl3"><a href="#programming-language-generations-and-firsts">Programming language generations and firsts</a></li><li class="lvl3"><a href="#operating-systems">Operating systems</a></li><li class="lvl2"><a href="#shortcuts-ms-office-and-windows">Shortcuts — MS Office and Windows</a></li><li class="lvl3"><a href="#excel-essentials">Excel essentials</a></li><li class="lvl3"><a href="#word-and-powerpoint-facts">Word and PowerPoint facts</a></li><li class="lvl2"><a href="#file-extensions">File extensions</a></li><li class="lvl2"><a href="#internet-and-e-mail-basics">Internet and e-mail basics</a></li><li class="lvl2"><a href="#abbreviations-most-asked">Abbreviations (most asked)</a></li><li class="lvl2"><a href="#quick-revision">Quick revision</a></li></ul></div></aside>
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="../";</script>
+<script src="../assets/data/search.js"></script>
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

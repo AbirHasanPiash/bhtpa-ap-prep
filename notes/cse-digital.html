@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number Systems &amp; Digital Logic · BHTPA AP Prep</title>
+<meta name="description" content="Base conversions (with fractions), complements and signed numbers, IEEE-754, codes (BCD, Gray, ASCII, Unicode), Boolean algebra, gates and universal gates, K-maps, adders/MUX/decoders, flip-flops, counters and memory calculations — every example verified.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout has-toc">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="../index.html">This week</a>
+<a class="nav-link" href="../exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="../day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="../day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="../day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="../day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="../day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="../day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="../day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="../final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="../exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="../viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library" open><summary>Full library (optional)</summary>
+<a class="nav-link" href="../library.html">Library home</a>
+<a class="nav-link" href="../circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="../practice.html">Topic practice</a>
+<a class="nav-link" href="../pyq.html">Previous year questions</a>
+<a class="nav-link" href="../mock.html">MCQ mock tests</a>
+<a class="nav-link" href="../written.html">Written practice</a>
+<a class="nav-link" href="../review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="../notes.html">All notes</a>
+<a class="nav-link" href="../revision.html">Quick revision of all notes</a>
+<details class="nav-sub" open><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="../notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link active" href="../notes/cse-digital.html" aria-current="page">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="../notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="../notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="../notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="../notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="../notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="../notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="../notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="../notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="../notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="../notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="../notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="../notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="../notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="../notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="../notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="../notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="../notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="../notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="../notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="../notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="../notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="../notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="../notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="../notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="../notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="../notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="../notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="../notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="../notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="../notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="../notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="../notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="../notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="../exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="../syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="../study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="../resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+
+<article class="note" data-note="cse-digital">
+  <header class="page-head">
+    <div class="crumbs"><a href="../notes.html">Notes</a><span>/</span><span class="badge s-cse">CSE &amp; Technical</span></div>
+    <h1>Number Systems &amp; Digital Logic</h1>
+    <p class="lede">Base conversions (with fractions), complements and signed numbers, IEEE-754, codes (BCD, Gray, ASCII, Unicode), Boolean algebra, gates and universal gates, K-maps, adders/MUX/decoders, flip-flops, counters and memory calculations — every example verified.</p>
+    <div class="note-actions">
+      <span class="muted">≈ 12 min read</span>
+      <button class="btn done-toggle" type="button" data-note="cse-digital" aria-pressed="false">Mark as studied</button>
+      <a class="btn btn-primary" href="../practice.html?topic=cse:digital">Practice 81 MCQs</a>
+    </div>
+  </header>
+  <div class="prose">
+<h2 id="number-systems">Number systems</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Base</th>
+<th>Digits</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Binary</td>
+<td>2</td>
+<td>0, 1</td>
+<td>(1011)₂</td>
+</tr>
+<tr>
+<td>Octal</td>
+<td>8</td>
+<td>0–7</td>
+<td>(725)₈</td>
+</tr>
+<tr>
+<td>Decimal</td>
+<td>10</td>
+<td>0–9</td>
+<td>(469)₁₀</td>
+</tr>
+<tr>
+<td>Hexadecimal</td>
+<td>16</td>
+<td>0–9, A–F (A = 10 … F = 15)</td>
+<td>(2AF)₁₆</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="conversions-solved">Conversions — solved</h3>
+<ul>
+<li><strong>Decimal → binary</strong> (repeated division by 2, read remainders bottom-up): <strong>156 → 10011100</strong>.</li>
+<li><strong>Binary → decimal</strong> (positional weights): 101101 = 32 + 8 + 4 + 1 = <strong>45</strong>.</li>
+<li><strong>Decimal fraction → binary</strong> (repeated multiplication by 2, read integer parts top-down): <strong>0.625 → 0.101</strong> (0.625×2 = 1.25 → 1; 0.25×2 = 0.5 → 0; 0.5×2 = 1.0 → 1). So 10.25 → <strong>1010.01</strong>.</li>
+<li><strong>Binary ↔ octal:</strong> group <strong>3</strong> bits from the binary point: 11 010 111 → <strong>(327)₈</strong>.</li>
+<li><strong>Binary ↔ hex:</strong> group <strong>4</strong> bits: 1101 0111 → <strong>(D7)₁₆</strong>.</li>
+<li><strong>Hex → decimal:</strong> 2AF = 2×256 + 10×16 + 15 = <strong>687</strong>.</li>
+<li><strong>Octal → binary → decimal:</strong> (725)₈ = 111 010 101 = <strong>469</strong>.</li>
+<li>Handy values: (FF)₁₆ = (377)₈ = 255; (100)₁₆ = 256; (10)₈ = 8; 2¹⁰ = 1024.</li>
+</ul>
+<div class="callout callout-tip"><div class="callout-title">Octal ↔ hex</div>
+<p>Convert through binary. Each octal digit = 3 bits; each hex digit = 4 bits.</p>
+</div>
+<h3 id="signed-numbers-and-complements">Signed numbers and complements</h3>
+<ul>
+<li>With <strong>n bits</strong>: unsigned range <strong>0 to 2ⁿ − 1</strong>; two's-complement range <strong>−2ⁿ⁻¹ to 2ⁿ⁻¹ − 1</strong> (8 bits: <strong>−128 to +127</strong>).</li>
+<li><strong>1's complement:</strong> invert every bit. <strong>2's complement:</strong> 1's complement + 1.
+<ul>
+<li>+13 = 00001101 → 1's complement 11110010 → <strong>2's complement 11110011 = −13</strong>.</li>
+</ul>
+</li>
+<li><strong>Sign-magnitude</strong> and <strong>1's complement</strong> both have two zeros (+0 and −0); <strong>2's complement has a single zero</strong>. That, and simpler addition hardware, is why computers use it.</li>
+<li><strong>Subtraction via 2's complement:</strong> A − B = A + (2's complement of B), discarding the final carry. 9 − 5 → 1001 + 1011 = <strong>1</strong> 0100 → discard the carry → 0100 = <strong>4</strong>.</li>
+<li><strong>Overflow:</strong> adding two numbers of the same sign gives a result of the opposite sign. Equivalently, the carry into the MSB ≠ the carry out of the MSB.</li>
+<li><strong>r's and (r−1)'s complements (decimal):</strong> 9's complement of 4567 = 9999 − 4567 = <strong>5432</strong>; 10's complement = <strong>5433</strong>.</li>
+</ul>
+<h3 id="floating-point-ieee-754">Floating point (IEEE 754)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Sign</th>
+<th>Exponent (bias)</th>
+<th>Mantissa (fraction)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single precision (32-bit, <code>float</code>)</td>
+<td>1</td>
+<td>8 (bias <strong>127</strong>)</td>
+<td>23</td>
+</tr>
+<tr>
+<td>Double precision (64-bit, <code>double</code>)</td>
+<td>1</td>
+<td>11 (bias <strong>1023</strong>)</td>
+<td>52</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example:</strong> 5.75 = 101.11₂ = 1.0111 × 2² → sign 0, exponent 2 + 127 = 129 = 10000001, mantissa 0111000… → <code>0 10000001 01110000000000000000000</code> = <strong>0x40B80000</strong>.</p>
+<h2 id="codes">Codes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Idea</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BCD (8421)</strong></td>
+<td>Each decimal digit → 4 bits; 1010–1111 are invalid</td>
+<td>59 → 0101 1001</td>
+</tr>
+<tr>
+<td><strong>Excess-3</strong></td>
+<td>BCD + 3; <strong>self-complementing</strong></td>
+<td>5 → 1000</td>
+</tr>
+<tr>
+<td><strong>Gray code</strong></td>
+<td>Successive values differ in <strong>exactly one bit</strong>; used in K-maps, rotary encoders. G = B ⊕ (B &gt;&gt; 1)</td>
+<td>Binary 1011 → Gray <strong>1110</strong></td>
+</tr>
+<tr>
+<td><strong>ASCII</strong></td>
+<td>7-bit (128 characters); extended ASCII 8-bit</td>
+<td><code>'A'</code> = 65, <code>'a'</code> = 97, <code>'0'</code> = 48, space = 32 (lower − upper = 32)</td>
+</tr>
+<tr>
+<td><strong>EBCDIC</strong></td>
+<td>IBM 8-bit code for mainframes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Unicode</strong></td>
+<td>A universal character set; <strong>UTF-8</strong> (1–4 bytes, ASCII-compatible), UTF-16, UTF-32</td>
+<td>Bangla block <strong>U+0980–U+09FF</strong></td>
+</tr>
+<tr>
+<td>Parity bit</td>
+<td>Even/odd parity for error detection</td>
+<td>1011001 + even parity → 10110010</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bangladesh facts:</p>
+<ul>
+<li><strong>Bijoy</strong> (Mustafa Jabbar, 1988) is a popular Bangla keyboard layout and font system that was originally <strong>ASCII-based, not Unicode</strong>.</li>
+<li><strong>Avro Keyboard</strong> (2003) popularised <strong>Unicode</strong> phonetic Bangla typing.</li>
+</ul>
+<h2 id="boolean-algebra">Boolean algebra</h2>
+<p>George Boole formulated the algebra (1854). <strong>Claude Shannon</strong> (1937–38) showed that it describes switching circuits.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Law</th>
+<th>OR form</th>
+<th>AND form</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity</td>
+<td>A + 0 = A</td>
+<td>A · 1 = A</td>
+</tr>
+<tr>
+<td>Null / annulment</td>
+<td>A + 1 = 1</td>
+<td>A · 0 = 0</td>
+</tr>
+<tr>
+<td>Idempotent</td>
+<td>A + A = A</td>
+<td>A · A = A</td>
+</tr>
+<tr>
+<td>Complement</td>
+<td>A + A' = 1</td>
+<td>A · A' = 0</td>
+</tr>
+<tr>
+<td>Involution</td>
+<td>(A')' = A</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Commutative</td>
+<td>A + B = B + A</td>
+<td>AB = BA</td>
+</tr>
+<tr>
+<td>Associative</td>
+<td>(A + B) + C = A + (B + C)</td>
+<td>(AB)C = A(BC)</td>
+</tr>
+<tr>
+<td>Distributive</td>
+<td>A + BC = (A + B)(A + C)</td>
+<td>A(B + C) = AB + AC</td>
+</tr>
+<tr>
+<td>Absorption</td>
+<td>A + AB = A</td>
+<td>A(A + B) = A</td>
+</tr>
+<tr>
+<td>Redundancy</td>
+<td>A + A'B = A + B</td>
+<td>A(A' + B) = AB</td>
+</tr>
+<tr>
+<td><strong>De Morgan</strong></td>
+<td><strong>(A + B)' = A'B'</strong></td>
+<td><strong>(AB)' = A' + B'</strong></td>
+</tr>
+<tr>
+<td>Consensus</td>
+<td>AB + A'C + BC = AB + A'C</td>
+<td>(A+B)(A'+C)(B+C) = (A+B)(A'+C)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Duality:</strong> swap + ↔ · and 0 ↔ 1 to get another valid identity.</li>
+<li>Worked simplifications: AB + AB' = A(B + B') = <strong>A</strong>; A'B'C + A'BC + AB'C + ABC = <strong>C</strong>; (A + B)(A + B') = <strong>A</strong>.</li>
+</ul>
+<h2 id="logic-gates">Logic gates</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Expression</th>
+<th>Output is 1 when…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AND</td>
+<td>A · B</td>
+<td>All inputs are 1</td>
+</tr>
+<tr>
+<td>OR</td>
+<td>A + B</td>
+<td>Any input is 1</td>
+</tr>
+<tr>
+<td>NOT</td>
+<td>A'</td>
+<td>Input is 0</td>
+</tr>
+<tr>
+<td><strong>NAND</strong></td>
+<td>(A · B)'</td>
+<td>Any input is 0</td>
+</tr>
+<tr>
+<td><strong>NOR</strong></td>
+<td>(A + B)'</td>
+<td>All inputs are 0</td>
+</tr>
+<tr>
+<td><strong>XOR</strong></td>
+<td>A ⊕ B = A'B + AB'</td>
+<td>Inputs differ (odd number of 1s)</td>
+</tr>
+<tr>
+<td>XNOR</td>
+<td>(A ⊕ B)'</td>
+<td>Inputs are equal</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A truth table with n inputs has <strong>2ⁿ rows</strong>; there are <strong>2^(2ⁿ)</strong> different Boolean functions of n variables (16 for n = 2).</li>
+<li><strong>NAND and NOR are universal gates.</strong> Any circuit can be built from either one alone.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>NAND gates needed</th>
+<th>NOR gates needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NOT</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>AND</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>OR</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>XOR</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>XNOR</td>
+<td>5</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>With NAND: NOT A = A NAND A; A·B = (A NAND B) NAND (A NAND B); A + B = (A NAND A) NAND (B NAND B).</li>
+<li>XOR facts: A ⊕ 0 = A; A ⊕ 1 = A'; A ⊕ A = 0. XOR is used in adders, parity generators and comparators, and as a controlled inverter.</li>
+</ul>
+<h2 id="canonical-forms-and-karnaugh-maps">Canonical forms and Karnaugh maps</h2>
+<ul>
+<li><strong>Minterm</strong> = a product term containing every variable (value 1 in one row). <strong>SOP</strong> (sum of products) = Σm(…).</li>
+<li><strong>Maxterm</strong> = a sum term (value 0 in one row). <strong>POS</strong> (product of sums) = ΠM(…).</li>
+<li>For 3 variables, F = Σm(1, 3, 5) is the same function as ΠM(0, 2, 4, 6, 7).</li>
+</ul>
+<p><strong>K-map rules:</strong></p>
+<ul>
+<li>Group 1s in rectangles of <strong>1, 2, 4, 8 or 16</strong> cells (powers of 2).</li>
+<li>Make groups as <strong>large</strong> as possible and as <strong>few</strong> as possible.</li>
+<li>The map <strong>wraps around</strong> its edges.</li>
+<li><strong>Don't-cares (X)</strong> may be included when they help.</li>
+<li>Cells are ordered in <strong>Gray code</strong> (00, 01, 11, 10), so adjacent cells differ in one variable.</li>
+</ul>
+<p><strong>Solved K-maps:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Minimal form</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F(A,B,C) = Σm(1, 3, 5, 7)</td>
+<td><strong>C</strong></td>
+</tr>
+<tr>
+<td>F(A,B,C) = Σm(0, 2, 4, 6)</td>
+<td><strong>C'</strong></td>
+</tr>
+<tr>
+<td>F(A,B,C) = Σm(1, 2, 3, 5, 7)</td>
+<td><strong>C + A'B</strong></td>
+</tr>
+<tr>
+<td>F(A,B,C,D) = Σm(0, 1, 2, 3, 8, 9, 10, 11)</td>
+<td><strong>B'</strong></td>
+</tr>
+<tr>
+<td>F(A,B,C,D) = Σm(0, 2, 5, 7, 8, 10, 13, 15)</td>
+<td><strong>BD + B'D'</strong> (= B XNOR D)</td>
+</tr>
+</tbody>
+</table></div>
+<p>For many variables, the <strong>Quine–McCluskey</strong> (tabulation) method is used instead of K-maps.</p>
+<h2 id="combinational-circuits">Combinational circuits</h2>
+<p>The output depends <strong>only on the present inputs</strong>; there is no memory.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Circuit</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Half adder</strong></td>
+<td>Sum = A ⊕ B, Carry = AB</td>
+</tr>
+<tr>
+<td><strong>Full adder</strong></td>
+<td>Sum = A ⊕ B ⊕ Cin, Cout = AB + Cin(A ⊕ B). It is built from <strong>2 half adders + 1 OR gate</strong></td>
+</tr>
+<tr>
+<td>Half subtractor</td>
+<td>Difference = A ⊕ B, Borrow = A'B</td>
+</tr>
+<tr>
+<td>Ripple-carry adder</td>
+<td>n full adders in a chain; slow (the carry ripples)</td>
+</tr>
+<tr>
+<td><strong>Carry-lookahead adder</strong></td>
+<td>Computes carries in parallel; faster</td>
+</tr>
+<tr>
+<td><strong>Multiplexer (MUX)</strong></td>
+<td><strong>2ⁿ inputs, n select lines, 1 output</strong> — a &quot;data selector&quot; (an 8:1 MUX needs 3 select lines). A MUX can implement any Boolean function</td>
+</tr>
+<tr>
+<td><strong>Demultiplexer</strong></td>
+<td>1 input → one of 2ⁿ outputs</td>
+</tr>
+<tr>
+<td><strong>Decoder</strong></td>
+<td>n inputs → 2ⁿ outputs (e.g. a 3-to-8 decoder); used for memory address decoding</td>
+</tr>
+<tr>
+<td><strong>Encoder</strong></td>
+<td>2ⁿ inputs → n outputs; a <strong>priority encoder</strong> handles several active inputs</td>
+</tr>
+<tr>
+<td>Comparator</td>
+<td>Compares magnitudes (A &gt; B, A = B, A &lt; B)</td>
+</tr>
+<tr>
+<td>Parity generator/checker</td>
+<td>XOR trees</td>
+</tr>
+<tr>
+<td>BCD-to-7-segment decoder</td>
+<td>Drives digit displays</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sequential-circuits">Sequential circuits</h2>
+<p>The output depends on the <strong>present inputs and the past state</strong> (memory), usually synchronised by a <strong>clock</strong>.</p>
+<ul>
+<li><strong>Latch:</strong> level-triggered. <strong>Flip-flop:</strong> <strong>edge-triggered</strong> (changes on a rising or falling clock edge). One flip-flop stores <strong>1 bit</strong>.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Flip-flop</th>
+<th>Characteristic equation</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SR</strong></td>
+<td>Q⁺ = S + R'Q (with SR = 0)</td>
+<td>S = R = 1 is <strong>invalid/forbidden</strong> (NOR latch)</td>
+</tr>
+<tr>
+<td><strong>D</strong> (data/delay)</td>
+<td>Q⁺ = D</td>
+<td>Output follows the input at the clock edge; used in registers</td>
+</tr>
+<tr>
+<td><strong>JK</strong></td>
+<td>Q⁺ = JQ' + K'Q</td>
+<td>J = K = 1 <strong>toggles</strong>; no invalid state</td>
+</tr>
+<tr>
+<td><strong>T</strong> (toggle)</td>
+<td>Q⁺ = T ⊕ Q</td>
+<td>T = 1 toggles; used in counters</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Race-around condition:</strong> in a level-triggered JK flip-flop with J = K = 1, the output toggles repeatedly while the clock stays high. It is fixed with <strong>master–slave</strong> or <strong>edge-triggered</strong> designs.</li>
+<li><strong>Registers</strong> (groups of flip-flops):
+<ul>
+<li><strong>SISO</strong>, <strong>SIPO</strong>, <strong>PISO</strong>, <strong>PIPO</strong> (serial/parallel in/out).</li>
+<li><strong>Shift registers</strong> move bits left or right. Shifting left by 1 multiplies by 2.</li>
+</ul>
+</li>
+<li><strong>Counters:</strong>
+<ul>
+<li>An <strong>asynchronous (ripple)</strong> counter clocks each flip-flop from the previous one. It is simple but slow.</li>
+<li>A <strong>synchronous</strong> counter clocks all flip-flops together.</li>
+<li>A <strong>mod-N counter</strong> needs ⌈log₂ N⌉ flip-flops: a mod-10 (decade) counter needs <strong>4</strong>.</li>
+<li>An n-bit binary counter counts 0 to 2ⁿ − 1, and each flip-flop <strong>divides the frequency by 2</strong>. A 4-bit ripple counter divides by 16.</li>
+<li><strong>Ring counter:</strong> n flip-flops → <strong>n</strong> states. <strong>Johnson (twisted-ring) counter:</strong> n flip-flops → <strong>2n</strong> states.</li>
+</ul>
+</li>
+</ul>
+<h2 id="memory-and-logic-families">Memory and logic families</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Memory</th>
+<th>Facts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SRAM</strong></td>
+<td>Flip-flop cells, fast, no refresh, expensive → <strong>cache</strong></td>
+</tr>
+<tr>
+<td><strong>DRAM</strong></td>
+<td>Capacitor cells, must be <strong>refreshed</strong>, dense and cheap → <strong>main memory</strong></td>
+</tr>
+<tr>
+<td>ROM / PROM</td>
+<td>Read-only / programmable once</td>
+</tr>
+<tr>
+<td><strong>EPROM</strong></td>
+<td>Erased with <strong>ultraviolet light</strong></td>
+</tr>
+<tr>
+<td><strong>EEPROM</strong></td>
+<td>Erased <strong>electrically</strong>, byte by byte</td>
+</tr>
+<tr>
+<td>Flash</td>
+<td>A type of EEPROM erased in blocks (USB drives, SSDs)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Memory calculations:</strong></p>
+<ul>
+<li>n address lines → <strong>2ⁿ locations</strong>. A 16-bit address bus addresses 2¹⁶ = <strong>64 KB</strong> (byte-addressable).</li>
+<li>A <strong>4K × 8</strong> memory needs <strong>12 address lines</strong> (4K = 2¹²) and <strong>8 data lines</strong>.</li>
+<li>Building <strong>32K × 8</strong> from <strong>4K × 8</strong> chips needs 32K/4K = <strong>8 chips</strong>, plus a 3-to-8 decoder for chip select.</li>
+<li>To widen a word, put chips side by side: 1K × 16 from 1K × 8 chips needs 2 chips.</li>
+</ul>
+<p><strong>Logic families:</strong></p>
+<ul>
+<li><strong>TTL:</strong> 5 V, fast.</li>
+<li><strong>CMOS:</strong> very <strong>low power</strong>; used in most modern chips.</li>
+<li><strong>ECL:</strong> the fastest, but power-hungry.</li>
+<li>Key terms: <strong>fan-in</strong> (inputs a gate accepts), <strong>fan-out</strong> (gates an output can drive), <strong>propagation delay</strong>, <strong>noise margin</strong>.</li>
+</ul>
+<p><strong>ADC/DAC:</strong></p>
+<ul>
+<li>The resolution of an n-bit DAC is V_ref / 2ⁿ (or V_ref / (2ⁿ − 1) as step size, depending on the book).</li>
+<li>More bits give finer resolution.</li>
+</ul>
+<h2 id="quick-revision">Quick revision</h2>
+<ul>
+<li>(156)₁₀ = (10011100)₂; (101101)₂ = 45; 0.625 = 0.101₂; (11010111)₂ = (327)₈ = (D7)₁₆; (2AF)₁₆ = 687.</li>
+<li>n-bit two's complement range: −2ⁿ⁻¹ to 2ⁿ⁻¹ − 1; 8-bit = −128 … 127. 2's complement = invert + 1; one zero only.</li>
+<li>IEEE 754 single: 1 + 8 + 23 bits, bias 127; double: 1 + 11 + 52, bias 1023.</li>
+<li>BCD: 4 bits per digit (1010–1111 invalid); Excess-3 = BCD + 3; Gray code changes one bit at a time.</li>
+<li>ASCII 7-bit: 'A' 65, 'a' 97, '0' 48. UTF-8 is variable-length and ASCII-compatible.</li>
+<li>De Morgan: (A+B)' = A'B', (AB)' = A' + B'. Absorption: A + AB = A. A + A'B = A + B.</li>
+<li>NAND/NOR are universal. NAND needs 1/2/3/4 gates for NOT/AND/OR/XOR.</li>
+<li>XOR = 1 when the inputs differ; XNOR = equality.</li>
+<li>2ⁿ truth-table rows; 2^(2ⁿ) functions of n variables.</li>
+<li>K-map groups are powers of 2, wrap around, use Gray order; don't-cares help.</li>
+<li>Half adder: S = A⊕B, C = AB. Full adder = 2 half adders + OR.</li>
+<li>MUX: 2ⁿ inputs need n select lines. Decoder: n → 2ⁿ.</li>
+<li>Flip-flop = 1 bit, edge-triggered; latch = level-triggered. SR: S = R = 1 invalid. JK: J = K = 1 toggles; race-around fixed by master–slave.</li>
+<li>D flip-flop: Q⁺ = D. T flip-flop: Q⁺ = T ⊕ Q.</li>
+<li>Mod-N counter needs ⌈log₂N⌉ flip-flops; ring counter n states; Johnson counter 2n states.</li>
+<li>SRAM = cache (no refresh); DRAM = main memory (refresh). EPROM = UV erase; EEPROM = electrical erase.</li>
+<li>2ⁿ locations need n address lines; 4K × 8 → 12 address + 8 data lines.</li>
+</ul>
+
+  </div>
+  <nav class="pager"><a class="pager-prev" href="cse-fundamentals.html"><span>Previous</span>Computer Fundamentals &amp; ICT Basics</a><a class="pager-next" href="cse-arch.html"><span>Next</span>Computer Architecture &amp; Organisation</a></nav>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-inner"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#number-systems">Number systems</a></li><li class="lvl3"><a href="#conversions-solved">Conversions — solved</a></li><li class="lvl3"><a href="#signed-numbers-and-complements">Signed numbers and complements</a></li><li class="lvl3"><a href="#floating-point-ieee-754">Floating point (IEEE 754)</a></li><li class="lvl2"><a href="#codes">Codes</a></li><li class="lvl2"><a href="#boolean-algebra">Boolean algebra</a></li><li class="lvl2"><a href="#logic-gates">Logic gates</a></li><li class="lvl2"><a href="#canonical-forms-and-karnaugh-maps">Canonical forms and Karnaugh maps</a></li><li class="lvl2"><a href="#combinational-circuits">Combinational circuits</a></li><li class="lvl2"><a href="#sequential-circuits">Sequential circuits</a></li><li class="lvl2"><a href="#memory-and-logic-families">Memory and logic families</a></li><li class="lvl2"><a href="#quick-revision">Quick revision</a></li></ul></div></aside>
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="../";</script>
+<script src="../assets/data/search.js"></script>
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

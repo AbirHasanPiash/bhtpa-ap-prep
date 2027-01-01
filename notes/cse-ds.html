@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Structures · BHTPA AP Prep</title>
+<meta name="description" content="Arrays and address calculation, linked lists, stacks with infix/postfix conversion and evaluation, queues, trees (properties, traversals, BST, AVL, B-trees, heaps), hashing with collision handling, graphs, tries — with solved numericals and a complete complexity table.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout has-toc">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="../index.html">This week</a>
+<a class="nav-link" href="../exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="../day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="../day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="../day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="../day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="../day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="../day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="../day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="../final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="../exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="../viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library" open><summary>Full library (optional)</summary>
+<a class="nav-link" href="../library.html">Library home</a>
+<a class="nav-link" href="../circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="../practice.html">Topic practice</a>
+<a class="nav-link" href="../pyq.html">Previous year questions</a>
+<a class="nav-link" href="../mock.html">MCQ mock tests</a>
+<a class="nav-link" href="../written.html">Written practice</a>
+<a class="nav-link" href="../review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="../notes.html">All notes</a>
+<a class="nav-link" href="../revision.html">Quick revision of all notes</a>
+<details class="nav-sub" open><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="../notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="../notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="../notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="../notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="../notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="../notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="../notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link active" href="../notes/cse-ds.html" aria-current="page">Data Structures</a>
+<a class="nav-link" href="../notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="../notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="../notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="../notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="../notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="../notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="../notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="../notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="../notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="../notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="../notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="../notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="../notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="../notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="../notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="../notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="../notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="../notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="../notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="../notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="../notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="../notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="../notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="../notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="../notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="../notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="../notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="../exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="../syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="../study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="../resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+
+<article class="note" data-note="cse-ds">
+  <header class="page-head">
+    <div class="crumbs"><a href="../notes.html">Notes</a><span>/</span><span class="badge s-cse">CSE &amp; Technical</span></div>
+    <h1>Data Structures</h1>
+    <p class="lede">Arrays and address calculation, linked lists, stacks with infix/postfix conversion and evaluation, queues, trees (properties, traversals, BST, AVL, B-trees, heaps), hashing with collision handling, graphs, tries — with solved numericals and a complete complexity table.</p>
+    <div class="note-actions">
+      <span class="muted">≈ 14 min read</span>
+      <button class="btn done-toggle" type="button" data-note="cse-ds" aria-pressed="false">Mark as studied</button>
+      <a class="btn btn-primary" href="../practice.html?topic=cse:ds">Practice 108 MCQs</a>
+    </div>
+  </header>
+  <div class="prose">
+<h2 id="basics">Basics</h2>
+<p>A <strong>data structure</strong> is a way of organising data in memory so it can be used efficiently. An <strong>ADT (abstract data type)</strong> defines <em>what</em> operations are allowed (e.g. a Stack with push/pop) without fixing <em>how</em> they're implemented.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Linear</th>
+<th>Non-linear</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elements in a sequence: <strong>array, linked list, stack, queue</strong></td>
+<td>Hierarchical or networked: <strong>tree, graph</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Static</strong> structures have a fixed size (arrays); <strong>dynamic</strong> ones grow and shrink at run time (linked lists). Common operations: traverse, search, insert, delete, sort, merge.</p>
+<h2 id="arrays">Arrays</h2>
+<ul>
+<li>Elements of the same type in <strong>contiguous memory</strong>. <strong>Random access is O(1)</strong>, but the size is fixed, and inserting or deleting in the middle is O(n) because elements must shift.</li>
+<li>Dynamic arrays (Java <code>ArrayList</code>, C++ <code>vector</code>, Python <code>list</code>) <strong>double</strong> their capacity when full, so appending is <strong>amortised O(1)</strong>.</li>
+</ul>
+<p><strong>Address calculation</strong></p>
+<ul>
+<li>1-D: <strong>LOC(A[i]) = Base + w × (i − LB)</strong> (w = bytes per element, LB = lower bound).
+Base 1000, w = 4, LB = 0 → A[25] at 1000 + 4 × 25 = <strong>1100</strong>.</li>
+<li>2-D <strong>row-major</strong> (C, C++, Java, Python): <strong>LOC(A[i][j]) = Base + w × [(i − LR) × N + (j − LC)]</strong>, where N = number of columns.</li>
+<li>2-D <strong>column-major</strong> (FORTRAN, MATLAB): <strong>LOC(A[i][j]) = Base + w × [(j − LC) × M + (i − LR)]</strong>, where M = number of rows.</li>
+</ul>
+<div class="callout callout-exam"><div class="callout-title">Solved</div>
+<p>A[10][20] (rows 0–9, columns 0–19), Base = 2000, w = 2. Find A[5][7]:</p>
+<ul>
+<li>Row-major: 2000 + 2 × (5 × 20 + 7) = <strong>2214</strong>.</li>
+<li>Column-major: 2000 + 2 × (7 × 10 + 5) = <strong>2150</strong>.</li>
+</ul>
+<p>A[1..10][1..15], Base = 100, w = 1, row-major A[5][6] = 100 + ((5 − 1) × 15 + (6 − 1)) = <strong>165</strong>.</p>
+</div>
+<p>A <strong>sparse matrix</strong> (mostly zeros) is stored as triplets (row, column, value) to save space.</p>
+<h2 id="linked-lists">Linked lists</h2>
+<p>Each <strong>node</strong> holds data plus a pointer to the next node (and, in a doubly linked list, to the previous one).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Singly linked</td>
+<td>`data</td>
+</tr>
+<tr>
+<td>Doubly linked</td>
+<td>`prev</td>
+</tr>
+<tr>
+<td>Circular</td>
+<td>The last node points back to the first</td>
+</tr>
+<tr>
+<td>Circular doubly</td>
+<td>Both directions, circular</td>
+</tr>
+</tbody>
+</table></div>
+<pre class="hl" data-lang="c"><code class="language-c"><span class="k">struct</span><span class="w"> </span><span class="nc">Node</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">data</span><span class="p">;</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Node</span><span class="w"> </span><span class="o">*</span><span class="n">next</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+
+<span class="cm">/* Reverse a singly linked list in place — O(n) time, O(1) space */</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Node</span><span class="w"> </span><span class="o">*</span><span class="n">reverse</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">Node</span><span class="w"> </span><span class="o">*</span><span class="n">head</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Node</span><span class="w"> </span><span class="o">*</span><span class="n">prev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">cur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">head</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">next</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">cur</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">next</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cur</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">;</span><span class="w">   </span><span class="cm">/* save the rest            */</span>
+<span class="w">        </span><span class="n">cur</span><span class="o">-&gt;</span><span class="n">next</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">prev</span><span class="p">;</span><span class="w">   </span><span class="cm">/* reverse the pointer      */</span>
+<span class="w">        </span><span class="n">prev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cur</span><span class="p">;</span><span class="w">         </span><span class="cm">/* move prev and cur ahead  */</span>
+<span class="w">        </span><span class="n">cur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">next</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">prev</span><span class="p">;</span><span class="w">            </span><span class="cm">/* new head                 */</span>
+<span class="p">}</span>
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Array</th>
+<th>Linked list</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memory</td>
+<td>Contiguous</td>
+<td>Scattered nodes + pointer overhead</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>Fixed (static)</td>
+<td>Dynamic</td>
+</tr>
+<tr>
+<td>Access the k-th element</td>
+<td><strong>O(1)</strong></td>
+<td><strong>O(n)</strong></td>
+</tr>
+<tr>
+<td>Insert/delete at the beginning</td>
+<td>O(n) (shift)</td>
+<td><strong>O(1)</strong></td>
+</tr>
+<tr>
+<td>Cache performance</td>
+<td>Good (locality)</td>
+<td>Poor</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Useful tricks:</strong></p>
+<ul>
+<li><strong>Floyd's tortoise-and-hare</strong> detects a cycle: a slow pointer moves 1 step, a fast one 2 steps; they meet if there is a loop.</li>
+<li>The same slow/fast technique finds the <strong>middle node</strong>.</li>
+<li><strong>Applications:</strong> polynomial arithmetic, adjacency lists, undo history, LRU cache (doubly linked list + hash map), memory management.</li>
+</ul>
+<h2 id="stacks">Stacks</h2>
+<p>A <strong>stack</strong> is <strong>LIFO</strong> (last in, first out). Its operations — <code>push</code>, <code>pop</code>, <code>peek/top</code>, <code>isEmpty</code> — are all <strong>O(1)</strong>. Pushing onto a full stack is <strong>overflow</strong>; popping an empty stack is <strong>underflow</strong>. It can be implemented with an array or a linked list.</p>
+<p><strong>Applications:</strong></p>
+<ul>
+<li>Function calls and recursion (the call stack).</li>
+<li>Undo/redo.</li>
+<li>Browser back button.</li>
+<li><strong>Expression conversion and evaluation</strong>.</li>
+<li><strong>Balanced-parentheses checking</strong>.</li>
+<li>DFS and backtracking.</li>
+</ul>
+<h3 id="infix-prefix-and-postfix">Infix, prefix and postfix</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>Example</th>
+<th>Also called</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Infix</td>
+<td><code>A + B</code></td>
+<td>Human-friendly; needs precedence rules and parentheses</td>
+</tr>
+<tr>
+<td>Prefix</td>
+<td><code>+ A B</code></td>
+<td><strong>Polish notation</strong> (Łukasiewicz)</td>
+</tr>
+<tr>
+<td>Postfix</td>
+<td><code>A B +</code></td>
+<td><strong>Reverse Polish notation</strong> — needs no parentheses; easy to evaluate with a stack</td>
+</tr>
+</tbody>
+</table></div>
+<p>Precedence: <code>^</code> (right-associative) &gt; <code>* /</code> &gt; <code>+ −</code> (left-associative).</p>
+<p><strong>Infix → postfix</strong> (Dijkstra's shunting-yard; verified):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Infix</th>
+<th>Postfix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A + B * C</code></td>
+<td><code>A B C * +</code></td>
+</tr>
+<tr>
+<td><code>A + B * C − D / E</code></td>
+<td><code>A B C * + D E / −</code></td>
+</tr>
+<tr>
+<td><code>(A + B) * (C − D)</code></td>
+<td><code>A B + C D − *</code></td>
+</tr>
+<tr>
+<td><code>A * (B + C) / D</code></td>
+<td><code>A B C + * D /</code></td>
+</tr>
+<tr>
+<td><code>(A + B * C) / (D − E)</code></td>
+<td><code>A B C * + D E − /</code></td>
+</tr>
+<tr>
+<td><code>A ^ B ^ C</code></td>
+<td><code>A B C ^ ^</code> (right-associative)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prefix example:</strong> <code>A + B * C</code> → <code>+ A * B C</code>.</p>
+<p><strong>Evaluating postfix with a stack:</strong></p>
+<ol>
+<li>Scan left to right.</li>
+<li>Push each operand.</li>
+<li>On an operator, pop two operands — the <strong>second popped is the left operand</strong> — then push the result.</li>
+</ol>
+<ul>
+<li><code>5 3 + 8 2 − *</code> → (5 + 3) × (8 − 2) = <strong>48</strong></li>
+<li><code>2 3 4 * + 5 −</code> → 2 + 12 − 5 = <strong>9</strong></li>
+</ul>
+<p><strong>Stack permutations:</strong> pushing 1…n in order (with pops interleaved) can produce <strong>Catalan(n) = (2n)! / ((n + 1)! n!)</strong> output sequences: n = 3 → <strong>5</strong>, n = 4 → 14.</p>
+<h2 id="queues">Queues</h2>
+<p>A <strong>queue</strong> is <strong>FIFO</strong>: <code>enqueue</code> at the <strong>rear</strong>, <code>dequeue</code> from the <strong>front</strong>, both O(1).</p>
+<ul>
+<li><strong>Linear queue problem:</strong> after dequeues, the space at the front is wasted. A <strong>circular queue</strong> fixes this with <code>rear = (rear + 1) % size</code>. It is full when <code>(rear + 1) % size == front</code> (one slot kept empty), and empty when <code>front == rear</code> (in that convention).</li>
+<li><strong>Deque</strong> (double-ended queue): insert or delete at both ends. Variants: input-restricted and output-restricted.</li>
+<li><strong>Priority queue:</strong> the element with the highest priority leaves first. It is usually implemented with a <strong>heap</strong>: insert and delete O(log n), peek O(1).</li>
+<li><strong>Applications:</strong> CPU scheduling, <strong>BFS</strong>, printer spooling, buffering, request queues.</li>
+<li>A queue can be built from <strong>two stacks</strong>, and a stack from <strong>two queues</strong>.</li>
+</ul>
+<h2 id="trees">Trees</h2>
+<p><strong>Terms:</strong></p>
+<ul>
+<li><strong>Root</strong>, parent, child, siblings.</li>
+<li><strong>Leaf</strong> (no children), internal node.</li>
+<li><strong>Degree</strong> = number of children.</li>
+<li><strong>Depth/level</strong> = distance from the root (root at level 0 in most books — check the convention).</li>
+<li><strong>Height</strong> = the longest path to a leaf.</li>
+</ul>
+<p><strong>A tree with n nodes has n − 1 edges.</strong></p>
+<h3 id="binary-trees">Binary trees</h3>
+<p>Each node has at most 2 children.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full (strict)</td>
+<td>Every node has <strong>0 or 2</strong> children</td>
+</tr>
+<tr>
+<td>Complete</td>
+<td>All levels full except possibly the last, which is filled <strong>left to right</strong> (heaps)</td>
+</tr>
+<tr>
+<td>Perfect</td>
+<td>All internal nodes have 2 children and all leaves are on the same level</td>
+</tr>
+<tr>
+<td>Skewed</td>
+<td>Every node has only one child (a degenerate &quot;linked list&quot;)</td>
+</tr>
+<tr>
+<td>Balanced</td>
+<td>Heights of the subtrees differ by at most 1 everywhere (AVL)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Properties</strong> (root at level 0):</p>
+<ul>
+<li>Maximum nodes at level l = <strong>2ˡ</strong>.</li>
+<li>Maximum nodes in a tree of height h = <strong>2^(h+1) − 1</strong>.</li>
+<li>Minimum height with n nodes = <strong>⌈log₂(n + 1)⌉ − 1</strong>.</li>
+<li>In a full binary tree, <strong>leaves = internal nodes + 1</strong>.</li>
+<li>A binary tree with n nodes has <strong>n + 1 NULL child pointers</strong>.</li>
+<li>The number of structurally different binary trees with n nodes = <strong>Catalan(n)</strong> (n = 3 → <strong>5</strong>).</li>
+</ul>
+<h3 id="traversals-solved">Traversals — solved</h3>
+<pre class="hl" data-lang="text"><code class="language-text">        A
+       / \
+      B   C
+     / \   \
+    D   E   F
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Traversal</th>
+<th>Order</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Preorder</strong></td>
+<td>Root, Left, Right</td>
+<td><strong>A B D E C F</strong></td>
+</tr>
+<tr>
+<td><strong>Inorder</strong></td>
+<td>Left, Root, Right</td>
+<td><strong>D B E A C F</strong></td>
+</tr>
+<tr>
+<td><strong>Postorder</strong></td>
+<td>Left, Right, Root</td>
+<td><strong>D E B F C A</strong></td>
+</tr>
+<tr>
+<td><strong>Level order</strong> (BFS, uses a queue)</td>
+<td>Level by level</td>
+<td><strong>A B C D E F</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Inorder + preorder</strong> (or inorder + postorder) <strong>uniquely determines</strong> a binary tree; preorder + postorder alone does not (unless the tree is full).</li>
+<li>In an <strong>expression tree</strong>, inorder gives infix, preorder gives prefix and postorder gives postfix.</li>
+</ul>
+<h3 id="binary-search-tree-bst">Binary search tree (BST)</h3>
+<ul>
+<li>For every node: left subtree &lt; node &lt; right subtree. <strong>An inorder traversal gives the keys in sorted order.</strong></li>
+<li>Search, insert and delete take <strong>O(h)</strong>: <strong>O(log n) on average</strong>, but <strong>O(n) in the worst case</strong> (a skewed tree, e.g. inserting already-sorted keys).</li>
+<li><strong>Deletion has three cases:</strong>
+<ol>
+<li>A leaf: just remove it.</li>
+<li>One child: replace the node with its child.</li>
+<li>Two children: replace it with its <strong>inorder successor</strong> (the smallest key in the right subtree) or its inorder predecessor.</li>
+</ol>
+</li>
+<li>Example: inserting 50, 30, 70, 20, 40, 60, 80 gives a perfectly balanced BST of height 2; its inorder traversal is 20 30 40 50 60 70 80.</li>
+</ul>
+<h3 id="balanced-trees">Balanced trees</h3>
+<p><strong>AVL tree</strong> (Adelson-Velsky &amp; Landis, 1962):</p>
+<ul>
+<li>Balance factor = height(left) − height(right), which must be <strong>−1, 0 or +1</strong> at every node.</li>
+<li>Rebalancing uses rotations: <strong>LL → right rotation</strong>, <strong>RR → left rotation</strong>, <strong>LR</strong> (left then right), <strong>RL</strong> (right then left).</li>
+<li>All operations are <strong>O(log n)</strong> guaranteed.</li>
+<li>Minimum nodes for an AVL tree of height h: N(h) = N(h−1) + N(h−2) + 1 → 1, 2, 4, 7, 12, 20 …</li>
+</ul>
+<p><strong>Red–black tree:</strong> a looser balance with nodes coloured red or black. It is used by Java <code>TreeMap</code> and C++ <code>std::map</code>.</p>
+<p><strong>B-tree of order m</strong> (a multiway search tree for disks):</p>
+<ul>
+<li>A node has at most m children and m − 1 keys.</li>
+<li>A non-root internal node has at least ⌈m/2⌉ children.</li>
+<li><strong>All leaves are at the same level.</strong> Databases and file systems use it.</li>
+<li>In a <strong>B+ tree</strong>, all data lives in <strong>linked leaves</strong>, which suits range queries (see the <a href="cse-dbms.html">DBMS note</a>).</li>
+</ul>
+<h3 id="heaps">Heaps</h3>
+<p>A <strong>complete binary tree</strong> stored in an array:</p>
+<ul>
+<li><strong>Max-heap:</strong> every parent ≥ its children (the root is the maximum).</li>
+<li><strong>Min-heap:</strong> every parent ≤ its children.</li>
+<li><strong>0-based</strong> index i: left child <strong>2i + 1</strong>, right child <strong>2i + 2</strong>, parent <strong>⌊(i − 1)/2⌋</strong>. (1-based: 2i, 2i + 1, ⌊i/2⌋.)</li>
+<li>Find max/min: <strong>O(1)</strong>. Insert (sift up) and delete-root (sift down): <strong>O(log n)</strong>. <strong>Building a heap from n items: O(n)</strong>. <strong>Heap sort: O(n log n)</strong>.</li>
+<li>Heaps implement <strong>priority queues</strong>.</li>
+</ul>
+<h3 id="other-trees">Other trees</h3>
+<ul>
+<li><strong>Trie (prefix tree):</strong> search or insert a word in O(length). Used for autocomplete and dictionaries.</li>
+<li><strong>Huffman tree:</strong> optimal prefix codes for compression (see the <a href="cse-algo.html">Algorithms note</a>).</li>
+<li><strong>Segment tree</strong> and <strong>Fenwick (binary indexed) tree:</strong> range queries in O(log n).</li>
+</ul>
+<h2 id="hashing">Hashing</h2>
+<p>A <strong>hash table</strong> maps a key to an array index with a <strong>hash function</strong>, e.g. the division method <strong>h(k) = k mod m</strong> (choose m prime). Search, insert and delete take <strong>O(1) on average</strong> and <strong>O(n) in the worst case</strong>.</p>
+<p><strong>Collision resolution:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Idea</th>
+<th>Issue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Separate chaining</strong></td>
+<td>Each slot holds a linked list of the keys that hash there</td>
+<td>Extra memory; α can exceed 1</td>
+</tr>
+<tr>
+<td><strong>Linear probing</strong></td>
+<td>Try h(k), h(k)+1, h(k)+2 … (mod m)</td>
+<td><strong>Primary clustering</strong></td>
+</tr>
+<tr>
+<td><strong>Quadratic probing</strong></td>
+<td>Try h(k) + 1², + 2², …</td>
+<td>Secondary clustering</td>
+</tr>
+<tr>
+<td><strong>Double hashing</strong></td>
+<td>h(k) + i·h₂(k)</td>
+<td>Best open-addressing spread</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Load factor α = n / m</strong> (keys / slots). When it passes a threshold (Java <code>HashMap</code>: <strong>0.75</strong>), the table is resized and <strong>rehashed</strong>.</li>
+</ul>
+<div class="callout callout-exam"><div class="callout-title">Linear probing — solved</div>
+<p>m = 7, h(k) = k mod 7. Insert 50, 700, 76, 85, 92, 73, 101:</p>
+<ul>
+<li>50 → 1, 700 → 0, 76 → 6.</li>
+<li>85 → 1 (taken) → <strong>2</strong>.</li>
+<li>92 → 1 → 2 → <strong>3</strong>.</li>
+<li>73 → 3 → <strong>4</strong>.</li>
+<li>101 → 3 → 4 → <strong>5</strong>.</li>
+</ul>
+<p>Final table (slots 0–6): <strong>700, 50, 85, 92, 73, 101, 76</strong>.</p>
+</div>
+<h2 id="graphs">Graphs</h2>
+<p>A graph G = (V, E) can be directed or undirected, weighted or unweighted. The <strong>degree</strong> of a vertex is its number of edges (in-degree and out-degree for directed graphs).</p>
+<ul>
+<li><strong>Handshaking lemma:</strong> the sum of all degrees = <strong>2|E|</strong>, so the number of odd-degree vertices is always even.</li>
+<li>A <strong>complete graph Kₙ</strong> has <strong>n(n − 1)/2</strong> edges (K₆ → 15).</li>
+<li>A <strong>tree</strong> is a connected acyclic graph with n − 1 edges. A <strong>DAG</strong> is a directed acyclic graph (task scheduling, topological sort).</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Representation</th>
+<th>Space</th>
+<th>Edge check</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Adjacency matrix</strong></td>
+<td>O(V²)</td>
+<td>O(1)</td>
+<td>Dense graphs</td>
+</tr>
+<tr>
+<td><strong>Adjacency list</strong></td>
+<td>O(V + E)</td>
+<td>O(degree)</td>
+<td><strong>Sparse graphs</strong> (most real graphs)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Traversal</th>
+<th>Uses</th>
+<th>Time</th>
+<th>Typical uses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BFS</strong> (breadth-first)</td>
+<td><strong>Queue</strong></td>
+<td>O(V + E)</td>
+<td><strong>Shortest path in unweighted graphs</strong>, level order, finding connected components</td>
+</tr>
+<tr>
+<td><strong>DFS</strong> (depth-first)</td>
+<td><strong>Stack</strong> / recursion</td>
+<td>O(V + E)</td>
+<td>Cycle detection, <strong>topological sort</strong>, strongly connected components, maze solving</td>
+</tr>
+</tbody>
+</table></div>
+<p>Minimum spanning trees (Prim, Kruskal) and shortest paths (Dijkstra, Bellman–Ford, Floyd–Warshall) are in the <a href="cse-algo.html">Algorithms note</a>.</p>
+<h2 id="complexity-summary">Complexity summary</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Access</th>
+<th>Search</th>
+<th>Insert</th>
+<th>Delete</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Array</td>
+<td>O(1)</td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Sorted array</td>
+<td>O(1)</td>
+<td><strong>O(log n)</strong> (binary search)</td>
+<td>O(n)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Singly linked list</td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>O(1) at head</td>
+<td>O(1) at head</td>
+</tr>
+<tr>
+<td>Stack / queue</td>
+<td>—</td>
+<td>O(n)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Hash table</td>
+<td>—</td>
+<td><strong>O(1) avg</strong>, O(n) worst</td>
+<td>O(1) avg</td>
+<td>O(1) avg</td>
+</tr>
+<tr>
+<td>BST</td>
+<td>—</td>
+<td>O(log n) avg, <strong>O(n) worst</strong></td>
+<td>O(log n) avg</td>
+<td>O(log n) avg</td>
+</tr>
+<tr>
+<td>AVL / red–black tree</td>
+<td>—</td>
+<td><strong>O(log n)</strong></td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td>Binary heap</td>
+<td>Min/max O(1)</td>
+<td>O(n)</td>
+<td>O(log n)</td>
+<td>O(log n) (root)</td>
+</tr>
+<tr>
+<td>Trie</td>
+<td>—</td>
+<td>O(L)</td>
+<td>O(L)</td>
+<td>O(L)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="quick-revision">Quick revision</h2>
+<ul>
+<li>Arrays: O(1) access, contiguous; row-major LOC = Base + w[(i − LR)N + (j − LC)].</li>
+<li>Linked list: O(1) insert at head, O(n) access. Reversal uses prev/cur/next pointers. Floyd's algorithm detects cycles.</li>
+<li>Stack = LIFO (push/pop, recursion, undo, expressions). Queue = FIFO (BFS, scheduling).</li>
+<li>Postfix = reverse Polish; prefix = Polish. A + B * C → A B C * +.</li>
+<li>Circular queue: rear = (rear + 1) % n; full when (rear + 1) % n == front.</li>
+<li>Priority queue → heap. Deque = insert/delete at both ends.</li>
+<li>n nodes → n − 1 edges; max nodes at level l = 2ˡ; height-h tree holds ≤ 2^(h+1) − 1 nodes; full tree: leaves = internal + 1; n + 1 null pointers.</li>
+<li>Preorder Root-L-R, inorder L-Root-R, postorder L-R-Root. Inorder of a BST is sorted.</li>
+<li>BST worst case O(n) (skewed). AVL balance factor ∈ {−1, 0, 1}; rotations LL, RR, LR, RL.</li>
+<li>B-tree: all leaves on one level (databases). B+ tree: data in linked leaves.</li>
+<li>Heap: complete binary tree; children of i at 2i+1 and 2i+2; build O(n); heap sort O(n log n).</li>
+<li>Hashing O(1) average. Linear probing → primary clustering; chaining uses lists; load factor α = n/m (Java rehashes at 0.75).</li>
+<li>Kₙ has n(n−1)/2 edges; the sum of degrees = 2E.</li>
+<li>BFS uses a queue (shortest path, unweighted); DFS uses a stack (topological sort, cycles). Both are O(V + E).</li>
+<li>Adjacency list for sparse graphs (O(V + E)); matrix for dense graphs (O(V²)).</li>
+<li>Catalan numbers: 1, 1, 2, 5, 14, 42 — binary trees with n nodes; stack permutations.</li>
+</ul>
+
+  </div>
+  <nav class="pager"><a class="pager-prev" href="cse-oop.html"><span>Previous</span>Object-Oriented Programming</a><a class="pager-next" href="cse-algo.html"><span>Next</span>Algorithms &amp; Complexity</a></nav>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-inner"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#basics">Basics</a></li><li class="lvl2"><a href="#arrays">Arrays</a></li><li class="lvl2"><a href="#linked-lists">Linked lists</a></li><li class="lvl2"><a href="#stacks">Stacks</a></li><li class="lvl3"><a href="#infix-prefix-and-postfix">Infix, prefix and postfix</a></li><li class="lvl2"><a href="#queues">Queues</a></li><li class="lvl2"><a href="#trees">Trees</a></li><li class="lvl3"><a href="#binary-trees">Binary trees</a></li><li class="lvl3"><a href="#traversals-solved">Traversals — solved</a></li><li class="lvl3"><a href="#binary-search-tree-bst">Binary search tree (BST)</a></li><li class="lvl3"><a href="#balanced-trees">Balanced trees</a></li><li class="lvl3"><a href="#heaps">Heaps</a></li><li class="lvl3"><a href="#other-trees">Other trees</a></li><li class="lvl2"><a href="#hashing">Hashing</a></li><li class="lvl2"><a href="#graphs">Graphs</a></li><li class="lvl2"><a href="#complexity-summary">Complexity summary</a></li><li class="lvl2"><a href="#quick-revision">Quick revision</a></li></ul></div></aside>
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="../";</script>
+<script src="../assets/data/search.js"></script>
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

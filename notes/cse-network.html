@@ -1,0 +1,1110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Networks · BHTPA AP Prep</title>
+<meta name="description" content="OSI &amp; TCP/IP models, devices, media, topologies, Ethernet &amp; Wi-Fi, IPv4 addressing &amp; subnetting (solved), IPv6, ARP/DHCP/DNS, TCP vs UDP, port numbers, routing, error &amp; flow control.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout has-toc">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="../index.html">This week</a>
+<a class="nav-link" href="../exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="../day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="../day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="../day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="../day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="../day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="../day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="../day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="../final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="../exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="../viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library" open><summary>Full library (optional)</summary>
+<a class="nav-link" href="../library.html">Library home</a>
+<a class="nav-link" href="../circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="../practice.html">Topic practice</a>
+<a class="nav-link" href="../pyq.html">Previous year questions</a>
+<a class="nav-link" href="../mock.html">MCQ mock tests</a>
+<a class="nav-link" href="../written.html">Written practice</a>
+<a class="nav-link" href="../review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="../notes.html">All notes</a>
+<a class="nav-link" href="../revision.html">Quick revision of all notes</a>
+<details class="nav-sub" open><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="../notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="../notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="../notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="../notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="../notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="../notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="../notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="../notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="../notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="../notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="../notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="../notes/cse-os.html">Operating Systems</a>
+<a class="nav-link active" href="../notes/cse-network.html" aria-current="page">Computer Networks</a>
+<a class="nav-link" href="../notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="../notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="../notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="../notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="../notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="../notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="../notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="../notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="../notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="../notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="../notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="../notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="../notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="../notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="../notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="../notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="../notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="../notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="../notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="../notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="../notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="../notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="../exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="../syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="../study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="../resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+
+<article class="note" data-note="cse-network">
+  <header class="page-head">
+    <div class="crumbs"><a href="../notes.html">Notes</a><span>/</span><span class="badge s-cse">CSE &amp; Technical</span></div>
+    <h1>Computer Networks</h1>
+    <p class="lede">OSI &amp; TCP/IP models, devices, media, topologies, Ethernet &amp; Wi-Fi, IPv4 addressing &amp; subnetting (solved), IPv6, ARP/DHCP/DNS, TCP vs UDP, port numbers, routing, error &amp; flow control.</p>
+    <div class="note-actions">
+      <span class="muted">≈ 19 min read</span>
+      <button class="btn done-toggle" type="button" data-note="cse-network" aria-pressed="false">Mark as studied</button>
+      <a class="btn btn-primary" href="../practice.html?topic=cse:network">Practice 180 MCQs</a>
+    </div>
+  </header>
+  <div class="prose">
+<h2 id="network-basics">Network basics</h2>
+<p>A <strong>computer network</strong> is a set of nodes (computers, phones, printers, routers) connected by links so they can share data and resources. A <strong>protocol</strong> is the set of rules for communication, with three elements: <strong>syntax</strong> (format), <strong>semantics</strong> (meaning) and <strong>timing</strong> (when and how fast).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bandwidth</td>
+<td>Maximum data rate of a link (bits per second)</td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td>Actual data rate achieved</td>
+</tr>
+<tr>
+<td>Latency (delay)</td>
+<td>Time for a bit to travel from source to destination = propagation + transmission + queuing + processing delay</td>
+</tr>
+<tr>
+<td>Bit rate vs baud rate</td>
+<td>Bits per second vs signal changes (symbols) per second; bit rate = baud rate × bits per symbol</td>
+</tr>
+<tr>
+<td>Jitter</td>
+<td>Variation in delay (bad for voice/video)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="networks-by-size">Networks by size</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Span</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PAN</td>
+<td>A few metres</td>
+<td>Bluetooth headset, smartwatch</td>
+</tr>
+<tr>
+<td>LAN</td>
+<td>Building / campus</td>
+<td>Office Ethernet, Wi-Fi</td>
+</tr>
+<tr>
+<td>CAN</td>
+<td>Several buildings of one organisation</td>
+<td>University campus</td>
+</tr>
+<tr>
+<td>MAN</td>
+<td>City</td>
+<td>Cable TV network, city-wide Wi-Fi/WiMAX</td>
+</tr>
+<tr>
+<td>WAN</td>
+<td>Country / world</td>
+<td>The Internet, bank networks</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="transmission-modes">Transmission modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Direction</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simplex</td>
+<td>One way only</td>
+<td>Keyboard → computer, TV/radio broadcast</td>
+</tr>
+<tr>
+<td>Half-duplex</td>
+<td>Both ways, one at a time</td>
+<td>Walkie-talkie</td>
+</tr>
+<tr>
+<td>Full-duplex</td>
+<td>Both ways simultaneously</td>
+<td>Telephone call</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="topologies">Topologies</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Topology</th>
+<th>Description</th>
+<th>Advantage</th>
+<th>Disadvantage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bus</td>
+<td>All nodes on one backbone cable with terminators</td>
+<td>Cheap, little cable</td>
+<td>Backbone failure kills the network; collisions</td>
+</tr>
+<tr>
+<td>Star</td>
+<td>All nodes connect to a central hub/switch</td>
+<td>Easy to manage; one link failure isolated</td>
+<td>Central device is a single point of failure</td>
+</tr>
+<tr>
+<td>Ring</td>
+<td>Each node connects to two neighbours in a loop (token passing)</td>
+<td>No collisions</td>
+<td>One break can stop the ring (unless dual ring)</td>
+</tr>
+<tr>
+<td>Mesh</td>
+<td>Every node connects to every other</td>
+<td>Most reliable/redundant</td>
+<td>Needs <strong>n(n − 1)/2</strong> links (6 nodes → 15 links)</td>
+</tr>
+<tr>
+<td>Tree</td>
+<td>Hierarchy of stars</td>
+<td>Scalable</td>
+<td>Root failure affects branches</td>
+</tr>
+<tr>
+<td>Hybrid</td>
+<td>Combination</td>
+<td>Flexible</td>
+<td>Complex</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Switching:</strong> <em>circuit switching</em> reserves a dedicated path (traditional telephone), <em>packet switching</em> splits data into packets routed independently (datagram, the Internet) or along a virtual circuit, and <em>message switching</em> stores and forwards whole messages.</p>
+<h2 id="the-osi-reference-model">The OSI reference model</h2>
+<p>Developed by <strong>ISO</strong> (published 1984). Seven layers — the favourite exam topic.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Layer</th>
+<th>Main job</th>
+<th>PDU</th>
+<th>Protocols / standards</th>
+<th>Devices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>Application</td>
+<td>Network services to applications</td>
+<td>Data</td>
+<td>HTTP, FTP, SMTP, DNS, Telnet, SNMP, DHCP</td>
+<td>Gateway</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Presentation</td>
+<td>Translation, <strong>encryption, compression</strong></td>
+<td>Data</td>
+<td>JPEG, MPEG, ASCII, SSL/TLS*</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Session</td>
+<td>Establish/manage/terminate sessions, <strong>dialog control, synchronisation (checkpoints)</strong></td>
+<td>Data</td>
+<td>NetBIOS, RPC, PPTP</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Transport</td>
+<td><strong>End-to-end (process-to-process)</strong> delivery, segmentation, port addressing, flow &amp; error control</td>
+<td><strong>Segment</strong> (TCP) / datagram (UDP)</td>
+<td>TCP, UDP</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Network</td>
+<td><strong>Logical (IP) addressing &amp; routing</strong></td>
+<td><strong>Packet</strong></td>
+<td>IP, ICMP, IGMP, IPsec, OSPF</td>
+<td><strong>Router</strong>, L3 switch</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Data link</td>
+<td><strong>Framing, physical (MAC) addressing</strong>, error detection, media access</td>
+<td><strong>Frame</strong></td>
+<td>Ethernet, PPP, HDLC, 802.11 MAC, ARP*</td>
+<td><strong>Switch, bridge</strong>, NIC</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Physical</td>
+<td>Transmit raw <strong>bits</strong>: voltages, cables, connectors</td>
+<td><strong>Bit</strong></td>
+<td>RS-232, DSL, 10BASE-T</td>
+<td><strong>Hub, repeater</strong>, modem, cables</td>
+</tr>
+</tbody>
+</table></div>
+<p>*Some protocols span layers: TLS is usually placed at presentation/session (it sits between TCP and the application); ARP works between layers 2 and 3.</p>
+<div class="callout callout-tip"><div class="callout-title">Mnemonics</div>
+<p>Top → bottom (7 → 1): <strong>A</strong>ll <strong>P</strong>eople <strong>S</strong>eem <strong>T</strong>o <strong>N</strong>eed <strong>D</strong>ata <strong>P</strong>rocessing.
+Bottom → top (1 → 7): <strong>P</strong>lease <strong>D</strong>o <strong>N</strong>ot <strong>T</strong>hrow <strong>S</strong>ausage <strong>P</strong>izza <strong>A</strong>way.</p>
+</div>
+<div class="callout callout-exam"><div class="callout-title">Most-asked OSI facts</div>
+<ul>
+<li>Routing → <strong>Network layer</strong>; MAC address → <strong>Data link</strong>; port numbers &amp; end-to-end reliability → <strong>Transport</strong>; encryption/compression → <strong>Presentation</strong>; dialog control → <strong>Session</strong>.</li>
+<li>Router = layer 3, switch/bridge = layer 2, hub/repeater = layer 1.</li>
+<li>Data → segment → packet → frame → bits is called <strong>encapsulation</strong>; the reverse is decapsulation.</li>
+</ul>
+</div>
+<h2 id="the-tcpip-model">The TCP/IP model</h2>
+<p>Designed for ARPANET/DARPA (<strong>Vint Cerf and Bob Kahn</strong>, 1974); ARPANET switched to TCP/IP on <strong>1 January 1983</strong>. It is the model the Internet actually uses.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>TCP/IP layer</th>
+<th>OSI equivalent</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application</td>
+<td>Application + Presentation + Session</td>
+<td>HTTP, FTP, SMTP, DNS, SSH</td>
+</tr>
+<tr>
+<td>Transport (host-to-host)</td>
+<td>Transport</td>
+<td>TCP, UDP</td>
+</tr>
+<tr>
+<td>Internet</td>
+<td>Network</td>
+<td>IP, ICMP, ARP, IGMP</td>
+</tr>
+<tr>
+<td>Network access (link)</td>
+<td>Data link + Physical</td>
+<td>Ethernet, Wi-Fi</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some books use a <strong>5-layer hybrid model</strong> (Application, Transport, Network, Data link, Physical).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>OSI</th>
+<th>TCP/IP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 layers</td>
+<td>4 layers</td>
+</tr>
+<tr>
+<td>Theoretical reference model, developed before protocols</td>
+<td>Practical model, developed from existing protocols</td>
+</tr>
+<tr>
+<td>Clear separation of services, interfaces, protocols</td>
+<td>Less strict separation</td>
+</tr>
+<tr>
+<td>Transport layer: connection-oriented and connectionless</td>
+<td>Same, via TCP and UDP</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="network-devices">Network devices</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Layer</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repeater</td>
+<td>1</td>
+<td>Regenerates/amplifies the signal to extend distance</td>
+</tr>
+<tr>
+<td>Hub</td>
+<td>1</td>
+<td>Multiport repeater — sends every frame <strong>out of all ports</strong>; all ports share <strong>one collision domain</strong></td>
+</tr>
+<tr>
+<td>Bridge</td>
+<td>2</td>
+<td>Connects two LAN segments, filters frames by MAC address</td>
+</tr>
+<tr>
+<td><strong>Switch</strong></td>
+<td>2</td>
+<td>Multiport bridge; forwards frames only to the destination port using a MAC table; <strong>each port is a separate collision domain</strong>; all ports in one broadcast domain (unless VLANs)</td>
+</tr>
+<tr>
+<td><strong>Router</strong></td>
+<td>3</td>
+<td>Connects <strong>different networks</strong>, forwards packets by IP address using a routing table; <strong>each interface is a separate broadcast domain</strong></td>
+</tr>
+<tr>
+<td>Gateway</td>
+<td>All (up to 7)</td>
+<td>Connects networks using different protocols; protocol converter</td>
+</tr>
+<tr>
+<td>Modem</td>
+<td>1</td>
+<td><strong>Mo</strong>dulates/<strong>dem</strong>odulates digital ↔ analog signals</td>
+</tr>
+<tr>
+<td>Access point</td>
+<td>2</td>
+<td>Connects wireless clients to a wired LAN</td>
+</tr>
+<tr>
+<td>NIC</td>
+<td>1–2</td>
+<td>Network interface card; has a burnt-in MAC address</td>
+</tr>
+<tr>
+<td>Firewall</td>
+<td>3–7</td>
+<td>Filters traffic according to security rules</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-exam"><div class="callout-title">Collision &amp; broadcast domains</div>
+<p>A switch breaks up collision domains; a router breaks up broadcast domains.
+Example: 1 router with 2 interfaces, each connected to a switch that has 4 PCs → <strong>2 broadcast domains</strong> (one per router interface) and <strong>10 collision domains</strong> (every used switch port is its own collision domain: 8 PC ports + 2 uplinks to the router). If the switches were <strong>hubs</strong>, there would be only 2 collision domains.</p>
+</div>
+<h2 id="transmission-media">Transmission media</h2>
+<p><strong>Guided (wired):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Medium</th>
+<th>Facts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Twisted pair (UTP/STP)</td>
+<td>Most common LAN cable, <strong>RJ-45</strong> connector, max segment <strong>100 m</strong>. Twisting reduces crosstalk/EMI. Cat5e: 1 Gbps; Cat6: 1 Gbps (10 Gbps up to ~55 m); Cat6a: 10 Gbps at 100 m</td>
+</tr>
+<tr>
+<td>Coaxial</td>
+<td>Central copper conductor + shield; cable TV; <strong>BNC</strong> connector</td>
+</tr>
+<tr>
+<td>Optical fibre</td>
+<td>Carries <strong>light</strong> by <strong>total internal reflection</strong>; highest bandwidth, longest distance, <strong>immune to electromagnetic interference</strong>. <strong>Single-mode</strong> (laser, long distance) vs <strong>multimode</strong> (LED, short distance)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Unguided (wireless):</strong> radio waves (omnidirectional, AM/FM, Wi-Fi), <strong>microwaves</strong> (line-of-sight, terrestrial &amp; satellite links), <strong>infrared</strong> (short range, TV remote — cannot pass through walls), satellite (geostationary orbit ≈ 35,786 km).</p>
+<p><strong>Ethernet naming:</strong> <code>10BASE-T</code> = 10 Mbps, baseband, twisted pair. <code>100BASE-TX</code> = Fast Ethernet, <code>1000BASE-T</code> = Gigabit Ethernet, <code>10GBASE-T</code> = 10 Gigabit.</p>
+<h2 id="data-link-layer">Data link layer</h2>
+<ul>
+<li><strong>MAC address</strong>: <strong>48 bits (6 bytes)</strong>, written in hex (e.g. <code>00:1A:2B:3C:4D:5E</code>); the first 24 bits are the <strong>OUI</strong> (manufacturer ID). Broadcast MAC = <code>FF:FF:FF:FF:FF:FF</code>.</li>
+<li><strong>Ethernet = IEEE 802.3.</strong> Frame: preamble (7 B) + SFD (1 B) + destination MAC (6) + source MAC (6) + type/length (2) + data (<strong>46–1500 B</strong>) + FCS (4 B, CRC-32). Minimum frame = <strong>64 bytes</strong>, maximum = <strong>1518 bytes</strong>; <strong>MTU = 1500 bytes</strong>.</li>
+<li><strong>Sub-layers</strong>: LLC (logical link control, 802.2) and MAC (media access control).</li>
+</ul>
+<h3 id="media-access">Media access</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Used in</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CSMA/CD</strong> (Collision Detection)</td>
+<td>Wired Ethernet (half-duplex)</td>
+<td>Listen before sending; if a collision is detected, send a jam signal and back off (binary exponential back-off)</td>
+</tr>
+<tr>
+<td><strong>CSMA/CA</strong> (Collision Avoidance)</td>
+<td><strong>Wi-Fi (802.11)</strong></td>
+<td>Avoid collisions using waiting intervals and optional <strong>RTS/CTS</strong></td>
+</tr>
+<tr>
+<td>Pure ALOHA</td>
+<td>Early radio network</td>
+<td>Max efficiency <strong>18.4%</strong></td>
+</tr>
+<tr>
+<td>Slotted ALOHA</td>
+<td>—</td>
+<td>Max efficiency <strong>36.8%</strong> (double pure ALOHA)</td>
+</tr>
+<tr>
+<td>Token passing</td>
+<td>Token Ring (802.5), FDDI</td>
+<td>Only the station holding the token transmits</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="error-detection-and-correction">Error detection and correction</h3>
+<ul>
+<li><strong>Parity bit</strong> (even/odd) detects single-bit errors.</li>
+<li><strong>Checksum</strong> (used by IP, TCP, UDP), <strong>CRC</strong> (cyclic redundancy check; used by Ethernet) — CRC detects burst errors well.</li>
+<li><strong>Hamming code</strong> corrects single-bit errors. Number of parity bits <em>r</em> for <em>m</em> data bits: <strong>2ʳ ≥ m + r + 1</strong> (m = 4 → r = 3, giving Hamming(7,4); m = 7 → r = 4).</li>
+<li>To <strong>detect d</strong> errors the minimum Hamming distance must be <strong>d + 1</strong>; to <strong>correct d</strong> errors it must be <strong>2d + 1</strong>.</li>
+</ul>
+<h3 id="flow-control-arq">Flow control (ARQ)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Sender window</th>
+<th>Receiver window</th>
+<th>On error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stop-and-wait</td>
+<td>1</td>
+<td>1</td>
+<td>Resend the frame</td>
+</tr>
+<tr>
+<td>Go-Back-N</td>
+<td>up to 2ᵐ − 1</td>
+<td>1</td>
+<td>Resend the lost frame <strong>and all after it</strong></td>
+</tr>
+<tr>
+<td>Selective Repeat</td>
+<td>up to 2ᵐ⁻¹</td>
+<td>up to 2ᵐ⁻¹</td>
+<td>Resend <strong>only the lost frame</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>(m = number of bits in the sequence number.)</p>
+<h3 id="wireless-standards">Wireless standards</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Standard</th>
+<th>Generation name</th>
+<th>Band</th>
+<th>Max rate (theoretical)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>802.11b</td>
+<td>—</td>
+<td>2.4 GHz</td>
+<td>11 Mbps</td>
+</tr>
+<tr>
+<td>802.11a</td>
+<td>—</td>
+<td>5 GHz</td>
+<td>54 Mbps</td>
+</tr>
+<tr>
+<td>802.11g</td>
+<td>—</td>
+<td>2.4 GHz</td>
+<td>54 Mbps</td>
+</tr>
+<tr>
+<td>802.11n</td>
+<td>Wi-Fi 4</td>
+<td>2.4/5 GHz</td>
+<td>600 Mbps</td>
+</tr>
+<tr>
+<td>802.11ac</td>
+<td>Wi-Fi 5</td>
+<td>5 GHz</td>
+<td>~6.9 Gbps</td>
+</tr>
+<tr>
+<td>802.11ax</td>
+<td>Wi-Fi 6 / 6E</td>
+<td>2.4/5 (+6 GHz for 6E)</td>
+<td>~9.6 Gbps</td>
+</tr>
+<tr>
+<td>802.11be</td>
+<td>Wi-Fi 7</td>
+<td>2.4/5/6 GHz</td>
+<td>~46 Gbps</td>
+</tr>
+</tbody>
+</table></div>
+<p>Other IEEE numbers: <strong>802.3 Ethernet</strong>, <strong>802.11 Wi-Fi</strong>, <strong>802.15.1 Bluetooth</strong>, <strong>802.15.4 Zigbee</strong>, <strong>802.16 WiMAX</strong>, <strong>802.1Q VLAN tagging</strong>. Wi-Fi security: WEP (broken) → WPA → <strong>WPA2 (AES)</strong> → <strong>WPA3</strong>.</p>
+<h2 id="ipv4-addressing">IPv4 addressing</h2>
+<ul>
+<li><strong>32 bits</strong>, written as four decimal octets (dotted decimal) → 2³² ≈ <strong>4.29 billion</strong> addresses.</li>
+<li>Address = <strong>network part + host part</strong>; the <strong>subnet mask</strong> shows which bits are network bits.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>First octet</th>
+<th>Leading bits</th>
+<th>Default mask</th>
+<th>Networks</th>
+<th>Hosts per network</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>1 – 126</td>
+<td>0</td>
+<td>255.0.0.0 (/8)</td>
+<td>126</td>
+<td>16,777,214</td>
+</tr>
+<tr>
+<td>B</td>
+<td>128 – 191</td>
+<td>10</td>
+<td>255.255.0.0 (/16)</td>
+<td>16,384</td>
+<td>65,534</td>
+</tr>
+<tr>
+<td>C</td>
+<td>192 – 223</td>
+<td>110</td>
+<td>255.255.255.0 (/24)</td>
+<td>2,097,152</td>
+<td>254</td>
+</tr>
+<tr>
+<td>D</td>
+<td>224 – 239</td>
+<td>1110</td>
+<td>—</td>
+<td><strong>Multicast</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>E</td>
+<td>240 – 255</td>
+<td>1111</td>
+<td>—</td>
+<td>Experimental/reserved</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>127.0.0.0/8 is loopback</strong> (<code>127.0.0.1</code> = localhost), which is why Class A is listed as 1–126.</p>
+<p><strong>Private (RFC 1918) ranges</strong> — not routed on the Internet:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Range</th>
+<th>CIDR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>10.0.0.0 – 10.255.255.255</td>
+<td>10.0.0.0/8</td>
+</tr>
+<tr>
+<td>B</td>
+<td>172.16.0.0 – 172.31.255.255</td>
+<td>172.16.0.0/12</td>
+</tr>
+<tr>
+<td>C</td>
+<td>192.168.0.0 – 192.168.255.255</td>
+<td>192.168.0.0/16</td>
+</tr>
+</tbody>
+</table></div>
+<p>Other special addresses: <strong>169.254.0.0/16</strong> = APIPA/link-local (no DHCP server found); <strong>0.0.0.0</strong> = &quot;this host/any&quot;; <strong>255.255.255.255</strong> = limited broadcast. In every subnet, host bits all 0 = <strong>network address</strong>, all 1 = <strong>broadcast address</strong> — neither can be assigned to a host.</p>
+<h3 id="subnetting">Subnetting</h3>
+<p><strong>Usable hosts = 2ʰ − 2</strong> (h = host bits). <strong>Number of subnets = 2ˢ</strong> (s = borrowed bits). <strong>Block size</strong> = 256 − (mask value in the interesting octet).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Mask</th>
+<th>Addresses</th>
+<th>Usable hosts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/24</td>
+<td>255.255.255.0</td>
+<td>256</td>
+<td>254</td>
+</tr>
+<tr>
+<td>/25</td>
+<td>255.255.255.128</td>
+<td>128</td>
+<td>126</td>
+</tr>
+<tr>
+<td>/26</td>
+<td>255.255.255.192</td>
+<td>64</td>
+<td>62</td>
+</tr>
+<tr>
+<td>/27</td>
+<td>255.255.255.224</td>
+<td>32</td>
+<td>30</td>
+</tr>
+<tr>
+<td>/28</td>
+<td>255.255.255.240</td>
+<td>16</td>
+<td>14</td>
+</tr>
+<tr>
+<td>/29</td>
+<td>255.255.255.248</td>
+<td>8</td>
+<td>6</td>
+</tr>
+<tr>
+<td>/30</td>
+<td>255.255.255.252</td>
+<td>4</td>
+<td><strong>2</strong> (point-to-point links)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Solved examples</strong></p>
+<ol>
+<li><strong>192.168.1.0/26</strong> → mask 255.255.255.192, block size 64 → subnets <code>.0, .64, .128, .192</code>. First subnet: network 192.168.1.0, hosts .1 – .62, broadcast <strong>.63</strong> → <strong>62 usable hosts</strong> per subnet.</li>
+<li><strong>Which network does 172.16.45.14/20 belong to?</strong> /20 → mask 255.255.<strong>240</strong>.0 → block size 16 in the 3rd octet → 45 lies in 32–47 → network <strong>172.16.32.0</strong>, broadcast <strong>172.16.47.255</strong>, usable hosts 2¹² − 2 = <strong>4094</strong>.</li>
+<li><strong>200.10.20.77/27</strong> → block size 32 → 77 lies in 64–95 → network <strong>200.10.20.64</strong>, broadcast <strong>200.10.20.95</strong>.</li>
+<li><strong>A subnet must hold 500 hosts</strong> → 2⁹ − 2 = 510 ≥ 500 → 9 host bits → <strong>/23 = 255.255.254.0</strong>.</li>
+<li><strong>Split 10.0.0.0/8 into at least 1000 subnets</strong> → borrow 10 bits (2¹⁰ = 1024) → <strong>/18 = 255.255.192.0</strong>.</li>
+<li><strong>Summarise 192.168.0.0/24 – 192.168.3.0/24</strong> (supernetting/route aggregation) → <strong>192.168.0.0/22</strong>.</li>
+</ol>
+<div class="callout callout-tip"><div class="callout-title">Fast method</div>
+<p>Find the &quot;interesting&quot; octet (where the mask is neither 255 nor 0), compute the block size = 256 − mask octet, and list multiples of the block size. The network address is the multiple at or below the IP; the broadcast address is one less than the next multiple.</p>
+</div>
+<p><strong>CIDR</strong> (Classless Inter-Domain Routing) replaced classful addressing (1993): any prefix length, written <code>/n</code>. <strong>VLSM</strong> (variable-length subnet masks) allows different subnet sizes inside one network.</p>
+<p><strong>IPv4 header</strong> is 20–60 bytes; important fields: version, header length, <strong>TTL</strong> (decremented by every router; packet dropped at 0), <strong>protocol</strong> (1 = ICMP, 6 = TCP, 17 = UDP), source/destination IP, header checksum, fragmentation fields.</p>
+<h2 id="ipv6">IPv6</h2>
+<ul>
+<li><strong>128 bits</strong> → 2¹²⁸ addresses; written as <strong>8 groups of 4 hex digits</strong> separated by colons.</li>
+<li>Compression: drop leading zeros in a group, and replace <strong>one</strong> run of all-zero groups with <code>::</code>.
+<code>2001:0db8:0000:0000:0000:ff00:0042:8329</code> → <strong><code>2001:db8::ff00:42:8329</code></strong>.</li>
+<li>Special: <code>::1</code> loopback, <code>::</code> unspecified, <code>fe80::/10</code> link-local, <code>fc00::/7</code> unique local (private), <code>ff00::/8</code> multicast, <code>2000::/3</code> global unicast.</li>
+<li><strong>No broadcast</strong> in IPv6 (uses multicast and anycast). Fixed <strong>40-byte</strong> base header; no header checksum; fragmentation only by the source; IPsec support built in; auto-configuration (SLAAC).</li>
+<li>Transition mechanisms: <strong>dual stack</strong>, <strong>tunnelling</strong> (6to4, Teredo), <strong>translation</strong> (NAT64).</li>
+</ul>
+<h2 id="network-layer-helper-protocols-services">Network-layer helper protocols &amp; services</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Purpose</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ARP</strong></td>
+<td>IP address → MAC address</td>
+<td>Broadcast request, unicast reply; ARP cache</td>
+</tr>
+<tr>
+<td>RARP</td>
+<td>MAC → IP</td>
+<td>Obsolete; replaced by BOOTP/DHCP</td>
+</tr>
+<tr>
+<td><strong>DHCP</strong></td>
+<td>Automatically assigns IP, mask, gateway, DNS</td>
+<td>UDP <strong>67</strong> (server) / <strong>68</strong> (client); <strong>DORA</strong>: Discover → Offer → Request → Acknowledge</td>
+</tr>
+<tr>
+<td><strong>ICMP</strong></td>
+<td>Error &amp; diagnostic messages</td>
+<td><code>ping</code> uses Echo Request/Reply; <code>traceroute</code> uses TTL-expired messages</td>
+</tr>
+<tr>
+<td>IGMP</td>
+<td>Manages multicast group membership</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>NAT</strong></td>
+<td>Translates private ↔ public IP addresses</td>
+<td>PAT/NAT overload lets many hosts share one public IP using ports</td>
+</tr>
+<tr>
+<td><strong>DNS</strong></td>
+<td>Domain name → IP address</td>
+<td>Port <strong>53</strong> (UDP for queries, TCP for zone transfers/large replies)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>DNS record types:</strong> <code>A</code> (name → IPv4), <code>AAAA</code> (name → IPv6), <code>CNAME</code> (alias), <code>MX</code> (mail server), <code>NS</code> (name server), <code>PTR</code> (reverse lookup IP → name), <code>SOA</code> (start of authority), <code>TXT</code>. The DNS hierarchy is root → top-level domain (<code>.com</code>, <code>.bd</code>) → second-level domain → host. There are <strong>13 named root server identities (A–M)</strong>.</p>
+<h3 id="routing">Routing</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Algorithm</th>
+<th>Protocol</th>
+<th>Facts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distance vector</td>
+<td>Bellman–Ford</td>
+<td><strong>RIP</strong></td>
+<td>Metric = <strong>hop count</strong>, max <strong>15</strong> (16 = unreachable), updates every 30 s; slow convergence, <strong>count-to-infinity</strong> problem (fixed by split horizon, poison reverse)</td>
+</tr>
+<tr>
+<td>Link state</td>
+<td><strong>Dijkstra</strong> (SPF)</td>
+<td><strong>OSPF</strong></td>
+<td>Metric = cost (bandwidth); areas, <strong>area 0 = backbone</strong>; fast convergence</td>
+</tr>
+<tr>
+<td>Path vector</td>
+<td>—</td>
+<td><strong>BGP</strong></td>
+<td><strong>Exterior</strong> gateway protocol between autonomous systems — routes the Internet; TCP port 179</td>
+</tr>
+<tr>
+<td>Advanced distance vector (hybrid)</td>
+<td>DUAL</td>
+<td>EIGRP</td>
+<td>Cisco</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>IGP</strong> (interior: RIP, OSPF, EIGRP, IS-IS) vs <strong>EGP</strong> (exterior: BGP).</li>
+<li><strong>Static routing</strong> is configured manually; the <strong>default route</strong> is <code>0.0.0.0/0</code>.</li>
+<li><strong>Administrative distance</strong> (lower = more trusted): connected 0, static 1, eBGP 20, EIGRP 90, OSPF 110, RIP 120.</li>
+</ul>
+<h2 id="transport-layer-tcp-vs-udp">Transport layer — TCP vs UDP</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>TCP</th>
+<th>UDP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connection-oriented (handshake)</td>
+<td>Connectionless</td>
+</tr>
+<tr>
+<td>Reliable: acknowledgements, retransmission, sequencing</td>
+<td>Unreliable, best effort; no ordering</td>
+</tr>
+<tr>
+<td>Flow control (sliding window) and congestion control</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Header <strong>20–60 bytes</strong></td>
+<td>Header <strong>8 bytes</strong></td>
+</tr>
+<tr>
+<td>Slower, more overhead</td>
+<td>Faster, lightweight</td>
+</tr>
+<tr>
+<td>Byte stream</td>
+<td>Message (datagram) oriented</td>
+</tr>
+<tr>
+<td>HTTP/HTTPS, FTP, SMTP, SSH, Telnet, POP3, IMAP</td>
+<td>DNS (queries), DHCP, TFTP, SNMP, NTP, VoIP, video streaming, online games</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Three-way handshake:</strong> client <strong>SYN</strong> → server <strong>SYN + ACK</strong> → client <strong>ACK</strong>. Connection release normally uses <strong>FIN/ACK</strong> in each direction (four segments).</p>
+<p><strong>Ports</strong> are 16-bit numbers (0–65535): <strong>well-known 0–1023</strong>, registered 1024–49151, dynamic/ephemeral 49152–65535. A <strong>socket</strong> = IP address + port number.</p>
+<p><strong>TCP congestion control:</strong> slow start (window doubles each RTT) → congestion avoidance (additive increase, multiplicative decrease — <strong>AIMD</strong>) → fast retransmit after <strong>3 duplicate ACKs</strong> → fast recovery.</p>
+<h3 id="well-known-port-numbers">Well-known port numbers</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Service</th>
+<th>Port</th>
+<th>Service</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 / 21</td>
+<td>FTP data / control</td>
+<td>143</td>
+<td>IMAP</td>
+</tr>
+<tr>
+<td>22</td>
+<td>SSH (also SFTP, SCP)</td>
+<td>161 / 162</td>
+<td>SNMP / SNMP trap</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Telnet</td>
+<td>179</td>
+<td>BGP</td>
+</tr>
+<tr>
+<td>25</td>
+<td>SMTP</td>
+<td>389</td>
+<td>LDAP</td>
+</tr>
+<tr>
+<td>53</td>
+<td>DNS</td>
+<td><strong>443</strong></td>
+<td><strong>HTTPS</strong></td>
+</tr>
+<tr>
+<td>67 / 68</td>
+<td>DHCP server / client</td>
+<td>465 / 587</td>
+<td>SMTP over SSL / mail submission</td>
+</tr>
+<tr>
+<td>69</td>
+<td>TFTP</td>
+<td>993 / 995</td>
+<td>IMAPS / POP3S</td>
+</tr>
+<tr>
+<td><strong>80</strong></td>
+<td><strong>HTTP</strong></td>
+<td>1433</td>
+<td>Microsoft SQL Server</td>
+</tr>
+<tr>
+<td>110</td>
+<td>POP3</td>
+<td>3306</td>
+<td>MySQL</td>
+</tr>
+<tr>
+<td>123</td>
+<td>NTP</td>
+<td>3389</td>
+<td>RDP (Remote Desktop)</td>
+</tr>
+<tr>
+<td>—</td>
+<td>—</td>
+<td>5432 / 8080</td>
+<td>PostgreSQL / HTTP alternate</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="application-layer-protocols">Application-layer protocols</h2>
+<ul>
+<li><strong>HTTP</strong> — stateless request/response protocol of the Web (port 80). HTTP/1.1 added persistent connections; <strong>HTTP/2</strong> multiplexing &amp; header compression; <strong>HTTP/3</strong> runs over <strong>QUIC (UDP)</strong>. <strong>HTTPS</strong> = HTTP over <strong>TLS</strong> (port 443).</li>
+<li><strong>FTP</strong> uses <strong>two connections</strong>: control (21) and data (20 in active mode). <strong>TFTP</strong> is a simple FTP over UDP (69).</li>
+<li><strong>E-mail:</strong> <strong>SMTP</strong> <em>sends/pushes</em> mail between servers (port 25); <strong>POP3</strong> <em>downloads</em> mail to one device (usually deleting it from the server); <strong>IMAP</strong> keeps mail on the server and <em>synchronises</em> across devices. <strong>MIME</strong> allows attachments and non-ASCII text.</li>
+<li><strong>Telnet</strong> — remote login in <strong>plain text</strong> (insecure); <strong>SSH</strong> — encrypted remote login.</li>
+<li><strong>SNMP</strong> — network device monitoring/management. <strong>NTP</strong> — clock synchronisation. <strong>LDAP</strong> — directory services.</li>
+<li><strong>URL</strong> structure: <code>https://www.bhtpa.gov.bd:443/pages/notices?id=5#top</code> → scheme, host (sub-domain + domain + TLD), port, path, query, fragment.</li>
+</ul>
+<h2 id="wireless-mobile-internet-milestones">Wireless, mobile &amp; Internet milestones</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Generation</th>
+<th>Key technology</th>
+<th>Highlights</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1G</td>
+<td>Analog (AMPS)</td>
+<td>Voice only</td>
+</tr>
+<tr>
+<td>2G</td>
+<td><strong>GSM</strong>, CDMA (digital)</td>
+<td>SMS; 2.5G <strong>GPRS</strong>, 2.75G <strong>EDGE</strong></td>
+</tr>
+<tr>
+<td>3G</td>
+<td>UMTS/WCDMA, HSPA</td>
+<td>Mobile Internet, video calls</td>
+</tr>
+<tr>
+<td>4G</td>
+<td><strong>LTE</strong> (all-IP)</td>
+<td>Broadband speeds, VoLTE</td>
+</tr>
+<tr>
+<td>5G</td>
+<td>NR, mmWave</td>
+<td>Very high speed, ~1 ms latency, massive IoT</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Bangladesh: 3G launched by <strong>Teletalk</strong> in <strong>October 2012</strong>; 4G launched <strong>19 February 2018</strong>; 5G trial by <strong>Teletalk on 12 December 2021</strong>.</li>
+<li><strong>ARPANET</strong> (1969) was the Internet's forerunner. <strong>E-mail</strong>: Ray Tomlinson (1971, introduced <code>@</code>). <strong>World Wide Web</strong>: <strong>Tim Berners-Lee</strong>, CERN, 1989 (first website 1991). The first graphical browser to popularise the Web was <strong>Mosaic</strong> (1993).</li>
+<li>Short-range wireless: <strong>Bluetooth</strong> (2.4 GHz, ~10 m, IEEE 802.15.1), <strong>NFC</strong> (13.56 MHz, ~4 cm — contactless payment), <strong>RFID</strong>, <strong>Zigbee</strong> (low-power IoT), <strong>Li-Fi</strong> (data over visible light).</li>
+</ul>
+<h2 id="network-security-in-brief">Network security in brief</h2>
+<p><strong>Firewall</strong> (packet-filtering, stateful, application/proxy, next-generation) filters traffic; <strong>DMZ</strong> hosts public servers between the Internet and the internal LAN; a <strong>proxy server</strong> forwards requests on behalf of clients; a <strong>VPN</strong> creates an encrypted tunnel over a public network (protocols: <strong>IPsec</strong>, SSL/TLS VPN, WireGuard, L2TP/IPsec, PPTP (obsolete)). <strong>IPsec</strong> works at the network layer with <strong>AH</strong> (authentication) and <strong>ESP</strong> (encryption) in transport or tunnel mode. See the <a href="cse-security.html">Cyber security note</a> for attacks and cryptography.</p>
+<h2 id="quick-revision">Quick revision</h2>
+<ul>
+<li>OSI (ISO) = 7 layers: Application, Presentation, Session, Transport, Network, Data link, Physical.</li>
+<li>PDUs: segment (L4), packet (L3), frame (L2), bits (L1). Router L3, switch/bridge L2, hub/repeater L1.</li>
+<li>Encryption &amp; compression → Presentation; dialog control → Session; routing → Network.</li>
+<li>TCP/IP = 4 layers (Application, Transport, Internet, Network access).</li>
+<li>Mesh links = n(n − 1)/2. Star = central device; bus = single backbone.</li>
+<li>MAC = 48 bits; IPv4 = 32 bits; IPv6 = 128 bits. Ethernet MTU = 1500 B; minimum frame 64 B.</li>
+<li>CSMA/CD → Ethernet; CSMA/CA → Wi-Fi. Pure ALOHA 18.4%, slotted 36.8%.</li>
+<li>Class A 1–126, B 128–191, C 192–223, D multicast, E experimental; 127.x = loopback.</li>
+<li>Private: 10/8, 172.16/12, 192.168/16. APIPA 169.254/16.</li>
+<li>Usable hosts = 2ʰ − 2; /30 → 2 hosts; /26 → 62 hosts; /24 → 254 hosts.</li>
+<li>ARP: IP → MAC. DHCP: DORA, UDP 67/68. DNS: port 53. ping/traceroute use ICMP.</li>
+<li>TCP: reliable, 20-byte header, 3-way handshake (SYN, SYN-ACK, ACK). UDP: 8-byte header, fast.</li>
+<li>Ports: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, HTTP 80, POP3 110, IMAP 143, HTTPS 443, RDP 3389, MySQL 3306.</li>
+<li>RIP = distance vector (hop count ≤ 15); OSPF = link state (Dijkstra); BGP = Internet's exterior routing.</li>
+<li>Hamming: 2ʳ ≥ m + r + 1; detect d errors → distance d + 1; correct d → 2d + 1.</li>
+<li>Go-Back-N resends everything after the lost frame; Selective Repeat resends only the lost one.</li>
+<li>SMTP sends mail; POP3 downloads; IMAP synchronises. HTTPS = HTTP + TLS on port 443.</li>
+<li>Bluetooth 802.15.1, Wi-Fi 802.11, Ethernet 802.3, WiMAX 802.16, VLAN 802.1Q.</li>
+</ul>
+
+  </div>
+  <nav class="pager"><a class="pager-prev" href="cse-os.html"><span>Previous</span>Operating Systems</a><a class="pager-next" href="cse-security.html"><span>Next</span>Cyber Security &amp; Cryptography</a></nav>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-inner"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#network-basics">Network basics</a></li><li class="lvl3"><a href="#networks-by-size">Networks by size</a></li><li class="lvl3"><a href="#transmission-modes">Transmission modes</a></li><li class="lvl3"><a href="#topologies">Topologies</a></li><li class="lvl2"><a href="#the-osi-reference-model">The OSI reference model</a></li><li class="lvl2"><a href="#the-tcpip-model">The TCP/IP model</a></li><li class="lvl2"><a href="#network-devices">Network devices</a></li><li class="lvl2"><a href="#transmission-media">Transmission media</a></li><li class="lvl2"><a href="#data-link-layer">Data link layer</a></li><li class="lvl3"><a href="#media-access">Media access</a></li><li class="lvl3"><a href="#error-detection-and-correction">Error detection and correction</a></li><li class="lvl3"><a href="#flow-control-arq">Flow control (ARQ)</a></li><li class="lvl3"><a href="#wireless-standards">Wireless standards</a></li><li class="lvl2"><a href="#ipv4-addressing">IPv4 addressing</a></li><li class="lvl3"><a href="#subnetting">Subnetting</a></li><li class="lvl2"><a href="#ipv6">IPv6</a></li><li class="lvl2"><a href="#network-layer-helper-protocols-services">Network-layer helper protocols &amp; services</a></li><li class="lvl3"><a href="#routing">Routing</a></li><li class="lvl2"><a href="#transport-layer-tcp-vs-udp">Transport layer — TCP vs UDP</a></li><li class="lvl3"><a href="#well-known-port-numbers">Well-known port numbers</a></li><li class="lvl2"><a href="#application-layer-protocols">Application-layer protocols</a></li><li class="lvl2"><a href="#wireless-mobile-internet-milestones">Wireless, mobile &amp; Internet milestones</a></li><li class="lvl2"><a href="#network-security-in-brief">Network security in brief</a></li><li class="lvl2"><a href="#quick-revision">Quick revision</a></li></ul></div></aside>
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="../";</script>
+<script src="../assets/data/search.js"></script>
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>

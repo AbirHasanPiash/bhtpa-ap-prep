@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3: Databases, SQL and maths · BHTPA AP Prep</title>
+<meta name="description" content="By tonight you can write the five SQL queries examiners reuse, normalise a table to 3NF, and start any of the eight standard maths problems.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-day">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="index.html">This week</a>
+<a class="nav-link" href="exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link active" href="day-3.html" aria-current="page" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library"><summary>Full library (optional)</summary>
+<a class="nav-link" href="library.html">Library home</a>
+<a class="nav-link" href="circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="practice.html">Topic practice</a>
+<a class="nav-link" href="pyq.html">Previous year questions</a>
+<a class="nav-link" href="mock.html">MCQ mock tests</a>
+<a class="nav-link" href="written.html">Written practice</a>
+<a class="nav-link" href="review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="notes.html">All notes</a>
+<a class="nav-link" href="revision.html">Quick revision of all notes</a>
+<details class="nav-sub"><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link" href="notes/cse-discrete.html">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+<article class="day" data-day="3">
+<header class="page-head day-head">
+  <p class="day-kicker">Day 3 of 7 · Sat 26 Dec</p>
+  <h1>Databases, SQL and maths</h1>
+  <p class="lede">By tonight you can write the five SQL queries examiners reuse, normalise a table to 3NF, and start any of the eight standard maths problems.</p>
+  <ol class="day-steps"><li data-step="learn"><a href="#b-learn">Learn</a></li><li data-step="write"><a href="#b-write">Write on paper</a></li><li data-step="maths"><a href="#b-maths">Maths</a></li><li data-step="gk"><a href="#b-gk">GK and quiz</a></li></ol>
+  <p class="muted small day-time">About 3 hours in 4 blocks. One block is open at a time; the rest can wait.</p>
+</header>
+<details class="blk" id="b-learn" data-block="learn" data-min="45">
+<summary><span class="blk-no">1</span><span class="blk-t"><span class="blk-label">Learn</span><span class="blk-title">Keys, ACID, normal forms and five query patterns</span></span><span class="blk-min">45 min</span></summary>
+<div class="blk-body">
+<div class="blk-timer"><button type="button" class="btn btn-sm" data-timer>Start 45-minute timer</button><span class="blk-clock" aria-live="off"></span></div>
+<div class="prose"><h3 id="1-keys">1. Keys</h3>
+<p>Example table: <code>Student(Roll, NID, Name, DeptID)</code></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Super key</td>
+<td>any set of columns that identifies a row</td>
+<td>{Roll}, {Roll, Name}</td>
+</tr>
+<tr>
+<td>Candidate key</td>
+<td>a super key with nothing extra</td>
+<td>{Roll}, {NID}</td>
+</tr>
+<tr>
+<td><strong>Primary key</strong></td>
+<td>the candidate key you choose; unique and never NULL</td>
+<td>Roll</td>
+</tr>
+<tr>
+<td><strong>Foreign key</strong></td>
+<td>a column that points to the primary key of another table; may repeat, may be NULL</td>
+<td>DeptID</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-acid-with-one-bank-transfer">2. ACID, with one bank transfer</h3>
+<p>You send Tk 500 from account A to account B.</p>
+<ul>
+<li><strong>Atomicity:</strong> both steps happen, or neither does. The money can't leave A without reaching B.</li>
+<li><strong>Consistency:</strong> every rule still holds afterwards. The total money is unchanged.</li>
+<li><strong>Isolation:</strong> two transfers at the same moment don't disturb each other.</li>
+<li><strong>Durability:</strong> once committed, the transfer survives a power cut.</li>
+</ul>
+<h3 id="3-normal-forms">3. Normal forms</h3>
+<p>Normalisation splits a table so that each fact is stored once. It removes redundancy and the insert, update and delete anomalies.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Rule</th>
+<th>Removes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1NF</td>
+<td>every cell holds a single value</td>
+<td>repeating groups</td>
+</tr>
+<tr>
+<td>2NF</td>
+<td>1NF, and no non-key column depends on <strong>part</strong> of a composite key</td>
+<td>partial dependency</td>
+</tr>
+<tr>
+<td>3NF</td>
+<td>2NF, and no non-key column depends on <strong>another non-key</strong> column</td>
+<td>transitive dependency</td>
+</tr>
+<tr>
+<td>BCNF</td>
+<td>every determinant is a candidate key</td>
+<td>what 3NF can still leave</td>
+</tr>
+</tbody>
+</table></div>
+<p>One line to remember: every non-key column depends on <strong>the key, the whole key, and nothing but the key</strong>.</p>
+<h3 id="4-sql-write-it-in-this-order">4. SQL: write it in this order</h3>
+<pre class="hl" data-lang="text"><code class="language-text">SELECT   columns or COUNT / SUM / AVG / MAX / MIN
+FROM     table  JOIN other table ON matching columns
+WHERE    condition on rows
+GROUP BY column
+HAVING   condition on groups
+ORDER BY column DESC
+</code></pre>
+<p>The database runs it as FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY. That is why <code>WHERE</code> can't use <code>AVG()</code> but <code>HAVING</code> can.</p>
+<p><strong>Sample tables for the five patterns</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>EmpID</th>
+<th>Name</th>
+<th>DeptID</th>
+<th>Salary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Rahim</td>
+<td>1</td>
+<td>60000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Karim</td>
+<td>1</td>
+<td>50000</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Salma</td>
+<td>2</td>
+<td>45000</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Nadia</td>
+<td>2</td>
+<td>55000</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Jamal</td>
+<td>NULL</td>
+<td>40000</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Department</code>: 1 = IT, 2 = Accounts, 3 = Admin.</p>
+<p><strong>Pattern 1. Join two tables</strong></p>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">SELECT</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">Name</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">DeptName</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">Department</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">DeptID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">DeptID</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">Salary</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">45000</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">Salary</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</code></pre>
+<pre class="hl" data-lang="text"><code class="language-text">Rahim | IT
+Nadia | Accounts
+Karim | IT
+</code></pre>
+<p><strong>Pattern 2. Count or average per group</strong></p>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">SELECT</span><span class="w"> </span><span class="n">DeptID</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">Total</span><span class="p">,</span><span class="w"> </span><span class="k">AVG</span><span class="p">(</span><span class="n">Salary</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">AvgSalary</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">Employee</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">DeptID</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">DeptID</span>
+<span class="k">HAVING</span><span class="w"> </span><span class="k">AVG</span><span class="p">(</span><span class="n">Salary</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">52000</span><span class="p">;</span>
+</code></pre>
+<pre class="hl" data-lang="text"><code class="language-text">1 | 2 | 55000.0
+</code></pre>
+<p><strong>Pattern 3. Second-highest salary</strong></p>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">SELECT</span><span class="w"> </span><span class="k">MAX</span><span class="p">(</span><span class="n">Salary</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Employee</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">Salary</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">MAX</span><span class="p">(</span><span class="n">Salary</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Employee</span><span class="p">);</span>
+</code></pre>
+<pre class="hl" data-lang="text"><code class="language-text">55000
+</code></pre>
+<p><strong>Pattern 4. Above the average of their own department</strong></p>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">SELECT</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">Name</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="n">e</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">Salary</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">AVG</span><span class="p">(</span><span class="n">x</span><span class="p">.</span><span class="n">Salary</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="n">x</span>
+<span class="w">                  </span><span class="k">WHERE</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="n">DeptID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">DeptID</span><span class="p">);</span>
+</code></pre>
+<pre class="hl" data-lang="text"><code class="language-text">Rahim
+Nadia
+</code></pre>
+<p><strong>Pattern 5. Find duplicate values</strong></p>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">SELECT</span><span class="w"> </span><span class="n">Name</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Employee</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">Name</span>
+<span class="k">HAVING</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</code></pre>
+<p>It lists each name that occurs more than once. For the table above the result is empty, because no name repeats.</p>
+<h3 id="5-which-rows-does-a-join-keep">5. Which rows does a join keep?</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Join</th>
+<th>Keeps</th>
+<th>With the tables above</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INNER</td>
+<td>only the matches</td>
+<td>Jamal and Admin both disappear</td>
+</tr>
+<tr>
+<td>LEFT</td>
+<td>every row of the left table</td>
+<td>Jamal stays, department NULL</td>
+</tr>
+<tr>
+<td>RIGHT</td>
+<td>every row of the right table</td>
+<td>Admin stays, employee NULL</td>
+</tr>
+<tr>
+<td>FULL OUTER</td>
+<td>every row of both</td>
+<td>Jamal and Admin both stay</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="6-two-comparisons-they-like">6. Two comparisons they like</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>DELETE</th>
+<th>TRUNCATE</th>
+<th>DROP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Removes</td>
+<td>chosen rows (or all)</td>
+<td>all rows</td>
+<td>the whole table</td>
+</tr>
+<tr>
+<td><code>WHERE</code> allowed</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Table still exists</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>DML</td>
+<td>DDL</td>
+<td>DDL</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>WHERE</strong> filters rows before grouping. <strong>HAVING</strong> filters groups after grouping.</p>
+<p><strong>Index:</strong> a sorted structure (usually a B+ tree) that finds rows without reading the whole table, like the index of a book. It makes <code>SELECT</code> faster, but <code>INSERT</code> and <code>UPDATE</code> slower, and it takes extra space.</p>
+</div>
+<div class="blk-foot"><button type="button" class="btn btn-primary" data-done="learn">Done, open the next block</button></div>
+</div>
+</details>
+<details class="blk" id="b-write" data-block="write" data-min="50">
+<summary><span class="blk-no">2</span><span class="blk-t"><span class="blk-label">Write on paper</span><span class="blk-title">Queries, normalisation and three short answers</span></span><span class="blk-min">50 min</span></summary>
+<div class="blk-body">
+<div class="blk-timer"><button type="button" class="btn btn-sm" data-timer>Start 50-minute timer</button><span class="blk-clock" aria-live="off"></span></div>
+<div class="written-item" id="s-d3-1" data-marks="15">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d3-1" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 1 <span class="badge">15 marks</span></div><p>A database has two tables: <code>Park(ParkID, ParkName, District)</code> and <code>Company(CompanyID, CompanyName, ParkID, Investment)</code>. Write SQL for each. <strong>(16 minutes)</strong></p>
+<p>(a) List every company with its park name. Include companies that have no park yet.</p>
+<p>(b) Show each park's name, its number of companies and its total investment, the largest total first.</p>
+<p>(c) Show only the parks whose total investment is above 1000.</p>
+<p>(d) Find the second-highest investment.</p>
+<p>(e) List the companies whose investment is above the average of their own park.</p><p class="seen"><b>Seen in</b> Same patterns as BB AP 2016, BPSC AP 2023, BB SO(IT) 2026, ICB AP 2026 and Combined Bank ANE Oct 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>(a)</strong> <code>LEFT JOIN</code> keeps the companies without a park.</p>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">SELECT</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">CompanyName</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">ParkName</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">Company</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">Park</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">ParkID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">ParkID</span><span class="p">;</span>
+</code></pre>
+<p><strong>(b)</strong> <code>LEFT JOIN</code> again, so a park with no company still appears, with 0. Count <code>c.CompanyID</code>, because <code>COUNT(*)</code> would give 1 for that park.</p>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">SELECT</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">ParkName</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="k">c</span><span class="p">.</span><span class="n">CompanyID</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">Companies</span><span class="p">,</span><span class="w"> </span><span class="k">COALESCE</span><span class="p">(</span><span class="k">SUM</span><span class="p">(</span><span class="k">c</span><span class="p">.</span><span class="n">Investment</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">Total</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">Park</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">Company</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">ParkID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">ParkID</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">ParkID</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">ParkName</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">Total</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</code></pre>
+<p><strong>(c)</strong> The condition is on a group, so it goes in <code>HAVING</code>.</p>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">SELECT</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">ParkName</span><span class="p">,</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="k">c</span><span class="p">.</span><span class="n">Investment</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">Total</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">Park</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">Company</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">ParkID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">ParkID</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">ParkID</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">ParkName</span>
+<span class="k">HAVING</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="k">c</span><span class="p">.</span><span class="n">Investment</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1000</span><span class="p">;</span>
+</code></pre>
+<p><strong>(d)</strong></p>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">SELECT</span><span class="w"> </span><span class="k">MAX</span><span class="p">(</span><span class="n">Investment</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Company</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">Investment</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">MAX</span><span class="p">(</span><span class="n">Investment</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Company</span><span class="p">);</span>
+</code></pre>
+<p><strong>(e)</strong></p>
+<pre class="hl" data-lang="sql"><code class="language-sql"><span class="k">SELECT</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">CompanyName</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Company</span><span class="w"> </span><span class="k">c</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">Investment</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">AVG</span><span class="p">(</span><span class="n">x</span><span class="p">.</span><span class="n">Investment</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Company</span><span class="w"> </span><span class="n">x</span>
+<span class="w">                      </span><span class="k">WHERE</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="n">ParkID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">ParkID</span><span class="p">);</span>
+</code></pre></div></details>
+</div>
+<div class="written-item" id="s-d3-2" data-marks="10">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d3-2" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 2 <span class="badge">10 marks</span></div><p>Normalise this table to 3NF. Its key is (TraineeID, CourseID). <strong>(12 minutes)</strong></p>
+<p><code>Training(TraineeID, TraineeName, CourseID, CourseName, TrainerID, TrainerName, Score)</code></p><p class="seen"><b>Seen in</b> Normalisation: BCC AP 2023, Bangladesh Bank and Combined Bank papers</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>Step 1. Write the dependencies.</strong></p>
+<ul>
+<li>TraineeID → TraineeName</li>
+<li>CourseID → CourseName, TrainerID</li>
+<li>TrainerID → TrainerName</li>
+<li>(TraineeID, CourseID) → Score</li>
+</ul>
+<p><strong>1NF:</strong> every cell holds one value, so the table is already in 1NF.</p>
+<p><strong>2NF:</strong> TraineeName depends only on TraineeID. CourseName, TrainerID and TrainerName depend only on CourseID. These are partial dependencies, so move them out.</p>
+<ul>
+<li>Trainee(<strong>TraineeID</strong>, TraineeName)</li>
+<li>Course(<strong>CourseID</strong>, CourseName, TrainerID, TrainerName)</li>
+<li>Result(<strong>TraineeID, CourseID</strong>, Score)</li>
+</ul>
+<p><strong>3NF:</strong> in Course, TrainerName depends on TrainerID, which is not a key. Move it out as well.</p>
+<ul>
+<li>Trainee(<strong>TraineeID</strong>, TraineeName)</li>
+<li>Trainer(<strong>TrainerID</strong>, TrainerName)</li>
+<li>Course(<strong>CourseID</strong>, CourseName, <em>TrainerID</em>)</li>
+<li>Result(<em><strong>TraineeID</strong></em>, <em><strong>CourseID</strong></em>, Score)</li>
+</ul>
+<p>Bold = primary key, italic = foreign key. Each fact is now stored once.</p></div></details>
+</div>
+<div class="written-item" id="s-d3-3" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d3-3" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 3 <span class="badge">5 marks</span></div><p>Explain the ACID properties with an example. <strong>(6 minutes)</strong></p><p class="seen"><b>Seen in</b> BPSC AP 2023, BCC AP 2023, Combined Bank AP Oct 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>A transaction is a group of operations that works as one unit. Example: transferring Tk 500 from account A to account B.</p>
+<ul>
+<li><strong>Atomicity:</strong> both the debit from A and the credit to B happen, or neither does. If the system fails between them, the debit is rolled back.</li>
+<li><strong>Consistency:</strong> the database goes from one valid state to another. The total of A and B is the same before and after.</li>
+<li><strong>Isolation:</strong> transactions running at the same time don't see each other's unfinished work.</li>
+<li><strong>Durability:</strong> after commit, the result stays even if the server crashes, because it is written to the log on disk.</li>
+</ul></div></details>
+</div>
+<div class="written-item" id="s-d3-4" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d3-4" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 4 <span class="badge">5 marks</span></div><p>Differentiate a primary key and a foreign key with an example. <strong>(5 minutes)</strong></p><p class="seen"><b>Seen in</b> BPSC AP 2017, DoICT AP 2021, Combined Bank SO(IT) 2024</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Primary key</th>
+<th>Foreign key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identifies each row of its own table</td>
+<td>Links a row to a row of another table</td>
+</tr>
+<tr>
+<td>Must be unique</td>
+<td>May repeat</td>
+</tr>
+<tr>
+<td>Can't be NULL</td>
+<td>May be NULL</td>
+</tr>
+<tr>
+<td>Only one per table</td>
+<td>A table may have several</td>
+</tr>
+</tbody>
+</table></div>
+<p>Example: in <code>Department(DeptID, DeptName)</code>, <strong>DeptID</strong> is the primary key. In <code>Employee(EmpID, Name, DeptID)</code>, <strong>DeptID</strong> is a foreign key that refers to it. The database then refuses an employee whose department does not exist. This is called <strong>referential integrity</strong>.</p></div></details>
+</div>
+<div class="written-item" id="s-d3-5" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d3-5" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 5 <span class="badge">5 marks</span></div><p>Differentiate (a) WHERE and HAVING, (b) DELETE, TRUNCATE and DROP. <strong>(6 minutes)</strong></p><p class="seen"><b>Seen in</b> RAKUB 2026 (WHERE and HAVING); DELETE and DROP in several papers</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>(a)</strong> <code>WHERE</code> filters <strong>rows before</strong> grouping and can't use aggregate functions. <code>HAVING</code> filters <strong>groups after</strong> grouping and can. Example: <code>WHERE Salary &gt; 30000</code> against <code>HAVING AVG(Salary) &gt; 30000</code>.</p>
+<p><strong>(b)</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>DELETE</th>
+<th>TRUNCATE</th>
+<th>DROP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Removes selected rows</td>
+<td>Removes all rows quickly</td>
+<td>Removes the table itself</td>
+</tr>
+<tr>
+<td>Can use <code>WHERE</code></td>
+<td>Can't use <code>WHERE</code></td>
+<td>Can't use <code>WHERE</code></td>
+</tr>
+<tr>
+<td>DML: can be rolled back</td>
+<td>DDL: in Oracle and MySQL it can't be rolled back</td>
+<td>DDL: the structure is gone too</td>
+</tr>
+</tbody>
+</table></div></div></details>
+</div>
+<div class="blk-foot"><button type="button" class="btn btn-primary" data-done="write">Done, open the next block</button></div>
+</div>
+</details>
+<details class="blk" id="b-maths" data-block="maths" data-min="45">
+<summary><span class="blk-no">3</span><span class="blk-t"><span class="blk-label">Maths</span><span class="blk-title">Eight types, one first step each</span></span><span class="blk-min">45 min</span></summary>
+<div class="blk-body">
+<div class="blk-timer"><button type="button" class="btn btn-sm" data-timer>Start 45-minute timer</button><span class="blk-clock" aria-live="off"></span></div>
+<div class="prose"><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>First step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Profit and loss</td>
+<td>Take the cost as 100</td>
+</tr>
+<tr>
+<td>Ratio</td>
+<td>Write the parts as 2x, 3x, 4x</td>
+</tr>
+<tr>
+<td>Work and time</td>
+<td>Add what each does in <strong>one day</strong></td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Average = total distance ÷ total time. Towards each other: add the speeds</td>
+</tr>
+<tr>
+<td>Ages, numbers</td>
+<td>Call the unknown x and write one equation</td>
+</tr>
+<tr>
+<td>Area</td>
+<td>Write length in terms of breadth, then solve the quadratic</td>
+</tr>
+<tr>
+<td>Interest</td>
+<td>2-year difference between compound and simple interest = P × (r ÷ 100)²</td>
+</tr>
+<tr>
+<td>Probability</td>
+<td>Favourable ÷ total. &quot;Given that&quot; means divide by the total chance of that event</td>
+</tr>
+</tbody>
+</table></div>
+<p>Write each step on its own line. A correct method with a wrong last line still earns most of the marks.</p>
+</div>
+<div class="written-item" id="s-d3-6" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d3-6" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 6 <span class="badge">5 marks</span></div><p>By selling an article for Tk 240 a man loses 20%. At what price should he sell it to make a profit of 16%? <strong>(3 minutes)</strong></p><p class="seen"><b>Seen in</b> Sadharan Bima AE 2024</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>Selling price at a 20% loss = 80% of cost.</p>
+<p>So cost = 240 ÷ 0.80 = <strong>Tk 300</strong>.</p>
+<p>Price for 16% profit = 300 × 1.16 = <strong>Tk 348</strong>.</p></div></details>
+</div>
+<div class="written-item" id="s-d3-7" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d3-7" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 7 <span class="badge">5 marks</span></div><p>একটি গাড়ি ঘণ্টায় ৪৫ মাইল বেগে ২০ মিনিট এবং ঘণ্টায় ৬০ মাইল বেগে ৪০ মিনিট চলে। সম্পূর্ণ পথের গড় গতিবেগ কত? <strong>(৩ মিনিট)</strong></p><p class="seen"><b>Seen in</b> Ministry of Food AP 2021</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>প্রথম অংশের দূরত্ব = ৪৫ × ২০/৬০ = ১৫ মাইল</p>
+<p>দ্বিতীয় অংশের দূরত্ব = ৬০ × ৪০/৬০ = ৪০ মাইল</p>
+<p>মোট দূরত্ব = ৫৫ মাইল, মোট সময় = ১ ঘণ্টা</p>
+<p>গড় গতিবেগ = ৫৫ ÷ ১ = <strong>ঘণ্টায় ৫৫ মাইল</strong></p>
+<p>সাবধান: (৪৫ + ৬০) ÷ ২ করলে ভুল হবে, কারণ দুই অংশের সময় সমান নয়।</p></div></details>
+</div>
+<div class="written-item" id="s-d3-8" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d3-8" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 8 <span class="badge">5 marks</span></div><p>জারিন একটি কাজ ২০ দিনে, ওয়াফি ৩০ দিনে এবং কফিল ৬০ দিনে করতে পারে। ওয়াফি ও কফিল প্রতি তৃতীয় দিনে জারিনকে সাহায্য করলে কাজটি কত দিনে শেষ হবে? <strong>(৫ মিনিট)</strong></p><p class="seen"><b>Seen in</b> Ministry of Food AP 2021</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>জারিন ১ দিনে করে ১/২০ অংশ।</p>
+<p>তৃতীয় দিনে তিনজন একসঙ্গে করে ১/২০ + ১/৩০ + ১/৬০ = (৩ + ২ + ১)/৬০ = ১/১০ অংশ।</p>
+<p>প্রতি ৩ দিনে কাজ হয় ১/২০ + ১/২০ + ১/১০ = ১/৫ অংশ।</p>
+<p>সম্পূর্ণ কাজ শেষ হয় ৫ × ৩ = <strong>১৫ দিনে</strong>।</p></div></details>
+</div>
+<div class="written-item" id="s-d3-9" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d3-9" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 9 <span class="badge">5 marks</span></div><p>The population of a village is 10,000. In one year males increase by 6% and females by 4%, and the total becomes 10,520. How many males were there at first? <strong>(4 minutes)</strong></p><p class="seen"><b>Seen in</b> Combined 9 Banks Senior Officer 2023</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p>Let the number of males be x. Then females = 10,000 − x.</p>
+<p>0.06x + 0.04(10,000 − x) = 520</p>
+<p>0.02x + 400 = 520</p>
+<p>x = 120 ÷ 0.02 = <strong>6,000 males</strong></p></div></details>
+</div>
+<div class="written-item" id="s-d3-10" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d3-10" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 10 <span class="badge">5 marks</span></div><p>(ক) একটি আয়তক্ষেত্রের দৈর্ঘ্য তার প্রস্থের দ্বিগুণ অপেক্ষা ৬ মিটার কম। ক্ষেত্রফল ৫৪০ বর্গমিটার হলে পরিসীমা কত? (খ) দুই অঙ্কের একটি সংখ্যার অঙ্ক দুটির যোগফল ১১। অঙ্ক দুটি স্থান বদল করলে সংখ্যাটি ৯ কমে। সংখ্যাটি কত? <strong>(৭ মিনিট)</strong></p><p class="seen"><b>Seen in</b> Combined Bank Officer (General) 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>(ক)</strong> প্রস্থ x হলে দৈর্ঘ্য = ২x − ৬।</p>
+<p>x(২x − ৬) = ৫৪০, অর্থাৎ x² − ৩x − ২৭০ = ০, অর্থাৎ (x − ১৮)(x + ১৫) = ০</p>
+<p>তাই প্রস্থ ১৮ মি., দৈর্ঘ্য ৩০ মি.। পরিসীমা = ২(৩০ + ১৮) = <strong>৯৬ মিটার</strong>।</p>
+<p><strong>(খ)</strong> দশকের অঙ্ক x, এককের অঙ্ক ১১ − x।</p>
+<p>{১০x + (১১ − x)} − {১০(১১ − x) + x} = ৯</p>
+<p>১৮x − ৯৯ = ৯, তাই x = ৬। সংখ্যাটি <strong>৬৫</strong>। যাচাই: ৬৫ − ৫৬ = ৯।</p></div></details>
+</div>
+<div class="written-item" id="s-d3-11" data-marks="5">
+  <div class="written-q"><label class="wdone"><input type="checkbox" data-wid="s-d3-11" aria-label="Mark as practised"></label>
+  <div><div class="written-num">Question 11 <span class="badge">5 marks</span></div><p>Server X handles 60% of requests and Server Y 40%. High latency happens in 2% of X's requests and 4% of Y's. (a) What is the chance that a random request is slow? (b) If a request is slow, what is the chance that X handled it? <strong>(5 minutes)</strong></p><p class="seen"><b>Seen in</b> ICB AP 2026</p></div></div>
+  <details class="written-a"><summary>Show model answer</summary><div class="prose"><p><strong>(a)</strong> P(slow) = 0.60 × 0.02 + 0.40 × 0.04 = 0.012 + 0.016 = <strong>0.028, or 2.8%</strong></p>
+<p><strong>(b)</strong> P(X given slow) = 0.012 ÷ 0.028 = <strong>3/7, about 42.9%</strong></p>
+<p>This is Bayes' theorem: X's share of the slow requests divided by all slow requests.</p></div></details>
+</div>
+<div class="blk-foot"><button type="button" class="btn btn-primary" data-done="maths">Done, open the next block</button></div>
+</div>
+</details>
+<details class="blk" id="b-gk" data-block="gk" data-min="40">
+<summary><span class="blk-no">4</span><span class="blk-t"><span class="blk-label">GK and quiz</span><span class="blk-title">Constitution and country, then 25 questions</span></span><span class="blk-min">40 min</span></summary>
+<div class="blk-body">
+<div class="blk-timer"><button type="button" class="btn btn-sm" data-timer>Start 40-minute timer</button><span class="blk-clock" aria-live="off"></span></div>
+<div class="recall"><div class="recall-head"><b>সংবিধান</b><span class="muted small">14 cards</span><button type="button" class="btn btn-sm" data-recall aria-pressed="false">Show all answers</button></div><details class="rc"><summary>সংবিধান কবে গৃহীত ও কবে কার্যকর হয়?</summary><div class="rc-a">৪ নভেম্বর ১৯৭২ ও ১৬ ডিসেম্বর ১৯৭২</div></details><details class="rc"><summary>সংবিধানে কয়টি ভাগ, অনুচ্ছেদ ও তফসিল?</summary><div class="rc-a">১১টি ভাগ, ১৫৩টি অনুচ্ছেদ, ৭টি তফসিল</div></details><details class="rc"><summary>খসড়া সংবিধান প্রণয়ন কমিটির প্রধান কে ছিলেন?</summary><div class="rc-a">ড. কামাল হোসেন</div></details><details class="rc"><summary>রাষ্ট্রভাষা কোন অনুচ্ছেদে?</summary><div class="rc-a">অনুচ্ছেদ ৩</div></details><details class="rc"><summary>সংবিধানের প্রাধান্য কোন অনুচ্ছেদে?</summary><div class="rc-a">অনুচ্ছেদ ৭</div></details><details class="rc"><summary>রাষ্ট্র পরিচালনার মূলনীতি কোন ভাগে?</summary><div class="rc-a">দ্বিতীয় ভাগ (অনুচ্ছেদ ৮ থেকে ২৫)</div></details><details class="rc"><summary>মৌলিক অধিকার কোন ভাগে?</summary><div class="rc-a">তৃতীয় ভাগ (অনুচ্ছেদ ২৬ থেকে ৪৭ক)</div></details><details class="rc"><summary>আইনের দৃষ্টিতে সমতা; সরকারি নিয়োগে সমান সুযোগ</summary><div class="rc-a">অনুচ্ছেদ ২৭; অনুচ্ছেদ ২৯</div></details><details class="rc"><summary>চিন্তা, বিবেক ও বাক্‌স্বাধীনতা</summary><div class="rc-a">অনুচ্ছেদ ৩৯</div></details><details class="rc"><summary>হাইকোর্ট বিভাগের রিট এখতিয়ার</summary><div class="rc-a">অনুচ্ছেদ ১০২</div></details><details class="rc"><summary>নির্বাচন কমিশন; সরকারি কর্ম কমিশন</summary><div class="rc-a">অনুচ্ছেদ ১১৮; অনুচ্ছেদ ১৩৭</div></details><details class="rc"><summary>সংবিধান সংশোধন</summary><div class="rc-a">অনুচ্ছেদ ১৪২ (মোট সদস্যের দুই-তৃতীয়াংশ ভোট)</div></details><details class="rc"><summary>সংসদীয় পদ্ধতি ফিরে আসে কোন সংশোধনীতে?</summary><div class="rc-a">দ্বাদশ সংশোধনী (১৯৯১)</div></details><details class="rc"><summary>তত্ত্বাবধায়ক সরকার যুক্ত ও বাতিল হয় কোন সংশোধনীতে?</summary><div class="rc-a">ত্রয়োদশ (১৯৯৬) ও পঞ্চদশ (২০১১); আপিল বিভাগ ২০ নভেম্বর ২০২৫-এ তা পুনর্বহাল করে</div></details></div>
+<div class="recall"><div class="recall-head"><b>ভূগোল ও অর্থনীতি</b><span class="muted small">9 cards</span><button type="button" class="btn btn-sm" data-recall aria-pressed="false">Show all answers</button></div><details class="rc"><summary>আয়তন, বিভাগ ও জেলা কত?</summary><div class="rc-a">১,৪৭,৫৭০ বর্গকিলোমিটার; ৮ বিভাগ; ৬৪ জেলা</div></details><details class="rc"><summary>মিয়ানমার সীমান্তে কোন তিন জেলা? সীমান্ত নদী কোনটি?</summary><div class="rc-a">কক্সবাজার, বান্দরবান, রাঙামাটি; নাফ</div></details><details class="rc"><summary>একমাত্র প্রবাল দ্বীপ ও বৃহত্তম দ্বীপ কোনটি?</summary><div class="rc-a">সেন্ট মার্টিন; ভোলা</div></details><details class="rc"><summary>তিনবিঘা করিডর কোন জেলায়?</summary><div class="rc-a">লালমনিরহাট</div></details><details class="rc"><summary>কোন নদীর উৎপত্তি ও শেষ বাংলাদেশের ভেতরেই?</summary><div class="rc-a">হালদা</div></details><details class="rc"><summary>ইউনেস্কো বিশ্ব ঐতিহ্যস্থান কয়টি, কী কী?</summary><div class="rc-a">৩টি: বাগেরহাট মসজিদ নগরী, পাহাড়পুর বৌদ্ধবিহার, সুন্দরবন</div></details><details class="rc"><summary>পদ্মা সেতুর দৈর্ঘ্য কত? কবে উদ্বোধন হয়?</summary><div class="rc-a">৬.১৫ কিলোমিটার; ২৫ জুন ২০২২</div></details><details class="rc"><summary>জিডিপিতে সবচেয়ে বড় খাত কোনটি?</summary><div class="rc-a">সেবা খাত</div></details><details class="rc"><summary>প্রধান রপ্তানি পণ্য কী?</summary><div class="rc-a">তৈরি পোশাক (রপ্তানি আয়ের প্রায় ৮০% বা তার বেশি)</div></details></div>
+<div class="sprint-quiz" id="sprint-quiz"></div>
+<div class="blk-foot"><button type="button" class="btn btn-primary" data-done="gk">Finish the day</button></div>
+</div>
+</details>
+<div class="day-end" id="day-end" hidden><h2>Day 3 is done</h2>
+<p>Stop here. Sleep helps today's work stay in your memory, so don't start another topic tonight.</p>
+<div class="btn-row"><a class="btn btn-primary" href="index.html">Back to the week</a><a class="btn" href="day-4.html">Look at Day 4: Data structures, OOP and English writing</a></div></div>
+</article>
+  </main>
+  
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="";</script>
+<script src="assets/data/search.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/data/sprint.js"></script>
+<script src="assets/data/sprint-quiz.js"></script>
+<script src="assets/js/quiz.js"></script>
+<script src="assets/js/sprint.js"></script>
+</body>
+</html>

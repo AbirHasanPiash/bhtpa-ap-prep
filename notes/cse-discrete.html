@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discrete Mathematics · BHTPA AP Prep</title>
+<meta name="description" content="Propositional logic and inference, sets and inclusion–exclusion, relations (equivalence, partial order) and counting them, functions and the pigeonhole principle, permutations/combinations/derangements, graph theory (Euler, Hamilton, planarity, colouring, trees) and induction/recurrences — with verified counts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>try{var t=localStorage.getItem('bhtpa-ap:theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body class="page-note">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="brand-mark">AP</span><span class="brand-text">BHTPA <b>Assistant Programmer</b> Prep</span></a>
+  <div class="search-box" role="search">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="site-search" type="search" placeholder="Search notes…  ( / )" autocomplete="off" aria-label="Search notes">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout has-toc">
+  <nav id="sidebar" class="sidebar" aria-label="Site"><div class="nav-group">
+<a class="nav-link" href="../index.html">This week</a>
+<a class="nav-link" href="../exam-pattern.html">Know your exam</a>
+</div>
+<div class="nav-group"><div class="nav-heading">7-day plan</div>
+<a class="nav-link" href="../day-1.html" data-day="1" data-blocks="learn,write,english,gk"><span class="nav-day-no">1</span><span>Programs on paper</span></a>
+<a class="nav-link" href="../day-2.html" data-day="2" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">2</span><span>Networks and subnetting</span></a>
+<a class="nav-link" href="../day-3.html" data-day="3" data-blocks="learn,write,maths,gk"><span class="nav-day-no">3</span><span>Databases, SQL and maths</span></a>
+<a class="nav-link" href="../day-4.html" data-day="4" data-blocks="learn,write,english,gk"><span class="nav-day-no">4</span><span>Data structures, OOP and English writing</span></a>
+<a class="nav-link" href="../day-5.html" data-day="5" data-blocks="learn,write,bangla,gk"><span class="nav-day-no">5</span><span>OS, digital logic and Bangla writing</span></a>
+<a class="nav-link" href="../day-6.html" data-day="6" data-blocks="learn,quiz,paper,mark"><span class="nav-day-no">6</span><span>Short topics and mock paper 1</span></a>
+<a class="nav-link" href="../day-7.html" data-day="7" data-blocks="paper,mark,repair,sheet"><span class="nav-day-no">7</span><span>Mock paper 2 and repair</span></a>
+</div>
+<div class="nav-group"><div class="nav-heading">Before and after the exam</div>
+<a class="nav-link" href="../final-sheet.html">Final revision sheet</a>
+<a class="nav-link" href="../exam-day.html">Exam-day checklist</a>
+<a class="nav-link" href="../viva.html">Viva preparation</a>
+</div>
+<details class="nav-sub nav-library" open><summary>Full library (optional)</summary>
+<a class="nav-link" href="../library.html">Library home</a>
+<a class="nav-link" href="../circular.html">Circular &amp; eligibility</a>
+<div class="nav-heading">Practice</div>
+<a class="nav-link" href="../practice.html">Topic practice</a>
+<a class="nav-link" href="../pyq.html">Previous year questions</a>
+<a class="nav-link" href="../mock.html">MCQ mock tests</a>
+<a class="nav-link" href="../written.html">Written practice</a>
+<a class="nav-link" href="../review.html">Mistakes &amp; bookmarks</a>
+<div class="nav-heading">Notes</div>
+<a class="nav-link" href="../notes.html">All notes</a>
+<a class="nav-link" href="../revision.html">Quick revision of all notes</a>
+<details class="nav-sub" open><summary><span class="dot s-cse"></span>CSE &amp; Technical</summary>
+<a class="nav-link" href="../notes/cse-fundamentals.html">Computer Fundamentals &amp; ICT Basics</a>
+<a class="nav-link" href="../notes/cse-digital.html">Number Systems &amp; Digital Logic</a>
+<a class="nav-link" href="../notes/cse-arch.html">Computer Architecture &amp; Organisation</a>
+<a class="nav-link" href="../notes/cse-c.html">C Programming</a>
+<a class="nav-link" href="../notes/cse-cpp-java.html">C++ and Java Essentials</a>
+<a class="nav-link" href="../notes/cse-python.html">Python Essentials</a>
+<a class="nav-link" href="../notes/cse-oop.html">Object-Oriented Programming</a>
+<a class="nav-link" href="../notes/cse-ds.html">Data Structures</a>
+<a class="nav-link" href="../notes/cse-algo.html">Algorithms &amp; Complexity</a>
+<a class="nav-link" href="../notes/cse-dbms.html">Database Management Systems</a>
+<a class="nav-link" href="../notes/cse-sql.html">SQL</a>
+<a class="nav-link" href="../notes/cse-os.html">Operating Systems</a>
+<a class="nav-link" href="../notes/cse-network.html">Computer Networks</a>
+<a class="nav-link" href="../notes/cse-security.html">Cyber Security &amp; Cryptography</a>
+<a class="nav-link" href="../notes/cse-web.html">Web Technologies</a>
+<a class="nav-link" href="../notes/cse-se.html">Software Engineering</a>
+<a class="nav-link" href="../notes/cse-toc-compiler.html">Theory of Computation &amp; Compiler Design</a>
+<a class="nav-link" href="../notes/cse-ai-emerging.html">AI, Machine Learning, Cloud &amp; Emerging Tech</a>
+<a class="nav-link" href="../notes/cse-graphics-misc.html">Computer Graphics, Multimedia &amp; Other Gap Topics</a>
+<a class="nav-link active" href="../notes/cse-discrete.html" aria-current="page">Discrete Mathematics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-bangla"></span>বাংলা</summary>
+<a class="nav-link" href="../notes/bn-grammar.html">বাংলা ব্যাকরণ</a>
+<a class="nav-link" href="../notes/bn-vocab.html">শব্দভান্ডার: সমার্থক, বিপরীত, বাগধারা, এক কথায় প্রকাশ</a>
+<a class="nav-link" href="../notes/bn-literature.html">বাংলা সাহিত্য</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-english"></span>English</summary>
+<a class="nav-link" href="../notes/en-grammar.html">English Grammar</a>
+<a class="nav-link" href="../notes/en-vocab.html">Vocabulary, Idioms &amp; Phrases</a>
+<a class="nav-link" href="../notes/en-literature.html">English Literature</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-math"></span>Mathematics</summary>
+<a class="nav-link" href="../notes/math-arith.html">Arithmetic</a>
+<a class="nav-link" href="../notes/math-algebra.html">Algebra, Indices &amp; Logarithms</a>
+<a class="nav-link" href="../notes/math-geometry.html">Geometry, Mensuration &amp; Trigonometry</a>
+<a class="nav-link" href="../notes/math-number-prob.html">Number System, Series, Probability &amp; Statistics</a>
+</details>
+<details class="nav-sub"><summary><span class="dot s-gk"></span>General Knowledge</summary>
+<a class="nav-link" href="../notes/gk-ict-bhtpa.html">ICT in Bangladesh &amp; BHTPA</a>
+<a class="nav-link" href="../notes/gk-current.html">Current Affairs 2025–2026</a>
+<a class="nav-link" href="../notes/gk-bangladesh.html">Bangladesh Affairs</a>
+<a class="nav-link" href="../notes/gk-international.html">International Affairs</a>
+<a class="nav-link" href="../notes/gk-science.html">General Science</a>
+</details>
+<div class="nav-heading">More</div>
+<a class="nav-link" href="../exam-evidence.html">Evidence from past papers</a>
+<a class="nav-link" href="../syllabus.html">Syllabus tracker</a>
+<a class="nav-link" href="../study-plan.html">Old 8-week plan</a>
+<a class="nav-link" href="../resources.html">Resources &amp; sources</a>
+</details></nav>
+  <div class="scrim" hidden></div>
+  <main id="main" class="main">
+
+<article class="note" data-note="cse-discrete">
+  <header class="page-head">
+    <div class="crumbs"><a href="../notes.html">Notes</a><span>/</span><span class="badge s-cse">CSE &amp; Technical</span></div>
+    <h1>Discrete Mathematics</h1>
+    <p class="lede">Propositional logic and inference, sets and inclusion–exclusion, relations (equivalence, partial order) and counting them, functions and the pigeonhole principle, permutations/combinations/derangements, graph theory (Euler, Hamilton, planarity, colouring, trees) and induction/recurrences — with verified counts.</p>
+    <div class="note-actions">
+      <span class="muted">≈ 8 min read</span>
+      <button class="btn done-toggle" type="button" data-note="cse-discrete" aria-pressed="false">Mark as studied</button>
+      <a class="btn btn-primary" href="../practice.html?topic=cse:discrete">Practice 46 MCQs</a>
+    </div>
+  </header>
+  <div class="prose">
+<h2 id="propositional-logic">Propositional logic</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Connective</th>
+<th>Symbol</th>
+<th>False only when / true when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Negation</td>
+<td>¬p</td>
+<td>Flips the truth value</td>
+</tr>
+<tr>
+<td>Conjunction (AND)</td>
+<td>p ∧ q</td>
+<td>True only if <strong>both</strong> are true</td>
+</tr>
+<tr>
+<td>Disjunction (OR)</td>
+<td>p ∨ q</td>
+<td>False only if <strong>both</strong> are false</td>
+</tr>
+<tr>
+<td><strong>Implication</strong></td>
+<td>p → q</td>
+<td><strong>False only when p is true and q is false</strong></td>
+</tr>
+<tr>
+<td>Biconditional</td>
+<td>p ↔ q</td>
+<td>True when p and q have the <strong>same</strong> value</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>An n-variable formula has a truth table with <strong>2ⁿ rows</strong>.</li>
+<li><strong>p → q ≡ ¬p ∨ q</strong>. For &quot;if p then q&quot;:
+<ul>
+<li>Converse: <strong>q → p</strong>.</li>
+<li>Inverse: <strong>¬p → ¬q</strong>.</li>
+<li><strong>Contrapositive: ¬q → ¬p</strong>. Only the contrapositive is <strong>equivalent</strong> to the original.</li>
+</ul>
+</li>
+<li><strong>Tautology:</strong> always true (p ∨ ¬p). <strong>Contradiction:</strong> always false (p ∧ ¬p). <strong>Contingency:</strong> sometimes true.</li>
+<li><strong>De Morgan:</strong> ¬(p ∧ q) ≡ ¬p ∨ ¬q; ¬(p ∨ q) ≡ ¬p ∧ ¬q.</li>
+<li><strong>Quantifiers:</strong> ∀ (for all) and ∃ (there exists). Negation: ¬∀x P(x) ≡ ∃x ¬P(x); ¬∃x P(x) ≡ ∀x ¬P(x).</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rule of inference</th>
+<th>Form</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Modus ponens</strong></td>
+<td>p → q, p ⊢ q</td>
+</tr>
+<tr>
+<td><strong>Modus tollens</strong></td>
+<td>p → q, ¬q ⊢ ¬p</td>
+</tr>
+<tr>
+<td>Hypothetical syllogism</td>
+<td>p → q, q → r ⊢ p → r</td>
+</tr>
+<tr>
+<td>Disjunctive syllogism</td>
+<td>p ∨ q, ¬p ⊢ q</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sets">Sets</h2>
+<ul>
+<li><strong>Power set</strong> P(A) has <strong>2ⁿ</strong> elements (|A| = n). <strong>A × B</strong> has <strong>|A|·|B|</strong> ordered pairs.</li>
+<li><strong>Inclusion–exclusion:</strong> |A ∪ B| = |A| + |B| − |A ∩ B|. For three sets: |A ∪ B ∪ C| = |A| + |B| + |C| − |A∩B| − |B∩C| − |A∩C| + |A∩B∩C|.
+<ul>
+<li>Example: 30 students like Bangla, 25 like English and 10 like both → 30 + 25 − 10 = <strong>45</strong> like at least one.</li>
+</ul>
+</li>
+<li>Set laws mirror Boolean algebra: De Morgan's laws, distributive and absorption laws.</li>
+</ul>
+<h2 id="relations">Relations</h2>
+<p>A relation from A to B is a subset of A × B. There are <strong>2^(mn)</strong> possible relations when |A| = m and |B| = n.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property (on set A)</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reflexive</td>
+<td>(a, a) ∈ R for <strong>every</strong> a</td>
+</tr>
+<tr>
+<td>Symmetric</td>
+<td>(a, b) ∈ R ⇒ (b, a) ∈ R</td>
+</tr>
+<tr>
+<td><strong>Antisymmetric</strong></td>
+<td>(a, b) and (b, a) ∈ R ⇒ a = b</td>
+</tr>
+<tr>
+<td>Transitive</td>
+<td>(a, b), (b, c) ∈ R ⇒ (a, c) ∈ R</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Equivalence relation</strong> = reflexive + symmetric + transitive. It partitions the set into <strong>equivalence classes</strong>. Example: congruence modulo n.</li>
+<li><strong>Partial order</strong> = reflexive + <strong>antisymmetric</strong> + transitive (e.g. ≤, ⊆, &quot;divides&quot;). A set with a partial order is a <strong>poset</strong>, drawn as a <strong>Hasse diagram</strong>. A poset where every pair has a least upper bound and a greatest lower bound is a <strong>lattice</strong>.</li>
+<li><strong>Counting relations on an n-element set:</strong>
+<ul>
+<li>Total: <strong>2^(n²)</strong>.</li>
+<li>Reflexive: <strong>2^(n² − n)</strong>.</li>
+<li>Symmetric: <strong>2^(n(n+1)/2)</strong>.</li>
+<li>For n = 3: 512 total, 64 reflexive, 64 symmetric.</li>
+</ul>
+</li>
+</ul>
+<h2 id="functions">Functions</h2>
+<ul>
+<li><strong>Injective (one-to-one):</strong> distinct inputs give distinct outputs. <strong>Surjective (onto):</strong> every element of the codomain is hit. <strong>Bijective:</strong> both, so an inverse exists.</li>
+<li><strong>Counting</strong> with |A| = m and |B| = n:
+<ul>
+<li>Functions A → B: <strong>nᵐ</strong> (3 → 4: 4³ = 64).</li>
+<li>Injective functions: <strong>n!/(n − m)!</strong> for m ≤ n (3 → 4: 24).</li>
+<li>Bijections of an n-set: <strong>n!</strong>.</li>
+</ul>
+</li>
+<li><strong>Pigeonhole principle:</strong> if n + 1 objects go into n boxes, some box holds at least 2. <strong>Generalised:</strong> N objects in k boxes put at least <strong>⌈N/k⌉</strong> in one box. Example: 25 days spread over 7 weekdays → some weekday occurs at least <strong>4</strong> times.</li>
+</ul>
+<h2 id="counting">Counting</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Formula / example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sum rule / product rule</td>
+<td>Either-or → add; sequence of choices → multiply</td>
+</tr>
+<tr>
+<td>Permutations</td>
+<td><strong>P(n, r) = n!/(n − r)!</strong> → P(5, 2) = 20</td>
+</tr>
+<tr>
+<td>Combinations</td>
+<td><strong>C(n, r) = n!/(r!(n − r)!)</strong> → C(5, 2) = 10, C(10, 3) = 120</td>
+</tr>
+<tr>
+<td>Arrangements with repeated letters</td>
+<td>n!/(n₁! n₂! …) → <strong>MISSISSIPPI = 11!/(4! 4! 2!) = 34,650</strong></td>
+</tr>
+<tr>
+<td>Circular arrangements</td>
+<td><strong>(n − 1)!</strong> → 5 people around a table: 24</td>
+</tr>
+<tr>
+<td>Combinations with repetition</td>
+<td>C(n + r − 1, r)</td>
+</tr>
+<tr>
+<td><strong>Derangements</strong> (nobody in their own place)</td>
+<td>D(n): <strong>D(3) = 2, D(4) = 9, D(5) = 44</strong></td>
+</tr>
+<tr>
+<td>Handshakes among n people</td>
+<td>C(n, 2) → 10 people: 45</td>
+</tr>
+<tr>
+<td>Binomial theorem</td>
+<td>(x + y)ⁿ = Σ C(n, k) xⁿ⁻ᵏ yᵏ; the coefficients form Pascal's triangle</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="graph-theory">Graph theory</h2>
+<ul>
+<li><strong>Handshaking lemma:</strong> Σ degrees = <strong>2|E|</strong>, so the number of odd-degree vertices is <strong>even</strong>.</li>
+<li><strong>Complete graph Kₙ:</strong> n(n − 1)/2 edges. <strong>Complete bipartite K_{m,n}:</strong> m × n edges.</li>
+<li><strong>Tree:</strong> connected and acyclic, with <strong>n − 1 edges</strong>. There is a <strong>unique path</strong> between any two vertices. <strong>Cayley's formula:</strong> there are <strong>nⁿ⁻²</strong> labelled trees on n vertices (n = 4 → 16).</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Euler circuit</strong> (every <strong>edge</strong> once, return to start)</td>
+<td>Connected and <strong>all vertices of even degree</strong></td>
+</tr>
+<tr>
+<td><strong>Euler path</strong></td>
+<td>Connected and <strong>exactly 0 or 2</strong> odd-degree vertices</td>
+</tr>
+<tr>
+<td><strong>Hamiltonian cycle</strong> (every <strong>vertex</strong> once)</td>
+<td>No simple test — the decision problem is <strong>NP-complete</strong></td>
+</tr>
+<tr>
+<td>Bipartite graph</td>
+<td>2-colourable, i.e. no odd cycle</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Euler (1736)</strong> founded graph theory by solving the <strong>Seven Bridges of Königsberg</strong> problem: no Euler path exists, because all four land masses have odd degree.</li>
+<li><strong>Planar graphs:</strong> <strong>Euler's formula V − E + F = 2</strong> for connected planar graphs. <strong>K₅ and K₃,₃ are non-planar</strong> (Kuratowski's theorem). For a simple planar graph with V ≥ 3, <strong>E ≤ 3V − 6</strong>.</li>
+<li><strong>Graph colouring:</strong> the <strong>chromatic number</strong> χ(G) is the fewest colours so that adjacent vertices differ. The <strong>four-colour theorem</strong> (proved in 1976 with computer help) says every planar map needs at most 4 colours. χ(Kₙ) = n; a bipartite graph has χ = 2.</li>
+<li><strong>Isomorphic graphs</strong> have the same structure: the same number of vertices and edges and the same degree sequence (necessary but not sufficient).</li>
+</ul>
+<h2 id="induction-and-recurrences">Induction and recurrences</h2>
+<ul>
+<li><strong>Mathematical induction:</strong> prove the <strong>base case</strong> P(1), then the <strong>inductive step</strong> P(k) ⇒ P(k + 1). Strong induction assumes P(1)…P(k).</li>
+<li>Example: 1 + 2 + … + n = n(n + 1)/2. Base: 1 = 1·2/2. Step: add (k + 1) to k(k + 1)/2 to get (k + 1)(k + 2)/2.</li>
+<li><strong>Recurrences:</strong>
+<ul>
+<li>Fibonacci: F(n) = F(n−1) + F(n−2).</li>
+<li>Tower of Hanoi: T(n) = 2T(n−1) + 1 = 2ⁿ − 1.</li>
+<li>Linear homogeneous recurrences are solved with the <strong>characteristic equation</strong>: for aₙ = 5aₙ₋₁ − 6aₙ₋₂ it is r² − 5r + 6 = 0, so r = 2, 3 and aₙ = c₁2ⁿ + c₂3ⁿ.</li>
+</ul>
+</li>
+</ul>
+<h2 id="number-theory-essentials">Number theory essentials</h2>
+<ul>
+<li><strong>Euclid's algorithm:</strong> gcd(a, b) = gcd(b, a mod b). E.g. gcd(48, 18) = gcd(18, 12) = gcd(12, 6) = 6. Also <strong>lcm(a, b) = ab / gcd(a, b)</strong>.</li>
+<li><strong>Modular arithmetic:</strong> a ≡ b (mod n) if n divides a − b. It is used in hashing, cryptography (RSA) and check digits.</li>
+<li><strong>Fundamental theorem of arithmetic:</strong> every integer &gt; 1 factors uniquely into primes. <strong>There are infinitely many primes</strong> (Euclid).</li>
+</ul>
+<h2 id="quick-revision">Quick revision</h2>
+<ul>
+<li>p → q is false only when p is true and q false; p → q ≡ ¬p ∨ q ≡ ¬q → ¬p (contrapositive).</li>
+<li>2ⁿ truth-table rows; tautology is always true; De Morgan for logic and sets.</li>
+<li>Modus ponens: p → q, p ⊢ q. Modus tollens: p → q, ¬q ⊢ ¬p.</li>
+<li>|P(A)| = 2ⁿ; |A × B| = mn; |A ∪ B| = |A| + |B| − |A ∩ B|.</li>
+<li>Equivalence = reflexive + symmetric + transitive; partial order = reflexive + antisymmetric + transitive (Hasse diagram).</li>
+<li>Relations on an n-set: 2^(n²) total, 2^(n²−n) reflexive, 2^(n(n+1)/2) symmetric.</li>
+<li>Functions A → B: nᵐ; bijections n!; inverse exists only for bijections.</li>
+<li>Pigeonhole: N objects in k boxes → at least ⌈N/k⌉ in one box.</li>
+<li>P(n, r) = n!/(n−r)!; C(n, r) = n!/(r!(n−r)!); circular (n−1)!; MISSISSIPPI = 34,650; D(4) = 9.</li>
+<li>Σ degrees = 2E; Kₙ has n(n−1)/2 edges; a tree has n−1 edges; Cayley: nⁿ⁻² labelled trees.</li>
+<li>Euler circuit: all degrees even; Euler path: 0 or 2 odd-degree vertices; Hamiltonian cycle is NP-complete.</li>
+<li>Planar: V − E + F = 2; K₅ and K₃,₃ are non-planar; four-colour theorem (1976).</li>
+<li>Bipartite ⇔ no odd cycle ⇔ 2-colourable.</li>
+<li>Euclid: gcd(a, b) = gcd(b, a mod b); lcm = ab/gcd.</li>
+</ul>
+
+  </div>
+  <nav class="pager"><a class="pager-prev" href="cse-graphics-misc.html"><span>Previous</span>Computer Graphics, Multimedia &amp; Other Gap Topics</a><span></span></nav>
+</article>
+  </main>
+  <aside class="toc" aria-label="On this page"><div class="toc-inner"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#propositional-logic">Propositional logic</a></li><li class="lvl2"><a href="#sets">Sets</a></li><li class="lvl2"><a href="#relations">Relations</a></li><li class="lvl2"><a href="#functions">Functions</a></li><li class="lvl2"><a href="#counting">Counting</a></li><li class="lvl2"><a href="#graph-theory">Graph theory</a></li><li class="lvl2"><a href="#induction-and-recurrences">Induction and recurrences</a></li><li class="lvl2"><a href="#number-theory-essentials">Number theory essentials</a></li><li class="lvl2"><a href="#quick-revision">Quick revision</a></li></ul></div></aside>
+</div>
+<footer class="footer"><div>Built 2026-12-23 for personal exam preparation · Content compiled from public sources — always confirm official notices on <a href="https://bhtpa.gov.bd/pages/notices" rel="noopener" target="_blank">bhtpa.gov.bd</a> and <a href="https://bhtpa.teletalk.com.bd" rel="noopener" target="_blank">bhtpa.teletalk.com.bd</a>.</div></footer>
+<script>window.SITE_REL="../";</script>
+<script src="../assets/data/search.js"></script>
+<script src="../assets/js/app.js"></script>
+
+</body>
+</html>
